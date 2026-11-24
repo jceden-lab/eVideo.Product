@@ -1,0 +1,28 @@
+A01 root=E:/Project_ED/AI.Private/eVideo.Product commits=0 remotes=0; ignore rules verified
+✔ A10 production offline policy rejects TCP dialing, DNS, UDP, fetch and WebSocket (6.3945ms)
+✔ A03/A04/A06/A07: real runtime enforces session, authority, Origin and CSRF (152.3865ms)
+✔ A05/A08: non-loopback host interface cannot connect; no file or URL capability (6228.3557ms)
+ℹ Rejected on 3 non-loopback host IPv4 address(es)
+✔ A09/A11/A12: fresh session, stale credentials denied, EOF releases old port (272.3912ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6753.2272
+A06 native session generator: distinct 32-byte samples, values not recorded
+A08 config: approved settings accepted; unknown setting, invalid names, real junction and multiply-linked file rejected; sentinel intact
+A04 Bridge: real TCP stall -> TIMEOUT; closed listener -> DISCONNECTED (test peer, not product Runtime)
+A05/A10 OS sample: shell=29432 runtime=48556 listen=127.0.0.1:57494 nonLoopbackPeers=0
+A02/A03 real WinForms visible HWND=4136662, title=eVideo Local Alpha | Connected, child live=True
+A04 real diagnostics button -> authenticated response -> DiagnosticsOk
+A03 runtime killed deliberately -> Disconnected, old listener released
+A05/A10 OS sample: shell=29432 runtime=21808 listen=127.0.0.1:51270 nonLoopbackPeers=0
+A11 observations: childExited=True code=0 oldPortRefused=True
+A11 real WM_CLOSE -> shell=0, runtime=0, old port refused
+A05/A10 OS sample: shell=36212 runtime=52720 listen=127.0.0.1:62687 nonLoopbackPeers=0
+A12 same binary and same isolated profile reopened, fresh runtime connected
+A11 abrupt shell death -> parent pipe EOF -> runtime exited and listener released
+A09 lifecycle log 13 allowlisted lines; no free text, URL, header, token or content
