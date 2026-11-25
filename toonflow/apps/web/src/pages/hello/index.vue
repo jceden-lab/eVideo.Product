@@ -46,7 +46,7 @@
       </footer>
     </section>
     <div class="artPanel" aria-hidden="true">
-      <bg class="artBg" />
+      <cloudMotion v-if="windowsInternalAlpha" class="welcomeGuide" card label="" /><bg v-else class="artBg" />
       <div class="artBrand">
         <span class="artLogo" v-html="logoSvg" />
         <span class="artName">eVideo</span>
@@ -66,6 +66,7 @@ import { useHelloStore } from "@/stores/hello";
 import anonymousData from "@/lib/anonymousData";
 import logoSvg from "@toonflow/assets/evideoLogo.svg?raw";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
+import cloudMotion from "@/components/studio/cloudMotion.vue";
 import bg from "./bg.vue";
 import languageSelect from "@/components/languageSelect.vue";
 import { mobileConnectionLabel } from "@/lib/mobile";
@@ -101,6 +102,7 @@ async function completeSetup() {
 </script>
 
 <style lang="scss" scoped>
+.hello .artPanel:has(.welcomeGuide){display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--el-fill-color-light);.welcomeGuide{width:min(75%,400px)}.artBrand{position:static;transform:none;color:var(--el-text-color-primary)}.artLogo{display:none}}
 .hello {
   display: grid;
   grid-template-columns: 1fr 1fr;

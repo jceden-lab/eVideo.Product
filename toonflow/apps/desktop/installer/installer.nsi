@@ -10,7 +10,7 @@ SetFont "Microsoft YaHei UI" 9
 VIProductVersion "${appVersion}.0"
 VIFileVersion "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${appName}"
-VIAddVersionKey /LANG=2052 "CompanyName" "eVideo"
+VIAddVersionKey /LANG=2052 "CompanyName" "深圳市伊登软件有限公司"
 VIAddVersionKey /LANG=2052 "FileDescription" "eVideo 安装程序"
 VIAddVersionKey /LANG=2052 "FileVersion" "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${appVersion}"
@@ -282,6 +282,7 @@ installApp:
   IfErrors installFailed
   StrCpy $installStep "写入系统卸载信息"
   WriteRegStr HKCU "${uninstallKey}" "DisplayName" "${appName}"
+  WriteRegStr HKCU "${uninstallKey}" "Publisher" "深圳市伊登软件有限公司"
   WriteRegStr HKCU "${uninstallKey}" "DisplayVersion" "${appVersion}"
   WriteRegStr HKCU "${uninstallKey}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${uninstallKey}" "eVideoInstallDirectory" "$INSTDIR"

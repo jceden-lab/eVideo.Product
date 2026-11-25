@@ -1,7 +1,7 @@
 import { ref, watchEffect } from "vue";
 import { uiSettings } from "@/stores/settings";
 
-export function registerAppearance() {
+export function registerAppearance(studioCanvas = () => false) {
   const hostWindow = window as Window & {
     __electrobunSendToHost?: (message: { type: "appearance"; dark: boolean; backgroundColor: string; textColor: string }) => void;
   };
@@ -11,7 +11,7 @@ export function registerAppearance() {
   systemTheme.addEventListener("change", updateSystemTheme);
   const stop = watchEffect(() => {
     const { theme, primaryColor, fontScale, radius } = uiSettings.value;
-    const dark = theme === "system" ? systemDark.value : theme === "dark";
+    const dark = theme === "system" ? systemDark.value : theme === "studio" ? studioCanvas() : theme === "dark";
     const root = document.documentElement;
     root.classList.toggle("dark", dark);
     root.setAttribute("theme-mode", dark ? "dark" : "light");

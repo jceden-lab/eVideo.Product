@@ -5,21 +5,21 @@
         <template #content>
           <section class="welcomeMessage" aria-label="开始新对话">
             <div class="welcomeHeader">
-              <span class="welcomeIcon" aria-hidden="true"><span class="welcomeLogo" :style="{ maskImage: `url(${logoUrl})` }" /></span>
+              <span class="welcomeIcon" aria-hidden="true"><img class="welcomeLogo" :src="logoUrl" alt="" /></span>
               <div>
-                <p class="welcomeLabel">你好，我是 Toonflow 助手</p>
+                <p class="welcomeLabel">eVideo · 分镜对话</p>
                 <h3>从一个想法开始</h3>
               </div>
             </div>
-            <p class="welcomeDescription">聊聊你的故事、画面或镜头，让我们一起把想法落到画布上。</p>
-            <div class="welcomeSuggestions">
+            <p class="welcomeDescription">在画布中编辑分镜并导入首帧。点击标题栏向导可查看本地指南，内测版不提供云模型。</p>
+            <div v-if="!windowsInternalAlpha" class="welcomeSuggestions">
               <el-button v-for="item in welcomeSuggestions" :key="item.label" class="welcomeSuggestion" text bg :disabled="locked" :aria-label="`填入提示：${item.label}`" @click="emit('fillPrompt', item.prompt)">
                 <component :is="item.icon" :size="19" aria-hidden="true" />
                 <span class="suggestionContent"><strong>{{ item.label }}</strong><span>{{ item.description }}</span></span>
                 <icon-arrow-up-right class="suggestionArrow" :size="15" aria-hidden="true" />
               </el-button>
             </div>
-            <p class="welcomeHint">点击填入提示，也可以直接输入，或添加图片、视频和文档。</p>
+            <p v-if="!windowsInternalAlpha" class="welcomeHint">点击填入提示，也可以直接输入，或添加图片、视频和文档。</p>
           </section>
         </template>
       </chat-item>
@@ -87,7 +87,8 @@
 import { computed, nextTick, onUpdated, ref, watch, type ComponentPublicInstance } from "vue";
 import { defaultRangeExtractor, observeElementRect, useVirtualizer } from "@tanstack/vue-virtual";
 import { IconArrowDown, IconArrowFork, IconArrowUpRight, IconAtom, IconChevronDown, IconChevronRight, IconCopy, IconCornerDownRight, IconMovie, IconPencil, IconPhoto, IconTrash, IconUsersGroup, IconVector, IconX } from "@tabler/icons-vue";
-import logoUrl from "@toonflow/assets/logo.svg";
+import {windowsInternalAlpha} from "@toonflow/assets/productBrand";
+import logoUrl from "@toonflow/assets/evideoLogo.svg";
 import browserPanel from "@toonflow/tool-browser/panel";
 import { isBrowserTool } from "@toonflow/tool-browser/client";
 import type { AgentToolCall } from "@toonflow/server/agent/types";
@@ -263,10 +264,7 @@ const welcomeSuggestions = [
           .welcomeLogo {
             width: 28px;
             height: 28px;
-            background: currentColor;
-            mask-size: contain;
-            mask-position: center;
-            mask-repeat: no-repeat;
+            object-fit: contain;
           }
         }
 

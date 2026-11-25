@@ -5,6 +5,7 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
   const user32 = dlopen("user32.dll", {
     CreateWindowExW: { args: ["u32", "ptr", "ptr", "u32", "i32", "i32", "i32", "i32", "u64", "u64", "u64", "ptr"], returns: "u64" },
     GetDpiForWindow: { args: ["u64"], returns: "u32" },
+    SystemParametersInfoW: { args:["u32","u32","ptr","u32"], returns:"i32" },
     GetSystemMetrics: { args: ["i32"], returns: "i32" },
     SetWindowPos: { args: ["u64", "u64", "i32", "i32", "i32", "i32", "u32"], returns: "i32" },
     UpdateLayeredWindow: { args: ["u64", "u64", "ptr", "ptr", "u64", "ptr", "u32", "ptr", "u32"], returns: "i32" },
@@ -23,8 +24,10 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
     DeleteDC: { args: ["u64"], returns: "i32" },
   });
   const native = user32.symbols;
+  const animations = new Int32Array(1);
+  const staticPose = !native.SystemParametersInfoW(0x1042, 0, ptr(animations), 0) || !animations[0]; // SPI_GETCLIENTAREAANIMATION
   const dialogClass = Buffer.from("#32770\0", "utf16le");
-  const windowTitle = Buffer.from("Toonflow 启动中\0", "utf16le");
+  const windowTitle = Buffer.from("eVideo\0", "utf16le");
   // ACT: 固定主显示器上的 Windows x64 原生动画窗口；不创建第二个 WebView。
   // WS_EX_LAYERED | WS_EX_APPWINDOW + WS_POPUP | WS_SYSMENU：透明无边框，任务栏保留关闭入口。
   const window = native.CreateWindowExW(0xc0000, ptr(dialogClass), ptr(windowTitle), 0x80080000, 0, 0, 400, 160, 0, 0, 0, null);
@@ -92,7 +95,7 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
     const startedAt = performance.now();
 
     function draw() {
-      isEnded = player!.draw(performance.now() - startedAt);
+      isEnded = player!.draw(performance.now() - startedAt, staticPose);
       if (!native.UpdateLayeredWindow(window, 0, null, ptr(size), dc, ptr(origin), 0, ptr(blend), 2)) throw new Error("透明启动画面绘制失败");
       if (isEnded) finishAnimation();
     }

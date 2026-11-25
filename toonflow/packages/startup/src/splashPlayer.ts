@@ -78,13 +78,13 @@ export function createSplashPlayer(assetDir: string, width: number, height: numb
     check(tvg.tvg_canvas_add(canvas, picture));
 
     // ACT: 播放时间仅由平台层的 performance.now() 差值传入。
-    function draw(elapsedMs: number) {
+    function draw(elapsedMs: number, staticPose = false) {
       if (isClosed) throw new Error("启动动画已关闭");
       const readyElapsed = elapsedMs - readyAt;
       const frameIndex = readyElapsed < 0
         ? loading.tm + elapsedMs % loopDuration / frameDelay
         : Math.min(ready.tm + readyElapsed / readyFrameDelay, ready.tm + ready.dr - 1);
-      const status = tvg.tvg_animation_set_frame(animation, frameIndex);
+      const status = tvg.tvg_animation_set_frame(animation, staticPose ? loading.tm : frameIndex);
       if (status !== 2) check(status); // 同帧或差值不足 0.001 时返回 InsufficientCondition。
       check(tvg.tvg_canvas_update(canvas));
       check(tvg.tvg_canvas_draw(canvas, true));

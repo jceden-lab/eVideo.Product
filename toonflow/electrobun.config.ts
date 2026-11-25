@@ -14,7 +14,7 @@ export default {
   app: {
     name: isWindows ? productName : "toonflow",
     identifier: isWindows ? productIdentifier : "local.toonflow.desktop",
-    version: process.env.appVersion ?? (isWindows ? "0.1.0" : "2.0.0"),
+    version: process.env.appVersion ?? (isWindows ? "0.1.1" : "2.0.0"),
     urlSchemes: isWindows ? [] : ["toonflow"],
   },
   build: {
@@ -54,7 +54,7 @@ export default {
       "build/ext": "ext",
       "packages/skills": "skills",
       ...(startupTarget ? {
-        "packages/startup/assets/startup.json": "startup/startup.json",
+        [isWindows ? "packages/startup/assets/cloudStartup.json" : "packages/startup/assets/startup.json"]: "startup/startup.json",
         "packages/startup/assets/license.txt": "startup/license.txt",
         [`packages/startup/assets/${startupTarget}`]: `startup/${startupTarget}`,
       } : {}),

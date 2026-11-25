@@ -1,9 +1,10 @@
 <template>
   <section class="about" aria-label="关于 eVideo">
     <div class="brand">
-      <img :src="logoUrl" alt="" width="56" height="56" />
-      <div><h2>eVideo</h2><p>Windows 内测版 · v{{ version }}</p></div>
+      <picture><img class="aboutSignature" :src="signature" alt="eVideo"/><img class="aboutSignature darkInk" :src="signatureDark" alt="eVideo"/></picture>
+      <div><p>Windows 内测版 · v{{ version }}</p></div>
     </div>
+    <p>深圳市伊登软件有限公司 · <i>eden</i></p>
     <p>内测版不检查或下载上游更新。项目与素材保存在你选择的本地工作区。</p>
     <section class="credits" aria-label="开源与版权">
       <h3>开源与版权</h3>
@@ -15,7 +16,8 @@
 </template>
 
 <script setup lang="ts">
-import logoUrl from "@toonflow/assets/evideoLogo.svg";
+import signature from "@toonflow/assets/evideoWordmark.svg";
+import signatureDark from "@toonflow/assets/evideoWordmarkDark.svg";
 import licenseText from "../../../../../../../LICENSE?raw";
 import startupLicenseText from "../../../../../../../packages/startup/assets/license.txt?raw";
 
@@ -26,6 +28,7 @@ const version = import.meta.env.appVersion;
 .about {
   display: grid;
   gap: 20px;
+  .aboutSignature{display:block;width:140px;height:auto;&.darkInk{display:none}.dark &{display:none;&.darkInk{display:block}}}
   .brand {
     display: flex;
     align-items: center;

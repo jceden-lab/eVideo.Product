@@ -17,7 +17,7 @@ const artifactDir = resolve(desktopConfig.build.artifactFolder);
 const installerName = `${desktopConfig.app.name}-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}-Setup.exe`;
 const outputFile = join(artifactDir, installerName);
 const installerDir = resolve("apps/desktop/installer");
-const appIcon = resolve("packages/assets/logo.ico");
+const appIcon = resolve("packages/assets/evideoLogo.ico");
 const makensis = process.env.NSIS_PATH ?? "C:/Program Files (x86)/NSIS/makensis.exe";
 const csc = join(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
 const helperPlatform = `/platform:${process.arch === "arm64" ? "anycpu" : "x64"}`;

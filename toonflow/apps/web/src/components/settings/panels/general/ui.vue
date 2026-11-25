@@ -158,6 +158,7 @@ watchEffect(() => {
 });
 
 const themes = [
+  { value:"studio",label:"创作室",description:"暖白首页 · 炭黑画布",icon:IconDeviceDesktop },
   { value: "light", label: "浅色", description: "明亮清晰", icon: IconSun },
   { value: "dark", label: "深色", description: "沉浸创作", icon: IconMoon },
   { value: "system", label: "跟随系统", description: "自动切换", icon: IconDeviceDesktop },
@@ -243,7 +244,7 @@ function changeTheme(value: string) {
 
     .themeOptions {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 10px;
       width: 100%;
 

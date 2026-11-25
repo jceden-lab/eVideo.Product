@@ -1,5 +1,7 @@
 # eVideo 0.1.0 Windows x64 内测包
 
+> 本页保留 0.1.0 历史证据。当前内测版本见 [0.1.1「掠云」](cloudBrandAlpha.md)。
+
 2026-11-25（上海）｜源提交 `67f32ea`，构建 `38zzztub5o8tq`。这是零云费的本机内测构建，不是对外发行。原版全流程证据见[固定版基线](TOONFLOW_WINDOWS_BASELINE.md)。
 
 **本机安装包：** `out/windowsAlpha/eVideo-0.1.0-Setup.exe`（34,502,615 字节，未签名）；旁边有 `.sha256`，SHA-256 为 `23666cd7ed6a4190aaa7f5c85d91eb5fbc708435da77128c6439555a852f3233`。此文件和制品日志不入 Git。尚未执行安装器，也不要以忽略 Windows 安全提示的方式做验收。

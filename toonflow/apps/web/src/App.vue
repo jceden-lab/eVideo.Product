@@ -57,6 +57,7 @@ import { locale } from "@toonflow/i18n/vue";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import type { updateSnapshot } from "@toonflow/server/desktop";
 import { chatLocale } from "@/lib/i18n";
+import { useRoute } from "vue-router";
 import { registerAppearance } from "@/lib/appearance";
 import { actualPlatform, isMobile } from "@/lib/platform";
 import { saveSettings, settings, uiSettings } from "@/stores/settings";
@@ -156,7 +157,8 @@ watchEffect(() => {
   document.querySelector('meta[name="viewport"]')?.setAttribute("content", `width=device-width, initial-scale=${scale}, minimum-scale=${scale}, maximum-scale=${scale}, user-scalable=no`);
 });
 
-onBeforeUnmount(registerAppearance());
+const appearanceRoute = useRoute();
+onBeforeUnmount(registerAppearance(() => appearanceRoute.path === "/workspace"));
 </script>
 
 <style lang="scss">

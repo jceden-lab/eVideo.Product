@@ -38,6 +38,7 @@
             <icon-app-window-bottom-right v-if="docked" :size="17" aria-hidden="true" />
             <icon-layout-sidebar-right v-else :size="17" aria-hidden="true" />
           </el-button>
+          <guideBook />
         </template>
       </agent>
     </aside>
@@ -47,6 +48,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
 import { IconLayoutSidebarRight, IconAppWindowBottomRight } from "@tabler/icons-vue";
+import guideBook from "@/components/studio/guideBook.vue";
 import agent from "@/components/agent/index.vue";
 
 const visible = defineModel<boolean>({ default: false });

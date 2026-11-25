@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="eVideo">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#102541"/>
-  <path d="M24 17h-4a7 7 0 0 0-7 7v16a7 7 0 0 0 7 7h4m16-30h4a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7h-4" fill="none" stroke="#66aaff" stroke-width="4" stroke-linecap="round"/>
-  <path d="M28 23a2 2 0 0 0-3 1.7v14.6a2 2 0 0 0 3 1.7l13-7.3a2 2 0 0 0 0-3.4Z" fill="#a8ffe2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 8 130 81"  role="img" aria-label="掠云 · 抽象云标"><title>掠云 · 抽象云标</title><path fill="#D60010" d="M8 63C20 46 33 35 48 34C57 20 75 12 89 16C102 19 107 28 106 38C117 36 125 41 127 48C124 45 118 45 113 48C106 51 99 55 91 55C98 45 99 35 92 30C83 23 68 29 57 43C49 42 42 44 33 49C24 54 17 60 8 63Z"/><path fill="#D60010" d="M15 67C36 69 56 59 69 49C79 41 80 35 75 35C70 34 63 38 58 42C64 34 75 29 83 31C96 35 88 49 76 58C69 63 62 66 53 70C75 70 95 65 118 54C100 70 71 81 45 80C32 80 21 76 15 67Z"/></svg>
