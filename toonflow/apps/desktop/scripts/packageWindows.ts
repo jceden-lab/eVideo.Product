@@ -14,7 +14,7 @@ const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);
 const nsisDir = resolve("build/desktop/nsis");
 const artifactDir = resolve(desktopConfig.build.artifactFolder);
-const installerName = `toonflow-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}-Setup.exe`;
+const installerName = `${desktopConfig.app.name}-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}-Setup.exe`;
 const outputFile = join(artifactDir, installerName);
 const installerDir = resolve("apps/desktop/installer");
 const appIcon = resolve("packages/assets/logo.ico");
@@ -67,7 +67,7 @@ try {
     throw new Error("安装归档成员不一致，必须仅移除 Bun 并保留其他应用文件。");
   }
   // ACT: 安装器使用归档中的同一份助手；只读取指定成员的字节，不解压归档路径或链接。
-  const helpers = ["startupLauncher.exe", "protocolLauncher.exe", "saveFileDialog.exe", "updateHelper.exe", "runtimeDownloader.exe"];
+  const helpers = ["startupLauncher.exe", "saveFileDialog.exe", "updateHelper.exe", "runtimeDownloader.exe"];
   for (const name of helpers) {
     const member = `${desktopConfig.app.name.replace(/\s/g, "")}/Resources/app/${name}`;
     const { stdout } = await $`tar.exe -xOf ${tarFile} ${member}`.quiet();

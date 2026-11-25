@@ -2,10 +2,15 @@
   <div class="homePanel">
     <section class="creationPanel" aria-label="创建项目">
       <div class="brand">
-        <el-image class="brandLogo" :src="logoUrl" fit="contain" alt="Toonflow" />
-        <h1>今天要做点什么？</h1>
+        <el-image class="brandLogo" :src="logoUrl" fit="contain" alt="eVideo" />
+        <h1>eVideo 创作台</h1>
       </div>
-      <div class="promptArea">
+      <template v-if="windowsInternalAlpha">
+        <p class="workspaceHint">新建一个本地工作区，写分镜并导入素材。内测期间不使用云端生成。</p>
+        <el-button type="primary" :loading="loading" :disabled="disabled" @click="emit('create')">新建项目</el-button>
+        <el-button v-if="recentProjects[0]" :disabled="disabled" @click="emit('open', recentProjects[0])">继续创作</el-button>
+      </template>
+      <div v-else class="promptArea">
         <el-card class="promptCard" :class="{ draggingAttachments }" shadow="never" @dragenter.capture="dragEnterAttachments" @dragover.capture="dragOverAttachments" @dragleave.capture="dragLeaveAttachments" @drop.capture="dropAttachments">
           <div v-if="draggingAttachments" class="attachmentDropOverlay" role="status" aria-live="polite">
             <icon-paperclip :size="20" aria-hidden="true" />
@@ -35,7 +40,7 @@
     </section>
     <section class="previewSection" aria-labelledby="homeProjectsTitle">
       <div class="sectionHeader">
-        <h2 id="homeProjectsTitle">项目</h2>
+        <h2 id="homeProjectsTitle">最近项目</h2>
         <button class="moreButton" type="button" @click="emit('showSection', 'projects')">更多<icon-chevron-right :size="16" aria-hidden="true" /></button>
       </div>
       <div class="previewGrid">
@@ -67,7 +72,8 @@ import modelPopover from "@/components/modelPopover.vue";
 import attachmentList from "@/components/agent/attachmentList.vue";
 import { createPastedTextFile, readTextAttachment } from "@/components/agent/textAttachments";
 import type { AgentAttachment } from "@/components/agent/types";
-import logoUrl from "@toonflow/assets/logo.svg";
+import logoUrl from "@toonflow/assets/evideoLogo.svg";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { useWorkspaceStore, type Project } from "@/stores/workspace";
 import http from "@/lib/http";
 import workspacePicker from "@/pages/home/workspacePicker.vue";
@@ -114,7 +120,7 @@ const placeholderPhrases = [
 const promptPlaceholder = ref(translate(placeholderPhrases[0]!));
 
 onMounted(() => {
-  void loadExploreProjects();
+  if (!windowsInternalAlpha) void loadExploreProjects();
   window.addEventListener("dragend", clearAttachmentDrag, true);
   window.addEventListener("drop", clearAttachmentDrag, true);
   window.addEventListener("blur", clearAttachmentDrag);

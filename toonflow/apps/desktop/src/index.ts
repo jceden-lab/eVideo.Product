@@ -15,11 +15,14 @@ import Electrobun, { ApplicationMenu, BrowserWindow, PATHS, Screen, Utils, Updat
 import { parseInstallUrl } from "./protocol";
 import saveFile, { selectSaveFile } from "./saveFile";
 import createLinuxDebUpdater from "./update/linuxDebUpdater";
-import createWindowsUpdater, { confirmWindowsUpdateStartup } from "./update/windowsUpdater";
+import { productName } from "../../../packages/assets/productBrand";
+import type createWindowsUpdater from "./update/windowsUpdater";
 import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
 
 const execFileAsync = promisify(execFile);
+const isWindows = process.platform === "win32";
+const displayName = isWindows ? productName : "Toonflow";
 const pendingInstalls: PluginInstallRequest[] = [];
 let deliverInstall: ((request: PluginInstallRequest) => void) | undefined;
 function openUrl(url: string) {
@@ -31,7 +34,7 @@ function openUrl(url: string) {
   }
 }
 // 冷启动的 macOS URL 可能先于窗口就绪到达，先接收再等待页面挂载。
-Electrobun.events.on("open-url", event => {
+if (!isWindows) Electrobun.events.on("open-url", event => {
   try { openUrl(event.data.url); }
   catch (error) {
     void Utils.showMessageBox({ type: "error", title: t`安装链接无效`, message: translateMessage(error instanceof Error ? error.message : "无法打开安装链接") });
@@ -54,33 +57,13 @@ if (process.platform === "darwin" && pendingUrlData) {
 
 async function restoreInstallRegistration(installDirectory: string) {
   const uninstaller = resolve(installDirectory, "UninstallNSIS.exe");
-  if (process.platform === "win32" && existsSync(uninstaller)) {
+  if (isWindows && existsSync(uninstaller)) {
     try {
       // SDK 启动和更新会重写卸载入口；安装了 NSIS 时统一交给它处理数据保留选项。
       const { identifier, channel } = await file(resolve(PATHS.RESOURCES_FOLDER, "version.json")).json();
       const registryKey = `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\${identifier}.${channel}`;
       for (const [name, command] of [["UninstallString", `"${uninstaller}"`], ["QuietUninstallString", `"${uninstaller}" /S`]]) {
         await execFileAsync("reg.exe", ["add", registryKey, "/v", name, "/t", "REG_SZ", "/d", command, "/f"], { windowsHide: true });
-      }
-      const protocolLauncher = resolve(PATHS.RESOURCES_FOLDER, "app/protocolLauncher.exe");
-      if (existsSync(protocolLauncher)) {
-        const protocolKey = "HKCU\\Software\\Classes\\toonflow";
-        const commandKey = `${protocolKey}\\shell\\open\\command`;
-        const command = `"${protocolLauncher}" "%1"`;
-        let protocolExists = true;
-        try {
-          await execFileAsync("reg.exe", ["query", protocolKey], { windowsHide: true });
-        } catch (error) {
-          if ((error as { code?: number }).code !== 1) throw error;
-          protocolExists = false;
-        }
-        // ACT: 自动更新不经过 NSIS；仅补全缺失协议，已有注册（包括其他安装）保持不动。
-        if (!protocolExists) {
-          for (const [key, value] of [[protocolKey, "URL:Toonflow Protocol"], [`${protocolKey}\\DefaultIcon`, `"${resolve(PATHS.RESOURCES_FOLDER, "app.ico")}",0`], [commandKey, command]]) {
-            await execFileAsync("reg.exe", ["add", key, "/ve", "/t", "REG_SZ", "/d", value, "/f"], { windowsHide: true });
-          }
-          await execFileAsync("reg.exe", ["add", protocolKey, "/v", "URL Protocol", "/t", "REG_SZ", "/d", "", "/f"], { windowsHide: true });
-        }
       }
     } catch (error) {
       console.error("恢复桌面安装注册信息失败：", error);
@@ -189,7 +172,7 @@ async function start() {
     const width = Math.min(1280, workArea.width - 64);
     const height = Math.min(960, workArea.height - 64);
     const mainWindow = new BrowserWindow({
-      title: "Toonflow",
+      title: displayName,
       url: getMainWindowUrl(connection.port, connection.remote, connection.hostMode),
       navigationRules: JSON.stringify(getNavigationRules(connection.port)),
       // ACT: Windows SDK 未接管普通新窗口请求，在创建 WebView 弹窗前交给宿主。
@@ -274,7 +257,7 @@ async function start() {
         // ACT: 页面未就绪或加载失败时保留原生后备，正常界面使用应用内弹窗。
         const result = await Utils.showMessageBox({
           type: "warning",
-          title: t`退出 Toonflow`,
+          title: isWindows ? t`退出 eVideo` : t`退出 Toonflow`,
           message: t`退出后，正在运行的任务将被中断。确定要退出吗？`,
           buttons: [t`取消`, t`退出`],
           defaultId: 0,
@@ -324,7 +307,7 @@ async function start() {
         const creationWidth = Math.min(1100, workArea.width - 64);
         const creationHeight = Math.min(800, workArea.height - 64);
         const opened = creationWindow = new BrowserWindow({
-          title: "Toonflow",
+          title: displayName,
           url: "http://127.0.0.1:10888/#/home",
           navigationRules: JSON.stringify(getNavigationRules(10888)),
           sandbox: true,
@@ -413,7 +396,11 @@ async function start() {
     });
     let isShowing = false;
     const lifecycle = Utils as unknown as Parameters<typeof createWindowsUpdater>[1];
-    const updater = process.platform === "win32" ? createWindowsUpdater(PATHS.RESOURCES_FOLDER, lifecycle)
+    const updater: DesktopRuntime["updater"] = isWindows ? {
+      async getLocalInfo() { return { version, channel, hash, baseUrl: "" }; },
+      updateInfo() { return undefined; },
+      async checkForUpdate() { return { error: t`eVideo 内测版不提供自动更新` }; },
+    }
       : process.platform === "linux" && process.env.TOONFLOW_INSTALL_METHOD === "deb"
         ? createLinuxDebUpdater(PATHS.RESOURCES_FOLDER, dataDirectory, lifecycle) : Updater;
     app.locals.desktop = {
@@ -455,16 +442,14 @@ async function start() {
           void restoreInstallRegistration(installDirectory);
         }
         if (failed && !connection.remote) {
-          if (process.platform === "win32") confirmWindowsUpdateStartup(PATHS.RESOURCES_FOLDER, true);
-          else await (Updater as DesktopRuntime["updater"]).confirmStartup?.(true);
+          if (!isWindows) await (Updater as DesktopRuntime["updater"]).confirmStartup?.(true);
           deliverInstall = undefined;
           return;
         }
         if (connection.remote) {
           // 远端离线不代表本机更新启动失败；安装协议等回到独立运行后再投递。
           deliverInstall = undefined;
-          if (process.platform === "win32") confirmWindowsUpdateStartup(PATHS.RESOURCES_FOLDER);
-          else await (Updater as DesktopRuntime["updater"]).confirmStartup?.();
+          if (!isWindows) await (Updater as DesktopRuntime["updater"]).confirmStartup?.();
           return;
         }
         deliverInstall = request => {
@@ -477,17 +462,16 @@ async function start() {
           deliverInstall(pendingInstalls[0]!);
           pendingInstalls.shift();
         }
-        if (process.platform === "win32") confirmWindowsUpdateStartup(PATHS.RESOURCES_FOLDER);
-        else await (Updater as DesktopRuntime["updater"]).confirmStartup?.();
+        if (!isWindows) await (Updater as DesktopRuntime["updater"]).confirmStartup?.();
       },
       openDevTools() { mainWindow.webview.openDevTools(); },
       updater: {
         ...updater,
-        applyUpdate: async () => {
+        ...(updater.applyUpdate ? { applyUpdate: async () => {
           if (!await confirmQuit()) throw new Error(t`更新重启已取消`);
           // ACT: 只批准这次更新调用链中的退出；普通关闭仍需确认，更新失败后不会留下全局放行状态。
-          await quitApproval.run(true, () => updater.applyUpdate());
-        },
+          await quitApproval.run(true, () => updater.applyUpdate!());
+        } } : {}),
       },
     } satisfies DesktopRuntime;
     if (process.platform === "win32") {
@@ -550,10 +534,6 @@ async function start() {
     await desktopConnection?.close().catch(error => console.error("设备连接关闭失败：", error));
     splash?.close();
     console.error("桌面启动失败：", error);
-    if (process.platform === "win32") {
-      try { confirmWindowsUpdateStartup(PATHS.RESOURCES_FOLDER, true); }
-      catch (resultError) { console.error("更新启动结果写入失败：", resultError); }
-    }
     Utils.quit(1);
   }
 }

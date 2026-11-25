@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { translate } from "@toonflow/i18n/vue";
 import { computed, defineAsyncComponent, shallowRef, watch } from "vue";
 import userAccount from "@toonflow/multi-tenant-user-web/account";
@@ -97,6 +98,7 @@ const allSettingsPanels = [
 ];
 const publicAccountPanel = { ...allSettingsPanels[0]!, get label() { return translate("账号"); } };
 const settingsPanels = computed(() => allSettingsPanels.filter(item => {
+  if (windowsInternalAlpha) return ["general", "personalization", "about"].includes(item.id);
   if (publicWeb.value && currentUser.value?.role === "user") return ["account", "general", "about"].includes(item.id);
   if (publicWeb.value && ["multiTenant", "deviceLink", "network", "mcp", "developer", "pluginMarket"].includes(item.id)) return false;
   return !multiTenantEnabled.value || !["languageModel", "mediaModel", "developer"].includes(item.id);

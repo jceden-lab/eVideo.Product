@@ -1,4 +1,5 @@
 import express from "express";
+import { productName, windowsInternalAlpha } from "../../../packages/assets/productBrand";
 import { once } from "node:events";
 import { hostname } from "node:os";
 import { posix } from "node:path";
@@ -16,8 +17,9 @@ export default async function createDesktopConnection(app: express.Express, dire
   let switching = false;
   let closed = false;
   // ACT: 首次开启后主窗口固定为后台直到退出，关闭开关不恢复本进程的创作入口。
-  let hostMode = isEnabled();
-  const localOnly = () => hostMode || isEnabled();
+  const localAlpha = process.platform === "win32" && windowsInternalAlpha;
+  let hostMode = !localAlpha && isEnabled();
+  const localOnly = () => localAlpha || hostMode || isEnabled();
   function requireRemoteConnection() {
     if (localOnly()) throw Object.assign(new Error("多租户主机模式下不能连接其他设备"), { status: 409 });
   }
@@ -29,7 +31,7 @@ export default async function createDesktopConnection(app: express.Express, dire
 
   async function start() {
     const connection = await createRemoteConnection(directory, {
-      deviceName: `Toonflow ${hostname()}`,
+      deviceName: `${localAlpha ? productName : "Toonflow"} ${hostname()}`,
       appVersion: app.locals.appVersion,
       localOnly,
       validateTarget(source) {
@@ -77,7 +79,7 @@ export default async function createDesktopConnection(app: express.Express, dire
     if (connection.remote) {
       suspendMobileLinkRuntime(app);
       await stopMcpRuntime();
-    } else {
+    } else if (!localAlpha) {
       await startMultiTenantRuntime(app, enabled => {
         if (closed) return;
         if (enabled) hostMode = true;
@@ -108,6 +110,19 @@ export default async function createDesktopConnection(app: express.Express, dire
       }
       next();
     });
+    if (localAlpha) {
+      // ACT: 无模型是空目录，不是启动失败；读接口不进入上游供应商解析。
+      gateway.get(["/api/ai/models", "/api/ai/media/models"], (_req, res) => {
+        res.json({ code: 200, data: [] });
+      });
+      // ACT: 这版只验本机创作；不把隐藏控件当成阻止提交、发货或动态安装的边界。
+      gateway.use(["/api/ai", "/api/channel", "/api/providers", "/api/agent/create", "/api/agent/answer", "/api/singleAgent/run",
+        "/api/multiTenant/setup", "/api/multiTenant/models", "/api/multiTenant/providers", "/api/desktop/plugins/install",
+        "/api/desktop/providerFile", "/api/nodes/install", "/api/tools/install", "/api/skills/install", "/api/ext/install",
+        "/api/mcp/servers", "/api/browser", "/api/settings/network/test", "/a2a", "/mcp"], (_req, res) => {
+        res.status(403).json({ code: 403, message: translateMessage("eVideo 内测版只提供本地创作，未开放此功能") });
+      });
+    }
     gateway.use("/api/connection", connection.router);
     gateway.use((req, res, next) => {
       if (!connection.remote) return app(req, res, next);
@@ -132,7 +147,7 @@ export default async function createDesktopConnection(app: express.Express, dire
     await once(server, "listening");
     const port = (server.address() as AddressInfo).port;
     origin = `http://127.0.0.1:${port}`;
-    if (!connection.remote) await initializeMcpRuntime(app, origin, mcpEntry);
+    if (!localAlpha && !connection.remote) await initializeMcpRuntime(app, origin, mcpEntry);
     return { connection, server, sockets, port };
   }
 

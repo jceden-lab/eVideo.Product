@@ -2,7 +2,12 @@
   <main class="hello" :class="{ configuring: !multiTenantEnabled && view !== 'welcome' }">
     <div class="pageLanguage"><languageSelect popover /></div>
     <section class="welcomePanel" aria-labelledby="welcomeTitle">
-      <div v-if="!multiTenantEnabled && view !== 'welcome'" class="providerContent">
+      <div v-if="windowsInternalAlpha" class="welcomeContent">
+        <h1 id="welcomeTitle">开始使用 eVideo</h1>
+        <p class="description">在本机新建项目、编辑分镜并整理素材。内测版无需登录，暂不开放云端生成。</p>
+        <el-button class="startButton" type="primary" :loading="saving" @click="completeSetup">进入工作台</el-button>
+      </div>
+      <div v-else-if="!multiTenantEnabled && view !== 'welcome'" class="providerContent">
         <header class="providerHeader">
           <el-button text :icon="IconArrowLeft" :disabled="saving" @click="view = 'welcome'">返回</el-button>
           <h1 id="welcomeTitle">配置第三方模型</h1>
@@ -36,15 +41,15 @@
       </div>
 
       <footer class="pageFooter">
-        <el-button class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
-        <p>© {{ new Date().getFullYear() }} Toonflow · 保留所有权利。</p>
+        <el-button v-if="!windowsInternalAlpha" class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
+        <p>eVideo Windows 内测版 · 基于 Toonflow-app</p>
       </footer>
     </section>
     <div class="artPanel" aria-hidden="true">
       <bg class="artBg" />
       <div class="artBrand">
         <span class="artLogo" v-html="logoSvg" />
-        <span class="artName">Toonflow</span>
+        <span class="artName">eVideo</span>
       </div>
     </div>
     <mobileConnect v-model="mobileConnectVisible" />
@@ -59,7 +64,8 @@ import { IconArrowLeft, IconDevices } from "@tabler/icons-vue";
 import { customProviders, multiTenantEnabled, toonflowAccountToken } from "@/stores/settings";
 import { useHelloStore } from "@/stores/hello";
 import anonymousData from "@/lib/anonymousData";
-import logoSvg from "@toonflow/assets/logo.svg?raw";
+import logoSvg from "@toonflow/assets/evideoLogo.svg?raw";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import bg from "./bg.vue";
 import languageSelect from "@/components/languageSelect.vue";
 import { mobileConnectionLabel } from "@/lib/mobile";

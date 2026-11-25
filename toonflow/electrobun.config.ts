@@ -1,5 +1,8 @@
 import type { ElectrobunConfig } from "./.hutch/devkit/api/config/ElectrobunConfig";
 import { fileURLToPath } from "node:url";
+import { productIdentifier, productName } from "./packages/assets/productBrand";
+
+const isWindows = process.platform === "win32";
 
 const startupTarget = process.platform === "darwin" ? (process.arch === "x64" ? "macX64" : "macArm64")
   : process.platform === "win32" && process.arch === "x64" ? "windowsX64" : undefined;
@@ -9,10 +12,10 @@ export const desktopTarget = process.platform === "darwin" ? (process.arch === "
 
 export default {
   app: {
-    name: "toonflow",
-    identifier: "local.toonflow.desktop",
-    version: process.env.appVersion ?? "2.0.0",
-    urlSchemes: ["toonflow"],
+    name: isWindows ? productName : "toonflow",
+    identifier: isWindows ? productIdentifier : "local.toonflow.desktop",
+    version: process.env.appVersion ?? (isWindows ? "0.1.0" : "2.0.0"),
+    urlSchemes: isWindows ? [] : ["toonflow"],
   },
   build: {
     mainProcess: "bun",
@@ -31,7 +34,6 @@ export default {
       "build/desktop/photon": "bun/node_modules/@silvia-odwyer/photon-node",
       ...(process.platform === "win32" ? {
         "build/desktop/protocol/startupLauncher.exe": "startupLauncher.exe",
-        "build/desktop/protocol/protocolLauncher.exe": "protocolLauncher.exe",
         "build/desktop/protocol/saveFileDialog.exe": "saveFileDialog.exe",
         "build/desktop/protocol/updateHelper.exe": "updateHelper.exe",
         "build/desktop/protocol/runtimeDownloader.exe": "runtimeDownloader.exe",
@@ -43,6 +45,7 @@ export default {
         "build/desktop/linux/linuxLauncher.js": "linuxLauncher.js",
       } : {}),
       "build/web": "views/mainview",
+      "LICENSE": "licenses/toonflow.txt",
       "build/mcp": "mcp",
       "build/tools": "tools",
       // ACT: 团队暂不打包，恢复时取消注释。
@@ -59,7 +62,7 @@ export default {
     buildFolder: "build/desktop/app",
     artifactFolder: `build/desktop/artifacts${desktopTarget ? `/${desktopTarget}` : ""}`,
     win: {
-      icon: "packages/assets/logo.ico",
+      icon: "packages/assets/evideoLogo.ico",
       autoGrantPermissions: ["microphone", "notifications"],
     },
     mac: {
@@ -76,9 +79,9 @@ export default {
   },
   release: {
     // ACT: 构建基线和补丁固定取 GitHub；客户端更新源由设置单独控制，默认官方源。
-    baseUrl: `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${process.env.GITHUB_REPOSITORY || "HBAI-Ltd/Toonflow-app"}/releases/latest/download`,
+    baseUrl: isWindows ? "" : `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${process.env.GITHUB_REPOSITORY || "HBAI-Ltd/Toonflow-app"}/releases/latest/download`,
     // ACT: 常规构建不访问更新服务器；release:desktop 显式开启增量构建。
-    generatePatch: process.env.generateUpdatePatch === "1",
+    generatePatch: !isWindows && process.env.generateUpdatePatch === "1",
   },
   ...(process.platform === "darwin" ? {
     scripts: {

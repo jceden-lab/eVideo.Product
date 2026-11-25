@@ -10,13 +10,13 @@
       <ffmpegRequired v-if="currentUser?.role !== 'user'" />
       <desktopQuit v-if="actualPlatform.isDesktop" />
       <updateBox
-        v-if="updateBoxBuild && !installFailure"
+        v-if="!windowsInternalAlpha && updateBoxBuild && !installFailure"
         v-model="updateBoxVisible"
         :version="updateBoxBuild.version"
         :buildCode="updateBoxBuild.hash"
         @opened="rememberUpdateBox"
         @close="rememberUpdateBox" />
-      <el-dialog v-if="installFailure" v-model="installFailureVisible" title="更新未成功" width="min(520px, 92vw)" alignCenter appendToBody :closeOnClickModal="false">
+      <el-dialog v-if="!windowsInternalAlpha && installFailure" v-model="installFailureVisible" title="更新未成功" width="min(520px, 92vw)" alignCenter appendToBody :closeOnClickModal="false">
         <div v-if="installFailure" class="installFailureContent">
           <p class="failureMessage">{{ installFailure.message }}</p>
           <dl class="failureVersions">
@@ -54,6 +54,7 @@ import tdesignRu from "tdesign-vue-next/es/locale/ru_RU";
 import tdesignKo from "tdesign-vue-next/es/locale/ko_KR";
 import tdesignAr from "tdesign-vue-next/es/locale/ar_KW";
 import { locale } from "@toonflow/i18n/vue";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import type { updateSnapshot } from "@toonflow/server/desktop";
 import { chatLocale } from "@/lib/i18n";
 import { registerAppearance } from "@/lib/appearance";

@@ -3,6 +3,7 @@ import { createPinia } from "pinia";
 import { createPersistedState } from "pinia-plugin-persistedstate";
 import type { UserSession } from "@toonflow/multi-tenant-user-web/types";
 import { actualPlatform } from "@/lib/platform";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { pluginServerKey } from "@toonflow/plugin-server/vue";
 import { createPluginServerHost } from "@/lib/pluginServer";
 
@@ -24,10 +25,10 @@ export async function createCreationApp(session: UserSession): Promise<App<Eleme
   app.use(createPinia().use(createPersistedState({ storage: settingsStorage })));
   app.use(router);
   await router.isReady();
-  if (session.user?.role !== "user") app.onUnmount(registerAnonymousData());
+  if (!windowsInternalAlpha && session.user?.role !== "user") app.onUnmount(registerAnonymousData());
   app.onUnmount(registerDownloads());
   if (!session.publicWeb) app.onUnmount(watch(multiTenantEnabled, enabled => { if (enabled) window.location.reload(); }));
-  if (actualPlatform.isLocalDesktop && !session.publicWeb) {
+  if (!windowsInternalAlpha && actualPlatform.isLocalDesktop && !session.publicWeb) {
     app.onUnmount(registerDesktopProtocol());
     app.onUnmount(registerDesktopAutoUpdate());
   }
