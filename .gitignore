@@ -21,3 +21,6 @@ media/
 *.dmp
 *.user
 *.suo
+
+*.keystore
+*.jks

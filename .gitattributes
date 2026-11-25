@@ -1,0 +1,2 @@
+# Keep imported source bytes stable on Windows and in Git.
+/toonflow/** -text
