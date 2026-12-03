@@ -193,12 +193,17 @@ installApp:
   IfErrors installFailed
   CreateDirectory "$PLUGINSDIR\runtimeBin"
   IfErrors installFailed
+!ifdef eVideoOfflinePrerequisites
+  DetailPrint "校验预置的 Bun 运行时；缺失时停止，不联网下载。"
+  ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin" --cache-only "$LOCALAPPDATA"' $0
+!else
   DetailPrint "正在准备必要运行时，首次安装需要下载，完成后将自动继续。"
   ${If} ${Silent}
     ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin" --quiet' $0
   ${Else}
     ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin"' $0
   ${EndIf}
+!endif
   IfErrors installFailed
   ${If} $0 == 2
     DetailPrint "已取消必要运行时下载，应用文件未修改。"
@@ -206,7 +211,11 @@ installApp:
     Abort
   ${EndIf}
   ${If} $0 != 0
+!ifdef eVideoOfflinePrerequisites
+    StrCpy $installDetail "请用环境物料包预置正确的 Bun 后重试。助手返回码：$0。"
+!else
     StrCpy $installDetail "下载助手返回码：$0；下载记录见 $LOCALAPPDATA\${appIdentifier}\runtime\bun 内的 download.log"
+!endif
     Goto installFailed
   ${EndIf}
   IfFileExists "$PLUGINSDIR\runtimeBin\bun.exe" 0 installFailed

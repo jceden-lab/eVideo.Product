@@ -25,7 +25,7 @@
           <el-select :modelValue="selectedModelChoice ? selectedModel : ''" filterable :disabled="disabled" :teleported="false" placeholder="选择模型" aria-label="选择模型" noDataText="请先在设置中添加模型" @update:modelValue="selectedModel = $event" @change="reasoningEffort = ''">
             <template #prefix><modelIcon v-if="selectedModelChoice" :model="selectedModelChoice.modelId" :size="18" /></template>
             <template #label="{ label }"><modelLabel :label="label" :providerId="selectedModelChoice?.providerId" /></template>
-            <template v-if="!modelChoices.length && !multiTenantEnabled && !toonflowAccountToken && openSettingsPanel" #empty>
+            <template v-if="!modelChoices.length && (windowsInternalAlpha || (!multiTenantEnabled && !toonflowAccountToken && openSettingsPanel))" #empty>
               <modelLoginGuide @login="visible = false" />
             </template>
             <el-option-group v-for="provider in modelGroups" :key="provider.id" :label="provider.label">
@@ -63,6 +63,7 @@ import modelLabel from "@toonflow/node-shared/modelLabel";
 import type { ThinkingLevel } from "@toonflow/server/modelReasoning";
 import { modelChoices, multiTenantEnabled, refreshModelChoices, toonflowAccountToken } from "@/stores/settings";
 import modelLoginGuide from "./modelLoginGuide.vue";
+import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 
 const selectedModel = defineModel<string>({ default: "" });
 const reasoningEffort = defineModel<string>("reasoningEffort", { default: "" });

@@ -1,5 +1,5 @@
 <template>
-  <el-card class="projectCard" shadow="never" :bodyStyle="{ padding: '0', height: '100%' }">
+  <el-card class="projectCard" :class="{ compact }" shadow="never" :bodyStyle="{ padding: '0', height: '100%' }">
     <button class="projectEntry" type="button" :disabled="disabled" :title="project.directory" :aria-label="`${translate(actionLabel)} ${project.name}`" @click="emit('select')">
       <projectCover :directory="project.directory" />
       <span class="projectInfo">
@@ -7,7 +7,7 @@
         <span class="projectTime">最近打开 {{ new Date(project.lastOpenedAt).toLocaleString(locale, { hour12: false }) }}</span>
       </span>
     </button>
-    <el-dropdown v-if="$slots.actions" class="projectActions" :class="{ actionsVisible: menuVisible || actionsLoading }" trigger="click" placement="bottom-end" :showArrow="false" :disabled="disabled" @visibleChange="menuVisible = $event">
+    <el-dropdown v-if="$slots.actions" class="projectActions" :class="{ actionsVisible: windowsInternalAlpha || menuVisible || actionsLoading }" trigger="click" placement="bottom-end" :showArrow="false" :disabled="disabled" @visibleChange="menuVisible = $event">
       <el-button class="projectMenuButton" text :icon="IconDotsVertical" :loading="actionsLoading" :disabled="disabled" aria-label="更多操作" title="更多操作" />
       <template #dropdown>
         <el-dropdown-menu class="projectActionMenu" :aria-label="project.name">
@@ -21,6 +21,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 import { IconDotsVertical, IconFolderOpen } from "@tabler/icons-vue";
 import { locale, translate } from "@toonflow/i18n/vue";
 import type { Project } from "@/stores/workspace";
@@ -28,6 +29,7 @@ import projectCover from "./projectCover.vue";
 
 withDefaults(defineProps<{
   project: Project;
+  compact?: boolean;
   disabled?: boolean;
   actionLabel?: string;
   actionsLoading?: boolean;
@@ -92,6 +94,7 @@ const menuVisible = ref(false);
     position: absolute;
     top: 12px;
     right: 12px;
+    z-index: 1;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s;
@@ -111,6 +114,58 @@ const menuVisible = ref(false);
       }
 
       &:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
+    }
+  }
+
+  &.compact {
+    border-radius: var(--ui-radius-large);
+    background: var(--el-bg-color);
+    box-shadow: none;
+
+    .projectEntry {
+      display: grid;
+      grid-template-columns: min(80px, 30%) minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 100px;
+      padding: 10px 12px;
+      border-radius: inherit;
+
+      :deep(.projectCover) {
+        border-radius: var(--ui-radius);
+        background: var(--el-fill-color-light);
+      }
+
+      .projectInfo {
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        .projectName { padding-inline-end: 30px; }
+        .projectTime { line-height: 1.4; overflow-wrap: anywhere; }
+      }
+    }
+
+    .projectActions {
+      top: 10px;
+      right: auto;
+      inset-inline-end: 10px;
+
+      .projectMenuButton {
+        width: 28px;
+        height: 28px;
+        border: 1px solid color-mix(in srgb, var(--el-text-color-primary) 10%, var(--el-bg-color));
+        border-radius: 50%;
+        background: transparent;
+        color: var(--el-text-color-secondary);
+
+        &:hover:not(:disabled), &[aria-expanded="true"] {
+          border-color: color-mix(in srgb, var(--el-text-color-primary) 49%, var(--el-bg-color));
+          background: transparent;
+          color: var(--el-text-color-primary);
+        }
+      }
     }
   }
 

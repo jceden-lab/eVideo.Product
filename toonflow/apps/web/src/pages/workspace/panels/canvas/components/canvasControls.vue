@@ -1,17 +1,17 @@
 <template>
   <mini-map
     v-if="showMap"
-    class="canvasMiniMap"
+    class="canvasMiniMap" :class="{ besideRail: windowsInternalAlpha }"
     position="bottom-left"
     :pannable="true"
     :zoomable="true"
     nodeColor="var(--el-fill-color-dark)"
     maskColor="var(--el-mask-color-extra-light)"
     @click="({ position }) => setCenter(position.x, position.y, { zoom: viewport.zoom, duration: 250 })" />
-  <panel class="canvasControlsPanel" position="bottom-left">
+  <panel class="canvasControlsPanel" :class="{ sideRail: windowsInternalAlpha }" position="bottom-left">
     <el-card class="canvasControlsCard" shadow="never" :bodyStyle="{ padding: '2px 4px' }">
       <div class="canvasControls">
-        <el-tooltip v-if="currentUser?.role !== 'user'" :showArrow="false" :content="assetsVisible ? '关闭素材库' : '打开素材库'" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]">
+        <el-tooltip v-if="currentUser?.role !== 'user'" :showArrow="false" :content="assetsVisible ? '关闭素材库' : '打开素材库'" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]">
           <el-button
             class="toolButton"
             text
@@ -23,9 +23,9 @@
           </el-button>
         </el-tooltip>
         <!-- trigger 用 contextmenu 是为了让整理按钮只由 arrangeNodes 控制显隐，同时仍保留点击外部自动关闭 -->
-        <el-tooltip :showArrow="false" content="整理画布" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]" :disabled="undoPopoverVisible">
+        <el-tooltip :showArrow="false" content="整理画布" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]" :disabled="undoPopoverVisible">
           <span class="toolTrigger">
-            <el-popover trigger="contextmenu" placement="top-start" :width="180" v-model:visible="undoPopoverVisible">
+            <el-popover trigger="contextmenu" :placement="windowsInternalAlpha ? 'right-start' : 'top-start'" :width="180" v-model:visible="undoPopoverVisible">
               <template #reference>
                 <el-button class="toolButton" text :disabled="!canArrange" aria-label="整理画布" @click="arrangeNodes">
                   <icon-sitemap :size="18" />
@@ -37,7 +37,7 @@
             </el-popover>
           </span>
         </el-tooltip>
-        <el-tooltip :showArrow="false" :content="showMap ? '隐藏地图' : '显示地图'" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]">
+        <el-tooltip :showArrow="false" :content="showMap ? '隐藏地图' : '显示地图'" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]">
           <el-button
             class="toolButton"
             text
@@ -48,7 +48,7 @@
             <icon-map :size="18" />
           </el-button>
         </el-tooltip>
-        <el-tooltip :showArrow="false" :content="snapEnabled ? '关闭网格吸附' : '开启网格吸附'" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]">
+        <el-tooltip :showArrow="false" :content="snapEnabled ? '关闭网格吸附' : '开启网格吸附'" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]">
           <el-button
             class="toolButton"
             text
@@ -59,7 +59,7 @@
             <icon-magnet :size="18" />
           </el-button>
         </el-tooltip>
-        <el-tooltip :showArrow="false" :content="showEdges ? '隐藏连线' : '显示连线'" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]">
+        <el-tooltip :showArrow="false" :content="showEdges ? '隐藏连线' : '显示连线'" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]">
           <el-button
             class="toolButton"
             text
@@ -70,20 +70,20 @@
             <icon-arrow-guide :size="18" />
           </el-button>
         </el-tooltip>
-        <el-tooltip :showArrow="false" content="适应视图" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]">
+        <el-tooltip :showArrow="false" content="适应视图" :placement="tipSide" :hideAfter="0" :enterable="false" :triggerKeys="[]">
           <el-button class="toolButton" text aria-label="适应视图" @click="fitView({ duration: 250 })">
             <icon-focus-centered :size="18" />
           </el-button>
         </el-tooltip>
         <el-tooltip :showArrow="false"
           content="缩放菜单（滚轮调整缩放）"
-          placement="top"
+          :placement="tipSide"
           :hideAfter="0"
           :enterable="false"
           :triggerKeys="[]"
           :disabled="zoomMenuVisible">
           <span class="toolTrigger">
-            <el-popover v-model:visible="zoomMenuVisible" trigger="click" placement="top-start" :width="216">
+            <el-popover v-model:visible="zoomMenuVisible" trigger="click" :placement="windowsInternalAlpha ? 'right-end' : 'top-start'" :width="216">
               <template #reference>
                 <el-button
                   class="toolButton"
@@ -123,6 +123,7 @@ import { MiniMap } from "@vue-flow/minimap";
 import { IconMap, IconMagnet, IconFocusCentered } from "@tabler/icons-vue";
 import { ElMessage } from "element-plus";
 import { currentUser } from "@/stores/multiTenant";
+import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 import { arrangeCanvas } from "../arrangeCanvas";
 
 const props = defineProps<{
@@ -134,6 +135,7 @@ const snapEnabled = defineModel<boolean>("snapEnabled", { required: true });
 const showEdges = defineModel<boolean>("showEdges", { required: true });
 const assetsVisible = defineModel<boolean>("assetsVisible", { default: false });
 const showMap = ref(false);
+const tipSide = windowsInternalAlpha ? 'right' : 'top';
 const zoomMenuVisible = ref(false);
 const flow = useVueFlow();
 const { viewport, zoomTo, zoomIn, zoomOut, fitView, setCenter, getNodes, updateNode } = flow;
@@ -217,6 +219,12 @@ async function undoArrange() {
 }
 
 .canvasControlsCard { height: 34px; box-sizing: border-box; }
+.sideRail.canvasControlsPanel.vue-flow__panel { top:50%; bottom:auto; margin-block:0; transform:translateY(-50%); max-height:calc(100% - 105px); overflow-y:auto; scrollbar-width:thin;
+  .canvasControlsCard {height:auto;border-radius:14px;}
+  .canvasControls {flex-direction:column;padding:4px 0;}
+  .toolButton {width:36px;height:32px;}
+}
+.besideRail.canvasMiniMap.vue-flow__minimap { left:60px; bottom:52px; max-width:calc(100% - 92px); }
 
 .canvasControls {
   display: flex;

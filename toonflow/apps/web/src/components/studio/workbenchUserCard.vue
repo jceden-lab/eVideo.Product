@@ -1,0 +1,100 @@
+<template>
+  <el-popover v-model:visible="visible" trigger="click" :placement="compact ? 'right-end' : 'top-start'" :showArrow="false" :width="248" @after-enter="focusFirst">
+    <template #reference>
+      <button ref="userButton" class="userButton" type="button" aria-label="林知夏，模拟用户" :aria-expanded="visible" aria-haspopup="dialog" title="林知夏 · 模拟用户" @keydown.down.prevent="visible = true">
+        <span class="avatar" aria-hidden="true">林</span>
+        <span v-if="!compact" class="userText"><strong>林知夏 <span class="badge">模拟</span></strong><small>lin.zhixia@example.test</small></span>
+        <icon-selector v-if="!compact" :size="15" />
+      </button>
+    </template>
+    <section ref="card" class="accountCard" role="dialog" aria-label="模拟用户操作" @keydown="onKeys">
+      <div class="cardIdentity"><span class="avatar" aria-hidden="true">林</span><span class="userText"><strong>林知夏 <span class="badge">模拟用户</span></strong><small>lin.zhixia@example.test</small></span></div>
+      <div v-if="!submenu" class="menuRows">
+        <button class="cardRow" data-focus type="button" @click="openSubmenu('language')" @keydown.right.prevent="openSubmenu('language')"><icon-language :size="16" />语言<icon-chevron-right :size="15" class="trailing" /></button>
+        <button class="cardRow" data-focus type="button" @click="openSubmenu('appearance')" @keydown.right.prevent="openSubmenu('appearance')"><icon-sun-moon :size="16" />外观<icon-chevron-right :size="15" class="trailing" /></button>
+        <button class="cardRow" data-focus type="button" @click="openSettings"><icon-settings :size="16" />设置</button>
+        <button class="cardRow" data-focus type="button" :aria-expanded="helpOpen" @click="helpOpen = !helpOpen"><icon-help :size="16" />本地使用帮助</button>
+        <guideBook v-if="helpOpen" inline simple />
+      </div>
+      <div v-else class="menuRows" :aria-label="submenu === 'language' ? '语言选项' : '外观选项'">
+        <button class="cardRow" data-focus type="button" @click="back"><icon-chevron-left :size="16" />{{ submenu === 'language' ? '语言' : '外观' }}</button>
+        <template v-if="submenu === 'language'">
+          <button v-for="language in languages" :key="language.code" class="cardRow" data-focus type="button" :aria-pressed="uiSettings.language === language.code" @click="chooseLanguage(language.code)">
+            {{ language.name }}<icon-check v-if="uiSettings.language === language.code" :size="15" class="trailing" /></button>
+        </template>
+        <template v-else>
+          <button v-for="theme in themes" :key="theme.id" class="cardRow" data-focus type="button" :aria-pressed="uiSettings.theme === theme.id" @click="chooseTheme(theme.id)">
+            {{ theme.label }}<icon-check v-if="uiSettings.theme === theme.id" :size="15" class="trailing" /></button>
+        </template>
+      </div>
+    </section>
+  </el-popover>
+</template>
+
+<script setup lang="ts">
+import { nextTick, ref, watch } from 'vue';
+import { IconCheck, IconChevronLeft, IconChevronRight, IconHelp, IconLanguage, IconSelector, IconSettings, IconSunMoon } from '@tabler/icons-vue';
+import { supportedLocales } from '@toonflow/i18n';
+import { uiSettings, updateUiSettings } from '@/stores/settings';
+import guideBook from './guideBook.vue';
+
+const props = defineProps<{ compact?: boolean; shown?: boolean }>();
+const emit = defineEmits<{ settings: [] }>();
+const visible = ref(false);
+const helpOpen = ref(false);
+const submenu = ref<'language' | 'appearance'>();
+const userButton = ref<HTMLButtonElement>();
+const card = ref<HTMLElement>();
+const languages = [{ code: 'system' as const, name: '跟随系统' }, ...supportedLocales];
+const themes = [{ id: 'system', label: '跟随系统' }, { id: 'light', label: '浅色' }, { id: 'dark', label: '深色' }, { id: 'studio', label: '创作室' }] as const;
+watch(() => props.shown, shown => { if (!shown) visible.value = false; });
+watch(visible, value => { if (!value) { submenu.value = undefined; helpOpen.value = false; } });
+
+function rows() { return Array.from(card.value?.querySelectorAll<HTMLButtonElement>('button[data-focus]') ?? []); }
+function focusFirst() { if (visible.value) rows()[0]?.focus({ preventScroll: true }); }
+function openSubmenu(value: 'language' | 'appearance') {
+  submenu.value = value;
+  void nextTick(() => (rows().find(item => item.getAttribute('aria-pressed') === 'true') ?? rows()[0])?.focus());
+}
+function back() {
+  const position = submenu.value === 'appearance' ? 1 : 0;
+  submenu.value = undefined;
+  void nextTick(() => rows()[position]?.focus());
+}
+function chooseLanguage(language: typeof languages[number]['code']) { updateUiSettings({ language }); back(); }
+function chooseTheme(theme: typeof themes[number]['id']) { updateUiSettings({ theme }); back(); }
+function closeCard() {
+  visible.value = false;
+  void nextTick(() => userButton.value?.focus({ preventScroll: true }));
+}
+function onKeys(event: KeyboardEvent) {
+  if (event.key === 'Escape' || event.key === 'ArrowLeft' && submenu.value) {
+    event.preventDefault(); event.stopPropagation();
+    if (submenu.value) back(); else closeCard();
+    return;
+  }
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+  const items = rows();
+  const index = items.indexOf(document.activeElement as HTMLButtonElement);
+  if (index < 0) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+  items[next]?.focus();
+}
+function openSettings() { visible.value = false; emit('settings'); }
+</script>
+
+<style scoped lang="scss">
+.userButton,.cardIdentity,.cardRow { display:flex; align-items:center; gap:8px; }
+.userButton,.cardRow { width:100%; min-height:34px; border:0; border-radius:7px; padding:5px 7px; color:inherit; background:transparent; font:inherit; text-align:start; cursor:pointer; }
+.userButton:hover,.cardRow:hover,.cardRow[aria-pressed=true] { background:var(--workbenchSubtle,var(--el-fill-color)); }
+.userButton:focus-visible,.cardRow:focus-visible { outline:2px solid var(--el-color-primary); outline-offset:-2px; }
+.avatar { width:32px; height:32px; flex:none; border-radius:8px; display:grid; place-items:center; background:var(--workbenchSubtle,var(--el-fill-color)); color:var(--el-text-color-primary); font-weight:650; }
+.userText { display:grid; gap:2px; flex:1; min-width:0; strong {font-weight:600;white-space:nowrap;} small {font-size:.75rem;color:var(--el-text-color-secondary);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;} }
+.badge { font-size:.75rem; margin-inline-start:3px; color:var(--el-text-color-secondary); font-weight:400; }
+.trailing { margin-inline-start:auto; }
+.accountCard { max-height:min(480px, 70dvh); overflow:auto; color:var(--el-text-color-primary);
+  .cardIdentity { padding:3px 4px 10px; margin-bottom:5px; border-bottom:1px solid var(--el-border-color); }
+  .menuRows { display:grid; gap:2px; }
+}
+</style>

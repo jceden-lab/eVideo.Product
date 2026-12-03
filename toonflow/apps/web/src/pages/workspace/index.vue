@@ -1,21 +1,43 @@
 <template>
-  <studioShell active="canvas" :project="workspaceStore.project ?? undefined" :inert="workspaceStore.projectLoadingVisible" @select="selectStudioSection" @recent="switchPanel('canvas')">
-  <main class="workspacePage" :inert="workspaceStore.projectLoadingVisible" :style="{ '--agentWidth': `${agentVisible ? agentWidth : 0}px` }">
+  <component :is="embedded ? 'div' : studioShell" v-bind="shellProps" :class="{ workspaceFrame: embedded }">
+  <main ref="workspaceElement" class="workspacePage" :class="{ workbench: windowsInternalAlpha, embedded }" :inert="workspaceStore.projectLoadingVisible"
+    :style="{ '--agentWidth': `${occupiedWidth}px`, '--projectDrawerWidth': `${drawerWidth}px` }">
+    <header v-if="embedded" class="projectHeader">
+      <button type="button" class="returnButton" :disabled="drawerChanging || leaving" @click="emit('back')"><icon-arrow-left :size="17" />{{ entryOrigin === 'homeComposer' ? '返回首页' : '返回项目列表' }}</button>
+      <span class="projectName" :title="workspaceStore.project?.name">{{ workspaceStore.project?.name }}</span>
+      <button ref="drawerButton" type="button" class="drawerButton" :disabled="drawerChanging || leaving" :aria-expanded="!!drawerPage" :aria-controls="projectDrawerId"
+        :aria-label="drawerPage ? '收起右侧面板' : '展开右侧面板'" :title="drawerPage ? '收起右侧面板' : '展开右侧面板'" @click="toggleDrawer"><icon-layout-sidebar-right :size="19" /></button>
+    </header>
     <canvasPanel
       :key="workspaceStore.project?.directory"
       v-model:selectedTool="selectedTool"
       ref="canvasPanelRef"
       class="canvasPanel"
-      :class="{ backgroundPanel: activePanel !== 'canvas' }"
-      :inert="activePanel !== 'canvas'"
-      :aria-hidden="activePanel !== 'canvas'"
-      :active="activePanel === 'canvas'"
-      :settingsVisible="settingsVisible" />
+      :class="{ backgroundPanel: canvasHidden }"
+      :inert="canvasHidden || drawerCoversCanvas"
+      :aria-hidden="canvasHidden || drawerCoversCanvas"
+      :active="!canvasHidden && !drawerCoversCanvas"
+      :settingsVisible="settingsOpen" />
+    <button v-if="drawerCoversCanvas" class="projectDrawerBackdrop" type="button" tabindex="-1" aria-label="收起右侧面板" @click="closeDrawer(true)" />
+    <component :is="embedded ? 'aside' : 'div'" v-show="embedded ? !!drawerPage && !deskVisible : activePanel === 'document' && !deskVisible"
+      :id="embedded ? projectDrawerId : undefined" class="workspaceSide" :class="{ overlayDrawer: drawerOverlay }" :aria-label="embedded ? '项目右侧面板' : undefined"
+      @keydown.esc="onDrawerEscape">
+      <template v-if="embedded">
+        <div v-if="!drawerOverlay" ref="resizeHandle" class="drawerResize" role="separator" tabindex="0" aria-label="调整右侧面板宽度" aria-orientation="vertical"
+          :aria-valuemin="drawerMinWidth" :aria-valuemax="drawerMaxWidth" :aria-valuenow="drawerWidth" @pointerdown="startDrawerResize" @pointermove="moveDrawerResize"
+          @pointerup="stopDrawerResize" @pointercancel="stopDrawerResize" @lostpointercapture="stopDrawerResize" @keydown="onDrawerResizeKeydown" />
+        <nav class="drawerTabs" aria-label="右侧面板视图">
+          <button ref="documentTab" type="button" :disabled="drawerChanging || leaving" :aria-pressed="drawerPage === 'document'" @click="switchPanel('document')"><icon-file-text :size="15" />文档</button>
+          <button type="button" :disabled="drawerChanging || leaving" :aria-pressed="drawerPage === 'chat'" @click="switchPanel('canvas', 'chat')"><icon-message-circle :size="15" />AI 对话</button>
+        </nav>
+      </template>
+      <div class="drawerContent">
     <keep-alive :key="workspaceStore.project?.directory" :max="1">
       <documentPanel
-        v-if="activePanel === 'document'"
+        v-if="activePanel === 'document' && !deskVisible"
         :key="workspaceStore.project?.directory"
         :ref="setDocumentPanel"
+        :drawerLayout="embedded"
         :readNode="readDocumentNode"
         :readNodes="readDocumentNodes"
         :focusNode="focusDocumentNode"
@@ -26,9 +48,14 @@
         :fileAction="performFileAction"
         :saveNode="saveDocumentNode" />
     </keep-alive>
-    <workspaceMenu class="workspaceMenu" @openSettings="settingsVisible = true" />
-    <div class="workspaceTools">
-      <el-segmented :modelValue="activePanel" class="panelSwitcher" :options="panelOptions" size="small" aria-label="切换面板" @change="switchPanel">
+      <projectChat v-if="embedded && workspaceStore.project" v-show="drawerPage === 'chat'" :key="workspaceStore.project.directory"
+        :project="workspaceStore.project" :visible="drawerPage === 'chat' && !deskVisible" @close="closeDrawer(true)" />
+      </div>
+    </component>
+    <workspaceMenu v-if="!windowsInternalAlpha" v-show="!deskVisible" class="workspaceMenu" @openSettings="settingsVisible = true" />
+    <el-button v-if="windowsInternalAlpha && studioExtrasEnabled && !deskVisible" ref="shotsEntry" class="shotsEntry" :disabled="!canvasPanelRef?.canvasListReady" @click="showShots">故事板 · 分镜索引</el-button>
+    <div v-show="!deskVisible" class="workspaceTools" :inert="drawerCoversCanvas">
+      <el-segmented v-if="!windowsInternalAlpha" :modelValue="activePanel" class="panelSwitcher" :options="panelOptions" size="small" aria-label="切换面板" @change="switchPanel">
         <template #default="{ item }">
           <span class="panelOption">
             <component :is="item.icon" :size="15" aria-hidden="true" />
@@ -37,10 +64,10 @@
         </template>
       </el-segmented>
       <div class="bottomTools">
-        <el-card v-if="activePanel === 'canvas'" class="toolMenu" shadow="never" :bodyStyle="{ padding: '2px 4px' }">
+        <el-card v-if="!canvasHidden" class="toolMenu" shadow="never" :bodyStyle="{ padding: '2px 4px' }">
           <div class="toolMenuContent" role="toolbar" aria-label="画布工具">
             <el-tooltip content="添加节点" placement="top" :showArrow="false" :hideAfter="0" :enterable="false" :triggerKeys="[]">
-              <el-button class="toolButton addNodeButton" :disabled="!canvasPanelRef?.canvasReady || settingsVisible" aria-label="添加节点" aria-haspopup="menu" @click="canvasPanelRef?.addNodeAtPointer()">
+              <el-button class="toolButton addNodeButton" :disabled="!canvasPanelRef?.canvasReady || settingsOpen" aria-label="添加节点" aria-haspopup="menu" @click="canvasPanelRef?.addNodeAtPointer()">
                 <icon-plus :size="18" aria-hidden="true" />
               </el-button>
             </el-tooltip>
@@ -56,11 +83,11 @@
               </el-button>
             </el-tooltip>
             <el-tooltip content="搜索节点" placement="top" :showArrow="false" :hideAfter="0" :enterable="false" :triggerKeys="[]">
-              <el-button class="toolButton" text :disabled="!canvasPanelRef?.canvasReady || settingsVisible" aria-label="搜索节点" @click="canvasPanelRef?.openNodeSearch()">
+              <el-button class="toolButton" text :disabled="!canvasPanelRef?.canvasReady || settingsOpen" aria-label="搜索节点" @click="canvasPanelRef?.openNodeSearch()">
                 <icon-search :size="18" aria-hidden="true" />
               </el-button>
             </el-tooltip>
-            <el-tooltip :showArrow="false" content="帮助" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]" :disabled="helpVisible">
+            <guideBook v-if="windowsInternalAlpha" simple /><el-tooltip v-else :showArrow="false" content="帮助" placement="top" :hideAfter="0" :enterable="false" :triggerKeys="[]" :disabled="helpVisible">
               <span class="toolTrigger">
                 <el-popover v-model:visible="helpVisible" trigger="click" placement="top-end" :width="196">
                   <template #reference>
@@ -100,19 +127,21 @@
             </el-tooltip>
           </div>
         </el-card>
-        <el-tooltip v-if="!agentVisible" content="打开分镜对话" placement="top" :showArrow="false" :hideAfter="0">
+        <el-tooltip v-if="windowsInternalAlpha || !agentVisible" :content="chatOpen ? '收起 AI 对话' : '打开 AI 对话'" placement="top" :showArrow="false" :hideAfter="0">
           <el-button
             class="agentButton"
-            :class="{ standalone: activePanel !== 'canvas' }"
-            :aria-expanded="agentVisible"
-            aria-label="打开分镜对话"
-            aria-controls="agentPanel"
-            @click="agentVisible = !agentVisible"><cloudMotion label="" /></el-button>
+            ref="agentTrigger"
+            :class="{ standalone: canvasHidden }"
+            :aria-expanded="chatOpen"
+            :aria-label="chatOpen ? '收起 AI 对话' : '打开 AI 对话'"
+            :aria-controls="embedded ? projectDrawerId : 'agentPanel'"
+            @click="toggleChat"><cloudMotion :mascot="windowsInternalAlpha" label="" /></el-button>
         </el-tooltip>
       </div>
     </div>
-    <floatingAgent v-model="agentVisible" :inert="workspaceStore.projectLoadingVisible" @resize="agentWidth = $event" />
-    <settings ref="settingsDialog" v-model="settingsVisible" />
+    <floatingAgent v-if="!embedded" v-model="agentVisible" :inert="workspaceStore.projectLoadingVisible || settingsVisible" @resize="agentWidth = $event" />
+    <projectShots v-if="windowsInternalAlpha && studioExtrasEnabled && workspaceStore.project" :key="workspaceStore.project.directory" ref="shotsPanel" :projectName="workspaceStore.project.name" :directory="workspaceStore.project.directory" @canvas="switchPanel('canvas')" :list="readDocumentNodes" :read="readDocumentNode" :write="saveDocumentNode" :focusNode="focusDocumentNode" :flushNodes="flushDocumentNodes" />
+    <settings v-if="!embedded" ref="settingsDialog" v-model="settingsVisible" @review="enterReview" />
     <el-dialog v-model="contactVisible" :title="contactInfo.title" width="min(360px, calc(100vw - 32px))" alignCenter appendToBody>
       <div class="contactContent">
         <q-r-code
@@ -129,18 +158,30 @@
     </el-dialog>
     <el-dialog v-model="previewVisible" title="功能预览 · 示例数据" width="min(900px,94vw)" appendToBody destroyOnClose><storyPreview /></el-dialog>
   </main>
-  </studioShell>
+  </component>
 </template>
 
+<script lang="ts">
+type DrawerPage = 'document' | 'chat';
+const lastDrawerPageByDirectory = new Map<string, DrawerPage>();
+</script>
+
 <script setup lang="ts">
+import {isShotDeskPage,type ShotDeskPage} from '@/components/studio/shotDeskPages';
+import projectShots from '@/components/studio/projectShots.vue';
+import {reviewAccess} from '@/components/studio/reviewAccess';
+import {windowsInternalAlpha} from '@toonflow/assets/productBrand';
+import { studioExtrasEnabled } from '@/components/studio/studioFeatures';
 import { translate } from "@toonflow/i18n/vue";
-import { computed, defineAsyncComponent, nextTick, onMounted, onScopeDispose, provide, ref, shallowRef, watch, type ComponentPublicInstance } from "vue";
+import { computed, defineAsyncComponent, nextTick, onMounted, onScopeDispose, provide, ref, shallowRef, useId, watch, type ComponentPublicInstance } from "vue";
+import projectChat from '@/components/studio/projectChat.vue';
+import guideBook from "@/components/studio/guideBook.vue";
 import cloudMotion from "@/components/studio/cloudMotion.vue";
 import studioShell from "@/components/studio/studioShell.vue";
 import storyPreview from "@/components/studio/storyPreview.vue";
 import { useRouter, onBeforeRouteLeave } from "vue-router";
 import axios from "axios";
-import { IconVector, IconFileText, IconPointer, IconHandStop, IconPlus, IconSearch, IconHelp, IconBook, IconBug, IconBrandWechat, IconBriefcase } from "@tabler/icons-vue";
+import { IconArrowLeft, IconLayoutSidebarRight, IconMessageCircle, IconVector, IconFileText, IconPointer, IconHandStop, IconPlus, IconSearch, IconHelp, IconBook, IconBug, IconBrandWechat, IconBriefcase } from "@tabler/icons-vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { QRCode } from "tdesign-vue-next";
 import settings from "@/components/settings/index.vue";
@@ -155,6 +196,8 @@ import type { DocumentNodeOptions } from "./panels/canvas/canvasFiles";
 import workspaceMenu from "./components/workspaceMenu.vue";
 import floatingAgent from "./components/floatingAgent.vue";
 
+const props = defineProps<{ embedded?: boolean; entryOrigin?: 'projects' | 'homeComposer'; sharedSettingsVisible?: boolean }>();
+const emit = defineEmits<{ back: [] }>();
 const documentPanel = defineAsyncComponent(() => import("./panels/document/index.vue"));
 
 const activePanel = ref<"canvas" | "document">("canvas");
@@ -172,25 +215,114 @@ onScopeDispose(() => {
   for (const eventName of sideButtonEvents) window.removeEventListener(eventName, preventSideButtonNavigation, true);
 });
 const workspaceStore = useWorkspaceStore();
-useProviderBalances();
+if(!windowsInternalAlpha) useProviderBalances();
 const panelOptions = [
   { label: "画布", value: "canvas", icon: IconVector },
   { label: "文档", value: "document", icon: IconFileText },
 ];
-const agentVisible = ref(true);
+const agentVisible = ref(!windowsInternalAlpha);
+const agentTrigger = ref<{ $el: HTMLButtonElement }>();
+watch(agentVisible, visible => { if (windowsInternalAlpha && !visible) agentTrigger.value?.$el.focus({ preventScroll: true }); }, { flush: 'post' });
 const agentWidth = ref(0);
 const settingsVisible = ref(false);
+const settingsOpen = computed(() => settingsVisible.value || props.sharedSettingsVisible === true);
 const router = useRouter();
 const previewVisible = ref(false);
 function selectStudioSection(section:string){
+  if(windowsInternalAlpha && studioExtrasEnabled && isShotDeskPage(section)){void showDesk(section);return;}
+  if(section === 'canvas' || section === 'document'){void switchPanel(section);return;}
   if(section === "about") settingsDialog.value?.openPanel("about");
   else if(section === "settings") settingsVisible.value=true;
-  else if(section === "preview") previewVisible.value=true;
+  else if(section === "preview" && (!windowsInternalAlpha || studioExtrasEnabled)) previewVisible.value=true;
   else void router.push({path:"/home",query:{section}});
 }
 const settingsDialog = ref<InstanceType<typeof settings>>();
-provide("openSettingsPanel", (id: string) => settingsDialog.value?.openPanel(id));
-provide("modelLoginGuide", computed(() => !multiTenantEnabled.value && !toonflowAccountToken.value ? modelLoginGuide : undefined));
+if (!props.embedded) provide("openSettingsPanel", (id: string) => settingsDialog.value?.openPanel(id));
+provide("modelLoginGuide", computed(() => windowsInternalAlpha || (!multiTenantEnabled.value && !toonflowAccountToken.value) ? modelLoginGuide : undefined));
+const workspaceElement = ref<HTMLElement>();
+const workspaceWidth = ref(0);
+const resizeHandle = ref<HTMLElement>();
+const drawerButton = ref<HTMLButtonElement>();
+const documentTab = ref<HTMLButtonElement>();
+const projectDrawerId = useId();
+const drawerPage = ref<DrawerPage>();
+const projectDirectory = computed(() => workspaceStore.project?.directory ?? '');
+const drawerChanging = ref(false);
+const leaving = ref(false);
+const drawerOverlay = computed(() => !!props.embedded && workspaceWidth.value < 760);
+const drawerMinWidth = 300;
+const drawerMaxWidth = computed(() => Math.max(drawerMinWidth, Math.min(620, workspaceWidth.value - 420)));
+const preferredDrawerWidth = ref(380);
+const clampDrawer = (width: number) => Math.min(drawerMaxWidth.value, Math.max(drawerMinWidth, width));
+const drawerWidth = computed(() => drawerOverlay.value ? Math.min(workspaceWidth.value, 440) : clampDrawer(preferredDrawerWidth.value));
+const drawerCoversCanvas = computed(() => drawerOverlay.value && !!drawerPage.value && !deskVisible.value);
+const occupiedWidth = computed(() => props.embedded ? (drawerPage.value && !drawerOverlay.value && !deskVisible.value ? drawerWidth.value : 0) : (agentVisible.value ? agentWidth.value : 0));
+const chatOpen = computed(() => props.embedded ? drawerPage.value === 'chat' : agentVisible.value);
+const canvasHidden = computed(() => deskVisible.value || (!props.embedded && activePanel.value !== 'canvas'));
+const shellProps = computed(() => props.embedded ? {} : {
+  active: deskVisible.value ? shotsPanel.value!.page : activePanel.value,
+  workspaceNav: windowsInternalAlpha,
+  project: workspaceStore.project ?? undefined,
+  inert: workspaceStore.projectLoadingVisible,
+  onSelect: selectStudioSection,
+  onRecent: () => switchPanel('canvas'),
+});
+let workspaceResize: ResizeObserver | undefined;
+let drawerDrag: { pointerId: number; x: number; width: number } | undefined;
+onMounted(() => {
+  const element = workspaceElement.value;
+  if (!props.embedded || !element) return;
+  workspaceWidth.value = element.clientWidth;
+  workspaceResize = new ResizeObserver(() => { workspaceWidth.value = element.clientWidth; });
+  workspaceResize.observe(element);
+});
+onScopeDispose(() => workspaceResize?.disconnect());
+
+async function closeDrawer(restoreFocus = false) {
+  if (!drawerPage.value) return true;
+  const closed = await switchPanel('canvas');
+  if (closed && restoreFocus) await nextTick(() => drawerButton.value?.focus({ preventScroll: true }));
+  return closed;
+}
+async function toggleDrawer() {
+  if (drawerPage.value) { await closeDrawer(true); return; }
+  const page = lastDrawerPageByDirectory.get(projectDirectory.value) ?? 'document';
+  if (await switchPanel(page === 'document' ? 'document' : 'canvas', page) && page === 'document') await nextTick(() => documentTab.value?.focus({ preventScroll: true }));
+}
+async function toggleChat() {
+  if (!props.embedded) { agentVisible.value = !agentVisible.value; return; }
+  if (chatOpen.value) {
+    if (await closeDrawer()) await nextTick(() => agentTrigger.value?.$el.focus({ preventScroll: true }));
+  } else {
+    await switchPanel('canvas', 'chat');
+  }
+}
+function onDrawerEscape(event: KeyboardEvent) {
+  if (!props.embedded || !drawerPage.value || event.defaultPrevented) return;
+  event.stopPropagation();
+  void closeDrawer(true);
+}
+function startDrawerResize(event: PointerEvent) {
+  if (event.button !== 0 || !event.isPrimary) return;
+  drawerDrag = { pointerId: event.pointerId, x: event.clientX, width: drawerWidth.value };
+  resizeHandle.value?.setPointerCapture(event.pointerId);
+  event.preventDefault();
+}
+function moveDrawerResize(event: PointerEvent) {
+  if (event.pointerId === drawerDrag?.pointerId) preferredDrawerWidth.value = clampDrawer(drawerDrag.width + drawerDrag.x - event.clientX);
+}
+function stopDrawerResize(event: PointerEvent) {
+  if (event.pointerId === drawerDrag?.pointerId) drawerDrag = undefined;
+}
+function onDrawerResizeKeydown(event: KeyboardEvent) {
+  const step = event.shiftKey ? 48 : 16;
+  if (event.key === 'ArrowLeft') preferredDrawerWidth.value = clampDrawer(drawerWidth.value + step);
+  else if (event.key === 'ArrowRight') preferredDrawerWidth.value = clampDrawer(drawerWidth.value - step);
+  else if (event.key === 'Home') preferredDrawerWidth.value = drawerMinWidth;
+  else if (event.key === 'End') preferredDrawerWidth.value = drawerMaxWidth.value;
+  else return;
+  event.preventDefault();
+}
 const helpVisible = ref(false);
 const contactVisible = ref(false);
 const contactType = ref<"community" | "business">("community");
@@ -221,6 +353,7 @@ onScopeDispose(() => { workspaceStore.projectLoading = false; });
 const documentPanelCache = shallowRef<{ directory: string; instance: InstanceType<typeof documentPanel> }>();
 const documentPanelRef = computed(() => documentPanelCache.value?.directory === workspaceStore.project?.directory ? documentPanelCache.value?.instance : undefined);
 watch(() => workspaceStore.project?.directory, () => {
+  activePanel.value = 'canvas';
   documentPanelCache.value?.instance.cancelSave();
   documentPanelCache.value = undefined;
 }, { flush: "sync" });
@@ -285,14 +418,40 @@ registerWorkspaceControl({
   },
 });
 
+const shotsPanel=ref<InstanceType<typeof projectShots>>();
+const deskVisible=computed(()=>!!shotsPanel.value?.visible), shotsEntry=ref<{ $el:HTMLButtonElement }>();
+async function showDesk(page:ShotDeskPage){
+  if(!canvasPanelRef.value?.canvasListReady){ElMessage.warning('画布尚未就绪');return;}
+  try{if(!deskVisible.value)await documentPanelRef.value?.flushSave();await shotsPanel.value?.show(page);}
+  catch(e){ElMessage.error(e instanceof Error?e.message:'无法打开镜头工作台');}
+}
+function showShots(){return showDesk('story');}
+async function enterReview(){
+  if(canvasPanelRef.value?.saveBusy){ElMessage.warning('画布正在保存，请稍后重试');return}
+  const document=activePanel.value==='document'?await documentPanelRef.value?.getDocument(false):undefined;
+  settingsVisible.value = false;
+  reviewAccess.origin='/workspace';reviewAccess.admitted=true;
+  reviewAccess.resume={directory:workspaceStore.project?.directory||'',panel:deskVisible.value?'shots':activePanel.value,desk:deskVisible.value?shotsPanel.value?.position():undefined,shot:shotsPanel.value?.selected,canvas:canvasPanelRef.value?.canvasId,document:document?.selection?{...document.selection,...('filePath' in document.selection?{path:document.selection.filePath}:{}),handleId:document.handleId}:undefined};
+  const failure=await router.replace('/studioReview');if(failure){reviewAccess.admitted=false;reviewAccess.resume=undefined}
+}
+watch(()=>canvasPanelRef.value?.canvasListReady,async ready=>{const prev=reviewAccess.resume;if(!ready||!prev||prev.directory!==workspaceStore.project?.directory)return;reviewAccess.resume=undefined;try{if(prev.panel==='shots'){if(prev.canvas)await canvasPanelRef.value?.resumeCanvas(prev.canvas);await shotsPanel.value?.show(prev.desk?.page??'story',prev.desk)}else if(prev.panel==='document'){await switchPanel('document');if(prev.document){const panel=await waitForControlValue(()=>documentPanelRef.value?.ready?documentPanelRef.value:undefined,controlLifetime.signal);await panel.openDocument(prev.document,controlLifetime.signal)}}else if(prev.canvas)await canvasPanelRef.value?.resumeCanvas(prev.canvas)}catch(e){ElMessage.warning(e instanceof Error?e.message:'原工作位置已失效')}});
 async function flushSave() {
+  await shotsPanel.value?.flushSave();
   await documentPanelRef.value?.flushSave();
   await canvasPanelRef.value?.flushSave();
 }
 
-onBeforeRouteLeave(async () => {
-  if (canvasPanelRef.value?.saveBusy) {
-    ElMessage.warning("画布操作尚未完成，请稍后退出");
+async function guardLeave(toReview = false) {
+  if (leaving.value || drawerChanging.value) return false;
+  leaving.value = true;
+  try { return await checkLeave(toReview); }
+  finally { leaving.value = false; }
+}
+
+async function checkLeave(toReview: boolean) {
+  if(deskVisible.value && shotsPanel.value?.page==='camera' && !await shotsPanel.value.guardCamera())return false;
+  if (canvasPanelRef.value?.saveBusy || shotsPanel.value?.busy) {
+    ElMessage.warning("项目操作尚未完成，请稍后退出");
     return false;
   }
   try {
@@ -304,10 +463,12 @@ onBeforeRouteLeave(async () => {
       : error instanceof Error
       ? error.message
       : translate("项目保存失败");
+    if(toReview){ElMessage.error(`无法进入评审，项目未保存：${message}`);return false}
     const leave = await ElMessageBox.confirm(`无法保存项目：${message}。文件或目录可能已被移动或删除。仍然退出将丢弃尚未保存的修改。`, "项目未保存", {
       type: "warning",
       confirmButtonText: "仍然退出",
       cancelButtonText: "留在项目",
+      autofocus: false,
       closeOnClickModal: false,
     }).then(
       () => true,
@@ -319,22 +480,33 @@ onBeforeRouteLeave(async () => {
     }
     return leave;
   }
-});
+}
+onBeforeRouteLeave(to => guardLeave(to.path === '/studioReview'));
 
-async function switchPanel(value: string | number | boolean) {
-  if (value !== "canvas" && value !== "document") return false;
+async function switchPanel(value: string | number | boolean, auxiliaryPage?: DrawerPage) {
+  if (value !== 'canvas' && value !== 'document' || drawerChanging.value || leaving.value) return false;
+  drawerChanging.value = true;
   try {
-    if (activePanel.value === "document") await documentPanelRef.value?.flushSave();
+    const leavingDesk=deskVisible.value;
+    if(leavingDesk && !await shotsPanel.value?.leave())return false;
+    if (!leavingDesk && activePanel.value === 'document' && value !== 'document') await documentPanelRef.value?.flushSave();
     const changed = activePanel.value !== value;
     activePanel.value = value;
+    if (props.embedded) {
+      drawerPage.value = auxiliaryPage ?? (value === 'document' ? 'document' : undefined);
+      if (drawerPage.value && projectDirectory.value) lastDrawerPageByDirectory.set(projectDirectory.value, drawerPage.value);
+    }
     await nextTick();
+    if(leavingDesk && value==='canvas')shotsEntry.value?.$el?.focus({preventScroll:true});
     if (changed) anonymousData.track(value === "canvas" ? "workspace.canvas" : "workspace.document");
     return true;
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : "文本保存失败");
     return false;
-  }
+  } finally { drawerChanging.value = false; }
 }
+
+defineExpose({ guardLeave, showCanvas: () => switchPanel('canvas'), enterReview });
 
 function readDocumentNode(directory: string, canvasPath: string, nodeId: string) {
   if (!canvasPanelRef.value) throw new Error("画布尚未就绪");
@@ -378,19 +550,42 @@ function performFileAction(directory: string, action: "copy" | "rename" | "move"
   return canvasPanelRef.value.performFileAction(directory, action, path, target, nodeId);
 }
 
-function saveDocumentNode(directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string) {
+function saveDocumentNode(directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string, expectedRevision?: string) {
   if (!canvasPanelRef.value) throw new Error("画布尚未就绪");
-  return canvasPanelRef.value.saveDocumentNode(directory, canvasPath, nodeId, handleId, text, expectedText);
+  return canvasPanelRef.value.saveDocumentNode(directory, canvasPath, nodeId, handleId, text, expectedText, expectedRevision);
 }
 </script>
 
 <style scoped lang="scss">
+.workspaceFrame { width:100%; height:100%; min-width:0; min-height:0; }
 .workspacePage {
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: var(--el-bg-color);
-  .dark & {background-color:#202124}
+  background-color: var(--pageBackground, var(--el-bg-color));
+  .dark & { background-color: var(--pageBackground, #202124); }
+  &.embedded {
+    --workspaceHeader:42px;
+    .projectHeader { height:var(--workspaceHeader); box-sizing:border-box; display:flex; align-items:center; gap:9px; padding:0 10px; background:var(--el-bg-color); border-bottom:1px solid var(--el-border-color-lighter); }
+    .projectName { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--el-text-color-secondary); }
+    .projectHeader button,.drawerTabs button { display:flex; flex:none; align-items:center; gap:5px; background:none; color:inherit; border:0; border-radius:6px; min-height:30px; padding:0 8px; cursor:pointer; font:inherit; }
+    .projectHeader .returnButton { background:var(--workbenchSubtle, var(--el-fill-color)); font-weight:600; }
+    .projectHeader button:hover,.drawerTabs button:hover,.drawerTabs button[aria-pressed=true] { background:var(--el-fill-color); }
+    .projectHeader button:focus-visible,.drawerTabs button:focus-visible,.drawerResize:focus-visible { outline:2px solid var(--el-color-primary); outline-offset:-2px; }
+    button:disabled { opacity:.55; cursor:default; }
+    .workspaceSide {
+      inset:var(--workspaceHeader) 0 0 auto; width:var(--projectDrawerWidth); display:flex; flex-direction:column; z-index:8;
+      border-inline-start:1px solid var(--el-border-color); background:var(--el-bg-color); box-sizing:border-box;
+      &.overlayDrawer { box-shadow:var(--el-box-shadow); }
+      .drawerResize { position:absolute; z-index:2; inset:0 auto 0 -4px; width:8px; cursor:col-resize; touch-action:none; &:hover { background:var(--el-color-primary-light-8); } }
+      .drawerTabs { display:flex; flex-wrap:wrap; gap:3px; padding:4px 7px; border-bottom:1px solid var(--el-border-color-lighter); font-size:12px; }
+      .drawerContent { flex:1; min-height:0; height:auto; > :deep(.documentPanel) { padding:0; } }
+    }
+    .projectDrawerBackdrop { position:absolute; z-index:7; inset:var(--workspaceHeader) 0 0; border:0; background:#0003; cursor:pointer; }
+    .shotsEntry { top:calc(var(--workspaceHeader) + 55px); }
+  }
+  .workspaceSide { position:absolute; inset:0; .drawerContent { width:100%; height:100%; min-width:0; } }
+  &.workbench { background:var(--workbenchPage, var(--pageBackground, var(--el-bg-color))); :deep(.canvasMenu) { margin-inline-start:0; } .workspaceTools .bottomTools .agentButton {position:relative;left:auto;width:48px;height:44px;border-radius:15px;} .workspaceTools .bottomTools .cloudMotion {width:42px;height:32px;} }
 
   :deep(.workspaceMenu > .el-card),
   :deep(.canvasMenu),
@@ -406,9 +601,10 @@ function saveDocumentNode(directory: string, canvasPath: string, nodeId: string,
 
   .canvasPanel {
     position: absolute;
-    inset: 0;
+    inset: var(--workspaceHeader, 0px) 0 0;
     width: calc(100% - var(--agentWidth, 0px));
     container: canvasWorkspace / inline-size;
+    background-color: var(--canvasBackground, var(--workbenchPage, transparent));
 
     &.backgroundPanel {
       opacity: 0;
@@ -424,9 +620,10 @@ function saveDocumentNode(directory: string, canvasPath: string, nodeId: string,
     z-index: 5;
   }
 
+  .shotsEntry { position:absolute;top:55px;left:12px;z-index:6; }
   .workspaceTools {
     position: absolute;
-    inset: 0;
+    inset: var(--workspaceHeader, 0px) 0 0;
     width: calc(100% - var(--agentWidth, 0px));
     container: workspaceTools / inline-size;
     pointer-events: none;

@@ -17,7 +17,8 @@ internal static class runtimeDownloader
     [STAThread]
     private static int Main(string[] args)
     {
-        bool quiet = args.Length == 2 && args[1] == "--quiet";
+        bool cacheOnly = args.Length == 3 && args[1] == "--cache-only";
+        bool quiet = cacheOnly || (args.Length == 2 && args[1] == "--quiet");
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         try
@@ -28,7 +29,11 @@ internal static class runtimeDownloader
             string directory = Path.GetFullPath(args[0]).TrimEnd('\\', '/');
             if (directory.Length <= 3 || !Directory.Exists(directory))
                 throw new ArgumentException("应用 bin 目录不存在或目标路径无效。");
-            using (var window = new downloadWindow(directory, quiet))
+            // NSIS supplies its resolved LocalAppData explicitly; redirected profiles must use the same cache as the preparation kit.
+            string localRoot = cacheOnly ? args[2] : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (String.IsNullOrEmpty(localRoot) || !Regex.IsMatch(localRoot, @"^[a-zA-Z]:[\\/]"))
+                throw new ArgumentException("需要当前用户的本机运行时缓存根目录。");
+            using (var window = new downloadWindow(directory, quiet, cacheOnly, Path.GetFullPath(localRoot)))
             {
                 if (quiet) return window.runQuiet();
                 Application.Run(window);
@@ -53,6 +58,7 @@ internal sealed class downloadWindow : Form
     private readonly string targetDirectory;
     private readonly string cacheDirectory;
     private readonly bool quietMode;
+    private readonly bool cacheOnly;
     private readonly Label statusLabel;
     private readonly Label detailLabel;
     private readonly ProgressBar progressBar;
@@ -79,11 +85,12 @@ internal sealed class downloadWindow : Form
     private readonly object logLock = new object();
     public int exitCode = 2;
 
-    public downloadWindow(string directory, bool quiet)
+    public downloadWindow(string directory, bool quiet, bool cacheOnly, string localRoot)
     {
+        this.cacheOnly = cacheOnly;
         quietMode = quiet;
         targetDirectory = directory;
-        cacheDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        cacheDirectory = Path.Combine(localRoot,
             "local.evideo.desktop", "runtime", "bun", runtimeConfig.version, "windows" + runtimeConfig.architecture);
         SuspendLayout();
         DoubleBuffered = true;
@@ -379,7 +386,10 @@ internal sealed class downloadWindow : Form
                 {
                     string archivePath = Path.Combine(cacheDirectory, "bun.zip");
                     if (!fileMatches(archivePath, archiveSize, archiveDigest))
+                    {
+                        if (cacheOnly) throw new FileNotFoundException("固定 Bun 缓存缺失或摘要不符。请先运行离线环境准备工具；未连接下载源。");
                         downloadArchive(archivePath, address, direct, sourceName);
+                    }
                     throwIfCancelled();
                     updateProgress("正在准备必要组件…", "下载已完成，正在准备运行时。", archiveSize);
                     extractRuntime(archivePath, cachedBinary);

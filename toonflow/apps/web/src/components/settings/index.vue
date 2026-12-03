@@ -1,6 +1,6 @@
 <template>
   <el-dialog v-model="visible" title="设置" width="min(1080px, calc(100vw - 32px))" alignCenter appendToBody>
-    <div class="settings">
+    <div class="settings" :class="{ localPreferences: windowsInternalAlpha }">
       <aside class="sidebar" aria-label="设置分类">
         <template v-for="item in settingsPanels" :key="item.id">
           <h3 v-if="item.groupLabel" class="settingsGroupLabel">{{ item.groupLabel }}</h3>
@@ -19,14 +19,21 @@
       </aside>
       <section class="content" :aria-label="activePanel.label" tabindex="0">
         <h2 class="panelTitle">{{ activePanel.label }}</h2>
-        <div class="panelContent">
+        <p v-if="windowsInternalAlpha && settingsSaveIssue" class="saveWarning" role="status"><strong>本机设置尚未保存。</strong> {{ settingsSaveIssue === 'conflict' ? '其他窗口已修改设置，请重新打开应用核对磁盘记录。' : '屏幕显示的是本窗口的值。请检查本机连接或写入权限，重新打开应用可核对已保存的值。' }}</p>
+        <div ref="scrollArea" class="panelContent">
+          <div v-if="windowsInternalAlpha && studioExtrasEnabled && activePanel.id === 'about'" class="reviewSetting">
+            <h3>设计评审 · 合成示例</h3><p>浏览 15 项设计，不读写当前项目。退出后返回原工作位置。</p>
+            <el-button @click="emit('review')">进入设计评审模式</el-button>
+          </div>
           <transition name="el-fade-in" mode="out-in">
             <keep-alive include="personalization">
               <userAccount v-if="publicWeb && activePanel.id === 'account'" :request="http" :userName="currentUser?.userName ?? ''" :role="currentUser?.role" @loggedOut="loggedOut" />
               <component
                 v-else
                 :is="activePanel.component"
+                :key="activePanel.id"
                 v-bind="
+                  windowsInternalAlpha && ['general', 'canvasPreferences'].includes(activePanel.id) ? { section: activePanel.id === 'general' ? 'appearance' : 'canvas' } :
                   ['account', 'pluginMarket', 'languageModel', 'mediaModel', 'personalization', 'deviceLink'].includes(activePanel.id) ? { visible } : {}
                 " />
             </keep-alive>
@@ -39,16 +46,19 @@
 
 <script setup lang="ts">
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
+import { studioExtrasEnabled } from "@/components/studio/studioFeatures";
 import { translate } from "@toonflow/i18n/vue";
-import { computed, defineAsyncComponent, shallowRef, watch } from "vue";
+import { computed, defineAsyncComponent, ref, shallowRef, watch } from "vue";
 import userAccount from "@toonflow/multi-tenant-user-web/account";
 import { hasDesktopUpdate } from "@/stores/desktopUpdate";
-import { multiTenantEnabled } from "@/stores/settings";
+import { multiTenantEnabled, settingsSaveIssue } from "@/stores/settings";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import http from "@/lib/http";
+import aboutPanel from "./panels/about/index.vue";
 import { isMobile } from "@/lib/platform";
 import {
   IconSettings,
+  IconLayoutDashboard,
   IconPhotoVideo,
   IconBuildingStore,
   IconInfoCircle,
@@ -62,6 +72,7 @@ import {
   IconUsersGroup,
 } from "@tabler/icons-vue";
 
+const emit=defineEmits<{review:[]}>();
 const allSettingsPanels = [
   { id: "account", label: "账号与余额", icon: IconUserCircle, component: defineAsyncComponent(() => import("./panels/account/index.vue")) },
   { id: "general", label: "通用设置", icon: IconSettings, component: defineAsyncComponent(() => import("./panels/general/index.vue")) },
@@ -94,16 +105,24 @@ const allSettingsPanels = [
   },
   { id: "developer", label: "开发者选项", icon: IconCode, component: defineAsyncComponent(() => import("./panels/developer/index.vue")) },
   { id: "multiTenant", label: "多租户能力", icon: IconUsersGroup, component: defineAsyncComponent(() => import("./panels/multiTenant/developmentNotice.vue")) },
-  { id: "about", label: "关于", icon: IconInfoCircle, component: defineAsyncComponent(() => import("./panels/about/index.vue")) },
+  { id: "about", label: "关于", icon: IconInfoCircle, component: aboutPanel },
 ];
 const publicAccountPanel = { ...allSettingsPanels[0]!, get label() { return translate("账号"); } };
-const settingsPanels = computed(() => allSettingsPanels.filter(item => {
-  if (windowsInternalAlpha) return ["general", "personalization", "about"].includes(item.id);
+const generalPanel = allSettingsPanels.find(p => p.id === "general")!;
+const localPanels = [
+  { ...generalPanel, label: "外观" },
+  { ...generalPanel, id: "canvasPreferences", label: "画布与素材", icon: IconLayoutDashboard },
+  { id: "modelCatalog", label: "模型", icon: IconPlugConnected, component: defineAsyncComponent(() => import("./panels/modelCatalog/catalogPanel.vue")) },
+  { ...allSettingsPanels.find(p => p.id === "about")!, label: "关于" },
+];
+const settingsPanels = computed(() => windowsInternalAlpha ? localPanels : allSettingsPanels.filter(item => {
   if (publicWeb.value && currentUser.value?.role === "user") return ["account", "general", "about"].includes(item.id);
   if (publicWeb.value && ["multiTenant", "deviceLink", "network", "mcp", "developer", "pluginMarket"].includes(item.id)) return false;
   return !multiTenantEnabled.value || !["languageModel", "mediaModel", "developer"].includes(item.id);
 }).map(item => publicWeb.value && item.id === "account" ? publicAccountPanel : item));
 const activePanel = shallowRef(settingsPanels.value[0]!);
+const scrollArea = ref<HTMLElement>();
+watch(activePanel, () => scrollArea.value?.scrollTo(0, 0), { flush: "post" });
 const visible = defineModel<boolean>({ default: false });
 
 watch(settingsPanels, panels => {
@@ -234,6 +253,18 @@ defineExpose({ openPanel });
     .content {
       padding: 0 8px 0 16px;
     }
+  }
+}
+.localPreferences {
+  .sidebar .settingsItem[aria-pressed="true"] { color: var(--el-text-color-primary); font-weight: 650; box-shadow: inset 3px 0 var(--el-color-primary); }
+  .saveWarning { margin: 0 0 10px; padding: 8px 10px; border-inline-start: 3px solid var(--el-color-warning); background: var(--el-color-warning-light-9); color: var(--el-text-color-primary); font-size: .85rem; }
+  .reviewSetting { padding: 14px; margin-bottom: 20px; border: 1px solid var(--el-border-color); border-radius: var(--el-border-radius-base); h3 { margin: 0; font-size: 15px; } p { margin: 6px 0 12px; color: var(--el-text-color-secondary); } }
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    .sidebar { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7em),1fr)); gap: 4px; padding: 2px 2px 8px; overflow: visible; }
+    .sidebar .settingsGroupLabel, .sidebar .settingsItem .panelIcon { display: none; }
+    .sidebar .settingsItem { padding: 7px 2px; min-height: 36px; margin: 0; font-size: .85rem; span { display: inline; } }
+    .content { padding: 6px 2px; } .panelTitle { margin-bottom: 8px; } .panelContent { padding: 3px 4px 20px; }
   }
 }
 </style>

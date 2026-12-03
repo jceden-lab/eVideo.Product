@@ -39,7 +39,7 @@
           <div class="headerActions">
             <el-input v-model="searchQuery" class="searchInput" :prefixIcon="IconSearch" :placeholder="folder === '.' ? '搜索全部素材' : '搜索当前文件夹'" aria-label="搜索素材" clearable @keydown.esc.stop="searchQuery = ''" />
             <el-button class="createButton" :icon="IconFolderPlus" :disabled="newFolderParent !== undefined || loading" @click="emit('startFolder')">新建文件夹</el-button>
-            <el-button class="uploadButton" type="primary" :icon="IconUpload" :loading="uploading" :disabled="newFolderParent !== undefined || loading || selecting" @click="emit('upload')">本地上传</el-button>
+            <el-button class="uploadButton" type="primary" :icon="IconUpload" :loading="uploading" :disabled="newFolderParent !== undefined || loading || selecting" @click="emit('upload')">{{ windowsInternalAlpha ? '导入素材' : '本地上传' }}</el-button>
           </div>
         </div>
         <div class="filterRow" role="group" aria-label="素材类型">
@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { getMediaMimeType } from "@toonflow/node-shared/mediaTypes";
 import { computed, nextTick, ref, watch } from "vue";
 import { t, translate } from "@toonflow/i18n/vue";

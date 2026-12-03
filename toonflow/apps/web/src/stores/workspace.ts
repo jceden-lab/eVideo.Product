@@ -3,6 +3,15 @@ import { ref } from "vue";
 import axios from "axios";
 import type { AgentAttachment } from "@/components/agent/types";
 
+export async function checkProjectDirectory(path: string, signal?: AbortSignal) {
+  const { data } = await axios.get<{ code: number; data?: { directory: string }; message?: string }>("/api/workspaces/check", {
+    params: { directory: path }, headers: { "x-toonflow-workspace": "1" }, signal,
+  });
+  signal?.throwIfAborted();
+  if (data.code !== 200 || !data.data?.directory) throw new Error(data.message || "工作目录校验失败");
+  return data.data.directory;
+}
+
 export type Project = {
   directory: string;
   name: string;
@@ -37,12 +46,7 @@ export const useWorkspaceStore = defineStore("workspace", () => {
   }
 
   async function addProject(path: string, name?: string, signal?: AbortSignal, previousDirectory = path) {
-    const { data } = await axios.get<{ code: number; data?: { directory: string }; message?: string }>("/api/workspaces/check", {
-      params: { directory: path }, headers: { "x-toonflow-workspace": "1" }, signal,
-    });
-    signal?.throwIfAborted();
-    if (data.code !== 200 || !data.data?.directory) throw new Error(data.message || "工作目录校验失败");
-    const checkedDirectory = data.data.directory;
+    const checkedDirectory = await checkProjectDirectory(path, signal);
     const existing = projectList.value.find(project => project.directory === previousDirectory)
       ?? projectList.value.find(project => project.directory === checkedDirectory);
     const added = { directory: checkedDirectory, name: name?.trim() || existing?.name || checkedDirectory.split(/[\\/]/).filter(Boolean).at(-1) || checkedDirectory, lastOpenedAt: Date.now() };

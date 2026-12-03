@@ -15,6 +15,8 @@ type WorkspaceControl = {
 };
 const workspaceControl = shallowRef<WorkspaceControl>();
 
+export async function flushActiveWorkspace(){await workspaceControl.value?.flushSave()}
+
 export function registerWorkspaceControl(control: WorkspaceControl) {
   workspaceControl.value = control;
   onScopeDispose(() => { if (workspaceControl.value === control) workspaceControl.value = undefined; });

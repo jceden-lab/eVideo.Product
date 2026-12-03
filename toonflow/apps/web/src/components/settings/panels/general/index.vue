@@ -1,16 +1,16 @@
 <template>
   <div class="general">
-    <ui />
-    <section v-if="!publicWeb" class="settingSection" aria-labelledby="extensionAssociationsTitle">
+    <ui v-if="section !== 'canvas'" />
+    <section v-if="!publicWeb && section !== 'appearance'" class="settingSection" aria-labelledby="extensionAssociationsTitle">
       <div class="settingHeader">
         <div class="settingInfo">
-          <h3 id="extensionAssociationsTitle">默认打开方式</h3>
-          <p class="description">按文件类型选择默认扩展。</p>
+          <h3 id="extensionAssociationsTitle">{{ windowsInternalAlpha ? '应用内文件打开方式' : '默认打开方式' }}</h3>
+          <p class="description">{{ windowsInternalAlpha ? '选择内置编辑器，不更改 Windows 默认程序。' : '按文件类型选择默认扩展。' }}</p>
         </div>
         <el-button size="small" aria-label="设置默认打开方式" @click="associationsVisible = true">设置</el-button>
       </div>
     </section>
-    <section class="settingSection" aria-labelledby="startupTitle">
+    <section v-if="section !== 'canvas'" class="settingSection" aria-labelledby="startupTitle">
       <div class="settingHeader">
         <div class="settingInfo">
           <h3 id="startupTitle">启动动画</h3>
@@ -22,7 +22,7 @@
           @change="(value) => updateUiSettings({ startupAnimation: value === true })" />
       </div>
     </section>
-    <section class="settingSection" aria-labelledby="agentNotificationsTitle">
+    <section v-if="!windowsInternalAlpha" class="settingSection" aria-labelledby="agentNotificationsTitle">
       <div class="settingHeader">
         <div class="settingInfo">
           <h3 id="agentNotificationsTitle">Agent 通知</h3>
@@ -45,6 +45,7 @@
           @change="(value) => updateGeneralSettings({ agentNotificationsEnabled: value === true })" />
       </div>
     </section>
+    <template v-if="section !== 'appearance'">
     <section v-if="currentUser?.role !== 'user'" class="settingSection" aria-labelledby="assetFoldersExpandedTitle">
       <div class="settingHeader">
         <div class="settingInfo">
@@ -107,12 +108,14 @@
     </section>
     <nodeMenuSettings />
     <canvasShortcuts />
-    <extensionAssociationsDialog v-if="!publicWeb" v-model="associationsVisible" />
+    </template>
+    <extensionAssociationsDialog v-if="!publicWeb && section !== 'appearance'" v-model="associationsVisible" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { ElMessage } from "element-plus";
 import { defaultUiSettings, generalSettings, uiSettings, updateGeneralSettings, updateUiSettings } from "@/stores/settings";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
@@ -123,8 +126,9 @@ import canvasShortcuts from "./canvasShortcuts.vue";
 import nodeMenuSettings from "./nodeMenuSettings.vue";
 import extensionAssociationsDialog from "./extensionAssociationsDialog.vue";
 
+withDefaults(defineProps<{ section?: "all" | "appearance" | "canvas" }>(), { section: "all" });
 const associationsVisible = ref(false);
-const notificationPermission = ref(getNotificationPermission());
+const notificationPermission = ref<ReturnType<typeof getNotificationPermission>>(windowsInternalAlpha ? "unsupported" : getNotificationPermission());
 const requestingPermission = ref(false);
 
 function refreshNotificationPermission() {
@@ -139,7 +143,7 @@ async function authorizeNotifications() {
   finally { requestingPermission.value = false; }
 }
 
-onMounted(() => window.addEventListener("focus", refreshNotificationPermission));
+onMounted(() => { if (!windowsInternalAlpha) window.addEventListener("focus", refreshNotificationPermission); });
 onBeforeUnmount(() => window.removeEventListener("focus", refreshNotificationPermission));
 </script>
 
@@ -150,6 +154,7 @@ onBeforeUnmount(() => window.removeEventListener("focus", refreshNotificationPer
   gap: 20px;
   padding: 0 4px 8px;
 
+  .scopeNote { margin:0; color:var(--el-text-color-secondary); font-size:13px; line-height:1.6; }
   .settingSection {
     .settingHeader {
       display: flex;

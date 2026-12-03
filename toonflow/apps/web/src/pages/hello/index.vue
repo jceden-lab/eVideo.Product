@@ -2,10 +2,9 @@
   <main class="hello" :class="{ configuring: !multiTenantEnabled && view !== 'welcome' }">
     <div class="pageLanguage"><languageSelect popover /></div>
     <section class="welcomePanel" aria-labelledby="welcomeTitle">
-      <div v-if="windowsInternalAlpha" class="welcomeContent">
-        <h1 id="welcomeTitle">开始使用 eVideo</h1>
-        <p class="description">在本机新建项目、编辑分镜并整理素材。内测版无需登录，暂不开放云端生成。</p>
-        <el-button class="startButton" type="primary" :loading="saving" @click="completeSetup">进入工作台</el-button>
+      <div v-if="windowsInternalAlpha" class="welcomeContent localWelcome">
+        <h1 id="welcomeTitle">欢迎来到 eVideo</h1>
+        <el-button class="startButton" type="primary" :loading="saving" @click="completeSetup">开始使用</el-button>
       </div>
       <div v-else-if="!multiTenantEnabled && view !== 'welcome'" class="providerContent">
         <header class="providerHeader">
@@ -42,11 +41,14 @@
 
       <footer class="pageFooter">
         <el-button v-if="!windowsInternalAlpha" class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
-        <p>eVideo Windows 内测版 · 基于 Toonflow-app</p>
+        <p v-if="!windowsInternalAlpha">eVideo Windows 内测版 · 本地创作</p>
       </footer>
     </section>
-    <div class="artPanel" aria-hidden="true">
-      <cloudMotion v-if="windowsInternalAlpha" class="welcomeGuide" card label="" /><bg v-else class="artBg" />
+    <div class="artPanel" :class="{ localArt: windowsInternalAlpha }" aria-hidden="true">
+      <template v-if="windowsInternalAlpha">
+        <img class="welcomeFrame" :src="frame" alt="" />
+      </template>
+      <bg v-else class="artBg" />
       <div class="artBrand">
         <span class="artLogo" v-html="logoSvg" />
         <span class="artName">eVideo</span>
@@ -66,7 +68,7 @@ import { useHelloStore } from "@/stores/hello";
 import anonymousData from "@/lib/anonymousData";
 import logoSvg from "@toonflow/assets/evideoLogo.svg?raw";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
-import cloudMotion from "@/components/studio/cloudMotion.vue";
+import frame from "@toonflow/assets/paperBoatFrame.svg";
 import bg from "./bg.vue";
 import languageSelect from "@/components/languageSelect.vue";
 import { mobileConnectionLabel } from "@/lib/mobile";
@@ -91,7 +93,7 @@ async function completeSetup() {
   saving.value = true;
   try {
     await hello.complete();
-    anonymousData.track(view.value === "custom" || toonflowAccountToken.value ? "onboarding.complete" : "onboarding.skip");
+    if (!windowsInternalAlpha) anonymousData.track(view.value === "custom" || toonflowAccountToken.value ? "onboarding.complete" : "onboarding.skip");
     await router.replace("/home");
   } catch {
     ElMessage.error("保存引导状态失败，请重试");
@@ -102,7 +104,17 @@ async function completeSetup() {
 </script>
 
 <style lang="scss" scoped>
-.hello .artPanel:has(.welcomeGuide){display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--el-fill-color-light);.welcomeGuide{width:min(75%,400px)}.artBrand{position:static;transform:none;color:var(--el-text-color-primary)}.artLogo{display:none}}
+ .hello .artPanel.localArt {
+  background: #1d2222;
+  .welcomeFrame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #111918ed, transparent 45%, transparent 75%, #15212088); }
+  .frameCaption { position: absolute; z-index: 1; bottom: 7%; left: 8%; color: #fff6df; display: grid; gap: 8px; small, span { font: .72rem Consolas, 'Microsoft YaHei', sans-serif; letter-spacing: .12em; } strong { font: 600 clamp(2.5rem,5vw,4rem) SimSun,serif; } }
+}
+.hello .welcomePanel .localWelcome {
+  .welcomeLabel { font: .74rem Consolas, 'Microsoft YaHei', sans-serif; letter-spacing: .15em; color: var(--el-text-color-secondary); }
+  h1 { text-align: start; margin-top: 12px; }
+  .description { text-align: start; max-width: 29em; }
+}
 .hello {
   display: grid;
   grid-template-columns: 1fr 1fr;

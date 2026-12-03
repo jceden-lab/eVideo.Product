@@ -39,7 +39,7 @@
     </el-card>
     <div class="menuExtension"><slot /></div>
   </panel>
-  <panel v-if="showToonflowBalance || otherProviderBalances.length" class="balanceMenuPanel" position="top-right">
+  <panel v-if="!windowsInternalAlpha && (showToonflowBalance || otherProviderBalances.length)" class="balanceMenuPanel" position="top-right">
     <div class="balanceList" tabindex="0" aria-label="供应商余额">
       <toonflowBalance v-if="showToonflowBalance" :token="toonflowAccountToken" />
       <el-card v-for="item in otherProviderBalances" :key="item.id" class="balanceCard" shadow="never" :bodyStyle="{ padding: '2px 4px' }">
@@ -85,6 +85,7 @@ import { findRemainingCanvas } from "../canvasFiles";
 import { providerBalances, refreshProviderBalance } from "@/lib/providerBilling";
 import { multiTenantEnabled, toonflowAccountToken } from "@/stores/settings";
 import toonflowBalance from "./toonflowBalance.vue";
+import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 
 const props = defineProps<{
   directory?: string;

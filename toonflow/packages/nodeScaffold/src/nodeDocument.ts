@@ -1,7 +1,11 @@
 import { inject, onScopeDispose, reactive } from "vue";
 import { useNodeId } from "@vue-flow/core";
+import type { WorkspaceFiles } from './workspaceFiles';
 
 export type NodeDocumentState = { dirty: boolean; error: string; deleted: boolean };
+type DocumentBinding = Pick<NodeDocumentState, 'dirty' | 'error'> & {
+  acceptDiskSnapshot?: (snapshot: Awaited<ReturnType<WorkspaceFiles['readTextSnapshot']>>) => boolean;
+};
 
 export type NodePersistenceContext = {
   directory: string;
@@ -33,13 +37,13 @@ export function useNodeProject() {
 export type NodeDocumentContext = {
   targets: Map<string, HTMLElement>;
   mounts: Map<string, (target: HTMLElement) => () => void>;
-  states: Map<string, { dirty: boolean; error: string }>;
+  states: Map<string, DocumentBinding>;
 };
 
 export function useNodeDocumentState() {
   const context = inject<NodeDocumentContext | undefined>("nodeDocument", undefined);
   const id = useNodeId();
-  const state = reactive({ dirty: false, error: "" });
+  const state = reactive<DocumentBinding>({ dirty: false, error: "" });
   if (id) context?.states?.set(id, state);
   onScopeDispose(() => { if (id && context?.states?.get(id) === state) context.states.delete(id); });
   return state;

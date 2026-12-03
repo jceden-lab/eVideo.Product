@@ -62,7 +62,8 @@
             filterable
             :loading="modelsLoading"
             :disabled="generating || deleting"
-            placeholder="选择模型"
+            :placeholder="data.model && !selectedModel && !modelsLoading ? '原模型暂不可用' : '选择模型'"
+            :title="data.model && !selectedModel && !modelsLoading ? `保留原模型 ${data.model}，可手动选择其他模型。` : undefined"
             aria-label="生成模型"
             noDataText="请先在设置中添加图片模型"
             placement="top-start"

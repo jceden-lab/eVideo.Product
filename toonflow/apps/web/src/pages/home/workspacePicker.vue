@@ -3,11 +3,11 @@
     <span class="directoryName">{{ selectedDirectory ? selectedDirectory.split(/[\\/]/).filter(Boolean).at(-1) || selectedDirectory : '工作目录' }}</span>
     <component :is="dialogVisible ? IconChevronUp : IconChevronDown" :size="14" aria-hidden="true" />
   </el-button>
-  <el-dialog v-model="dialogVisible" :title="!publicWeb && isLocalMobile ? '选择手机工作目录' : '选择服务器工作目录'" width="min(680px, 92vw)" appendToBody :closeOnClickModal="!editing" :closeOnPressEscape="!editing" :showClose="!editing" @close="finishSelection?.(null)">
+  <el-dialog v-model="dialogVisible" :title="projectFolder ? '选择项目文件夹' : !publicWeb && isLocalMobile ? '选择手机工作目录' : '选择服务器工作目录'" width="min(680px, 92vw)" appendToBody :closeOnClickModal="!editing" :closeOnPressEscape="!editing" :showClose="!editing" @close="finishSelection?.(null)">
     <div class="workspaceBrowser">
       <div class="directoryHeader">
         <el-button :icon="IconArrowLeft" circle :disabled="loading || editing || !listing?.path" aria-label="上一级目录" @click="loadDirectory(listing?.parent ?? '')" />
-        <el-text class="directoryPath" truncated :title="listing?.absolutePath">{{ !publicWeb && isLocalMobile ? '手机工作区' : '服务器工作区' }}{{ listing?.path ? ` / ${listing.path}` : '' }}</el-text>
+        <el-text class="directoryPath" truncated :title="listing?.absolutePath">{{ projectFolder ? '项目' : !publicWeb && isLocalMobile ? '手机工作区' : '服务器工作区' }}{{ listing?.path ? ` / ${listing.path}` : '' }}</el-text>
         <el-button :icon="IconFolderPlus" :disabled="loading || editing || !listing || !!browseError" @click="manageEntry('mkdir')">新建文件夹</el-button>
       </div>
       <el-alert v-if="browseError" :title="browseError" type="error" :closable="false" />
@@ -28,7 +28,7 @@
     </div>
     <template #footer>
       <el-button :disabled="editing" @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :disabled="loading || editing || !listing || !!browseError" @click="confirmDirectory">选择此目录</el-button>
+      <el-button type="primary" :disabled="loading || editing || !listing || !!browseError || (projectFolder && !listing.path)" @click="confirmDirectory">{{ projectFolder && !listing?.path ? '请先进入项目文件夹' : '选择此目录' }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -52,7 +52,7 @@ type DirectoryListing = {
 };
 
 const selectedDirectory = defineModel<string>({ default: "" });
-const props = defineProps<{ disabled?: boolean; hideTrigger?: boolean }>();
+const props = defineProps<{ disabled?: boolean; hideTrigger?: boolean; projectFolder?: boolean }>();
 const dialogVisible = ref(false);
 const selecting = ref(false);
 const loading = ref(false);
@@ -144,7 +144,7 @@ async function manageEntry(action: "mkdir" | "rename" | "remove", entry?: Worksp
 }
 
 function confirmDirectory() {
-  if (loading.value || editing.value || !listing.value || browseError.value) return;
+  if (loading.value || editing.value || !listing.value || browseError.value || (props.projectFolder && !listing.value.path)) return;
   selectedDirectory.value = listing.value.absolutePath;
   finishSelection?.(listing.value.absolutePath);
   dialogVisible.value = false;

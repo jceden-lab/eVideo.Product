@@ -1,13 +1,14 @@
 <template>
   <el-config-provider :locale="elementLocale">
     <config-provider :globalConfig="tdesignLocale">
+      <workbenchWindowBar v-if="standaloneWindowBar" class="standaloneWindowBar" />
       <router-view v-slot="{ Component: currentComponent }">
         <transition name="el-fade-in" mode="out-in">
           <component :is="currentComponent" />
         </transition>
       </router-view>
       <loadingPage v-model:visible="workspaceStore.projectLoadingVisible" v-model:drawn="workspaceStore.projectLoadingDrawn" :active="workspaceStore.projectLoading" />
-      <ffmpegRequired v-if="currentUser?.role !== 'user'" />
+      <ffmpegRequired v-if="!windowsInternalAlpha && currentUser?.role !== 'user'" />
       <desktopQuit v-if="actualPlatform.isDesktop" />
       <updateBox
         v-if="!windowsInternalAlpha && updateBoxBuild && !installFailure"
@@ -63,7 +64,9 @@ import { actualPlatform, isMobile } from "@/lib/platform";
 import { saveSettings, settings, uiSettings } from "@/stores/settings";
 import { desktopUpdateSnapshot, stopDesktopUpdateObservation } from "@/stores/desktopUpdate";
 import { useWorkspaceStore } from "@/stores/workspace";
-import { currentUser } from "@/stores/multiTenant";
+import { currentUser, publicWeb } from "@/stores/multiTenant";
+import workbenchWindowBar from '@/components/studio/workbenchWindowBar.vue';
+import { evideoWindow } from '@/lib/workbenchWindow';
 import loadingPage from "@/components/loadingPage.vue";
 import { useMcpControl } from "@/lib/mcpControl";
 import ffmpegRequired from "@/components/settings/ffmpegRequired.vue";
@@ -71,7 +74,7 @@ import desktopQuit from "@/components/desktopQuit.vue";
 import updateBox from "@/components/updateBox.vue";
 import "element-plus/theme-chalk/dark/css-vars.css";
 
-if (currentUser.value?.role !== "user") useMcpControl();
+if (!windowsInternalAlpha && currentUser.value?.role !== "user") useMcpControl();
 const workspaceStore = useWorkspaceStore();
 
 // ACT: TDesign 缺少的语言使用英语基底，聊天控件由应用字典补齐。
@@ -157,8 +160,17 @@ watchEffect(() => {
   document.querySelector('meta[name="viewport"]')?.setAttribute("content", `width=device-width, initial-scale=${scale}, minimum-scale=${scale}, maximum-scale=${scale}, user-scalable=no`);
 });
 
+if (evideoWindow) {
+  document.documentElement.classList.add('evideoCustomCaption');
+  onBeforeUnmount(() => document.documentElement.classList.remove('evideoCustomCaption'));
+}
 const appearanceRoute = useRoute();
-onBeforeUnmount(registerAppearance(() => appearanceRoute.path === "/workspace"));
+const workbenchAppearance = () => windowsInternalAlpha && !publicWeb.value && ['/hello', '/home', '/workspace', '/studioReview'].includes(appearanceRoute.path);
+const standaloneWindowBar = computed(() => !!evideoWindow && !['/home', '/workspace'].includes(appearanceRoute.path));
+onBeforeUnmount(registerAppearance(
+  () => appearanceRoute.path === '/workspace' && !workbenchAppearance(),
+  workbenchAppearance,
+));
 </script>
 
 <style lang="scss">
@@ -166,6 +178,15 @@ html {
   background-color: var(--el-bg-color);
   color: var(--el-text-color-primary);
 }
+
+html.evideoCustomCaption {
+  .el-overlay { top:32px; height:auto; }
+  .el-overlay-dialog,.el-overlay-message-box { top:32px; }
+}
+.standaloneWindowBar { --workbenchTitleHeight:32px; }
+.standaloneWindowBar ~ .studioShell { height:calc(100dvh - 32px); }
+.standaloneWindowBar ~ .hello { min-height:calc(100svh - 32px); }
+.standaloneWindowBar ~ .hello.configuring { height:calc(100dvh - 32px); }
 
 .installFailureContent {
   .failureMessage {

@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+import {flushActiveWorkspace} from '@/lib/mcpControl';
+import {ElMessage} from 'element-plus';
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { ElButton, ElDialog, type ButtonInstance } from "element-plus";
 
@@ -28,9 +30,11 @@ const requestId = ref("");
 const cancelButton = ref<ButtonInstance>();
 let pendingRequestId: string | undefined;
 
-function finish(confirmed: boolean) {
+async function finish(confirmed: boolean) {
   const pendingId = pendingRequestId;
   if (!pendingId) return;
+  if(confirmed){try{await flushActiveWorkspace()}catch(e){ElMessage.error(e instanceof Error?e.message:'保存失败，未退出');confirmed=false}}
+  if(pendingRequestId!==pendingId)return;
   pendingRequestId = undefined;
   visible.value = false;
   hostWindow.__electrobunSendToHost?.({ type: "confirmQuit", requestId: pendingId, confirmed });

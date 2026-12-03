@@ -1,5 +1,5 @@
 <template>
-  <div class="canvasEmpty">
+  <div v-if="!windowsInternalAlpha" class="canvasEmpty">
     <div class="emptyHint">
       <icon-click :size="24" aria-hidden="true" />
       <span>双击画布 自由生成节点</span>
@@ -23,6 +23,7 @@
 
 <script setup lang="ts">
 import { IconBox, IconClick } from "@tabler/icons-vue";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { getNodeIcon } from "../loadNodeComponent";
 
 defineProps<{ availableNodes: { type: string }[] }>();

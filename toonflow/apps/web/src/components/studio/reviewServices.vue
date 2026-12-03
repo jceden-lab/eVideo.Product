@@ -1,0 +1,22 @@
+<template>
+  <section v-if="sheet===11"><div class="workTools"><div><small class="eyebrow">制作草案 / 未提交</small><h2>配置输入</h2></div><label>使用镜头 <select v-model="activeId"><option v-for="s in rows" :key="s.nodeId" :value="s.nodeId">{{s.label}}</option></select></label></div>
+    <div class="switchBar" role="group" aria-label="输出类型"><button v-for="(m,i) in modes" :key="m.label" :aria-pressed="ui.mode===i" @click="ui.mode=i">{{m.label}}</button></div>
+    <div class="deskSplit"><div><small class="eyebrow">01 / {{mode.label}}输入</small><h3>{{mode.task}}</h3><label>{{mode.sourceLabel}} <select v-model="ui.reference[ui.mode]"><option v-for="(s,i) in mode.refs" :key="s" :value="i">{{s}}</option></select></label><blockquote>{{referenceText}}</blockquote><label>{{mode.optionLabel}} <select v-model="ui.option[ui.mode]"><option v-for="(s,i) in mode.opts" :key="s" :value="i">{{s}}</option></select></label></div>
+    <div><small class="eyebrow">02 / 输入核对</small><h3>{{current.label}} · {{mode.label}}</h3><dl class="facts"><dt>将使用</dt><dd>{{mode.refs[ui.reference[ui.mode]!]}}</dd><dt>{{mode.optionLabel}}</dt><dd>{{mode.opts[ui.option[ui.mode]!]}}</dd><dt>实际外发</dt><dd>无；仅内存预览</dd></dl><p class="warn">未配置获准的供应商、外发权利与预算，不能提交。</p><button disabled>提交生成</button></div></div>
+    <div class="actionLine"><button @click="session.follow(4)">查看镜头正文</button><button class="primaryAction" @click="session.follow(12)">核对批次范围 →</button></div>
+  </section>
+  <section v-else><div class="workTools"><div><small class="eyebrow">制作 / 批次草案</small><h2>哪些镜头进入这一批？</h2></div><button @click="session.follow(11)">查看输入配置</button></div>
+    <div class="deskSplit"><div><h3>{{mode.label}} · 选择范围</h3><label v-for="s in rows" :key="s.nodeId" class="pickLine"><input type="checkbox" v-model="batch" :value="s.nodeId"/> 镜头 0{{s.take+1}}　{{s.label}} <small>V{{s.version}}</small></label><div class="actionGroup"><button @click="batch=rows.map(s=>s.nodeId)">全选镜头</button><button @click="batch=[]">清空选择</button></div></div><div><small class="eyebrow">执行前核对</small><h3 role="status">{{batch.length?'已选 '+batch.length+' 镜':'未选镜头'}}</h3><p>{{selectedNames || '请选择至少一个镜头。'}}</p><p class="warn">范围仅是草案，不会创建任务或预扣费用。</p><button disabled>执行批次</button></div></div>
+    <section class="receipts"><small class="eyebrow">示例回执 / 与上方未提交草案无关</small><h3>查看既有任务状态</h3><div class="switchBar" role="group" aria-label="回执状态"><button v-for="(r,i) in receipts" :key="r.state" :aria-pressed="ui.job===i" @click="ui.job=i">{{r.state}}</button></div><div class="dataLine"><b>样例回执 T-00{{ui.job+1}}</b><span>{{receipt.state}} · {{receipt.detail}}</span></div><button v-if="ui.job>=3" disabled>{{ui.job===4?'自动重发':'重试任务'}}</button></section>
+    <div class="actionLine"><button @click="session.follow(15)">查看媒体工具输入</button><button @click="session.follow(13)">核对身份与权限 →</button></div>
+  </section>
+</template>
+<script setup lang="ts">
+import {computed} from 'vue';import type {ReviewSession} from './reviewSession';
+const {session}=defineProps<{session:ReviewSession}>(), {current,rows,template,sheet,ui,activeId,batch}=session;
+const modes=[{label:'图像',task:'确定构图依据',sourceLabel:'构图依据',refs:['镜头正文','本镜主体'],optionLabel:'输出画幅',opts:['横向 16:9','纵向 9:16','方形 1:1']},{label:'视频',task:'确定首帧和运动意图',sourceLabel:'视觉输入',refs:['采用的分镜参考','镜头动作描述'],optionLabel:'镜头运动',opts:['固定镜头','缓慢推近','平移跟随']},{label:'音乐',task:'确定配乐节奏与氛围',sourceLabel:'音乐依据',refs:['镜头时长','叙事情绪'],optionLabel:'配乐意图',opts:['环境铺底','渐强推进','收束留白']}];
+const mode=computed(()=>modes[ui.mode]!);const referenceText=computed(()=>{const s=current.value,alt=ui.reference[ui.mode]===1;return ui.mode===0?(alt?s.subjectIds.map(id=>template.value.subjects[id]).join('、'):s.text):ui.mode===1?(alt?s.text:`${s.label} · 参考 V${s.version}`):(alt?`依据本镜文字判断情绪：${s.text}`:`本镜 ${s.seconds} 秒；无音频上传`);});
+const selectedNames=computed(()=>rows.value.filter(s=>batch.value.includes(s.nodeId)).map(s=>s.label).join('、'));
+const receipts=[{state:'排队中',detail:'等待分配，不重复占用名额。'},{state:'制作中',detail:'保留原任务编号。'},{state:'已完成',detail:'仅展示完成回执样式，没有真实结果文件。'},{state:'失败',detail:'先核对失败输入，不整批重发。'},{state:'结果未知',detail:'只能核对原任务回执；不自动重发、不再次扣费。'}];const receipt=computed(()=>receipts[ui.job]!);
+</script>
+<style scoped lang="scss">blockquote {margin:14px 0;padding:10px 14px;border-inline-start:2px solid var(--el-color-primary);}.pickLine {display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--el-border-color);padding:10px 0;small{margin-left:auto;}}.receipts {padding:18px 0;}</style>

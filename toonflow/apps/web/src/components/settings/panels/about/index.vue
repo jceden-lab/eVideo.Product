@@ -5,13 +5,12 @@
       <div><p>Windows 内测版 · v{{ version }}</p></div>
     </div>
     <p>深圳市伊登软件有限公司 · <i>eden</i></p>
-    <p>内测版不检查或下载上游更新。项目与素材保存在你选择的本地工作区。</p>
-    <section class="credits" aria-label="开源与版权">
-      <h3>开源与版权</h3>
+    <details class="credits">
+      <summary>开源与版权</summary>
       <p>基于 Toonflow-app v2.0.11；原著作权属于 HBAI-Ltd。本内测版不代表上游官方发行。</p>
       <details><summary>Toonflow MIT 许可证</summary><pre>{{ licenseText }}</pre></details>
       <details><summary>启动动画组件声明</summary><pre>{{ startupLicenseText }}</pre></details>
-    </section>
+    </details>
   </section>
 </template>
 

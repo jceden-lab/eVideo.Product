@@ -12,7 +12,7 @@ export function documentError(error: unknown) {
   return axios.isAxiosError(error) ? error.response?.data?.message || error.message : error instanceof Error ? error.message : t`文档操作失败`;
 }
 
-export function createDocumentSession(resource: ExtResource, extension: ExtDefinition, mountNode: ExtContext["mountNode"], observeNode?: NodeObserver, onDeleted?: () => void, openFile?: ExtContext["openFile"]) {
+export function createDocumentSession(resource: ExtResource, extension: ExtDefinition, mountNode: ExtContext["mountNode"], observeNode?: NodeObserver, onDeleted?: () => void, openFile?: ExtContext["openFile"], saveNodeText?: (text: string, expected: TextSnapshot) => Promise<void>) {
   const files = useWorkspaceFiles(resource.directory);
   let disposed = false;
   let revision = 0;
@@ -69,8 +69,15 @@ export function createDocumentSession(resource: ExtResource, extension: ExtDefin
         saving = saving.catch(() => {}).then(async () => {
           if (disposed) return;
           if (!disk) throw new Error("文件尚未读取，不能保存");
-          const nextRevision = await files.writeTextSnapshot(resource.path, text, disk);
-          disk = { ...disk, text, revision: nextRevision };
+          if (saveNodeText) {
+            await saveNodeText(text, disk);
+            const after = await files.readTextSnapshot(resource.path);
+            if (after.text !== text) throw Object.assign(new Error('正文已变化，请重新读取后编辑。'), { code: 'ESTALE' });
+            disk = after;
+          } else {
+            const nextRevision = await files.writeTextSnapshot(resource.path, text, disk);
+            disk = { ...disk, text, revision: nextRevision };
+          }
         }).then(() => {
           if (disposed || currentRevision !== revision) return;
           context.dirty = false;
@@ -79,7 +86,8 @@ export function createDocumentSession(resource: ExtResource, extension: ExtDefin
         }).catch(error => {
           if (queuedRevision === currentRevision) queuedRevision = -1;
           context.error = documentError(error);
-          session.conflict = axios.isAxiosError(error) && error.response?.status === 409 && error.response?.data?.data?.code === "ESTALE";
+          session.conflict = (error instanceof Error && 'code' in error && error.code === 'ESTALE')
+            || (axios.isAxiosError(error) && error.response?.status === 409 && error.response?.data?.data?.code === "ESTALE");
           throw error;
         });
       }

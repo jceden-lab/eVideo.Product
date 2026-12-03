@@ -1,177 +1,55 @@
 <template>
-  <section class="creativeDesk">
-    <header>
-      <small>CREATIVE DESK　/　创作空间</small>
-      <h1>创作台</h1>
-      <p>{{ project ? "从上次打开的项目继续，或开始新的创作。" : "从一张空白分镜，开始你的第一个镜头。" }}</p>
+  <section class="creativeDesk" aria-labelledby="deskTitle">
+    <header class="deskHeader">
+      <div><span class="folio">EVIDEO STUDIO <i>/</i> WORKSPACE</span><h1 id="deskTitle" tabindex="-1">创作台</h1></div>
+      <div class="actions">
+        <el-button v-if="project" :disabled="disabled" @click="emit('create')">新建或打开项目</el-button>
+        <el-button type="primary" :title="project ? `继续创作：${project.name}` : undefined" :disabled="disabled" @click="project ? emit('open', project) : emit('create')">
+          {{ project ? '继续创作' : '新建或打开项目' }}<span v-if="project" class="resumeName"> · {{ project.name }}</span><span aria-hidden="true">　↗</span>
+        </el-button>
+      </div>
     </header>
-    <div class="hero">
-      <div class="copy">
-        <small>{{ project ? "PROJECT　/　最近项目" : "STORYBOARD　/　首次使用" }}</small>
-        <h2>{{ project?.name || "第一镜" }}</h2>
-        <p>{{ project ? "最近打开：" + new Date(project.lastOpenedAt).toLocaleString() : "给第一幕写下一个动作，再为它选一张首帧。" }}</p>
-        <div class="actions">
-          <el-button type="primary" :disabled="disabled" @click="project ? emit('open', project) : emit('create')">
-            {{ project ? "继续创作" : "新建项目" }}
-          </el-button>
-          <el-button v-if="project" :disabled="disabled" @click="emit('create')">新建项目</el-button>
-        </div>
-      </div>
-      <div class="cover">
-        <projectCover v-if="project" :key="project.directory" :directory="project.directory" />
-        <cloudMotion v-else card label="创作向导" />
-      </div>
-    </div>
-    <div class="deskLinks">
-      <button @click="emit('section', 'projects')">
-        <small>WORKSPACE　/　项目索引</small>
-        <b>我的项目　→</b>
-        <span>查看与打开本机工作目录</span>
+    <templateShelf showVideo @fork="t=>emit('fork',t)" />
+    <el-button text @click="emit('study')">看《纸船》分镜拆解 →</el-button>
+    <section class="recentArea" aria-labelledby="recentTitle">
+      <header><h2 id="recentTitle">最近项目</h2><button type="button" @click="emit('section', 'projects')">全部项目 <span aria-hidden="true">↗</span></button></header>
+      <button v-if="project" type="button" class="recentProject" :disabled="disabled" @click="emit('open', project)">
+        <projectCover :key="project.directory" :directory="project.directory" />
+        <span><b>{{ project.name }}</b><small>最近打开 · {{ new Date(project.lastOpenedAt).toLocaleString() }}</small></span>
+        <span class="openArrow" aria-hidden="true">→</span>
       </button>
-      <button @click="emit('section', 'preview')">
-        <small>LAB 01　/　功能预览 · 示例数据</small>
-        <b>分镜版本对比　→</b>
-        <span>看《纸船》镜头 01 如何从中景变为近景</span>
-      </button>
-    </div>
-    <footer>
-      本地创作 · 不连接云模型
-      <span>
-        <i>eden</i>
-        　/　深圳市伊登软件有限公司
-      </span>
-    </footer>
+      <p v-else class="emptyNote"><icon-folder :size="22" aria-hidden="true" /><span>还没有本地项目。新建后，可以在这里接着创作。</span></p>
+    </section>
   </section>
 </template>
 <script setup lang="ts">
+import templateShelf from "./templateShelf.vue";
+import type {StudioTemplate} from "./studioCatalog";
+import { IconFolder } from "@tabler/icons-vue";
 import type { Project } from "@/stores/workspace";
 import projectCover from "@/pages/home/pages/projects/projectCover.vue";
-import cloudMotion from "./cloudMotion.vue";
 defineProps<{ project?: Project; disabled: boolean }>();
-const emit = defineEmits<{ create: []; open: [project: Project]; section: [section: string] }>();
+const emit = defineEmits<{ create: []; open: [project: Project]; section: [section: string]; study: []; fork: [t:StudioTemplate] }>();
 </script>
 <style scoped lang="scss">
 .creativeDesk {
-  width: min(1080px, 100%);
-  margin: 0 auto;
-  color: var(--el-text-color-primary);
-  header {
-    margin: 8px 0 22px;
+  max-width: 1240px; margin: 0 auto; color: var(--el-text-color-primary); container-type: inline-size;
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .folio { display: flex; align-items: center; gap: 9px; font: 600 0.69rem/1.4 Consolas, 'Microsoft YaHei', sans-serif; letter-spacing: .12em; }
+  .folio i:not(.redMark) { opacity: .55; font-style: normal; }
+  .deskHeader, .recentArea header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .deskHeader { margin-bottom: 18px;
+    .folio { color: var(--el-text-color-secondary); }
+    h1 { margin: 4px 0 0; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; }
+    .actions { display: flex; gap: 8px; .el-button { margin: 0; min-height: 36px; } }
   }
-  small {
-    font:
-      600 11px/1.4 Consolas,
-      "Microsoft YaHei",
-      sans-serif;
-    letter-spacing: 0.1em;
-    color: var(--el-color-primary);
-  }
-  h1 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin: 12px 0 7px;
-  }
-  p,
-  footer,
-  button span {
-    color: var(--el-text-color-secondary);
-    font-size: 13px;
-  }
-  p {
-    margin: 7px 0;
-  }
-  .hero {
-    display: grid;
-    grid-template-columns: 0.86fr 1.14fr;
-    min-height: 285px;
-    background: color-mix(in srgb, var(--el-bg-color) 92%, #c5b194);
-    border: 1px solid var(--el-border-color);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .copy {
-    padding: 26px;
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    min-width: 0;
-    justify-content: center;
-    h2 {
-      font:
-        600 clamp(30px, 4vw, 60px)/1.2 Georgia,
-        SimSun,
-        serif;
-      overflow-wrap: anywhere;
-      margin: 18px 0 3px;
-    }
-    small {
-      color: var(--el-text-color-secondary);
-    }
-  }
-  .actions {
-    margin-top: 17px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .cover {
-    display: grid;
-    place-items: center;
-    min-height: 210px;
-    background: repeating-linear-gradient(135deg, transparent 0 22px, #918f7c18 22px 23px), color-mix(in srgb, var(--el-bg-color) 82%, #aca68d);
-    .cloudMotion {
-      width: 66%;
-      height: 195px;
-    }
-    .projectCover {
-      height: 100%;
-      aspect-ratio: auto;
-    }
-  }
-  .deskLinks {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin: 25px 0;
-    button {
-      border: 0;
-      border-top: 1px solid var(--el-border-color);
-      text-align: start;
-      padding: 13px 0;
-      cursor: pointer;
-      background: none;
-      color: inherit;
-      display: grid;
-      gap: 6px;
-    }
-    b {
-      font-size: 17px;
-    }
-  }
-  footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    border-top: 1px solid var(--el-border-color);
-    padding: 14px 0;
-    font-size: 11px;
-  }
-  @media (max-width: 850px) {
-    .hero,
-    .deskLinks {
-      grid-template-columns: 1fr;
-    }
-    .deskLinks {
-      gap: 4px;
-    }
-    .cover {
-      min-height: 130px;
-      max-height: 190px;
-    }
-    .cover .cloudMotion {
-      height: 140px;
-    }
+  .resumeName { display:inline-block; max-width:min(16ch,32vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .recentArea { margin-top: 24px;
+    header { margin-bottom: 10px; h2 { font-size: 1.05rem; margin: 0; } button { border: 0; background: none; color: var(--el-text-color-regular); padding: 6px; font-size: .8rem; } }
+    .recentProject, .emptyNote { display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; border: 1px solid var(--el-border-color-lighter); border-radius: 8px; background: var(--el-fill-color-lighter); color: var(--el-text-color-regular); padding: 12px 15px; text-align: start; margin: 0; }
+    .recentProject { span { min-width: 0; } b, small { display: block; overflow-wrap: anywhere; } small { margin-top: 3px; color: var(--el-text-color-secondary); } .projectCover { width: 64px; height: 40px; border-radius: 3px; } .openArrow { margin-inline-start: auto; } }
+    .emptyNote { font-size: .85rem; svg { flex-shrink: 0; } }
   }
 }
 </style>

@@ -11,6 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
+import { isolatedMediaCatalog } from "@/utils/isolatedMediaCatalog";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -62,6 +63,8 @@ function imageOptions(value: unknown, pattern: RegExp) {
 
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
+  const isolated = isolatedMediaCatalog.getStore();
+  if (isolated) return isolated.models;
   const installedProviders = await listMediaProviders();
   installedProviders.sort((left, right) => Number(right.id === "toonflow") - Number(left.id === "toonflow"));
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
@@ -159,9 +162,9 @@ function resumableAssets(assets: MediaAsset[], mediaType: "image" | "video" | "a
 }
 
 async function prepareRequest<T>(directory: string | undefined, mediaType: "image" | "video" | "audio", request: MediaGenerationRequest,
-  read: (cwd: string, reference: MediaReference, type: string, signal?: AbortSignal) => Promise<T>, signal?: AbortSignal) {
+  read: (cwd: string, reference: MediaReference, type: string, signal?: AbortSignal) => Promise<T>, signal?: AbortSignal, supportsOrder = false) {
   // ACT: 仅向已适配引用映射的内置供应商传递，其他第三方适配器仍接收原有公共参数。
-  const referenceOrder = mediaType === "video" && ["toonflow", "apiMart", "metaso", "compshare"].includes(request.providerId) ? request.referenceOrder : undefined;
+  const referenceOrder = mediaType === "video" && (supportsOrder || ["toonflow", "apiMart", "metaso", "compshare"].includes(request.providerId)) ? request.referenceOrder : undefined;
   if (referenceOrder) {
     const media = { image: request.images, video: request.videos, audio: request.audios };
     for (const [index, reference] of referenceOrder.entries()) {
@@ -203,13 +206,19 @@ async function configuredProvider(request: MediaGenerationRequest, mediaType: "i
   if (modelGateway.enabled() || modelRouteCipher) {
     const { upstream } = await modelGateway.resolve(mediaType, request.providerId, request.modelId, modelRouteCipher, request);
     const provider = await loadMediaProviderSource(upstream.source, upstream.config, signal, undefined, directory, saveTaskData, upstream.cloud);
-    return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId } };
+    return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId }, isolated: false as const };
+  }
+  const isolated = isolatedMediaCatalog.getStore();
+  if (isolated) {
+    const adapter = mediaType === "audio" ? undefined : isolated.resolve(request, mediaType, { directory, signal, save: saveTaskData, resume });
+    if (!adapter) invalid("模拟目录中的模型不可用或类型不匹配，未调用旧供应商。");
+    return { provider: adapter, request, isolated: true as const };
   }
   const info = await getMediaProvider(request.providerId);
   if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
   const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   const provider = await loadMediaProviderSource(info.source, record(configurations[info.id]), signal, undefined, directory, saveTaskData);
-  return { provider, request };
+  return { provider, request, isolated: false as const };
 }
 
 async function preparePriceRequest(directory: string | undefined, mediaType: "image" | "video" | "audio", request: MediaGenerationRequest, signal?: AbortSignal) {
@@ -233,8 +242,8 @@ export async function getMediaPrice(directory: string | undefined, mediaType: "i
     const quote = await modelGateway.quoteRequest(mediaType, request.providerId, request.modelId, request);
     return { ...quote, price: `${quote.amount} ${quote.currency}`, tips: translateMessage("平台售价，按实际用量结算") };
   }
-  const { provider } = await configuredProvider(request, mediaType, signal, directory);
-  if (!provider.getPrice) return null;
+  const { provider, isolated } = await configuredProvider(request, mediaType, signal, directory);
+  if (isolated || !provider.getPrice) return null;
   const prepared = await preparePriceRequest(directory, mediaType, request, signal);
   signal?.throwIfAborted();
   return getProviderPrice(provider, prepared);
@@ -294,13 +303,14 @@ async function executeMedia(
   }
   let finish = () => {};
   const resumeAssets = async () => {
-    const { provider } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher);
-    if (!checkpoint?.providerData || !provider.resumeTask) invalid("该任务没有可恢复的供应商凭据，不能重新提交生成");
+    const { provider, isolated } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher);
+    const resume = isolated ? provider.resumeTask : provider.resumeTask?.bind(provider);
+    if (!checkpoint?.providerData || !resume) invalid("该任务没有可恢复的供应商凭据，不能重新提交生成");
     requireGenerationMode(task);
     finish();
-    if (!modelRouteCipher) finish = beginGeneration(provider);
+    if (!modelRouteCipher && !isolated) finish = beginGeneration(provider);
     // 恢复只使用已保存的凭据，不重新读取参考文件、预处理或提交生成。
-    return provider.resumeTask(checkpoint.providerData);
+    return resume(checkpoint.providerData);
   };
   const written: string[] = [];
   const result: GeneratedMedia[] = [];
@@ -310,20 +320,24 @@ async function executeMedia(
     if (task?.resume) {
       assets = checkpoint?.assets ?? await resumeAssets();
     } else {
-      const { provider, request: upstreamRequest } = await configuredProvider(request, mediaType, signal, directory,
+      const { provider, request: upstreamRequest, isolated } = await configuredProvider(request, mediaType, signal, directory,
         task ? data => task.save({ providerData: data }) : undefined, false, modelRouteCipher);
       const generate = mediaType === "image" ? provider.generateImage : mediaType === "video" ? provider.generateVideo : provider.generateAudio;
       if (typeof generate !== "function") invalid(t`此供应商不支持${translateMessage({ image: "图片", video: "视频", audio: "音频" }[mediaType])}生成`);
-      const rules = Array.isArray(provider.rules) ? provider.rules : [];
-      if (provider.id !== "toonflow" && rules.some(rule => rule.field === "apiKey")
+      const rules = !isolated && Array.isArray(provider.rules) ? provider.rules : [];
+      if (!isolated && provider.id !== "toonflow" && rules.some(rule => rule.field === "apiKey")
         && (typeof provider.config.apiKey !== "string" || !provider.config.apiKey.trim())) invalid("请先在媒体模型设置中配置供应商 API Key");
-      const { type, ...parameters } = await prepareRequest(directory, mediaType, upstreamRequest, readReference, signal);
+      const { type, ...parameters } = await prepareRequest(directory, mediaType, upstreamRequest, readReference, signal, isolated);
       signal?.throwIfAborted();
       requireGenerationMode(task);
-      if (!modelRouteCipher) finish = beginGeneration(provider);
+      if (!modelRouteCipher && !isolated) finish = beginGeneration(provider);
       markSubmitted();
-      assets = type === "audio" ? await provider.generateAudio!(parameters as AudioRequest)
-        : type === "image" ? await provider.generateImage!(parameters as ImageRequest) : await provider.generateVideo!(parameters as VideoRequest);
+      if (isolated) {
+        assets = type === "image" ? await provider.generateImage!(parameters as ImageRequest) : await provider.generateVideo!(parameters as VideoRequest);
+      } else {
+        assets = type === "audio" ? await provider.generateAudio!(parameters as AudioRequest)
+          : type === "image" ? await provider.generateImage!(parameters as ImageRequest) : await provider.generateVideo!(parameters as VideoRequest);
+      }
     }
     if (!Array.isArray(assets) || !assets.length) invalid("供应商未返回生成结果");
     if (checkpoint?.assetCount !== undefined && checkpoint.assetCount !== assets.length) invalid("恢复任务的结果数量发生变化");

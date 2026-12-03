@@ -27,7 +27,10 @@
         tabindex="0"
         @pointerdown.stop="startInteraction($event, handle.edge)"
         @keydown="resizeWithKeyboard($event, handle.edge)" />
-      <agent v-model="visible">
+      <template v-if="windowsInternalAlpha"><projectChat v-if="workspace.project" :key="workspace.project.directory" :project="workspace.project" :visible="visible" @close="visible = false">
+        <button v-if="!narrowWorkbench" type="button" :title="dockLabel" :aria-label="dockLabel" @click="docked = !docked"><component :is="docked ? IconAppWindowBottomRight : IconLayoutSidebarRight" :size="17" /></button>
+      </projectChat></template>
+      <agent v-else v-model="visible">
         <template #menuActions>
           <el-button
             text
@@ -50,18 +53,24 @@ import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue
 import { IconLayoutSidebarRight, IconAppWindowBottomRight } from "@tabler/icons-vue";
 import guideBook from "@/components/studio/guideBook.vue";
 import agent from "@/components/agent/index.vue";
+import projectChat from "@/components/studio/projectChat.vue";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
+import { useWorkspaceStore } from "@/stores/workspace";
 
 const visible = defineModel<boolean>({ default: false });
 const emit = defineEmits<{ resize: [width: number] }>();
 const docked = ref(false);
+const workspace = useWorkspaceStore();
+const dockLabel = computed(() => docked.value ? '切换为悬浮' : '停靠到右侧');
 const viewport = reactive({ width: window.innerWidth, height: window.innerHeight });
+const narrowWorkbench = computed(() => windowsInternalAlpha && viewport.width <= 760);
 const gap = computed(() => Math.min(15, viewport.width / 2, viewport.height / 2));
 const maxWidth = computed(() => Math.max(0, docked.value ? viewport.width * 0.45 : viewport.width - gap.value * 2));
-const preferredWidth = ref(420);
+const preferredWidth = ref(windowsInternalAlpha ? 384 : 420);
 const width = computed(() => Math.min(preferredWidth.value, maxWidth.value));
-const preferredHeight = ref<number>();
+const preferredHeight = ref<number | undefined>(windowsInternalAlpha ? 424 : undefined);
 const height = computed(() =>
-  docked.value ? viewport.height : Math.min(preferredHeight.value ?? viewport.height * 0.8, viewport.height - gap.value * 2)
+  docked.value ? viewport.height : Math.min(preferredHeight.value ?? viewport.height * 0.8, Math.max(0, viewport.height - (narrowWorkbench.value ? 118 : gap.value * 2)))
 );
 const resizeHandles = computed(
   () =>
@@ -76,7 +85,7 @@ const resizeHandles = computed(
     ] as { edge: ResizeEdge; label: string }[]
 );
 const right = ref(15);
-const bottom = ref(15);
+const bottom = ref(windowsInternalAlpha ? 74 : 15);
 const left = computed(() => Math.max(gap.value, Math.min(viewport.width - width.value - right.value, viewport.width - gap.value - width.value)));
 const top = computed(() => Math.max(gap.value, Math.min(viewport.height - height.value - bottom.value, viewport.height - gap.value - height.value)));
 const panelStyle = computed(() => ({
@@ -179,6 +188,7 @@ function resizeViewport() {
   stopInteraction();
   viewport.width = window.innerWidth;
   viewport.height = window.innerHeight;
+  if (narrowWorkbench.value) docked.value = false;
 }
 
 watch([visible, docked], () => stopInteraction());

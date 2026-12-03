@@ -1,5 +1,5 @@
 <template>
-  <el-card class="projectLaunchCard" shadow="never" :bodyStyle="{ padding: '0', height: '100%' }">
+  <el-card class="projectLaunchCard" :class="{ compact }" shadow="never" :bodyStyle="{ padding: '0', height: '100%' }">
     <button class="projectLaunch" type="button" :disabled="disabled || loading" :aria-busy="loading" title="选择空文件夹新建，或打开已有项目" @click="emit('create')">
       <span class="launchIcon">
         <icon-loader-2 v-if="loading" class="isLoading" :size="24" aria-hidden="true" />
@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ disabled: boolean; loading: boolean }>();
+defineProps<{ disabled: boolean; loading: boolean; compact?: boolean }>();
 const emit = defineEmits<{ create: [] }>();
 </script>
 
@@ -73,6 +73,33 @@ const emit = defineEmits<{ create: [] }>();
 
       .launchTitle { font-size: 15px; font-weight: 500; line-height: 1.8; }
       .launchDescription { color: var(--el-text-color-regular); font-size: 13px; line-height: 1.6; }
+    }
+  }
+
+  &.compact {
+    border-radius: var(--ui-radius-large);
+    background: var(--el-bg-color);
+    box-shadow: none;
+
+    .projectLaunch {
+      min-height: 100px;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: inherit;
+      text-align: start;
+
+      .launchIcon {
+        flex: 0 0 32px;
+        height: 32px;
+        background: var(--el-fill-color);
+        color: var(--el-text-color-primary);
+      }
+
+      .launchText { gap: 4px; }
+      .launchTitle { font-size: 14px; font-weight: 600; line-height: 1.5; }
+      .launchDescription { font-size: 12px; color: var(--el-text-color-secondary); }
     }
   }
 }

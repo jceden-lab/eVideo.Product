@@ -36,6 +36,99 @@ html:root {
   .el-tag { --el-tag-border-radius: var(--ui-radius-small); }
 }
 
+html:root.workbenchAppearance {
+  // Use licensed Geist Variable if the system has it; otherwise Windows/CJK fallbacks.
+  font-family:"Geist Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --workbenchBase:oklch(1 0 0);
+  --workbenchCard:oklch(1 0 0);
+  --workbenchOverlay:oklch(1 0 0);
+  --workbenchRail:oklch(.985 0 0);
+  --workbenchNeutral:oklch(.97 0 0);
+  --workbenchInk:oklch(.145 0 0);
+  --workbenchMutedInk:#575757;
+  --workbenchNeutralAction:oklch(.205 0 0);
+  --workbenchControlBorder:#747474;
+  --workbenchAccentFill:var(--workbenchAccentSeed, var(--workbenchNeutralAction));
+  // The actual seed is retained for accents; links and focus mix toward ink for contrast.
+  --workbenchAction:color-mix(in oklch,var(--workbenchAccentFill) 59%,var(--workbenchInk));
+  &[data-evideo-color-scheme="custom"]:not(.dark) { --workbenchAction:color-mix(in srgb,var(--workbenchAccentFill) 31%,var(--workbenchInk)); }
+  --workbenchOnAction:#fff;
+  --workbenchButtonFill:var(--workbenchAction);
+  --workbenchPage:var(--workbenchBase);
+  --workbenchSidebar:var(--workbenchRail);
+  --workbenchSubtle:color-mix(in oklch,var(--workbenchAccentFill) 10%,var(--workbenchNeutral));
+  --canvasBackground:var(--workbenchPage);
+  --workbenchCanvasGrid:color-mix(in srgb,var(--workbenchInk) 20%,var(--canvasBackground));
+  --el-bg-color-page:var(--workbenchPage);
+  --el-bg-color:var(--workbenchCard);
+  --el-bg-color-overlay:var(--workbenchOverlay);
+  --el-fill-color-blank:var(--el-bg-color);
+  --el-fill-color:var(--workbenchSubtle);
+  --el-fill-color-light:var(--workbenchNeutral);
+  --el-fill-color-lighter:var(--workbenchNeutral);
+  --el-text-color-primary:var(--workbenchInk);
+  --el-text-color-regular:var(--workbenchInk);
+  --el-text-color-secondary:var(--workbenchMutedInk);
+  --el-text-color-placeholder:var(--workbenchMutedInk);
+  --el-border-color:color-mix(in oklch,var(--workbenchAccentFill) 15%,oklch(.88 0 0));
+  --el-border-color-lighter:var(--el-border-color);
+  --el-border-color-light:var(--el-border-color);
+  --el-color-danger:#a42a36;
+  --el-color-success:#196342;
+  --el-color-warning:#895117;
+  &.dark {
+    --workbenchBase:oklch(.25 .006 255);
+    --workbenchCard:oklch(.28 .008 255);
+    --workbenchOverlay:oklch(.31 .01 255);
+    --workbenchRail:oklch(.22 .008 255);
+    --workbenchNeutral:oklch(.29 .008 255);
+    --workbenchInk:oklch(.93 .008 255);
+    --workbenchMutedInk:oklch(.76 .012 255);
+    --workbenchNeutralAction:oklch(.82 .025 255);
+    --workbenchControlBorder:#9398a1;
+    --workbenchAccentFill:color-mix(in oklch,var(--workbenchAccentSeed, var(--workbenchNeutralAction)) 62%,white);
+    --workbenchAction:color-mix(in srgb,var(--workbenchAccentFill) 70%,var(--workbenchInk));
+    --workbenchOnAction:#16181b;
+    --workbenchButtonFill:var(--workbenchAction);
+    --el-border-color:color-mix(in oklch,var(--workbenchAccentFill) 18%,oklch(.35 .01 255));
+    --el-color-danger:#ffa1a8;
+    --el-color-success:#89dcaf;
+    --el-color-warning:#ffca88;
+  }
+  &.tintedAppearance {
+    --workbenchPage:color-mix(in srgb,var(--backgroundTint) 11%,var(--workbenchBase));
+    --workbenchSidebar:color-mix(in srgb,var(--backgroundTint) 7%,var(--workbenchRail));
+    --el-bg-color:color-mix(in srgb,var(--backgroundTint) 7%,var(--workbenchCard));
+    --el-bg-color-overlay:color-mix(in srgb,var(--backgroundTint) 5%,var(--workbenchOverlay));
+  }
+  background:var(--workbenchPage);
+  body { font-size:.875rem; color:var(--workbenchInk); }
+  :is(button,input,select,textarea) { font-family:inherit; }
+  // The shared chat composer indicates focus on its outer border, not on its textarea.
+  :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible:not(:where(.draftComposer > textarea)) {
+    outline:2px solid var(--workbenchAction); outline-offset:2px;
+  }
+  .el-button--primary:not(.is-text,.is-link,.is-plain),.t-button--theme-primary.t-button--variant-base {
+    --el-button-bg-color:var(--workbenchButtonFill);
+    --el-button-border-color:var(--workbenchButtonFill);
+    --el-button-text-color:var(--workbenchOnAction);
+    --el-button-hover-text-color:var(--workbenchOnAction);
+    --el-button-active-text-color:var(--workbenchOnAction);
+    --el-button-hover-bg-color:color-mix(in srgb,var(--workbenchButtonFill) 86%,var(--workbenchInk));
+    --el-button-active-bg-color:var(--el-button-hover-bg-color);
+    &:not(:disabled,.is-disabled) { color:var(--workbenchOnAction); }
+  }
+  .el-input,.el-textarea,.el-select { --el-input-border-color:var(--workbenchControlBorder); --el-select-border-color:var(--workbenchControlBorder); }
+  .el-select__wrapper:not(.is-focused) { box-shadow:0 0 0 1px var(--workbenchControlBorder) inset; }
+  .el-checkbox__inner { --el-checkbox-input-border:1px solid var(--workbenchControlBorder); }
+  .el-checkbox { --el-checkbox-checked-icon-color:var(--workbenchOnAction); }
+  .el-switch { --el-switch-off-color:var(--workbenchControlBorder); }
+  .el-switch.is-checked .el-switch__action,.el-radio__input.is-checked .el-radio__inner::after { background-color:var(--workbenchOnAction); }
+  .vue-flow__node { --vf-node-bg:var(--el-bg-color); --vf-node-text:var(--workbenchInk); --vf-node-color:var(--workbenchControlBorder); }
+  // Avoid tinting pixels or the matte underneath transparent media.
+  .imageDocument .imagePreview,.el-image-viewer__img { background-color:var(--workbenchBase); }
+}
+
 html,
 body,
 #app {

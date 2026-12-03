@@ -1,5 +1,5 @@
 <template>
-  <section ref="panelElement" class="documentPanel" aria-label="文档工作区">
+  <section ref="panelElement" class="documentPanel" :class="{ drawerDocument: drawerLayout }" aria-label="文档工作区">
     <dockview-vue class="documentLayout" :theme="theme" :disableAutoResizing="true" :disableFloatingGroups="true" @ready="onLayoutReady" />
     <openWithDialog ref="openWithRef" />
     <quickOpen v-if="directory" ref="quickOpenRef" :directory="directory" @open="selection => openSelection(selection).catch(reportError)" />
@@ -26,15 +26,17 @@ import editorHost from "./editorHost.vue";
 import { createDocumentSession, documentError, type DocumentSession, type EditorParams, type EditorView, type TabAction } from "./documentSession";
 import { theme } from "./theme";
 import { locale, t } from "@toonflow/i18n/vue";
-import { extensionCandidates, extensionRevision, listExtensions, resolveExtension } from "./extensions";
+import { extensionCandidates, extensionRevision, listExtensions, resolveExtension, unavailableEditor, UnsupportedDocument } from "./extensions";
+import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 import "dockview-vue/dist/styles/dockview.css";
 
 defineOptions({ components: { fileTree, editorHost } });
 const props = defineProps<{
+  drawerLayout?: boolean;
   readNodes: (directory: string, options?: DocumentNodeOptions) => Promise<DocumentNode[]>;
   focusNode: (directory: string, canvasPath: string, nodeId: string) => Promise<void>;
   readNode: (directory: string, canvasPath: string, nodeId: string) => Promise<{ label: string; outputs: { id: string; label: string; text: string }[] }>;
-  saveNode: (directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string) => Promise<void>;
+  saveNode: (directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string, expectedRevision?: string) => Promise<void>;
   mountNode: (directory: string, canvasPath: string, nodeId: string, target: HTMLElement) => Promise<() => void>;
   resolveNodeFile: (directory: string, path: string) => Promise<{ canvasPath: string; nodeId: string; label: string } | undefined>;
   observeNode: (directory: string, canvasPath: string, nodeId: string, onState: (state: { dirty: boolean; error: string; deleted: boolean }) => void) => Promise<{ release(): void; flushSave(): Promise<void> }>;
@@ -148,7 +150,7 @@ async function restoreLayout() {
 
 async function chooseExtension(resource: ExtResource, force: boolean) {
   const options = await extensionCandidates(resource);
-  if (!options.length) throw new Error(`尚未启用支持此文件的扩展，请到插件市场安装或启用：${resource.label}`);
+  if (!options.length) throw unavailableEditor(resource);
   const key = resource.kind === "canvasNode" ? "canvasNode" : resource.path.split(".").at(-1)!.toLowerCase();
   const associations = settings.value.documentExtensions as Record<string, string> | undefined;
   const defaultId = options.find(option => option.id === associations?.[key])?.id;
@@ -166,7 +168,8 @@ function selectionOf(resource: ExtResource): TreeSelection {
 
 function onLayoutReady({ api }: DockviewReadyEvent) {
   if (!directory) return;
-  const tree = api.addPanel({ id: "files", component: "fileTree", initialWidth: treeWidth, minimumWidth: 180,
+  const treeMinimum = props.drawerLayout ? 150 : 180;
+  const tree = api.addPanel({ id: "files", component: "fileTree", initialWidth: treeWidth, minimumWidth: treeMinimum,
     params: { directory, selection: activeSelection, executeFileAction, readNodes: props.readNodes, focusNode: props.focusNode,
       open: (selection: TreeSelection, preview = false) => { void openSelection(selection, lifetime.signal, false, undefined, preview).catch(reportError); },
       quickOpen: () => quickOpenRef.value?.open(), search: () => searchRef.value?.open() },
@@ -180,12 +183,21 @@ function onLayoutReady({ api }: DockviewReadyEvent) {
   center.locked = "no-drop-target";
   api.addPanel({ id: "editors", component: "editorHost", position: { referenceGroup: center }, params: { ready: onEditorReady } });
   tree.group.api.setSize({ width: treeWidth });
-  disposables.push(tree.group.api.onDidDimensionsChange(() => { treeWidth = tree.group.api.width; scheduleLayoutSave(); }));
+  let fittingDrawer = false;
+  disposables.push(tree.group.api.onDidDimensionsChange(() => {
+    if (fittingDrawer) return;
+    treeWidth = tree.group.api.width;
+    scheduleLayoutSave();
+  }));
   const observer = new ResizeObserver(([entry]) => {
     if (!entry || entry.contentRect.width <= 0) return;
-    const width = tree.group.api.width || 260;
-    api.layout(entry.contentRect.width, entry.contentRect.height);
-    tree.group.api.setSize({ width });
+    const { width, height } = entry.contentRect;
+    const treeTarget = props.drawerLayout ? Math.min(treeWidth, Math.max(treeMinimum, Math.floor(width * 0.43))) : tree.group.api.width || 260;
+    fittingDrawer = props.drawerLayout === true;
+    try {
+      api.layout(width, height);
+      tree.group.api.setSize({ width: treeTarget });
+    } finally { fittingDrawer = false; }
   });
   observer.observe(panelElement.value!.querySelector(".documentLayout")!);
   disposables.push({ dispose: () => observer.disconnect() });
@@ -219,7 +231,10 @@ async function onEditorReady({ api }: DockviewReadyEvent) {
   finally { if (!lifetime.signal.aborted) ready.value = true; }
 }
 
-function reportError(error: unknown) { ElMessage.error(documentError(error)); }
+function reportError(error: unknown) {
+  if (error instanceof UnsupportedDocument) ElMessage.info(error.message);
+  else ElMessage.error(documentError(error));
+}
 
 function relativePath(path: string) {
   const parts = path.replaceAll("\\", "/").split("/").filter(part => part && part !== ".");
@@ -311,6 +326,9 @@ async function openSelectionNow(selection: TreeSelection, signal: AbortSignal, f
   if (preview && request !== openRevision) return;
   const id = restoredId ?? resourceId;
   const nodeResource = resource.kind === "canvasNode" ? resource : undefined;
+  const owner = windowsInternalAlpha && resource.kind === 'file' && extension.text ? await props.resolveNodeFile(directory, resource.path) : undefined;
+  signal.throwIfAborted();
+  if (changingFiles || revision !== fileRevision || workspace.project?.directory !== directory) throw new Error('文件已变更，请重新打开');
   const session = createDocumentSession(resource, extension, nodeResource
     ? target => props.mountNode(nodeResource.directory, nodeResource.path, nodeResource.nodeId, target) : undefined,
     nodeResource ? onState => props.observeNode(nodeResource.directory, nodeResource.path, nodeResource.nodeId, onState) : undefined,
@@ -321,7 +339,7 @@ async function openSelectionNow(selection: TreeSelection, signal: AbortSignal, f
     }, async path => {
       await openSelection({ filePath: path, label: path.split("/").at(-1)! });
       refreshFileTree();
-    });
+    }, owner ? (text, expected) => props.saveNode(directory, owner.canvasPath, owner.nodeId, 'text', text, expected.text, expected.revision) : undefined);
   session.context.active = active.value;
   session.extensionChanged = !!olderSession;
   extensionVersions.set(id, olderSession ? "pending-update" : extensionRevision(extension.id));
@@ -674,6 +692,7 @@ defineExpose({ ready, flushSave, cancelSave, getDocument, openDocument, writeDoc
   padding-right: var(--agentWidth, 0px);
   overflow: hidden;
   background: var(--el-bg-color);
+  &.drawerDocument .fileTree .treeHeader { flex-wrap:wrap; gap:4px; padding-inline:7px; }
   .documentLayout { width: 100%; height: 100%; border-top: 1px solid var(--el-border-color); }
   .dockviewToonflow {
     --dv-background-color: var(--el-bg-color);

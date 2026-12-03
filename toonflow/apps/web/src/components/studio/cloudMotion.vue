@@ -1,5 +1,5 @@
 <template>
-  <picture class="cloudMotion" :class="{ lettering: uiSettings.edenGuide }">
+  <picture class="cloudMotion" :class="{ lettering }">
     <source media="(prefers-reduced-motion: reduce)" :srcset="still" />
     <img :src="uiSettings.startupAnimation ? moving : still" :alt="label" draggable="false" />
   </picture>
@@ -15,10 +15,11 @@ import edenWave from "@toonflow/assets/edenWave.svg";
 import edenStill from "@toonflow/assets/edenStill.svg";
 import edenWaveDark from "@toonflow/assets/edenWaveDark.svg";
 import edenStillDark from "@toonflow/assets/edenStillDark.svg";
-const props = defineProps<{ card?: boolean; lightInk?: boolean; label?: string }>();
-const moving = computed(() => (uiSettings.value.edenGuide ? (props.lightInk ? edenWaveDark : edenWave) : props.card ? cloudCard : cloudGuide));
+const props = defineProps<{ card?: boolean; mascot?: boolean; lightInk?: boolean; label?: string }>();
+const lettering = computed(() => !props.mascot && uiSettings.value.edenGuide);
+const moving = computed(() => (lettering.value ? (props.lightInk ? edenWaveDark : edenWave) : props.card ? cloudCard : cloudGuide));
 const still = computed(() =>
-  uiSettings.value.edenGuide ? (props.lightInk ? edenStillDark : edenStill) : props.card ? cloudCardStill : cloudGuideStill,
+  lettering.value ? (props.lightInk ? edenStillDark : edenStill) : props.card ? cloudCardStill : cloudGuideStill,
 );
 </script>
 <style scoped lang="scss">

@@ -1,9 +1,11 @@
 import { lstat, open, readdir, realpath } from "@toonflow/file";
 import { Router } from "express";
 import { zip } from "fflate";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { z } from "zod";
 import u from "@/utils";
+import conf from "@/utils/conf";
+import { localModelCatalogDirectory } from "../../../../../../packages/modelCatalog/catalog";
 import { validateFields } from "@/lib/middleware";
 
 const router = Router();
@@ -12,6 +14,10 @@ const maxBytes = 1024 * 1024 * 1024;
 
 export default router.get("/", validateFields({ directory: z.string().min(1).max(4096) }, "query"), async (req, res) => {
   const directory = await u.workspace.resolveWorkspace(req, req.query.directory as string);
+  const privateCatalog = join(dirname(conf.path), localModelCatalogDirectory);
+  if (u.workspaceFile.isWithin(privateCatalog, directory)) {
+    throw Object.assign(new Error("本机模型配置不能作为项目导出"), { status: 403 });
+  }
   const files: Record<string, Uint8Array> = Object.create(null);
   let entries = 0;
   let totalBytes = 0;
@@ -22,6 +28,7 @@ export default router.get("/", validateFields({ directory: z.string().min(1).max
       if (++entries > 10000) throw Object.assign(new Error("项目导出最多包含 10000 个文件和目录"), { status: 413 });
       if (/[\\:]/.test(child.name)) throw Object.assign(new Error("项目包含无法安全导出为 ZIP 的文件名"), { status: 400 });
       const filePath = join(path, child.name);
+      if (u.workspaceFile.isWithin(privateCatalog, filePath)) continue;
       const archivePath = prefix ? `${prefix}/${child.name}` : child.name;
       const info = await lstat(filePath);
       if (info.isSymbolicLink() || (!info.isFile() && !info.isDirectory())) {

@@ -2,6 +2,8 @@ import axios from "axios";
 import * as vue from "vue";
 import * as elementPlus from "element-plus";
 import * as i18n from "@toonflow/i18n/vue";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
+import { builtinDocumentEditors } from "@/lib/builtinDocumentEditors";
 import { saveSettings, settings } from "@/stores/settings";
 import { defineExt, type ExtDefinition, type ExtResource } from "@toonflow/ext-scaffold/runtime";
 
@@ -53,7 +55,11 @@ export function listExtensions(refresh = false): Promise<InstalledExtension[]> {
     installed = axios.get<{ data: InstalledExtension[] }>("/api/ext/list", { headers: { "x-toonflow-workspace": "1" } })
       .then(({ data }): InstalledExtension[] | Promise<InstalledExtension[]> => {
         if (requestedRevision !== revision) return listExtensions();
-        definitions.value = data.data.map(extension => {
+        const catalog = windowsInternalAlpha ? builtinDocumentEditors.map(({ load, ...editor }) => {
+          const local = data.data.find(item => item.id === editor.id);
+          return { ...editor, name: editor.id, enabled: local?.enabled ?? true, config: local?.config, version: import.meta.env.appVersion ?? 'builtin', url: '' };
+        }) : data.data;
+        definitions.value = catalog.map(extension => {
           const change = configChanges.get(extension.id);
           return change && change.revision > requestedConfigRevision ? { ...extension, config: change.config } : extension;
         });
@@ -169,8 +175,22 @@ import.meta.hot?.dispose(() => {
   window.removeEventListener("toonflow:ext-config-updated", configUpdated);
 });
 
+export class UnsupportedDocument extends Error {}
+
+export function unavailableEditor(resource: ExtResource) {
+  if (!windowsInternalAlpha) return new Error(`尚未启用支持此文件的扩展，请到插件市场安装或启用：${resource.label}`);
+  const suffix = resource.path.split('.').at(-1)?.toLowerCase() ?? '';
+  const handler = builtinDocumentEditors.find(editor => editor.resourceKind === resource.kind && (resource.kind === 'canvasNode' || editor.extensions.includes(suffix)));
+  return new UnsupportedDocument(handler ? `「${handler.displayName}」未启用，无法打开：${resource.label}` : `此版本暂不支持打开：${resource.label}`);
+}
+
 export async function resolveExtension(resource: ExtResource, id: string): Promise<ExtDefinition> {
   const extension = (await extensionCandidates(resource)).find(extension => extension.id === id);
-  if (!extension) throw new Error(`尚未启用支持此文件的扩展，请到插件市场安装或启用：${resource.label}`);
+  if (!extension) throw unavailableEditor(resource);
+  if (windowsInternalAlpha) {
+    const builtin = builtinDocumentEditors.find(editor => editor.id === extension.id);
+    if (!builtin) throw unavailableEditor(resource);
+    return builtin;
+  }
   return defineExt({ ...extension, load: async () => (await loadExtension(extension)).load() });
 }

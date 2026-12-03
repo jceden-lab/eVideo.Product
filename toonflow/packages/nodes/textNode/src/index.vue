@@ -8,15 +8,16 @@
     :downloadName="`${nodeProps.label || '文本'}.md`"
     :bottomWidth="660"
     @fullscreen="fullscreen = true; editing = true">
-    <div class="textContent" :class="{ empty: !outputs.text.value.trim(), resized }">
-      <el-alert v-if="documentState.error" :title="documentState.error" type="error" :closable="false" showIcon>
-        <el-button text size="small" :disabled="generating || textReloading" @click="editing = true">查看并复制当前正文</el-button>
-        <el-button text size="small" :disabled="generating" :loading="textReloading" @click="reloadText">重新读取磁盘</el-button>
-      </el-alert>
+    <div class="textContent" :class="{ empty: !documentState.error && !outputs.text.value.trim(), resized }">
+      <div v-if="documentState.error" class="textIssue nodrag nopan nowheel" role="alert">
+        <p>{{ documentState.error }}</p>
+        <el-button v-if="outputs.text.value" text size="small" :disabled="generating || textReloading" @click="editing = true">查看并复制正文</el-button>
+        <el-button text size="small" :disabled="generating" :loading="textReloading" @click="reloadText">重新读取</el-button>
+      </div>
       <div v-if="outputs.text.value.trim() && previewReady" class="textPreview nopan nowheel" aria-label="文本内容">
         <markdownPreview :modelValue="outputs.text.value" :files="textReady ? textFiles : undefined" :path="textPath" :active="previewReady" />
       </div>
-      <el-button class="editButton nodrag nopan" :icon="IconEdit" :disabled="generating || !textReady" text @dblclick.stop @click.stop="editing = true">编辑</el-button>
+      <el-button v-if="!documentState.error" class="editButton nodrag nopan" :icon="IconEdit" :disabled="generating || !textReady" text @dblclick.stop @click.stop="editing = true">编辑</el-button>
     </div>
     <template #bottom>
       <el-card class="promptCard" shadow="never" :bodyStyle="{ padding: '14px 16px 12px' }">
@@ -53,7 +54,7 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, ref, watch } from "vue";
-import { ElAlert, ElButton, ElCard, ElDialog, ElOption, ElOptionGroup, ElMessage, ElMessageBox } from "element-plus";
+import { ElButton, ElCard, ElDialog, ElOption, ElOptionGroup, ElMessage, ElMessageBox } from "element-plus";
 import { IconEdit, IconFileText, IconSparkles, IconArrowUp } from "@tabler/icons-vue";
 import { getNodeModelIdentity, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeModelSelection, z, type NodeAiModel, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
 import { groupNodeModels } from "@toonflow/node-shared/groupNodeModels";
@@ -111,6 +112,14 @@ let textSaving = Promise.resolve();
 let textSnapshot: Awaited<ReturnType<typeof textFiles.readTextSnapshot>> | undefined;
 let textRevision = 0;
 const documentState = useNodeDocumentState();
+documentState.acceptDiskSnapshot = snapshot => {
+  if (!textReady.value || generating.value || editing.value || documentState.dirty || documentState.error) return false;
+  if (textSnapshot?.revision === snapshot.revision) return outputs.value.text.value === snapshot.text;
+  textReady.value = false;
+  try { textSnapshot = { ...snapshot }; outputs.value.text.value = snapshot.text; }
+  finally { textReady.value = true; }
+  return true;
+};
 function saveText(value: string) {
   const revision = ++textRevision;
   documentState.dirty = true;
@@ -179,8 +188,10 @@ async function loadText(fromDisk = false) {
     documentState.dirty = false;
     documentState.error = "";
   } catch (error) {
-    documentState.error = (error as { response?: { data?: { message?: string } } })?.response?.data?.message
-      || (error instanceof Error ? error.message : "文本加载失败");
+    const failure = (error as { response?: { data?: { data?: { code?: string }; message?: string } } })?.response?.data;
+    documentState.error = data.value.textPath && failure?.data?.code === 'ENOENT'
+      ? '缺少正文文件。请确认打开的是原项目文件夹，或还原文件后重新读取。'
+      : failure?.message || (error instanceof Error ? error.message : "文本加载失败");
     ElMessage.error(documentState.error);
   } finally { textReloading.value = false; }
 }
@@ -286,6 +297,10 @@ nodeTools.register({
 
 .textContent {
   min-height: 110px;
+  .textIssue { box-sizing:border-box; width:100%; min-width:0; max-height:100%; overflow:auto; padding:8px; color:var(--el-text-color-primary); background:var(--el-color-danger-light-9); border-radius:6px;
+    p { margin:0 0 4px; white-space:normal; overflow-wrap:anywhere; line-height:1.45; }
+    .el-button { margin:0; padding-inline:5px; }
+  }
 
   &.resized {
     display: flex;

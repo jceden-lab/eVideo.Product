@@ -1,4 +1,6 @@
+import { accentSchemes, type AccentScheme } from "@/lib/accentSchemes";
 import axios from "axios";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { normalizeLocale } from "@toonflow/i18n";
 import { computed, nextTick, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
@@ -12,6 +14,8 @@ import http from "@/lib/http";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import "element-plus/es/components/message/style/css";
 
+// Window-only receipt: never written back into application or project settings.
+export const settingsSaveIssue = ref<"conflict" | "failed" | null>(null);
 export const settings = ref<Record<string, unknown>>({});
 export const agentNodeToolPermissions = computed(() => nodeToolPermissionsSchema.parse(settings.value.agentNodeTools ?? {}));
 // ACT: 页面在 loadSettings 完成后才挂载，加载标记仅保留在设置初始化与自动保存内部。
@@ -47,23 +51,35 @@ export const settingsStorage = {
   },
 };
 
-export const defaultUiSettings = { theme: "studio", language: "system", primaryColor: "#D60010", edenGuide: false, fontScale: 100, mobileScale: 75, radius: 8, startupAnimation: true };
+export const defaultUiSettings = { theme: "studio", language: "system", primaryColor: "#D60010", edenGuide: false, showHomeMascot: true, fontScale: 100, mobileScale: 75, radius: 8, startupAnimation: true };
+const hexColor = /^#[\da-f]{6}$/i;
+type BackgroundSettings = { colorScheme: AccentScheme; backgroundMode: "neutral" | "theme" | "custom"; backgroundTint: string | null };
+
 export const uiSettings = computed(() => {
   const raw = settings.value.ui;
   const ui = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+  const backgroundTint = typeof ui.backgroundTint === "string" && hexColor.test(ui.backgroundTint) ? ui.backgroundTint : null;
+  const neutralDefault = windowsInternalAlpha && !publicWeb.value;
+  const backgroundMode = ui.backgroundMode === 'custom' && backgroundTint ? 'custom'
+    : ui.backgroundMode === 'theme' || !neutralDefault ? 'theme' : 'neutral';
   return {
+    backgroundMode,
+    colorScheme: ui.colorScheme === "custom" ? "custom" as const : accentSchemes.find(item => item.id === ui.colorScheme)?.id
+      ?? (typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? "custom" as const : "default" as const),
+    backgroundTint,
     language: normalizeLocale(ui.language) ?? "system" as const,
     theme: ui.theme === "light" || ui.theme === "dark" || ui.theme === "system" ? ui.theme : defaultUiSettings.theme,
-    primaryColor: typeof ui.primaryColor === "string" && /^#[\da-f]{6}$/i.test(ui.primaryColor) ? ui.primaryColor : defaultUiSettings.primaryColor,
+    primaryColor: typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? ui.primaryColor : defaultUiSettings.primaryColor,
     fontScale: typeof ui.fontScale === "number" && Number.isFinite(ui.fontScale) ? Math.min(125, Math.max(85, ui.fontScale)) : defaultUiSettings.fontScale,
     mobileScale: typeof ui.mobileScale === "number" && Number.isFinite(ui.mobileScale) ? Math.min(100, Math.max(50, ui.mobileScale)) : defaultUiSettings.mobileScale,
     radius: typeof ui.radius === "number" && Number.isFinite(ui.radius) ? Math.min(16, Math.max(0, ui.radius)) : defaultUiSettings.radius,
     startupAnimation: ui.startupAnimation !== false,
     edenGuide: ui.edenGuide === true,
+    showHomeMascot: ui.showHomeMascot !== false,
   };
 });
 
-export function updateUiSettings(patch: Partial<typeof defaultUiSettings>) {
+export function updateUiSettings(patch: Partial<typeof defaultUiSettings & BackgroundSettings>) {
   const current = settings.value.ui;
   settings.value = { ...settings.value, ui: { ...(current && typeof current === "object" && !Array.isArray(current) ? current : {}), ...patch } };
 }
@@ -247,6 +263,7 @@ export function saveSettings(update?: (current: Record<string, unknown>) => Reco
     if (accountChanged || Object.hasOwn(savedPatch, "mediaProviderConfigs")) {
       window.dispatchEvent(new Event("toonflow:provider-config-changed"));
     }
+    settingsSaveIssue.value = null;
     return true;
   });
   saveQueue = saving.then(() => {}, () => {});
@@ -256,8 +273,9 @@ export function saveSettings(update?: (current: Record<string, unknown>) => Reco
 watch(settings, () => {
   if (!settingsReady || applyingSettings) return;
   void saveSettings().catch(error => {
-    ElMessage.error(axios.isAxiosError(error) && error.response?.status === 409
-      ? "设置已更新，请重新读取后保存" : "设置保存失败，请稍后重试");
+    const conflict = axios.isAxiosError(error) && error.response?.status === 409;
+    settingsSaveIssue.value = conflict ? "conflict" : "failed";
+    ElMessage.error(conflict ? "设置已更新，请重新读取后保存" : "设置保存失败，请稍后重试");
   });
 }, { deep: true, flush: "sync" });
 

@@ -3,7 +3,7 @@
   <el-card v-else-if="visible" class="assetLibrary" shadow="never" :bodyStyle="{ padding: '8px' }" role="region" aria-label="素材库" @dblclick.stop>
     <div class="libraryToolbar">
       <el-input v-model="searchQuery" class="searchInput" :prefixIcon="IconSearch" placeholder="搜索素材" aria-label="搜索素材" clearable @keydown.esc.stop="searchQuery = ''" />
-      <el-button class="toolbarButton" text :icon="IconUpload" title="本地上传" aria-label="本地上传" :loading="uploading" :disabled="loading || newFolderParent !== undefined" @click="fileInput?.click()" />
+      <el-button class="toolbarButton" text :icon="IconUpload" :title="windowsInternalAlpha ? '导入素材' : '本地上传'" :aria-label="windowsInternalAlpha ? '导入素材' : '本地上传'" :loading="uploading" :disabled="loading || newFolderParent !== undefined" @click="fileInput?.click()" />
       <el-button class="toolbarButton" text :icon="IconFolderPlus" title="新建文件夹" aria-label="新建文件夹" :disabled="newFolderParent !== undefined" @click="startFolder" />
       <el-button class="toolbarButton" text :icon="IconX" title="关闭素材库" aria-label="关闭素材库" @click="visible = false" />
     </div>
@@ -96,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue";
 import axios from "axios";
 import { t } from "@toonflow/i18n/vue";
@@ -312,7 +313,7 @@ async function uploadFiles(event: Event) {
       }
     }
     if (uploaded) {
-      ElMessage.success(t`已上传 ${uploaded} 个素材`);
+      ElMessage.success(windowsInternalAlpha ? t`已向本机素材库导入 ${uploaded} 个素材` : t`已上传 ${uploaded} 个素材`);
       await refreshAssets();
     }
   } finally {

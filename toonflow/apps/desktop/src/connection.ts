@@ -119,7 +119,7 @@ export default async function createDesktopConnection(app: express.Express, dire
       gateway.use(["/api/ai", "/api/channel", "/api/providers", "/api/agent/create", "/api/agent/answer", "/api/singleAgent/run",
         "/api/multiTenant/setup", "/api/multiTenant/models", "/api/multiTenant/providers", "/api/desktop/plugins/install",
         "/api/desktop/providerFile", "/api/nodes/install", "/api/tools/install", "/api/skills/install", "/api/ext/install",
-        "/api/mcp/servers", "/api/browser", "/api/settings/network/test", "/a2a", "/mcp"], (_req, res) => {
+        "/api/ffmpeg/download", "/api/mcp/servers", "/api/browser", "/api/settings/network/test", "/a2a", "/mcp"], (_req, res) => {
         res.status(403).json({ code: 403, message: translateMessage("eVideo 内测版只提供本地创作，未开放此功能") });
       });
     }

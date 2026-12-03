@@ -1,3 +1,5 @@
+import { framingFov, focalLimits, frameHeight } from "./framingLens";
+export { focalLimits } from "./framingLens";
 import { z } from "@toonflow/nodes-scaffold/runtime";
 
 const coordinate = z.number().finite().min(-10000).max(10000);
@@ -30,13 +32,13 @@ export const filmFormatNames: Record<FilmFormat, string> = { "16:9": "横屏 16:
 export let filmAspect = 16 / 9;
 export function setFilmFormat(format: FilmFormat | undefined) { filmAspect = filmFormats[format ?? "16:9"] ?? 16 / 9; }
 /** 画幅高（毫米）：长边按全画幅36毫米算，竖屏时长边是高。 */
-export function getFilmFrameHeight(aspect = filmAspect) { return aspect >= 1 ? 36 / aspect : 36; }
+export function getFilmFrameHeight(aspect = filmAspect) { return frameHeight(aspect); }
 /** 成片像素尺寸：长边longEdge，宽高都取偶数（视频编码要求）。 */
 export function getFilmSize(longEdge: number, aspect = filmAspect) {
   const even = (value: number) => Math.max(2, Math.round(value / 2) * 2);
   return aspect >= 1 ? { width: even(longEdge), height: even(longEdge / aspect) } : { width: even(longEdge * aspect), height: even(longEdge) };
 }
-export const focalLimits = { min: 12, max: 200 } as const;
+
 export const minShotSeconds = 0.2;
 /** 只有机位、没有任何演绎动线时，成片的最短长度（秒）。 */
 export const minFilmSeconds = 10;
@@ -634,9 +636,7 @@ export function zoomCamera(framing: CameraFraming, factor: number): CameraFramin
 
 /** 竖直视场角（度）：按全画幅长边36毫米换算（横画面36毫米是宽，竖画面36毫米是高），aspect是画面宽高比。 */
 export function getCameraFov(focalLength: number, aspect = filmAspect): number {
-  const focal = Number.isFinite(focalLength) ? clampFocal(focalLength) : 35;
-  const ratio = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
-  return 2 * Math.atan(getFilmFrameHeight(ratio) / (2 * focal)) * 180 / Math.PI;
+  return framingFov(focalLength, aspect);
 }
 
 /** getCameraFov的反算：由竖直视场角（度）和画面宽高比得到等效焦距，保持水平视野不变。 */

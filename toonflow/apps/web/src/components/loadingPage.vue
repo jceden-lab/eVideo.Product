@@ -2,7 +2,7 @@
   <teleport to="body">
     <div v-if="visible" class="loadingPage" role="status">
       <cloudMotion card label="" />
-      <span>正在打开本地项目…</span>
+      <span>正在打开项目…</span>
     </div>
   </teleport>
 </template>
@@ -26,6 +26,7 @@ watch(
 .loadingPage {
   position: fixed;
   inset: 0;
+  html.evideoCustomCaption & { top:32px; }
   z-index: 1100;
   background: var(--el-bg-color);
   color: var(--el-text-color-secondary);

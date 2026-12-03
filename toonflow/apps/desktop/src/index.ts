@@ -15,10 +15,12 @@ import Electrobun, { ApplicationMenu, BrowserWindow, PATHS, Screen, Utils, Updat
 import { parseInstallUrl } from "./protocol";
 import saveFile, { selectSaveFile } from "./saveFile";
 import createLinuxDebUpdater from "./update/linuxDebUpdater";
-import { productName } from "../../../packages/assets/productBrand";
+import { productName, windowsInternalAlpha } from "../../../packages/assets/productBrand";
 import type createWindowsUpdater from "./update/windowsUpdater";
 import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
+import registerWindowCaption from "./windowCaption";
+import { modelCatalogPreload, registerModelCatalog } from "./modelCatalogBridge";
 
 const execFileAsync = promisify(execFile);
 const isWindows = process.platform === "win32";
@@ -171,13 +173,27 @@ async function start() {
     // ACT: 宽高分别限制在屏幕可用区域内，预留标题栏和边距，不固定比例。
     const width = Math.min(1280, workArea.width - 64);
     const height = Math.min(960, workArea.height - 64);
-    const mainWindow = new BrowserWindow({
+    const chromeToken = randomBytes(24).toString('hex');
+    const localOrigin = `http://127.0.0.1:${connection.port}`;
+    const useLocalCatalog = isWindows && process.arch === 'x64' && windowsInternalAlpha && !connection.remote && !connection.hostMode;
+    const catalogToken = randomBytes(32).toString('hex');
+    const useCustomCaption = useLocalCatalog && process.env.EVIDEO_USE_SYSTEM_TITLEBAR !== '1';
+    const createMainWindow = (customCaption: boolean) => new BrowserWindow({
       title: displayName,
+      titleBarStyle: customCaption ? 'hiddenInset' : 'default',
       url: getMainWindowUrl(connection.port, connection.remote, connection.hostMode),
       navigationRules: JSON.stringify(getNavigationRules(connection.port)),
       // ACT: Windows SDK 未接管普通新窗口请求，在创建 WebView 弹窗前交给宿主。
       preload: `
         (() => {
+          ${useLocalCatalog ? modelCatalogPreload(localOrigin, catalogToken) : ''}
+          ${customCaption ? `
+          if (window === window.top && location.origin === ${JSON.stringify(localOrigin)} && !new URLSearchParams(location.search).has('remote')) {
+            Object.defineProperty(window, 'evideoWindow', { value: Object.freeze({ action(action) {
+              window.__electrobunSendToHost({ type: 'evideoWindowAction', token: ${JSON.stringify(chromeToken)}, action });
+            } }) });
+          }
+          ` : ''}
           window.toonflowHostReady = window !== window.top || location.protocol !== "http:" || location.hostname !== "127.0.0.1"
             || new URLSearchParams(location.search).get("remote") === "1" || new URLSearchParams(location.search).get("host") !== "1"
             ? Promise.resolve()
@@ -217,7 +233,7 @@ async function start() {
           window.addEventListener("auxclick", openLink, true);
         })();
       `,
-      hidden: Boolean(splash),
+      hidden: customCaption || Boolean(splash),
       frame: {
         width,
         height,
@@ -225,7 +241,23 @@ async function start() {
         y: workArea.y + Math.round((workArea.height - height) / 2),
       },
     });
+    let mainWindow: BrowserWindow;
+    let windowCaption: ReturnType<typeof registerWindowCaption> | undefined;
+    if (useCustomCaption) {
+      let customWindow: BrowserWindow | undefined;
+      try {
+        customWindow = createMainWindow(true);
+        windowCaption = registerWindowCaption(customWindow);
+        mainWindow = customWindow;
+      } catch (error) {
+        console.error('自定义窗口顶栏不可用，保留原生标题栏：', error);
+        mainWindow = createMainWindow(false);
+        customWindow?.close();
+      }
+    } else mainWindow = createMainWindow(false);
     registerWindowAppearance(mainWindow);
+    const modelCatalog = useLocalCatalog ? registerModelCatalog(dataDirectory, localOrigin, script => mainWindow.webview.executeJavascript(script)) : undefined;
+    mainWindow.on("close", () => modelCatalog?.close());
     const quitApproval = new AsyncLocalStorage<boolean>();
     let quitReady = false;
     let quitAckTimer: ReturnType<typeof setTimeout> | undefined;
@@ -367,9 +399,34 @@ async function start() {
     }
     // SDK 的全局事件不带 WebView ID，使用事件名后缀限定主窗口。
     Electrobun.events.on(`new-window-open-${mainWindow.webview.id}`, (event: { data: { detail: unknown } }) => openLink(event.data.detail));
+    function sendWindowState() {
+      if (!windowCaption || isClosing) return;
+      mainWindow.webview.executeJavascript(`window.dispatchEvent(new CustomEvent('evideo:windowMaximized', { detail: ${mainWindow.isMaximized()} }));`);
+    }
+    if (windowCaption) mainWindow.on('resize', sendWindowState);
     Electrobun.events.on(`host-message-${mainWindow.webview.id}`, (event: { data: { detail: unknown } }) => {
       const detail = event.data.detail;
       if (!detail || typeof detail !== "object" || !("type" in detail)) return;
+      if (detail.type === 'evideoModelCatalog' && modelCatalog && !isClosing && !connection.remote && !connection.hostMode
+        && `http://127.0.0.1:${connection.port}` === localOrigin && 'token' in detail && detail.token === catalogToken) {
+        void modelCatalog.handle(detail as { id?: unknown; action?: unknown; payload?: unknown });
+        return;
+      }
+      if (detail.type === 'evideoWindowAction' && windowCaption && !isClosing && !connection.remote && !connection.hostMode
+        && 'token' in detail && detail.token === chromeToken && 'action' in detail) {
+        switch (detail.action) {
+          case 'readState': sendWindowState(); break;
+          case 'minimize': mainWindow.minimize(); break;
+          case 'toggleMaximize':
+            if (mainWindow.isMaximized()) mainWindow.unmaximize();
+            else mainWindow.maximize();
+            sendWindowState();
+            break;
+          case 'close': mainWindow.requestClose(); break;
+          case 'drag': windowCaption.drag(); break;
+        }
+        return;
+      }
       if (detail.type === "openExternal") openLink(detail);
       if (detail.type === "quitReady" && "ready" in detail && typeof detail.ready === "boolean") {
         quitReady = detail.ready;
@@ -379,6 +436,7 @@ async function start() {
       if (detail.type === "confirmQuit" && "requestId" in detail && detail.requestId === pendingQuit?.requestId
         && "confirmed" in detail && typeof detail.confirmed === "boolean") pendingQuit?.resolve(detail.confirmed);
     });
+    if (windowCaption && !splash) mainWindow.show();
     // 页面重载时监听器随旧页面销毁，安装请求等新页面 ready 后再投递。
     Electrobun.events.on(`will-navigate-${mainWindow.webview.id}`, (event: { data: { detail: unknown } }) => {
       let detail = event.data.detail;

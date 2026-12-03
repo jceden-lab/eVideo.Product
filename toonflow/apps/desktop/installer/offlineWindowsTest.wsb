@@ -1,0 +1,12 @@
+<Configuration>
+  <!-- Manual QA only: pre-create C:\eVideoQaInput with reviewed artifacts only. No automatic installation. -->
+  <Networking>Disable</Networking>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\eVideoQaInput</HostFolder>
+      <SandboxFolder>C:\eVideoQaInput</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+</Configuration>

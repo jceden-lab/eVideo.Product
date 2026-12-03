@@ -1,6 +1,7 @@
 <template>
   <div class="ui">
-    <p class="intro">让创作空间更合你的习惯，修改会自动保存。</p>
+    <p v-if="!windowsInternalAlpha" class="intro">让创作空间更合你的习惯，修改会自动保存。</p>
+    <section v-if="windowsInternalAlpha" class="settingSection"><div class="settingHeader"><h3>显示首页吉祥物</h3><el-switch :modelValue="uiSettings.showHomeMascot" aria-label="显示首页吉祥物" @change="value => updateUiSettings({ showHomeMascot: value === true })" /></div></section>
 
     <section v-if="isMobile" class="settingSection" aria-labelledby="mobileScaleTitle">
       <div class="settingHeader">
@@ -23,7 +24,7 @@
     <section class="settingSection" aria-labelledby="languageTitle">
       <h3 id="languageTitle"><icon-language :size="18" />语言</h3>
       <p class="description">界面语言立即生效，默认跟随电脑语言。</p>
-      <languageSelect class="languageCards" />
+      <languageSelect :popover="windowsInternalAlpha" class="languageCards" />
     </section>
 
     <section class="settingSection" aria-labelledby="themeTitle">
@@ -53,21 +54,21 @@
           <icon-palette :size="18" />
           主题颜色
         </h3>
-        <span class="settingValue">{{ uiSettings.primaryColor.toUpperCase() }}</span>
+        <span class="settingValue">{{ localAppearance ? (accentSchemes.find(item => item.id === uiSettings.colorScheme)?.label ?? uiSettings.primaryColor.toUpperCase()) : uiSettings.primaryColor.toUpperCase() }}</span>
       </div>
-      <p class="description">用于按钮、选中状态与创作背景。</p>
+      <p class="description">用于按钮和选中状态。</p>
       <div class="colorOptions">
         <el-button
-          v-for="color in colors"
-          :key="color.value"
+          v-for="color in selectableColors"
+          :key="color.id"
           class="colorSwatch"
           circle
-          :style="{ '--swatchColor': color.value }"
+          :style="{ '--swatchColor': color.seed }"
           :aria-label="color.label"
-          :aria-pressed="uiSettings.primaryColor.toLowerCase() === color.value"
+          :aria-pressed="selectedSwatch(color.id)"
           :title="color.label"
-          @click="updateUiSettings({ primaryColor: color.value })">
-          <icon-check v-if="uiSettings.primaryColor.toLowerCase() === color.value" :size="18" />
+          @click="selectSwatch(color.id)">
+          <icon-check v-if="selectedSwatch(color.id)" :size="18" />
         </el-button>
         <el-color-picker
           :modelValue="uiSettings.primaryColor"
@@ -75,6 +76,20 @@
           aria-label="自定义主题颜色"
           @change="changeColor" />
         <span class="description">自定义</span>
+      </div>
+    </section>
+
+    <section v-if="localAppearance" class="settingSection" aria-labelledby="backgroundTitle">
+      <h3 id="backgroundTitle"><icon-palette :size="18" />背景配色</h3>
+      <p class="description">按当前明暗模式调整页面、侧栏和弹窗的色调，画布底色随工作台协调，素材保持原色。</p>
+      <el-radio-group class="backgroundOptions" :modelValue="uiSettings.backgroundMode" aria-labelledby="backgroundTitle" @change="changeBackgroundMode">
+        <el-radio value="neutral">默认中性</el-radio>
+        <el-radio value="theme">跟随主题色</el-radio>
+        <el-radio value="custom">自定义色调</el-radio>
+      </el-radio-group>
+      <div v-if="uiSettings.backgroundMode === 'custom'" class="colorOptions">
+        <el-color-picker :modelValue="uiSettings.backgroundTint" :predefine="legacyColors.map(color => color.value)" colorFormat="hex" aria-label="自定义背景色调" @change="changeBackgroundTint" />
+        <span class="description">{{ uiSettings.backgroundTint?.toUpperCase() }}</span>
       </div>
     </section>
 
@@ -86,7 +101,7 @@
         </h3>
         <span class="settingValue">{{ fontScale }}%</span>
       </div>
-      <p class="description">统一调整界面、聊天和节点中的文字大小。</p>
+      <p class="description">{{ windowsInternalAlpha ? '调整应用界面和画布节点的文字大小，不改写镜头正文。' : '统一调整界面、聊天和节点中的文字大小。' }}</p>
       <el-slider
         v-model="fontScale"
         class="settingSlider"
@@ -120,20 +135,21 @@
     <el-card class="appearancePreview" shadow="never">
       <div class="previewIcon"><icon-sparkles :size="20" /></div>
       <div class="previewText">
-        <strong>Toonflow 每一个灵感，都值得被看见</strong>
+        <strong>eVideo 每一个灵感，都值得被看见</strong>
         <p>这是当前颜色、字体与圆角的实际效果。</p>
       </div>
       <el-tag type="primary" effect="light">预览</el-tag>
     </el-card>
 
     <div class="settingsFooter">
-      <el-button :icon="IconRestore" @click="updateUiSettings({ ...defaultUiSettings, language: uiSettings.language, startupAnimation: uiSettings.startupAnimation })">恢复界面默认设置</el-button>
+      <small v-if="windowsInternalAlpha" class="description">{{ localAppearance ? '仅恢复主题、主色、背景配色、字号和圆角。' : '仅恢复主题、主色、字号和圆角。' }}保留语言、启动动画和画布向导。</small>
+      <el-button :icon="IconRestore" @click="resetAppearance">{{ windowsInternalAlpha ? '恢复默认外观' : '恢复界面默认设置' }}</el-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watchEffect } from "vue";
+import { computed, nextTick, ref, watchEffect } from "vue";
 import {
   IconSun,
   IconMoon,
@@ -144,10 +160,20 @@ import {
   IconCheck,
   IconRestore,
 } from "@tabler/icons-vue";
+import { accentSchemes, type AccentScheme } from "@/lib/accentSchemes";
 import { defaultUiSettings, uiSettings, updateUiSettings } from "@/stores/settings";
+import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { isMobile } from "@/lib/platform";
+import { publicWeb } from "@/stores/multiTenant";
 import languageSelect from "@/components/languageSelect.vue";
 
+const localAppearance = computed(() => windowsInternalAlpha && !publicWeb.value);
+
+function resetAppearance() {
+  if (!windowsInternalAlpha) return updateUiSettings({ ...defaultUiSettings, language: uiSettings.value.language, startupAnimation: uiSettings.value.startupAnimation });
+  const { theme, primaryColor, fontScale, radius } = defaultUiSettings;
+  updateUiSettings({ theme, primaryColor, fontScale, radius, ...(localAppearance.value ? { backgroundMode: "neutral" as const, backgroundTint: null, colorScheme: "default" as const } : {}) });
+}
 const mobileScale = ref(uiSettings.value.mobileScale);
 const fontScale = ref(uiSettings.value.fontScale);
 const radius = ref(uiSettings.value.radius);
@@ -158,12 +184,12 @@ watchEffect(() => {
 });
 
 const themes = [
-  { value:"studio",label:"创作室",description:"暖白首页 · 炭黑画布",icon:IconDeviceDesktop },
+  { value:"studio",label:"创作室",description:windowsInternalAlpha ? "默认浅色工作区" : "专注创作的工作区配色",icon:IconDeviceDesktop },
   { value: "light", label: "浅色", description: "明亮清晰", icon: IconSun },
   { value: "dark", label: "深色", description: "沉浸创作", icon: IconMoon },
   { value: "system", label: "跟随系统", description: "自动切换", icon: IconDeviceDesktop },
 ];
-const colors = [
+const legacyColors = [
   { value: "#409eff", label: "天空蓝" },
   { value: "#6366f1", label: "鸢尾紫" },
   { value: "#a855f7", label: "薰衣紫" },
@@ -171,8 +197,20 @@ const colors = [
   { value: "#e89524", label: "琥珀橙" },
   { value: "#18a17c", label: "松石绿" },
 ];
+const selectableColors = computed(() => localAppearance.value ? accentSchemes : legacyColors.map(color => ({ ...color, id: color.value, seed: color.value })));
+function selectedSwatch(id: string) { return localAppearance.value ? uiSettings.value.colorScheme === id : uiSettings.value.primaryColor.toLowerCase() === id; }
+function selectSwatch(id: string) { if (localAppearance.value) updateUiSettings({ colorScheme: id as AccentScheme }); else changeColor(id); }
 function changeColor(value: string | null) {
-  if (value) updateUiSettings({ primaryColor: value });
+  if (value) updateUiSettings({ primaryColor: value, ...(localAppearance.value ? { colorScheme: "custom" as const } : {}) });
+}
+
+function changeBackgroundMode(mode: unknown) {
+  if (mode === 'neutral' || mode === "theme") updateUiSettings({ backgroundMode: mode });
+  if (mode === "custom") updateUiSettings({ backgroundMode: mode, backgroundTint: uiSettings.value.backgroundTint ?? uiSettings.value.primaryColor });
+}
+
+function changeBackgroundTint(value: string | null) {
+  updateUiSettings(value ? { backgroundTint: value } : { backgroundMode: "neutral", backgroundTint: null });
 }
 
 // ACT: 圆心固定用视口中心，实际点击坐标由 captureThemeClickPoint 在 change 前写入。
@@ -284,6 +322,8 @@ function changeTheme(value: string) {
       }
     }
 
+    .backgroundOptions { margin-top: 8px; }
+
     .colorOptions {
       display: flex;
       align-items: center;
@@ -298,9 +338,10 @@ function changeTheme(value: string) {
         border: 0;
         color: #fff;
         background: var(--swatchColor);
+        svg { filter: drop-shadow(0 1px 1px #000); }
 
         &[aria-pressed="true"] {
-          outline: 2px solid var(--swatchColor);
+          outline: 2px solid var(--el-text-color-primary);
           outline-offset: 3px;
         }
         &:focus-visible {
@@ -322,7 +363,7 @@ function changeTheme(value: string) {
   }
 
   .appearancePreview {
-    background: var(--el-fill-color-extra-light);
+    background: var(--pageBackground, var(--el-fill-color-extra-light));
 
     :deep(.el-card__body) {
       display: flex;
@@ -359,6 +400,7 @@ function changeTheme(value: string) {
 
   .settingsFooter {
     display: flex;
+    align-items: center; flex-wrap: wrap; gap: 8px;
     justify-content: flex-end;
   }
 

@@ -60,7 +60,7 @@
           :error="nodeErrors[type]"
           :loading="nodeLoads.has(type) || (nodeListLoading && !nodeTypes[type] && !nodeErrors[type])" />
       </template>
-      <background v-if="canvasId" :gap="16" patternColor="var(--el-border-color)" />
+      <background v-if="canvasId" :gap="16" patternColor="var(--workbenchCanvasGrid, var(--el-border-color))" />
       <div v-if="!canvasId" class="canvasOverlay" role="status" @contextmenu.prevent @dragover.prevent @drop.prevent>
         从左上角打开一个画布，就可以开始创作啦
       </div>
@@ -622,11 +622,18 @@ async function readDocumentNode(directory: string, canvasPath: string, nodeId: s
   };
 }
 
-async function saveDocumentNode(directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string) {
+async function saveDocumentNode(directory: string, canvasPath: string, nodeId: string, handleId: string, text: string, expectedText?: string, expectedRevision?: string) {
   checkDocumentDirectory(directory);
   await flushCanvasSave(async () => {
     const { files, canvas, node, liveNode, textPath } = await readDocumentCanvas(directory, canvasPath, nodeId);
     if (!documentHandles(liveNode ?? node).some((handle) => handle.id === handleId)) throw new Error("文本输出已删除，请重新打开节点");
+    const verified = expectedRevision && textPath !== undefined ? await files.readTextSnapshot(textPath) : undefined;
+    if (expectedRevision && (!verified || verified.revision !== expectedRevision || verified.text !== expectedText)) {
+      throw Object.assign(new Error('正文已在其他位置修改，请重新读取后编辑。'), { code: 'ESTALE' });
+    }
+    if (verified && liveNode?.type === 'remote-textNode' && nodeDocument.states.get(nodeId)?.acceptDiskSnapshot?.(verified) === false) {
+      throw new Error('节点正文尚未就绪或正在编辑，请完成节点操作后重试。');
+    }
     if (expectedText !== undefined) {
       const output = (liveNode ?? node).data?.outputs?.[handleId];
       const currentText = output?.dataType === "STRING" && typeof output.value === "string" ? output.value : textPath === undefined ? "" : await files.readText(textPath);
@@ -645,7 +652,8 @@ async function saveDocumentNode(directory: string, canvasPath: string, nodeId: s
     }
     canvasMenuRef.value?.syncDocumentNode(canvasPath, nodeId, handleId, text, textPath === undefined);
     if (textPath !== undefined) {
-      await files.write(textPath, text);
+      if (verified) await files.writeTextSnapshot(textPath, text, verified);
+      else await files.write(textPath, text);
     } else {
       const data = (node.data ??= {});
       const output = data.outputs?.[handleId];
@@ -1465,7 +1473,7 @@ const defaultEdgeOptions = markRaw({
     display: grid;
     place-items: center;
     padding: 24px;
-    background: var(--el-bg-color);
+    background: var(--canvasBackground, var(--el-bg-color));
     color: var(--el-text-color-secondary);
     font-size: 14px;
     line-height: 1.6;
