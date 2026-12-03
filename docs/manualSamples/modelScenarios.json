@@ -1,0 +1,29 @@
+{
+  "providers": {
+    "ink": {"id":"demo-ink","name":"墨线分镜组","baseUrl":"https://ink.example/v1","api":"openai-completions","enabled":true,"models":[{"id":"story/v1","name":"分镜助手","enabled":true,"capabilities":["chat","vision"]},{"id":"ink/image","name":"封面草图","enabled":true,"capabilities":["image"]},{"id":"ink/retired","name":"旧稿助手","enabled":false,"capabilities":["chat"]}]},
+    "lens": {"id":"demo-lens","name":"镜面预演组","baseUrl":"https://lens.example/lab/v1/","api":"openai-responses","enabled":true,"models":[{"id":"lens/motion","name":"动态预演","enabled":true,"capabilities":["video"]},{"id":"lens/frame","name":"取景参考","enabled":true,"capabilities":["vision","image"]}]},
+    "script": {"id":"demo-script","name":"台词工作室","baseUrl":"https://script.example/v1/messages","api":"anthropic-messages","enabled":true,"models":[{"id":"story/v1","name":"分镜助手","enabled":true,"capabilities":["chat"]}]},
+    "empty": {"id":"demo-empty","name":"待选型工作室","baseUrl":"https://empty.example","api":"anthropic-messages","enabled":true,"models":[]},
+    "off": {"id":"demo-off","name":"已封存供应商","baseUrl":"https://archive.example/v1/chat/completions","api":"openai-completions","enabled":false,"models":[{"id":"archive/story","name":"封存分镜","enabled":true,"capabilities":["chat","video"]}]},
+    "wide": {"id":"demo-wide","name":"舞台预演与多语字幕联合创作工作室 Studio 07","baseUrl":"https://long-name.example/editorial/production/v1/responses","api":"openai-responses","enabled":true,"models":[{"id":"sequence/long-take/editorial-preview/alternate-cut-07","name":"跨场景连续性与多语字幕版本校对助手","enabled":true,"capabilities":["chat","vision"]},{"id":"s2","name":"静帧 A","enabled":true,"capabilities":["image"]},{"id":"s3","name":"静帧 B","enabled":true,"capabilities":["image"]},{"id":"s4","name":"动作节拍","enabled":true,"capabilities":["video"]},{"id":"s5","name":"","enabled":true,"capabilities":["chat"]}]}
+  },
+  "scenarios":[
+    {"name":"初次打开","providers":[],"defaults":{},"expect":"四项均无匹配模型，添加供应商可用。"},
+    {"name":"首个对话模型","providers":["script"],"defaults":{"chat":["script","story/v1"]},"expect":"只有对话有候选；Messages 地址不会重复追加。"},
+    {"name":"三种接口与四类默认","providers":["ink","lens","script"],"defaults":{"chat":["script","story/v1"],"vision":["ink","story/v1"],"image":["ink","ink/image"],"video":["lens","lens/motion"]},"expect":"对话显示两家同名的分镜助手；生视频只来自镜面预演组。"},
+    {"name":"停用影响与取消","providers":["ink","lens","script"],"defaults":{"chat":["ink","story/v1"],"vision":["ink","story/v1"],"image":["ink","ink/image"],"video":["lens","lens/motion"]},"expect":"停用墨线前列出对话、识图、生图；取消全保留，确认后只保留原生视频默认，不自动替换。"},
+    {"name":"未配置与已停用","providers":["empty","off"],"defaults":{},"expect":"两张卡片可见，但空模型列表和停用供应商都不提供候选；启用封存供应商不自动设默认。"},
+    {"name":"可选但尚无默认","providers":["ink","lens"],"defaults":{},"expect":"四项有候选但均未指定；单模型停用时，其它模型不受影响。"},
+    {"name":"窄窗、长名称与大量标签","providers":["wide","ink","lens","script","empty","off"],"defaults":{"chat":["wide","s5"],"video":["wide","s4"]},"expect":"在窄窗查看六张卡片；首卡有五个模型，显示折叠数量；空显示名退回模型 ID。"}
+  ],
+  "formCases":[
+    ["HTTP 地址","http://bad.example/v1","拒绝，只接受 HTTPS"],
+    ["查询或片段","https://bad.example/v1?sample=1 或 https://bad.example/v1#sample","拒绝，不显示请求地址"],
+    ["重复版本段","https://bad.example/v1/v1","拒绝，不自动修复"],
+    ["接口路径不匹配","选择 Messages，填写 https://bad.example/v1/responses","拒绝，不切换协议"],
+    ["同供应商重复 ID","同一张卡两行都填 story/v1","拒绝；改为两个供应商时允许"],
+    ["能力为空","一个模型取消所有能力勾选","保留草稿，不能应用"],
+    ["模型 ID 有空格","story draft","拒绝，焦点回到该行"],
+    ["切换协议不探测","https://switch.example/lab/v1；依次切三种接口","仅最终路径变化，不收密钥、不联网、不发送"]
+  ]
+}
