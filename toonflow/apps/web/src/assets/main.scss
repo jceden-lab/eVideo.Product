@@ -104,8 +104,15 @@ html:root.workbenchAppearance {
   background:var(--workbenchPage);
   body { font-size:.875rem; color:var(--workbenchInk); }
   :is(button,input,select,textarea) { font-family:inherit; }
-  // The shared chat composer indicates focus on its outer border, not on its textarea.
-  :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible:not(:where(.draftComposer > textarea)) {
+  // Composite inputs indicate focus on their outer control so their native field must not draw a second ring.
+  :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible:not(:where(
+    .draftComposer > textarea,
+    .workbenchSearch .searchInput > input,
+    .el-input__inner,
+    .el-input-tag__input,
+    .el-select__input,
+    .el-textarea__inner
+  )) {
     outline:2px solid var(--workbenchAction); outline-offset:2px;
   }
   .el-button--primary:not(.is-text,.is-link,.is-plain),.t-button--theme-primary.t-button--variant-base {
