@@ -3,15 +3,18 @@ import { copyFileSync, rmSync, writeAtomicSync } from "@toonflow/file";
 import { file } from "@toonflow/file/bun";
 import { basename, isAbsolute, join } from "node:path";
 
-const directories = process.argv.slice(2);
-if (directories.length !== 3 || directories.some(directory => !isAbsolute(directory))) {
-  throw new Error("需要安装目录、桌面目录和开始菜单目录的绝对路径。");
+const parameters = process.argv.slice(2);
+if (parameters.length !== 5 || parameters.slice(0, 3).some(directory => !isAbsolute(directory))) {
+  throw new Error("需要安装目录、桌面目录、开始菜单目录、预期版本和构建标识。");
 }
-const [installDirectory, desktopDirectory, programsDirectory] = directories as [string, string, string];
+const [installDirectory, desktopDirectory, programsDirectory, expectedVersion, expectedHash] = parameters as [string, string, string, string, string];
 const resourcesDirectory = join(installDirectory, "app", "Resources");
-const { identifier, name, channel } = await file(join(resourcesDirectory, "version.json")).json();
+const { identifier, name, channel, version, hash } = await file(join(resourcesDirectory, "version.json")).json();
 if (typeof identifier !== "string" || typeof name !== "string" || channel !== "stable") {
   throw new Error("应用安装信息无效，请重新构建安装包。");
+}
+if (version !== expectedVersion || hash !== expectedHash) {
+  throw new Error(`安装资源版本不一致：期望 ${expectedVersion}/${expectedHash}，实际 ${String(version)}/${String(hash)}`);
 }
 
 // ACT: 系统注册由 NSIS 负责；补齐 Electrobun 的记录，避免首次启动再次调用 PowerShell。

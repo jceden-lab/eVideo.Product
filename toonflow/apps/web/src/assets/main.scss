@@ -37,27 +37,37 @@ html:root {
 }
 
 html:root.workbenchAppearance {
-  // Use licensed Geist Variable if the system has it; otherwise Windows/CJK fallbacks.
-  font-family:"Geist Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  // Match the established Windows product typography without relying on optional local fonts.
+  font-family:"Segoe UI", "Microsoft YaHei", sans-serif;
+  --workbenchBase:#fff;
   --workbenchBase:oklch(1 0 0);
+  --workbenchCard:#fff;
   --workbenchCard:oklch(1 0 0);
+  --workbenchOverlay:#fff;
   --workbenchOverlay:oklch(1 0 0);
+  --workbenchRail:#fbfbfb;
   --workbenchRail:oklch(.985 0 0);
+  --workbenchNeutral:#f7f7f7;
   --workbenchNeutral:oklch(.97 0 0);
+  --workbenchInk:#252525;
   --workbenchInk:oklch(.145 0 0);
   --workbenchMutedInk:#575757;
+  --workbenchNeutralAction:#343434;
   --workbenchNeutralAction:oklch(.205 0 0);
   --workbenchControlBorder:#747474;
   --workbenchAccentFill:var(--workbenchAccentSeed, var(--workbenchNeutralAction));
   // The actual seed is retained for accents; links and focus mix toward ink for contrast.
+  --workbenchAction:var(--workbenchNeutralAction);
   --workbenchAction:color-mix(in oklch,var(--workbenchAccentFill) 59%,var(--workbenchInk));
   &[data-evideo-color-scheme="custom"]:not(.dark) { --workbenchAction:color-mix(in srgb,var(--workbenchAccentFill) 31%,var(--workbenchInk)); }
   --workbenchOnAction:#fff;
   --workbenchButtonFill:var(--workbenchAction);
   --workbenchPage:var(--workbenchBase);
   --workbenchSidebar:var(--workbenchRail);
+  --workbenchSubtle:#f7f7f7;
   --workbenchSubtle:color-mix(in oklch,var(--workbenchAccentFill) 10%,var(--workbenchNeutral));
   --canvasBackground:var(--workbenchPage);
+  --workbenchCanvasGrid:#d7d7d7;
   --workbenchCanvasGrid:color-mix(in srgb,var(--workbenchInk) 20%,var(--canvasBackground));
   --el-bg-color-page:var(--workbenchPage);
   --el-bg-color:var(--workbenchCard);
@@ -70,6 +80,7 @@ html:root.workbenchAppearance {
   --el-text-color-regular:var(--workbenchInk);
   --el-text-color-secondary:var(--workbenchMutedInk);
   --el-text-color-placeholder:var(--workbenchMutedInk);
+  --el-border-color:#e0e0e0;
   --el-border-color:color-mix(in oklch,var(--workbenchAccentFill) 15%,oklch(.88 0 0));
   --el-border-color-lighter:var(--el-border-color);
   --el-border-color-light:var(--el-border-color);
@@ -77,19 +88,29 @@ html:root.workbenchAppearance {
   --el-color-success:#196342;
   --el-color-warning:#895117;
   &.dark {
+    --workbenchBase:#3b3d42;
     --workbenchBase:oklch(.25 .006 255);
+    --workbenchCard:#44464b;
     --workbenchCard:oklch(.28 .008 255);
+    --workbenchOverlay:#4c4e54;
     --workbenchOverlay:oklch(.31 .01 255);
+    --workbenchRail:#35373c;
     --workbenchRail:oklch(.22 .008 255);
+    --workbenchNeutral:#45474c;
     --workbenchNeutral:oklch(.29 .008 255);
+    --workbenchInk:#ebecef;
     --workbenchInk:oklch(.93 .008 255);
     --workbenchMutedInk:oklch(.76 .012 255);
+    --workbenchNeutralAction:#d0d2d7;
     --workbenchNeutralAction:oklch(.82 .025 255);
     --workbenchControlBorder:#9398a1;
+    --workbenchAccentFill:var(--workbenchNeutralAction);
     --workbenchAccentFill:color-mix(in oklch,var(--workbenchAccentSeed, var(--workbenchNeutralAction)) 62%,white);
+    --workbenchAction:var(--workbenchAccentFill);
     --workbenchAction:color-mix(in srgb,var(--workbenchAccentFill) 70%,var(--workbenchInk));
     --workbenchOnAction:#16181b;
     --workbenchButtonFill:var(--workbenchAction);
+    --el-border-color:#55585f;
     --el-border-color:color-mix(in oklch,var(--workbenchAccentFill) 18%,oklch(.35 .01 255));
     --el-color-danger:#ffa1a8;
     --el-color-success:#89dcaf;

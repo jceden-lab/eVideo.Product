@@ -423,7 +423,6 @@ async function start() {
             sendWindowState();
             break;
           case 'close': mainWindow.requestClose(); break;
-          case 'drag': windowCaption.drag(); break;
         }
         return;
       }
@@ -581,7 +580,8 @@ async function start() {
     }
     saveRuntime(connection.port);
     function getMainWindowUrl(port: number, remote: boolean, hostMode: boolean) {
-      return `http://127.0.0.1:${port}/?desktop=1${remote ? "&remote=1" : ""}${hostMode ? "&host=1#/multiTenant" : ""}`;
+      const buildQuery = `&v=${encodeURIComponent(typeof version === "string" ? version : "")}&build=${encodeURIComponent(hash)}`;
+      return `http://127.0.0.1:${port}/?desktop=1${buildQuery}${remote ? "&remote=1" : ""}${hostMode ? "&host=1#/multiTenant" : ""}`;
     }
     function getNavigationRules(port: number) {
       return ["^http://*", "^https://*", `http://127.0.0.1:${port}/*`];

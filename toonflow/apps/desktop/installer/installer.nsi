@@ -35,7 +35,7 @@ InstallDirRegKey HKCU "${uninstallKey}" "eVideoInstallDirectory"
 
 Icon "${appIcon}"
 UninstallIcon "${appIcon}"
-ShowInstDetails show
+ShowInstDetails nevershow
 
 !include MUI2.nsh
 !define MUI_ICON "${appIcon}"
@@ -76,6 +76,23 @@ Function .onInit
     Abort
   ${EndIf}
 !endif
+FunctionEnd
+
+Function checkDiskSpace
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\checkDiskSpace.exe" "${diskChecker}"
+  nsExec::ExecToStack /TIMEOUT=15000 '"$PLUGINSDIR\checkDiskSpace.exe" "$INSTDIR" "${appRequiredBytes}"'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    ${If} $0 == 1
+      MessageBox MB_OK|MB_ICONSTOP "安装磁盘可用空间不足，还需要至少 1 GB。请清理磁盘后重试。" /SD IDOK
+    ${Else}
+      MessageBox MB_OK|MB_ICONSTOP "无法确认安装磁盘的可用空间，已停止安装。$\r$\n$1" /SD IDOK
+    ${EndIf}
+    SetErrorLevel 2
+    Abort
+  ${EndIf}
 FunctionEnd
 
 !macro ensureAppStopped operation
@@ -171,37 +188,70 @@ Section "Install"
   ClearErrors
   CreateDirectory "$INSTDIR"
   IfErrors installFailed
-  ; ACT: NSIS 的 GetFullPathName 要求目录已存在；先创建，再通过临时变量保留失败时的原路径。
+  Call checkDiskSpace
+  ; ACT: GetFullPathName 要求目录已存在；下载前完成目录身份和运行实例检查。
   StrCpy $installStep "确认安装目录"
   GetFullPathName $0 "$INSTDIR"
   IfErrors installFailed
   StrCpy $INSTDIR $0
-  IfFileExists "$INSTDIR\app\*.*" 0 installApp
+  IfFileExists "$INSTDIR\app\*.*" 0 installDirectoryReady
   ReadINIStr $0 "$INSTDIR\eVideo.ini" "application" "identifier"
   ${If} $0 != "${appIdentifier}"
     MessageBox MB_OK|MB_ICONSTOP "所选目录中已有不属于 eVideo 的 app 文件夹，请选择其他安装目录。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
+installDirectoryReady:
+  !insertmacro ensureAppStopped "安装"
 
-installApp:
   ; ACT: 下载成功前不覆盖 app；取消后保留已验证缓存和续传文件，重新安装可以复用。
   InitPluginsDir
   ClearErrors
-  StrCpy $installStep "准备必要运行时下载"
+  StrCpy $installStep "检查 WebView2"
+  Call ensureWebView2
+  StrCpy $installStep "准备必要组件"
   File "/oname=$PLUGINSDIR\runtimeDownloader.exe" "${runtimeDownloader}"
   IfErrors installFailed
   CreateDirectory "$PLUGINSDIR\runtimeBin"
   IfErrors installFailed
+  CreateDirectory "$PLUGINSDIR\licenses"
+  File "/oname=$PLUGINSDIR\licenses\bunLicense.md" "${prerequisiteDir}\licenses\bunLicense.md"
+  File "/oname=$PLUGINSDIR\licenses\win32-x64.LICENSE" "${prerequisiteDir}\licenses\win32-x64.LICENSE"
+  File "/oname=$PLUGINSDIR\licenses\win32-x64.README" "${prerequisiteDir}\licenses\win32-x64.README"
+  File "/oname=$PLUGINSDIR\licenses\webView2SdkLicense.txt" "${prerequisiteDir}\licenses\webView2SdkLicense.txt"
+  File "/oname=$PLUGINSDIR\licenses\webView2SdkNotice.txt" "${prerequisiteDir}\licenses\webView2SdkNotice.txt"
+  IfErrors installFailed
 !ifdef eVideoOfflinePrerequisites
-  DetailPrint "校验预置的 Bun 运行时；缺失时停止，不联网下载。"
-  ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin" --cache-only "$LOCALAPPDATA"' $0
+  CreateDirectory "$PLUGINSDIR\prerequisites"
+  File "/oname=$PLUGINSDIR\prerequisites\bun.zip" "${prerequisiteDir}\bun.zip"
+  File "/oname=$PLUGINSDIR\prerequisites\ffmpeg-win32-x64.gz" "${prerequisiteDir}\ffmpeg-win32-x64.gz"
+  File "/oname=$PLUGINSDIR\prerequisites\ffprobe-win32-x64.gz" "${prerequisiteDir}\ffprobe-win32-x64.gz"
+  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --check'
+  Pop $0
+  Pop $1
+  IntOp $2 $0 & 8
+  ${If} $2 != 0
+    StrCpy $installDetail "现有运行组件与固定版本不一致。安装器不会覆盖未知文件，请先备份并手动处理：$INSTDIR\app\bin 或 $INSTDIR\data\ffmpeg\win32-x64"
+    Goto installFailed
+  ${EndIf}
+  DetailPrint "正在从安装包安装必要组件，不连接网络。"
+  ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --offline "$PLUGINSDIR\prerequisites" --local-root "$LOCALAPPDATA" --quiet' $0
 !else
-  DetailPrint "正在准备必要运行时，首次安装需要下载，完成后将自动继续。"
-  ${If} ${Silent}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin" --quiet' $0
+  DetailPrint "正在准备必要组件，首次安装需要联网下载，完成后将自动继续。"
+  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --check'
+  Pop $0
+  Pop $1
+  IntOp $2 $0 & 8
+  ${If} $2 != 0
+    StrCpy $installDetail "现有运行组件与固定版本不一致。安装器不会覆盖未知文件，请先备份并手动处理：$INSTDIR\app\bin 或 $INSTDIR\data\ffmpeg\win32-x64"
+    Goto installFailed
+  ${EndIf}
+  ${If} $0 == 0
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --quiet' $0
+  ${ElseIf} ${Silent}
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --quiet' $0
   ${Else}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin"' $0
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA"' $0
   ${EndIf}
 !endif
   IfErrors installFailed
@@ -212,15 +262,16 @@ installApp:
   ${EndIf}
   ${If} $0 != 0
 !ifdef eVideoOfflinePrerequisites
-    StrCpy $installDetail "请用环境物料包预置正确的 Bun 后重试。助手返回码：$0。"
+    StrCpy $installDetail "离线组件准备失败。助手返回码：$0。请重新取得完整的离线安装包。"
 !else
-    StrCpy $installDetail "下载助手返回码：$0；下载记录见 $LOCALAPPDATA\${appIdentifier}\runtime\bun 内的 download.log"
+    StrCpy $installDetail "在线组件准备失败。助手返回码：$0。可重试或改用 eVideo 离线完整安装包。"
 !endif
     Goto installFailed
   ${EndIf}
   IfFileExists "$PLUGINSDIR\runtimeBin\bun.exe" 0 installFailed
-  Call ensureWebView2
-  !insertmacro ensureAppStopped "安装"
+  CreateDirectory "$INSTDIR\data\ffmpeg\win32-x64"
+  CopyFiles /SILENT "$PLUGINSDIR\licenses\*.*" "$INSTDIR\data\ffmpeg\win32-x64"
+  IfErrors installFailed
   ClearErrors
   StrCpy $installStep "释放应用解压助手"
   File "/oname=$PLUGINSDIR\updateHelper.exe" "${updateHelper}"
@@ -278,7 +329,7 @@ installApp:
   StrCpy $installStep "初始化 SDK 安装记录"
   File "/oname=$PLUGINSDIR\initializeInstall.js" "${initializeInstallScript}"
   IfErrors installFailed
-  nsExec::ExecToStack '"$INSTDIR\app\bin\bun.exe" "$PLUGINSDIR\initializeInstall.js" "$INSTDIR" "$DESKTOP" "$SMPROGRAMS"'
+  nsExec::ExecToStack '"$INSTDIR\app\bin\bun.exe" "$PLUGINSDIR\initializeInstall.js" "$INSTDIR" "$DESKTOP" "$SMPROGRAMS" "${appVersion}" "${appHash}"'
   Pop $0
   Pop $1
   ${If} $0 != 0

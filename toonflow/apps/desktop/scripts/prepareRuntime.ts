@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeAtomicSync } from "@toonflow/file";
 import { resolve } from "node:path";
+import { builds as ffmpegBuilds, downloadSources as ffmpegDownloadSources } from "../../../packages/ffmpeg/src/catalog";
 
 type RuntimeEntry = {
   archiveSize: number;
@@ -28,7 +29,8 @@ export default function prepareRuntime() {
     objects: { type: string; toolchain?: string; platform: string; version: string }[];
   };
   const runtime = dependencies.objects.find(item => item.type === "toolchain" && item.toolchain === "bun" && item.platform === target);
-  if (runtime?.version !== catalog.version) throw new Error(`Bun 托管版本与下载校验清单不一致（${target}），请核对 SDK 与 runtimeInfo.json。`);
+  // 旧缓存可能尚未写回 toolchain 记录；存在记录时仍强制与固定清单一致。
+  if (runtime && runtime.version !== catalog.version) throw new Error(`Bun 托管版本与下载校验清单不一致（${target}），请核对 SDK 与 runtimeInfo.json。`);
   const archiveName = `bun-${platform === "macos" ? "darwin" : platform}-${process.arch === "arm64" ? "aarch64" : "x64"}`;
   const archiveUrl = `https://github.com/oven-sh/bun/releases/download/bun-v${catalog.version}/${archiveName}.zip`;
   const mirrorUrl = `https://cdn.npmmirror.com/binaries/bun/bun-v${catalog.version}/${archiveName}.zip`;
@@ -54,6 +56,13 @@ export default function prepareRuntime() {
   // ACT: 校验清单随源码固定；构建不通过镜像动态接受新校验值。
   writeAtomicSync(resolve(directory, "runtimeInfo.json"), `${JSON.stringify(info, null, 2)}\n`);
   if (platform === "windows") {
+    const ffmpegBuild = ffmpegBuilds["win32-x64"];
+    const ffmpegSources = ["npmmirror", "github"].map(id => {
+      const source = ffmpegDownloadSources.find(candidate => candidate.id === id && candidate.available);
+      if (!source || !("urlPrefix" in source)) throw new Error(`缺少已审核的 FFmpeg Windows x64 下载源：${id}`);
+      return source;
+    });
+    const ffmpegTools = ["ffmpeg", "ffprobe"].map(name => ({ name, ...ffmpegBuild[name as "ffmpeg" | "ffprobe"] }));
     const strings = {
       version: info.version,
       architecture: info.arch,
@@ -63,6 +72,7 @@ export default function prepareRuntime() {
       binaryDigest: info.executableSha256,
       archiveMember: info.archiveMember,
     };
+    const array = (values: (string | number)[]) => values.map(value => typeof value === "number" ? `${value}L` : JSON.stringify(value)).join(", ");
     writeAtomicSync(resolve(directory, "runtimeConfig.cs"), [
       "internal static class runtimeConfig",
       "{",
@@ -71,6 +81,16 @@ export default function prepareRuntime() {
       `    internal const long binarySize = ${info.executableSize}L;`,
       `    internal static readonly string[] sourceNames = { ${sources.map(source => JSON.stringify(source.name)).join(", ")} };`,
       `    internal static readonly string[] sourceAddresses = { ${sources.map(source => JSON.stringify(source.url)).join(", ")} };`,
+      `    internal const string ffmpegVersion = ${JSON.stringify(ffmpegBuild.version)};`,
+      `    internal const string ffmpegTarget = ${JSON.stringify("ffmpeg\\win32-x64")};`,
+      `    internal static readonly string[] ffmpegNames = { ${array(ffmpegTools.map(tool => tool.name))} };`,
+      `    internal static readonly string[] ffmpegArchiveNames = { ${array(ffmpegTools.map(tool => tool.fileName))} };`,
+      `    internal static readonly long[] ffmpegArchiveSizes = { ${array(ffmpegTools.map(tool => tool.archiveSize))} };`,
+      `    internal static readonly string[] ffmpegArchiveDigests = { ${array(ffmpegTools.map(tool => tool.sha256))} };`,
+      `    internal static readonly long[] ffmpegBinarySizes = { ${array(ffmpegTools.map(tool => tool.binarySize))} };`,
+      `    internal static readonly string[] ffmpegBinaryDigests = { ${array(ffmpegTools.map(tool => tool.binarySha256))} };`,
+      `    internal static readonly string[] ffmpegSourceNames = { ${array(ffmpegSources.map(source => source.label))} };`,
+      `    internal static readonly string[] ffmpegSourcePrefixes = { ${array(ffmpegSources.map(source => source.urlPrefix))} };`,
       "}",
       "",
     ].join("\n"));

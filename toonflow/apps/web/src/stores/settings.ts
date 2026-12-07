@@ -51,28 +51,69 @@ export const settingsStorage = {
   },
 };
 
-export const defaultUiSettings = { theme: "studio", language: "system", primaryColor: "#D60010", edenGuide: false, showHomeMascot: true, fontScale: 100, mobileScale: 75, radius: 8, startupAnimation: true };
+type UiDefaults = {
+  appearancePresetVersion: number;
+  theme: "studio" | "light" | "dark" | "system";
+  language: string;
+  primaryColor: string;
+  backgroundMode: "neutral" | "theme" | "custom";
+  backgroundTint: string | null;
+  colorScheme: AccentScheme;
+  edenGuide: boolean;
+  showHomeMascot: boolean;
+  fontScale: number;
+  mobileScale: number;
+  radius: number;
+  startupAnimation: boolean;
+};
+
+export const defaultUiSettings: UiDefaults = {
+  appearancePresetVersion: 2,
+  theme: "studio",
+  language: "system",
+  primaryColor: "#D60010",
+  backgroundMode: "neutral",
+  backgroundTint: null,
+  colorScheme: "default",
+  edenGuide: false,
+  showHomeMascot: true,
+  fontScale: 100,
+  mobileScale: 75,
+  radius: 8,
+  startupAnimation: true,
+};
+export const defaultWorkbenchUiSettings: UiDefaults = {
+  ...defaultUiSettings,
+  theme: "light",
+  primaryColor: "#ffffff",
+  backgroundMode: "theme",
+  backgroundTint: null,
+  colorScheme: "custom",
+};
 const hexColor = /^#[\da-f]{6}$/i;
 type BackgroundSettings = { colorScheme: AccentScheme; backgroundMode: "neutral" | "theme" | "custom"; backgroundTint: string | null };
 
 export const uiSettings = computed(() => {
   const raw = settings.value.ui;
   const ui = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
-  const backgroundTint = typeof ui.backgroundTint === "string" && hexColor.test(ui.backgroundTint) ? ui.backgroundTint : null;
   const neutralDefault = windowsInternalAlpha && !publicWeb.value;
+  const defaults = neutralDefault ? defaultWorkbenchUiSettings : defaultUiSettings;
+  const backgroundTint = typeof ui.backgroundTint === "string" && hexColor.test(ui.backgroundTint)
+    ? ui.backgroundTint : defaults.backgroundTint;
   const backgroundMode = ui.backgroundMode === 'custom' && backgroundTint ? 'custom'
-    : ui.backgroundMode === 'theme' || !neutralDefault ? 'theme' : 'neutral';
+    : ui.backgroundMode === 'theme' ? 'theme'
+      : ui.backgroundMode === 'neutral' ? 'neutral' : defaults.backgroundMode;
   return {
     backgroundMode,
     colorScheme: ui.colorScheme === "custom" ? "custom" as const : accentSchemes.find(item => item.id === ui.colorScheme)?.id
-      ?? (typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? "custom" as const : "default" as const),
+      ?? (typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? "custom" as const : defaults.colorScheme),
     backgroundTint,
     language: normalizeLocale(ui.language) ?? "system" as const,
-    theme: ui.theme === "light" || ui.theme === "dark" || ui.theme === "system" ? ui.theme : defaultUiSettings.theme,
-    primaryColor: typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? ui.primaryColor : defaultUiSettings.primaryColor,
-    fontScale: typeof ui.fontScale === "number" && Number.isFinite(ui.fontScale) ? Math.min(125, Math.max(85, ui.fontScale)) : defaultUiSettings.fontScale,
-    mobileScale: typeof ui.mobileScale === "number" && Number.isFinite(ui.mobileScale) ? Math.min(100, Math.max(50, ui.mobileScale)) : defaultUiSettings.mobileScale,
-    radius: typeof ui.radius === "number" && Number.isFinite(ui.radius) ? Math.min(16, Math.max(0, ui.radius)) : defaultUiSettings.radius,
+    theme: ui.theme === "light" || ui.theme === "dark" || ui.theme === "system" ? ui.theme : defaults.theme,
+    primaryColor: typeof ui.primaryColor === "string" && hexColor.test(ui.primaryColor) ? ui.primaryColor : defaults.primaryColor,
+    fontScale: typeof ui.fontScale === "number" && Number.isFinite(ui.fontScale) ? Math.min(125, Math.max(85, ui.fontScale)) : defaults.fontScale,
+    mobileScale: typeof ui.mobileScale === "number" && Number.isFinite(ui.mobileScale) ? Math.min(100, Math.max(50, ui.mobileScale)) : defaults.mobileScale,
+    radius: typeof ui.radius === "number" && Number.isFinite(ui.radius) ? Math.min(16, Math.max(0, ui.radius)) : defaults.radius,
     startupAnimation: ui.startupAnimation !== false,
     edenGuide: ui.edenGuide === true,
     showHomeMascot: ui.showHomeMascot !== false,
@@ -196,6 +237,39 @@ subscribeNodeModels(type => {
   void refreshModelChoices().catch(error => { ElMessage.error(error instanceof Error ? error.message : "读取模型推理等级失败"); });
 });
 
+function migrateLegacyAppearance(data: Record<string, unknown>) {
+  if (!windowsInternalAlpha || publicWeb.value || data.ui === undefined) return { data, changed: false };
+  const raw = data.ui;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { data, changed: false };
+  const ui = raw as Record<string, unknown>;
+  if (ui.appearancePresetVersion === defaultWorkbenchUiSettings.appearancePresetVersion) return { data, changed: false };
+  const untouchedLegacyDefaults = (ui.theme ?? "studio") === "studio"
+    && String(ui.primaryColor ?? defaultUiSettings.primaryColor).toLowerCase() === defaultUiSettings.primaryColor.toLowerCase()
+    && (ui.backgroundMode ?? "neutral") === "neutral"
+    && (ui.backgroundTint ?? null) === null
+    && (ui.colorScheme ?? "default") === "default"
+    && (ui.fontScale ?? defaultUiSettings.fontScale) === defaultUiSettings.fontScale
+    && (ui.radius ?? defaultUiSettings.radius) === defaultUiSettings.radius;
+  if (!untouchedLegacyDefaults) return { data, changed: false };
+  return {
+    data: {
+      ...data,
+      ui: {
+        ...ui,
+        appearancePresetVersion: defaultWorkbenchUiSettings.appearancePresetVersion,
+        theme: defaultWorkbenchUiSettings.theme,
+        primaryColor: defaultWorkbenchUiSettings.primaryColor,
+        backgroundMode: defaultWorkbenchUiSettings.backgroundMode,
+        backgroundTint: defaultWorkbenchUiSettings.backgroundTint,
+        colorScheme: defaultWorkbenchUiSettings.colorScheme,
+        fontScale: defaultWorkbenchUiSettings.fontScale,
+        radius: defaultWorkbenchUiSettings.radius,
+      },
+    },
+    changed: true,
+  };
+}
+
 export async function loadSettings() {
   if (settingsReady) return;
   const { data, headers } = await axios.get("/api/settings/get", { headers: { "Cache-Control": "no-cache", "x-toonflow-workspace": "1" } });
@@ -203,12 +277,14 @@ export async function loadSettings() {
   if (data.code !== 200 || !data.data || typeof data.data !== "object" || Array.isArray(data.data)) {
     throw new Error("读取设置失败");
   }
-  settings.value = data.data;
+  const migrated = migrateLegacyAppearance(data.data);
+  settings.value = migrated.data;
   settingsRevision = headers["x-toonflow-settings-revision"] === undefined ? undefined : Number(headers["x-toonflow-settings-revision"]);
   await refreshModelChoices();
   // 等初始化引发的监听执行完，再允许自动保存。
   await nextTick();
   settingsReady = true;
+  if (migrated.changed) void saveSettings().catch(() => { settingsSaveIssue.value = "failed"; });
   void refreshToonflowProvider();
 }
 

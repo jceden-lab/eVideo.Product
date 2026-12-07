@@ -1,4 +1,4 @@
-import { dlopen, ptr } from 'bun:ffi';
+import { dlopen } from 'bun:ffi';
 import type { BrowserWindow } from 'electrobun/main';
 
 // The fixed SDK strips the caption but does not restore the system/minimize/maximize style bits.
@@ -10,10 +10,6 @@ export default function registerWindowCaption(window: BrowserWindow) {
     GetWindowLongPtrW: { args: ['ptr', 'i32'], returns: 'i64' },
     SetWindowLongPtrW: { args: ['ptr', 'i32', 'i64'], returns: 'i64' },
     SetWindowPos: { args: ['ptr', 'ptr', 'i32', 'i32', 'i32', 'i32', 'u32'], returns: 'bool' },
-    GetCursorPos: { args: ['ptr'], returns: 'bool' },
-    GetAsyncKeyState: { args: ['i32'], returns: 'i16' },
-    GetForegroundWindow: { args: [], returns: 'ptr' },
-    PostMessageW: { args: ['ptr', 'u32', 'u64', 'i64'], returns: 'bool' },
   });
   const native = user32.symbols;
   const styleIndex = -16; // GWL_STYLE
@@ -30,13 +26,5 @@ export default function registerWindowCaption(window: BrowserWindow) {
   }
   let closed = false;
   window.on('close', () => { closed = true; user32.close(); });
-  return {
-    drag() {
-      if (closed || native.GetForegroundWindow() !== handle || !(native.GetAsyncKeyState(1) & 0x8000)) return;
-      const point = new Int32Array(2);
-      if (!native.GetCursorPos(ptr(point))) return;
-      const coordinates = ((point[1]! & 0xffff) << 16) | (point[0]! & 0xffff);
-      native.PostMessageW(handle, 0xa1, 2n, BigInt(coordinates)); // WM_NCLBUTTONDOWN, HTCAPTION
-    },
-  };
+  return { closed: () => closed };
 }

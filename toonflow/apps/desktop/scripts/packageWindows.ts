@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import desktopConfig from "../../../electrobun.config";
 import signWindows from "./signWindows";
 import { windowsInternalAlpha } from "../../../packages/assets/productBrand";
+import { builds as ffmpegBuilds, downloadSources as ffmpegSources } from "../../../packages/ffmpeg/src/catalog";
 
 if (process.platform !== "win32" || !["x64", "arm64"].includes(process.arch)) {
   throw new Error("NSIS 打包需要 Windows x64/arm64 环境。");
@@ -15,8 +16,6 @@ const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);
 const nsisDir = resolve("build/desktop/nsis");
 const artifactDir = resolve(desktopConfig.build.artifactFolder);
-const installerName = `${desktopConfig.app.name}-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}-Setup.exe`;
-const outputFile = join(artifactDir, installerName);
 const installerDir = resolve("apps/desktop/installer");
 const appIcon = resolve("packages/assets/evideoLogo.ico");
 const makensis = process.env.NSIS_PATH ?? "C:/Program Files (x86)/NSIS/makensis.exe";
@@ -29,9 +28,69 @@ const webViewSdkVersion = "1.0.4191.47";
 const webViewSdkDir = join(nsisDir, `webViewSdk${webViewSdkVersion}`);
 const webViewCore = join(webViewDir, "Microsoft.Web.WebView2.Core.dll");
 const runningChecker = join(nsisDir, "checkRunning.exe");
+const diskChecker = join(nsisDir, "checkDiskSpace.exe");
 const assemblyInfo = resolve("build/desktop/protocol/assemblyInfo.cs");
 const initializeInstallScript = join(nsisDir, "initializeInstall.js");
 const quotePowerShell = (value: string) => `'${value.replaceAll("'", "''")}'`;
+const requestedVariants = process.env.eVideoInstallerVariants?.trim();
+const defaultVariant = windowsInternalAlpha && process.arch === "x64" ? "offline" : "online";
+const installerVariants = (requestedVariants === "both"
+  ? ["online", "offline"]
+  : [requestedVariants || defaultVariant]) as ("online" | "offline")[];
+if (!installerVariants.length || installerVariants.some(value => value !== "online" && value !== "offline")
+  || new Set(installerVariants).size !== installerVariants.length) {
+  throw new Error("eVideoInstallerVariants 只能是 online、offline 或 both。");
+}
+if (installerVariants.includes("offline") && (!windowsInternalAlpha || process.arch !== "x64")) {
+  throw new Error("离线完整安装包仅用于 eVideo Windows x64 内测。");
+}
+const variantName = (variant: "online" | "offline") =>
+  `${desktopConfig.app.name}-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}${variant === "offline" ? "-Offline" : ""}-Setup.exe`;
+const sha256 = async (path: string) => new Bun.CryptoHasher("sha256").update(await file(path).arrayBuffer()).digest("hex");
+async function downloadPinned(address: string, output: string, expectedSize: number, expectedSha256: string, maximumSize: number) {
+  if (existsSync(output) && (await file(output).size) === expectedSize && await sha256(output) === expectedSha256) return;
+  rmSync(output, { force: true });
+  if (process.env.DASH_RELEASE_OFFLINE === "1") throw new Error(`缺少已核验的离线物料：${output}`);
+  let current = new URL(address);
+  const allowed = new Set([
+    "cdn.npmmirror.com", "r.cnpmjs.org", "github.com", "release-assets.githubusercontent.com",
+    "downloads.sourceforge.net", "go.microsoft.com", "msedge.sf.dl.delivery.mp.microsoft.com",
+  ]);
+  const temporary = `${output}.tmp`;
+  try {
+    for (let redirects = 0; redirects <= 5; redirects++) {
+      if (current.protocol !== "https:" || current.username || current.password || !allowed.has(current.hostname)
+        && !(current.hostname.endsWith(".dl.sourceforge.net"))) {
+        throw new Error(`组件下载地址不在固定白名单：${current.hostname}`);
+      }
+      const response = await fetch(current, { redirect: "manual", signal: AbortSignal.timeout(120000) });
+      if (response.status >= 300 && response.status < 400) {
+        await response.body?.cancel();
+        const location = response.headers.get("location");
+        if (!location) throw new Error("组件下载返回了空重定向。");
+        current = new URL(location, current);
+        continue;
+      }
+      if (!response.ok || !response.body) throw new Error(`组件下载失败：HTTP ${response.status}`);
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      for await (const chunk of response.body) {
+        size += chunk.byteLength;
+        if (size > maximumSize) throw new Error("组件下载超过允许大小。");
+        chunks.push(chunk);
+      }
+      await write(temporary, Buffer.concat(chunks, size));
+      if (size !== expectedSize || await sha256(temporary) !== expectedSha256) {
+        throw new Error(`组件大小或 SHA-256 不匹配：${current.hostname}`);
+      }
+      renameSync(temporary, output);
+      return;
+    }
+    throw new Error("组件下载重定向次数过多。");
+  } finally {
+    rmSync(temporary, { force: true });
+  }
+}
 const manifest = await file(join(artifactDir, `stable-win-${process.arch}-update.json`)).json();
 if (manifest.version !== desktopConfig.app.version || manifest.platform !== "win" || manifest.arch !== process.arch) {
   throw new Error("构建产物版本或架构不一致，请重新构建。");
@@ -43,12 +102,15 @@ if (!["AssemblyVersion", "AssemblyFileVersion"].every(name => assemblySource.inc
 }
 
 mkdirSync(webViewDir, { recursive: true });
+const prerequisiteDir = join(nsisDir, "prerequisites");
+const licenseDir = join(prerequisiteDir, "licenses");
+mkdirSync(prerequisiteDir, { recursive: true });
+mkdirSync(licenseDir, { recursive: true });
 const stagingDir = mkdtempSync(join(nsisDir, "payload"));
 const tarFile = join(stagingDir, "app.tar");
 const installerTar = join(stagingDir, "installerPayload.tar");
 const updateHelper = join(stagingDir, "updateHelper.exe");
 const runtimeDownloader = join(stagingDir, "runtimeDownloader.exe");
-const stagedOutputFile = join(stagingDir, installerName);
 try {
   const archive = await file(join(artifactDir, manifest.artifact.file)).arrayBuffer();
   await write(tarFile, Bun.zstdDecompressSync(archive));
@@ -102,9 +164,11 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
   const electrobun = dependencies.objects.find(
     (item: { type: string; platform: string }) => item.type === "electrobun" && item.platform === `windows-${process.arch}`
   );
-  if (!electrobun) throw new Error(`缺少 Windows ${process.arch} 的 Electrobun 原生依赖记录。`);
   const hutchHome = process.env.HUTCH_HOME ?? join(homedir(), ".hutch");
-  copyFileSync(join(hutchHome, electrobun.relativeRoot, "WebView2Loader.dll"), loader);
+  const electrobunRelativeRoot = electrobun?.relativeRoot ?? `releases/electrobun/2.0.5/windows-${process.arch}`;
+  const webViewLoaderSource = join(hutchHome, electrobunRelativeRoot, "WebView2Loader.dll");
+  if (!existsSync(webViewLoaderSource)) throw new Error(`缺少 Windows ${process.arch} WebView2Loader：${webViewLoaderSource}`);
+  copyFileSync(webViewLoaderSource, loader);
 
   // 实际启动检测使用微软 SDK 的 Core 程序集，避免手写 COM 接口；仅随安装器释放。
   const sdkCore = join(webViewSdkDir, "lib/net462/Microsoft.Web.WebView2.Core.dll");
@@ -127,73 +191,100 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
   copyFileSync(sdkCore, webViewCore);
   copyFileSync(sdkLicense, join(webViewDir, "webView2SdkLicense.txt"));
   copyFileSync(sdkNotice, join(webViewDir, "webView2SdkNotice.txt"));
+  copyFileSync("compat/ohos/bunLicense.md", join(licenseDir, "bunLicense.md"));
+  copyFileSync(join(webViewDir, "webView2SdkLicense.txt"), join(licenseDir, "webView2SdkLicense.txt"));
+  copyFileSync(join(webViewDir, "webView2SdkNotice.txt"), join(licenseDir, "webView2SdkNotice.txt"));
+  copyFileSync(join(installerDir, "licenses/ffmpegLicense.txt"), join(licenseDir, "win32-x64.LICENSE"));
+  copyFileSync(join(installerDir, "licenses/ffmpegReadme.txt"), join(licenseDir, "win32-x64.README"));
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:${webViewCore} /out:${join(webViewDir, "checkWebView2.exe")} ${assemblyInfo} ${join(installerDir, "checkWebView2.cs")}`;
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${runningChecker} ${assemblyInfo} ${join(installerDir, "checkRunning.cs")}`;
-  await signWindows([join(webViewDir, "checkWebView2.exe"), runningChecker]);
-  const offlinePrerequisites = windowsInternalAlpha && process.arch === "x64";
-  if (!offlinePrerequisites) {
-    // ACT: 每次打包刷新微软引导器，验签通过后才替换旧文件，避免长期沿用旧版组件。
-    // ACT: 官方短链不可达时，可显式传入它当前重定向的微软 CDN 地址；不关闭 TLS 或复用旧缓存。
-    let bootstrapperUrl = new URL(process.env.webView2BootstrapperUrl || "https://go.microsoft.com/fwlink/p/?LinkId=2124703");
-    const temporary = `${bootstrapper}.tmp.exe`;
-    try {
-      const signal = AbortSignal.timeout(120000);
-      if (process.env.DASH_RELEASE_OFFLINE === "1") {
-        // The reviewed Windows beta bootstrapper still goes through the Microsoft signature checks below.
-        const bytes = await file(bootstrapper).arrayBuffer();
-        if (new Bun.CryptoHasher("sha256").update(bytes).digest("hex") !== "fc2972da71d43e0c57b8d85a5cb9b200ed221f723cf43052d08ca722eb0bb22e") throw new Error("离线 WebView2 引导器不匹配，停止打包");
-        await write(temporary, bytes);
-      } else for (let redirects = 0; ; redirects++) {
-        if (bootstrapperUrl.protocol !== "https:" || bootstrapperUrl.username || bootstrapperUrl.password ||
-          !["go.microsoft.com", "msedge.sf.dl.delivery.mp.microsoft.com"].includes(bootstrapperUrl.hostname)) {
-          throw new Error("WebView2 引导器下载地址必须是微软官方 HTTPS 短链或 CDN 地址。");
-        }
-        const response = await fetch(bootstrapperUrl, { signal, redirect: "manual" });
-        if (response.status >= 300 && response.status < 400) {
-          await response.body?.cancel();
-          const location = response.headers.get("location");
-          if (!location || redirects >= 5) throw new Error("WebView2 引导器下载重定向无效或次数过多。");
-          bootstrapperUrl = new URL(location, bootstrapperUrl);
-          continue;
-        }
-        if (!response.ok) throw new Error(`WebView2 引导器下载失败：HTTP ${response.status}`);
-        if (!response.body) throw new Error("WebView2 引导器下载内容为空。");
-        const chunks: Uint8Array[] = [];
-        let size = 0;
-        for await (const chunk of response.body) {
-          size += chunk.byteLength;
-          if (size > 16 * 1024 * 1024) throw new Error("WebView2 引导器超过 16 MiB 下载上限。");
-          chunks.push(chunk);
-        }
-        if (!size) throw new Error("WebView2 引导器下载内容为空。");
-        await write(temporary, Buffer.concat(chunks, size));
-        break;
+  await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${diskChecker} ${assemblyInfo} ${join(installerDir, "checkDiskSpace.cs")}`;
+  await signWindows([join(webViewDir, "checkWebView2.exe"), runningChecker, diskChecker]);
+  const runtimeInfo = await file("apps/desktop/runtimeInfo.json").json() as {
+    version: string;
+    platforms: Record<string, { archiveSize: number; archiveSha256: string }>;
+  };
+  const runtimeKey = `windows-${process.arch}`;
+  const bunRuntime = runtimeInfo.platforms[runtimeKey];
+  if (!bunRuntime) throw new Error(`缺少 ${runtimeKey} Bun 运行时清单。`);
+  const bunArchive = "bun-windows-x64.zip";
+  const bunSources = [
+    `https://cdn.npmmirror.com/binaries/bun/bun-v${runtimeInfo.version}/${bunArchive}`,
+    `https://r.cnpmjs.org/-/binary/bun/bun-v${runtimeInfo.version}/${bunArchive}`,
+    `https://github.com/oven-sh/bun/releases/download/bun-v${runtimeInfo.version}/${bunArchive}`,
+    `https://downloads.sourceforge.net/project/bun.mirror/bun-v${runtimeInfo.version}/${bunArchive}`,
+  ];
+  const ffmpegBuild = ffmpegBuilds["win32-x64"];
+  const ffmpegMaterials = ["npmmirror", "github"].map(id => {
+    const source = ffmpegSources.find(candidate => candidate.id === id && candidate.available);
+    if (!source || !("urlPrefix" in source)) throw new Error(`缺少已审核的 FFmpeg 来源：${id}`);
+    return source;
+  });
+  async function downloadFirst(addresses: string[], output: string, size: number, digest: string, maximumSize: number) {
+    let lastError: unknown;
+    for (const address of addresses) {
+      try {
+        await downloadPinned(address, output, size, digest, maximumSize);
+        return;
+      } catch (error) {
+        lastError = error;
       }
-      await $`powershell.exe -NoProfile -NonInteractive -Command ${`
+    }
+    throw new Error(`固定组件下载失败：${output}`, { cause: lastError });
+  }
+  if (installerVariants.includes("online")) {
+    await downloadPinned(process.env.webView2BootstrapperUrl || "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+      bootstrapper, 1846536, "10fd2720374297d03886c70bb3ef26dcdf985d55b30ef885da05233037fa0375", 16 * 1024 * 1024);
+  }
+  let standaloneInstaller = "";
+  if (installerVariants.includes("offline")) {
+    standaloneInstaller = join(prerequisiteDir, "MicrosoftEdgeWebView2RuntimeInstallerX64.exe");
+    await downloadPinned("https://go.microsoft.com/fwlink/p/?LinkId=2124701", standaloneInstaller,
+      294302984, "45769d66809a9652050f8a91ab5329881b65cc4123fe7c733841deefbef91bf6", 320 * 1024 * 1024);
+    await downloadFirst(bunSources, join(prerequisiteDir, "bun.zip"), bunRuntime.archiveSize, bunRuntime.archiveSha256, 96 * 1024 * 1024);
+    for (const name of ["ffmpeg", "ffprobe"] as const) {
+      const asset = ffmpegBuild[name];
+      await downloadFirst(ffmpegMaterials.map(source => `${source.urlPrefix}${asset.fileName}`),
+        join(prerequisiteDir, asset.fileName), asset.archiveSize, asset.sha256, 64 * 1024 * 1024);
+    }
+    await $`powershell.exe -NoProfile -NonInteractive -Command ${`
     $ErrorActionPreference = 'Stop'
     Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1"
-    foreach ($file in @(${quotePowerShell(loader)}, ${quotePowerShell(webViewCore)}, ${quotePowerShell(temporary)})) {
+    foreach ($file in @(${quotePowerShell(standaloneInstaller)})) {
       $signature = Get-AuthenticodeSignature -LiteralPath $file
       if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
         throw "Microsoft signature verification failed: $file"
       }
     }`}`;
-      renameSync(temporary, bootstrapper);
-    } finally {
-      rmSync(temporary, { force: true });
-    }
+  }
+  if (installerVariants.includes("online")) {
+    await $`powershell.exe -NoProfile -NonInteractive -Command ${`
+    $ErrorActionPreference = 'Stop'
+    Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1"
+    foreach ($file in @(${quotePowerShell(loader)}, ${quotePowerShell(webViewCore)}, ${quotePowerShell(bootstrapper)})) {
+      $signature = Get-AuthenticodeSignature -LiteralPath $file
+      if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+        throw "Microsoft signature verification failed: $file"
+      }
+    }`}`;
   }
 
   const signingArgs = process.env.windowsSigningThumbprint?.trim()
     ? [`/DwindowsSignCommand="${process.execPath}" "${join(import.meta.dirname, "signWindows.ts")}"`]
     : [];
-  const offlineArgs = offlinePrerequisites ? ["/DeVideoOfflinePrerequisites=1"] : [];
-  await $`${makensis} /INPUTCHARSET UTF8 ${offlineArgs} ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappVersion=${
-    desktopConfig.app.version
-  } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} ${join(installerDir, "installer.nsi")}`;
-  await signWindows([stagedOutputFile]);
-  renameSync(stagedOutputFile, outputFile);
-  console.log(`NSIS 安装包：${outputFile}`);
+  for (const variant of installerVariants) {
+    const outputFile = join(artifactDir, variantName(variant));
+    const stagedOutputFile = join(stagingDir, variantName(variant));
+    const variantArgs = variant === "offline"
+      ? ["/DeVideoOfflinePrerequisites=1", `/DwebView2Standalone=${standaloneInstaller}`]
+      : [];
+    await $`${makensis} /INPUTCHARSET UTF8 ${variantArgs} ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappVersion=${
+      desktopConfig.app.version
+    } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DprerequisiteDir=${prerequisiteDir} /DappRequiredBytes=1073741824 /DdiskChecker=${diskChecker} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} ${join(installerDir, "installer.nsi")}`;
+    await signWindows([stagedOutputFile]);
+    renameSync(stagedOutputFile, outputFile);
+    console.log(`NSIS 安装包（${variant}）：${outputFile}`);
+  }
 } finally {
   if (dirname(realpathSync(stagingDir)) !== realpathSync(nsisDir)) throw new Error("拒绝清理暂存目录以外的路径。");
   rmSync(stagingDir, { recursive: true });

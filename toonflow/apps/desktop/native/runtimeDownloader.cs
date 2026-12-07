@@ -17,24 +17,51 @@ internal static class runtimeDownloader
     [STAThread]
     private static int Main(string[] args)
     {
+        bool installMode = args.Length >= 3 && args[0] == "--install";
         bool cacheOnly = args.Length == 3 && args[1] == "--cache-only";
-        bool quiet = cacheOnly || (args.Length == 2 && args[1] == "--quiet");
+        bool checkOnly = installMode && Array.IndexOf(args, "--check") >= 0;
+        bool quiet = cacheOnly || checkOnly || Array.IndexOf(args, "--quiet") >= 0;
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         try
         {
-            if ((args.Length != 1 && !quiet) || !Regex.IsMatch(args[0], "^[a-zA-Z]:[\\\\/]")
-                || args[0].IndexOfAny(new[] { '\r', '\n', '"', '\0' }) >= 0)
-                throw new ArgumentException("需要应用 bin 目录的本机绝对路径。");
-            string directory = Path.GetFullPath(args[0]).TrimEnd('\\', '/');
-            if (directory.Length <= 3 || !Directory.Exists(directory))
-                throw new ArgumentException("应用 bin 目录不存在或目标路径无效。");
+            string directory;
+            string installRoot = null;
+            string offlineDirectory = null;
+            string localOverride = null;
+            if (installMode)
+            {
+                installRoot = validateAbsoluteDirectory(args[1], false);
+                directory = validateAbsoluteDirectory(args[2], true);
+                int offlineIndex = Array.IndexOf(args, "--offline");
+                if (offlineIndex >= 0)
+                {
+                    if (offlineIndex + 1 >= args.Length) throw new ArgumentException("离线安装缺少组件目录。");
+                    offlineDirectory = validateAbsoluteDirectory(args[offlineIndex + 1], false);
+                }
+                int localIndex = Array.IndexOf(args, "--local-root");
+                if (localIndex >= 0)
+                {
+                    if (localIndex + 1 >= args.Length) throw new ArgumentException("下载缓存缺少本机目录。");
+                    localOverride = validateAbsoluteDirectory(args[localIndex + 1], false);
+                }
+            }
+            else
+            {
+                if ((args.Length != 1 && !quiet) || !Regex.IsMatch(args[0], "^[a-zA-Z]:[\\\\/]")
+                    || args[0].IndexOfAny(new[] { '\r', '\n', '"', '\0' }) >= 0)
+                    throw new ArgumentException("需要应用 bin 目录的本机绝对路径。");
+                directory = Path.GetFullPath(args[0]).TrimEnd('\\', '/');
+                if (directory.Length <= 3 || !Directory.Exists(directory))
+                    throw new ArgumentException("应用 bin 目录不存在或目标路径无效。");
+            }
             // NSIS supplies its resolved LocalAppData explicitly; redirected profiles must use the same cache as the preparation kit.
-            string localRoot = cacheOnly ? args[2] : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string localRoot = localOverride ?? (cacheOnly ? args[2] : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
             if (String.IsNullOrEmpty(localRoot) || !Regex.IsMatch(localRoot, @"^[a-zA-Z]:[\\/]"))
                 throw new ArgumentException("需要当前用户的本机运行时缓存根目录。");
-            using (var window = new downloadWindow(directory, quiet, cacheOnly, Path.GetFullPath(localRoot)))
+            using (var window = new downloadWindow(directory, installRoot, quiet, cacheOnly, installMode, Path.GetFullPath(localRoot), offlineDirectory))
             {
+                if (checkOnly) return window.runCheck();
                 if (quiet) return window.runQuiet();
                 Application.Run(window);
                 return window.exitCode;
@@ -47,6 +74,17 @@ internal static class runtimeDownloader
             return 1;
         }
     }
+
+    private static string validateAbsoluteDirectory(string path, bool mustExist)
+    {
+        if (String.IsNullOrEmpty(path) || !Regex.IsMatch(path, "^[a-zA-Z]:[\\\\/]")
+            || path.IndexOfAny(new[] { '\r', '\n', '"', '\0' }) >= 0)
+            throw new ArgumentException("需要本机绝对路径。");
+        string full = Path.GetFullPath(path).TrimEnd('\\', '/');
+        if (full.Length <= 3 || (mustExist && !Directory.Exists(full)))
+            throw new ArgumentException("目标目录不存在或路径无效：" + full);
+        return full;
+    }
 }
 
 internal sealed class downloadWindow : Form
@@ -57,8 +95,13 @@ internal sealed class downloadWindow : Form
     private const long binarySize = runtimeConfig.binarySize;
     private readonly string targetDirectory;
     private readonly string cacheDirectory;
+    private readonly string ffmpegCacheDirectory;
+    private readonly string dataDirectory;
+    private readonly string installRoot;
+    private readonly string offlineDirectory;
     private readonly bool quietMode;
     private readonly bool cacheOnly;
+    private readonly bool installMode;
     private readonly Label statusLabel;
     private readonly Label detailLabel;
     private readonly ProgressBar progressBar;
@@ -71,7 +114,8 @@ internal sealed class downloadWindow : Form
     private readonly TextBox technicalDetails;
     private bool advancedExpanded;
     private string latestTechnical = "";
-    private const string runtimeDescription = "运行时：Bun " + runtimeConfig.version + " · Windows " + runtimeConfig.architecture + "\r\n完整性校验：SHA-256";
+    private const string runtimeDescription = "运行时：Bun " + runtimeConfig.version + " · FFmpeg " + runtimeConfig.ffmpegVersion
+        + " · Windows " + runtimeConfig.architecture + "\r\n完整性校验：SHA-256";
     private readonly Button cancelButton;
     private volatile bool cancelled;
     private volatile HttpWebRequest activeRequest;
@@ -83,15 +127,29 @@ internal sealed class downloadWindow : Form
     private bool closing;
     private int attemptNumber;
     private readonly object logLock = new object();
+    private long transferSize = archiveSize;
+    private string transferDigest = archiveDigest;
+    private string transferCacheDirectory;
+    private string transferKey = "bun";
+    private string[] transferSourceAddresses = runtimeConfig.sourceAddresses;
+    private string[] transferSourceNames = runtimeConfig.sourceNames;
+    private byte[] transferMagic = new byte[] { 0x50, 0x4b, 0x03, 0x04 };
     public int exitCode = 2;
 
-    public downloadWindow(string directory, bool quiet, bool cacheOnly, string localRoot)
+    public downloadWindow(string directory, string installRoot, bool quiet, bool cacheOnly, bool installMode, string localRoot, string offlineDirectory)
     {
         this.cacheOnly = cacheOnly;
+        this.installMode = installMode;
+        this.installRoot = installRoot;
+        this.offlineDirectory = offlineDirectory;
         quietMode = quiet;
         targetDirectory = directory;
+        dataDirectory = installRoot == null ? null : Path.Combine(installRoot, "data", runtimeConfig.ffmpegTarget);
         cacheDirectory = Path.Combine(localRoot,
             "local.evideo.desktop", "runtime", "bun", runtimeConfig.version, "windows" + runtimeConfig.architecture);
+        ffmpegCacheDirectory = Path.Combine(localRoot,
+            "local.evideo.desktop", "runtime", "ffmpeg", runtimeConfig.ffmpegVersion, "windows" + runtimeConfig.architecture);
+        transferCacheDirectory = cacheDirectory;
         SuspendLayout();
         DoubleBuffered = true;
         ResizeRedraw = true;
@@ -106,7 +164,9 @@ internal sealed class downloadWindow : Form
         StartPosition = FormStartPosition.CenterScreen;
         statusLabel = new Label { Left = 24, Top = 24, Width = 592, Height = 28, Text = "正在准备下载必要组件…" };
         progressBar = new ProgressBar { Left = 24, Top = 76, Width = 592, Height = 22, Minimum = 0, Maximum = 1000, Style = ProgressBarStyle.Continuous, MarqueeAnimationSpeed = 30 };
-        detailLabel = new Label { Left = 24, Top = 112, Width = 592, Height = 42, Text = "需要下载约 " + Math.Ceiling(archiveSize / 1000000.0).ToString("F0") + " MB，完成后会自动继续。" };
+        long initialDownloadSize = archiveSize;
+        for (int index = 0; index < runtimeConfig.ffmpegArchiveSizes.Length; index++) initialDownloadSize += runtimeConfig.ffmpegArchiveSizes[index];
+        detailLabel = new Label { Left = 24, Top = 112, Width = 592, Height = 42, Text = "将检查并补齐 Bun、FFmpeg 与 FFprobe；缺少时最多下载约 " + Math.Ceiling(initialDownloadSize / 1000000.0).ToString("F0") + " MB。" };
         advancedToggle = new LinkLabel { Left = 24, Top = 166, Width = 160, Height = 28, Text = "高级设置（可选）",
             LinkBehavior = LinkBehavior.HoverUnderline, LinkColor = SystemColors.HotTrack, TabIndex = 2,
             AccessibleName = "高级设置", AccessibleDescription = "已折叠，可展开下载源和网络设置" };
@@ -114,14 +174,13 @@ internal sealed class downloadWindow : Form
         var sourceLabel = new Label { Left = 0, Top = 0, Width = 72, Height = 24, Text = "首选来源", TextAlign = ContentAlignment.MiddleLeft };
         sourceSelector = new ComboBox { Left = 80, Top = 0, Width = 512, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "下载源", TabIndex = 0 };
         sourceSelector.Items.AddRange(runtimeConfig.sourceNames);
-        sourceSelector.Items.Add("自定义 HTTPS 地址");
         sourceSelector.SelectedIndex = 0;
         var proxyLabel = new Label { Left = 0, Top = 40, Width = 72, Height = 24, Text = "首选网络", TextAlign = ContentAlignment.MiddleLeft };
         proxySelector = new ComboBox { Left = 80, Top = 40, Width = 512, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "首选网络", TabIndex = 1 };
         proxySelector.Items.AddRange(new object[] { "优先使用系统代理 / PAC", "优先直连" });
         proxySelector.SelectedIndex = 0;
         var addressLabel = new Label { Left = 0, Top = 80, Width = 72, Height = 24, Text = "源地址", TextAlign = ContentAlignment.MiddleLeft };
-        sourceAddressBox = new TextBox { Left = 80, Top = 80, Width = 512, Text = runtimeConfig.sourceAddresses[0], ReadOnly = true, AccessibleName = "运行时包 HTTPS 地址", TabIndex = 2 };
+        sourceAddressBox = new TextBox { Left = 80, Top = 80, Width = 512, Text = runtimeConfig.sourceAddresses[0], ReadOnly = true, AccessibleName = "固定组件 HTTPS 地址", TabIndex = 2 };
         technicalDetails = new TextBox { Left = 0, Top = 120, Width = 592, Height = 140, Multiline = true, ReadOnly = true,
             ScrollBars = ScrollBars.Vertical, Text = runtimeDescription + "\r\n日志：" + Path.Combine(cacheDirectory, "download.log"),
             AccessibleName = "运行时详细信息", TabIndex = 3 };
@@ -137,12 +196,10 @@ internal sealed class downloadWindow : Form
         sourceSelector.SelectedIndexChanged += delegate
         {
             int selected = sourceSelector.SelectedIndex;
-            sourceAddressBox.ReadOnly = selected >= 0 && selected < runtimeConfig.sourceAddresses.Length;
-            sourceAddressBox.Text = sourceAddressBox.ReadOnly ? runtimeConfig.sourceAddresses[selected] : "";
+            sourceAddressBox.Text = selected >= 0 && selected < runtimeConfig.sourceAddresses.Length ? runtimeConfig.sourceAddresses[selected] : "";
             settingsChanged();
         };
         proxySelector.SelectedIndexChanged += delegate { settingsChanged(); };
-        sourceAddressBox.TextChanged += delegate { settingsChanged(); };
         FormClosing += delegate(object sender, FormClosingEventArgs args)
         {
             if (busy) { args.Cancel = true; requestStop(true); }
@@ -157,7 +214,8 @@ internal sealed class downloadWindow : Form
     {
         try
         {
-            prepareRuntime(runtimeConfig.sourceAddresses[0], false, runtimeConfig.sourceNames[0]);
+            if (installMode) prepareAll(runtimeConfig.sourceAddresses[0], false, runtimeConfig.sourceNames[0]);
+            else prepareRuntime(runtimeConfig.sourceAddresses[0], false, runtimeConfig.sourceNames[0]);
             return 0;
         }
         catch (Exception error)
@@ -165,6 +223,32 @@ internal sealed class downloadWindow : Form
             Console.Error.WriteLine(error.Message);
             return 1;
         }
+    }
+
+    public int runCheck()
+    {
+        if (!installMode) throw new InvalidOperationException("检查模式仅用于安装器。");
+        int result = 0;
+        string finalBun = Path.Combine(installRoot, "app", "bin", "bun.exe");
+        string cachedBun = Path.Combine(cacheDirectory, "bun.exe");
+        string cachedArchive = Path.Combine(cacheDirectory, "bun.zip");
+        bool bunPresent = fileMatches(finalBun, binarySize, binaryDigest)
+            || fileMatches(cachedBun, binarySize, binaryDigest)
+            || fileMatches(cachedArchive, archiveSize, archiveDigest);
+        if (!bunPresent) result |= File.Exists(finalBun) ? 8 | 1 : 1;
+        for (int index = 0; index < runtimeConfig.ffmpegNames.Length; index++)
+        {
+            string target = Path.Combine(dataDirectory, runtimeConfig.ffmpegNames[index] + ".exe");
+            if (!fileMatches(target, runtimeConfig.ffmpegBinarySizes[index], runtimeConfig.ffmpegBinaryDigests[index]))
+                result |= File.Exists(target) ? 8 | (2 << index) : 2 << index;
+        }
+        return result;
+    }
+
+    private void prepareAll(string preferredAddress, bool direct, string sourceName)
+    {
+        prepareRuntime(preferredAddress, direct, sourceName);
+        prepareFfmpeg(direct, sourceName);
     }
 
     private void toggleAdvanced()
@@ -210,13 +294,15 @@ internal sealed class downloadWindow : Form
     private void startDownload()
     {
         if (busy || closing) return;
-        string address = sourceAddressBox.Text.Trim();
+        int selectedSource = sourceSelector.SelectedIndex;
+        string address = selectedSource >= 0 && selectedSource < runtimeConfig.sourceAddresses.Length
+            ? runtimeConfig.sourceAddresses[selectedSource] : runtimeConfig.sourceAddresses[0];
         Uri uri;
         if (!Uri.TryCreate(address, UriKind.Absolute, out uri) || uri.Scheme != Uri.UriSchemeHttps
             || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0)
         {
-            statusLabel.Text = "下载地址有误，请在高级设置中修改。";
-            showTechnical(runtimeDescription + "\r\n请填写有效的 HTTPS 运行时 ZIP 地址，不能包含用户名、密码或地址片段。");
+            statusLabel.Text = "固定下载源配置无效，请重新运行安装包。";
+            showTechnical(runtimeDescription + "\r\n安装器只允许经过审核的 HTTPS 下载源。");
             return;
         }
         bool direct = proxySelector.SelectedIndex == 1;
@@ -228,13 +314,20 @@ internal sealed class downloadWindow : Form
         startButton.Text = "暂停下载";
         cancelButton.Enabled = true;
         statusLabel.Text = "正在检查已下载的组件…";
-        detailLabel.Text = "请稍候，完成后会自动继续。";
+        string[] missing = missingComponentNames();
+        detailLabel.Text = missing.Length == 0
+            ? "组件已准备完成，正在写入安装目录。"
+            : "将下载：" + String.Join("、", missing) + "。完成后会自动继续。";
         showTechnical(runtimeDescription + "\r\n首选：" + sourceName + " · " + (direct ? "直连" : "系统代理") + "\r\n日志：" + Path.Combine(cacheDirectory, "download.log"));
         setProgressMode(true);
         Task.Factory.StartNew(delegate
         {
             Exception failure = null;
-            try { prepareRuntime(address, direct, sourceName); }
+            try
+            {
+                if (installMode) prepareAll(address, direct, sourceName);
+                else prepareRuntime(address, direct, sourceName);
+            }
             catch (Exception error) { failure = error; }
             BeginInvoke((Action)delegate
             {
@@ -266,14 +359,35 @@ internal sealed class downloadWindow : Form
                     detailLabel.Text = failure is UnauthorizedAccessException
                         ? "无法写入组件，请检查安装目录的访问权限。"
                         : failure is WebException || failure is TimeoutException || failure is EndOfStreamException
-                            ? "请检查网络连接，或展开高级设置调整下载选项。"
-                            : "可以点击重试，或在高级设置中查看详细信息。";
+                            ? "请检查网络后重试；完全离线时请改用 eVideo 离线完整安装包。"
+                            : "可以点击重试，或在高级设置中查看详细信息；完全离线时请改用离线完整安装包。";
                     showTechnical(runtimeDescription + "\r\n" + message + "\r\n日志：" + Path.Combine(cacheDirectory, "download.log"));
                     startButton.Text = "重试";
                     startButton.Enabled = true;
                 }
             });
         });
+    }
+
+    private string[] missingComponentNames()
+    {
+        var missing = new List<string>();
+        string finalBun = installRoot == null ? Path.Combine(targetDirectory, "bun.exe") : Path.Combine(installRoot, "app", "bin", "bun.exe");
+        string cachedBun = Path.Combine(cacheDirectory, "bun.exe");
+        string cachedArchive = Path.Combine(cacheDirectory, "bun.zip");
+        if (!fileMatches(finalBun, binarySize, binaryDigest)
+            && !fileMatches(cachedBun, binarySize, binaryDigest)
+            && !fileMatches(cachedArchive, archiveSize, archiveDigest)) missing.Add("Bun");
+        if (!String.IsNullOrEmpty(dataDirectory))
+        {
+            for (int index = 0; index < runtimeConfig.ffmpegNames.Length; index++)
+            {
+                string target = Path.Combine(dataDirectory, runtimeConfig.ffmpegNames[index] + ".exe");
+                if (!fileMatches(target, runtimeConfig.ffmpegBinarySizes[index], runtimeConfig.ffmpegBinaryDigests[index]))
+                    missing.Add(runtimeConfig.ffmpegNames[index] == "ffmpeg" ? "FFmpeg" : "FFprobe");
+            }
+        }
+        return missing.ToArray();
     }
 
     private void requestStop(bool close)
@@ -316,7 +430,7 @@ internal sealed class downloadWindow : Form
             setProgressMode(false);
             showStatus(status, detail);
             if (technicalSource != null) showTechnical(runtimeDescription + "\r\n" + technicalSource + "\r\n日志：" + Path.Combine(cacheDirectory, "download.log"));
-            int value = (int)Math.Max(0, Math.Min(1000, received * 1000 / archiveSize));
+            int value = (int)Math.Max(0, Math.Min(1000, received * 1000 / Math.Max(1, transferSize)));
             if (progressBar.Value != value) progressBar.Value = value;
         });
     }
@@ -324,7 +438,7 @@ internal sealed class downloadWindow : Form
     private void log(string message)
     {
         lock (logLock)
-            File.AppendAllText(Path.Combine(cacheDirectory, "download.log"),
+            File.AppendAllText(Path.Combine(transferCacheDirectory, "download.log"),
                 DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + message + Environment.NewLine, new UTF8Encoding(false));
     }
 
@@ -361,11 +475,19 @@ internal sealed class downloadWindow : Form
 
     private void prepareRuntime(string address, bool direct, string sourceName)
     {
+        transferSize = archiveSize;
+        transferDigest = archiveDigest;
+        transferCacheDirectory = cacheDirectory;
+        transferKey = "bun";
+        transferSourceAddresses = runtimeConfig.sourceAddresses;
+        transferSourceNames = runtimeConfig.sourceNames;
+        transferMagic = new byte[] { 0x50, 0x4b, 0x03, 0x04 };
         ensurePlainPath(cacheDirectory);
         ensurePlainPath(targetDirectory);
         if (!Directory.Exists(targetDirectory)) throw new DirectoryNotFoundException("应用 bin 目录不存在。");
         string target = Path.Combine(targetDirectory, "bun.exe");
         if (fileMatches(target, binarySize, binaryDigest)) return;
+        if (File.Exists(target)) throw new InvalidDataException("目标 Bun 已存在但摘要不符；安装器不会覆盖未知文件。");
         Directory.CreateDirectory(cacheDirectory);
         var timer = Stopwatch.StartNew();
         using (var mutex = new Mutex(false, "Local\\eVideoBun" + runtimeConfig.version + "Windows" + runtimeConfig.architecture))
@@ -387,8 +509,25 @@ internal sealed class downloadWindow : Form
                     string archivePath = Path.Combine(cacheDirectory, "bun.zip");
                     if (!fileMatches(archivePath, archiveSize, archiveDigest))
                     {
-                        if (cacheOnly) throw new FileNotFoundException("固定 Bun 缓存缺失或摘要不符。请先运行离线环境准备工具；未连接下载源。");
-                        downloadArchive(archivePath, address, direct, sourceName);
+                        if (!String.IsNullOrEmpty(offlineDirectory))
+                        {
+                            string bundled = Path.Combine(offlineDirectory, "bun.zip");
+                            if (!fileMatches(bundled, archiveSize, archiveDigest))
+                                throw new FileNotFoundException("离线安装包中的 Bun 缺失或摘要不符。");
+                            string temporaryArchive = archivePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                            try
+                            {
+                                File.Copy(bundled, temporaryArchive, false);
+                                if (!fileMatches(temporaryArchive, archiveSize, archiveDigest))
+                                    throw new InvalidDataException("离线 Bun 复制校验失败。");
+                                publishFile(temporaryArchive, archivePath);
+                            }
+                            finally { if (File.Exists(temporaryArchive)) File.Delete(temporaryArchive); }
+                        }
+                        else if (cacheOnly) throw new FileNotFoundException("固定 Bun 缓存缺失或摘要不符。请改用离线完整安装包；未连接下载源。");
+                        else downloadArchive(archivePath, address, direct, sourceName,
+                            runtimeConfig.sourceAddresses, runtimeConfig.sourceNames, archiveSize, archiveDigest,
+                            cacheDirectory, "bun", new byte[] { 0x50, 0x4b, 0x03, 0x04 });
                     }
                     throwIfCancelled();
                     updateProgress("正在准备必要组件…", "下载已完成，正在准备运行时。", archiveSize);
@@ -398,6 +537,7 @@ internal sealed class downloadWindow : Form
                 throwIfCancelled();
                 if (!fileMatches(target, binarySize, binaryDigest))
                 {
+                    if (File.Exists(target)) throw new InvalidDataException("目标 Bun 已存在但摘要不符；安装器不会覆盖未知文件。");
                     string temporary = Path.Combine(targetDirectory, "bun" + Guid.NewGuid().ToString("N") + ".tmp");
                     try
                     {
@@ -419,6 +559,93 @@ internal sealed class downloadWindow : Form
         }
     }
 
+    private void prepareFfmpeg(bool direct, string sourceName)
+    {
+        if (String.IsNullOrEmpty(dataDirectory)) throw new InvalidOperationException("安装器模式缺少媒体工具目录。");
+        ensurePlainPath(dataDirectory);
+        Directory.CreateDirectory(dataDirectory);
+        for (int index = 0; index < runtimeConfig.ffmpegNames.Length; index++)
+        {
+            string name = runtimeConfig.ffmpegNames[index];
+            long expectedArchiveSize = runtimeConfig.ffmpegArchiveSizes[index];
+            string expectedArchiveDigest = runtimeConfig.ffmpegArchiveDigests[index];
+            long expectedBinarySize = runtimeConfig.ffmpegBinarySizes[index];
+            string expectedBinaryDigest = runtimeConfig.ffmpegBinaryDigests[index];
+            transferSize = expectedArchiveSize;
+            transferDigest = expectedArchiveDigest;
+            transferCacheDirectory = ffmpegCacheDirectory;
+            transferKey = name;
+            transferSourceAddresses = new string[runtimeConfig.ffmpegSourcePrefixes.Length];
+            for (int sourceIndex = 0; sourceIndex < runtimeConfig.ffmpegSourcePrefixes.Length; sourceIndex++)
+                transferSourceAddresses[sourceIndex] = runtimeConfig.ffmpegSourcePrefixes[sourceIndex] + runtimeConfig.ffmpegArchiveNames[index];
+            transferSourceNames = runtimeConfig.ffmpegSourceNames;
+            transferMagic = new byte[] { 0x1f, 0x8b };
+            ensurePlainPath(ffmpegCacheDirectory);
+            Directory.CreateDirectory(ffmpegCacheDirectory);
+            string target = Path.Combine(dataDirectory, name + ".exe");
+            if (fileMatches(target, expectedBinarySize, expectedBinaryDigest)) continue;
+            if (File.Exists(target)) throw new InvalidDataException(name + " 已存在但摘要不符；安装器不会覆盖未知文件。");
+            string archivePath = Path.Combine(ffmpegCacheDirectory, runtimeConfig.ffmpegArchiveNames[index]);
+            if (!fileMatches(archivePath, expectedArchiveSize, expectedArchiveDigest))
+            {
+                if (!String.IsNullOrEmpty(offlineDirectory))
+                {
+                    string bundled = Path.Combine(offlineDirectory, runtimeConfig.ffmpegArchiveNames[index]);
+                    if (!fileMatches(bundled, expectedArchiveSize, expectedArchiveDigest))
+                        throw new FileNotFoundException("离线安装包中的 " + name + " 缺失或摘要不符。");
+                    string temporaryArchive = archivePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                    try
+                    {
+                        File.Copy(bundled, temporaryArchive, false);
+                        if (!fileMatches(temporaryArchive, expectedArchiveSize, expectedArchiveDigest))
+                            throw new InvalidDataException("离线 " + name + " 复制校验失败。");
+                        publishFile(temporaryArchive, archivePath);
+                    }
+                    finally { if (File.Exists(temporaryArchive)) File.Delete(temporaryArchive); }
+                }
+                else
+                {
+                    downloadArchive(archivePath, transferSourceAddresses[0], direct, sourceName,
+                        transferSourceAddresses, transferSourceNames, expectedArchiveSize, expectedArchiveDigest,
+                        ffmpegCacheDirectory, name, new byte[] { 0x1f, 0x8b });
+                }
+            }
+            updateProgress("正在安装媒体工具…", "正在解压并校验 " + name + "。", expectedArchiveSize);
+            extractGzip(archivePath, target, expectedBinarySize, expectedBinaryDigest, name);
+            log("media tool ready; target=" + target);
+        }
+    }
+
+    private void extractGzip(string archivePath, string destination, long expectedSize, string expectedDigest, string name)
+    {
+        string temporary = Path.Combine(Path.GetDirectoryName(destination), name + Guid.NewGuid().ToString("N") + ".tmp");
+        try
+        {
+            using (var input = File.OpenRead(archivePath))
+            using (var gzip = new GZipStream(input, CompressionMode.Decompress))
+            using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                byte[] buffer = new byte[81920];
+                long received = 0;
+                int count;
+                while ((count = gzip.Read(buffer, 0, buffer.Length)) != 0)
+                {
+                    throwIfCancelled();
+                    received += count;
+                    if (received > expectedSize) throw new InvalidDataException(name + " 解压内容超过预期大小。");
+                    output.Write(buffer, 0, count);
+                }
+                if (received != expectedSize) throw new InvalidDataException(name + " 解压后大小不匹配。");
+                output.Flush(true);
+            }
+            if (!fileMatches(temporary, expectedSize, expectedDigest))
+                throw new InvalidDataException(name + " 解压后 SHA-256 不匹配。");
+            throwIfCancelled();
+            publishFile(temporary, destination);
+        }
+        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+    }
+
     private sealed class downloadRoute
     {
         public string address;
@@ -433,10 +660,7 @@ internal sealed class downloadWindow : Form
 
     private string archivePartPath(string address)
     {
-        if (Array.Exists(runtimeConfig.sourceAddresses, value => String.Equals(value, address, StringComparison.Ordinal)))
-            return Path.Combine(cacheDirectory, "bun.zip.part");
-        using (var sha = SHA256.Create())
-            return Path.Combine(cacheDirectory, "bunCustom" + BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(address))).Replace("-", "").Substring(0, 16).ToLowerInvariant() + ".zip.part");
+        return Path.Combine(transferCacheDirectory, transferKey + ".part");
     }
 
     private static string routeLabel(downloadRoute route)
@@ -615,10 +839,10 @@ internal sealed class downloadWindow : Form
                         Match range = Regex.Match(response.Headers[HttpResponseHeader.ContentRange] ?? "", @"^bytes (\d+)-(\d+)/(\d+)$");
                         long from, to, total;
                         if (!range.Success || !Int64.TryParse(range.Groups[1].Value, out from) || !Int64.TryParse(range.Groups[2].Value, out to)
-                            || !Int64.TryParse(range.Groups[3].Value, out total) || from != 0 || total != archiveSize || to < sampleBytes - 1 || to >= archiveSize)
+                            || !Int64.TryParse(range.Groups[3].Value, out total) || from != 0 || total != transferSize || to < sampleBytes - 1 || to >= transferSize)
                             throw new InvalidDataException("探测响应范围不匹配。");
                     }
-                    else if (status != 200 || (response.ContentLength >= 0 && response.ContentLength != archiveSize))
+                    else if (status != 200 || (response.ContentLength >= 0 && response.ContentLength != transferSize))
                         throw new InvalidDataException("探测响应内容不匹配。");
                     byte[] buffer = new byte[sampleBytes];
                     int received = 0;
@@ -639,8 +863,9 @@ internal sealed class downloadWindow : Form
                             received += count;
                         }
                         // 不支持Range而返回200也可使用；仅读取这32KiB，不保存、不计入下载进度。
-                        if (buffer[0] != 0x50 || buffer[1] != 0x4b || buffer[2] != 3 || buffer[3] != 4)
-                            throw new InvalidDataException("线路探测返回的内容不是运行时ZIP。");
+                        for (int magicIndex = 0; magicIndex < transferMagic.Length; magicIndex++)
+                            if (buffer[magicIndex] != transferMagic[magicIndex])
+                                throw new InvalidDataException("线路探测返回的组件内容格式不匹配。");
                         request.Abort();
                     }
                     throwIfCancelled();
@@ -669,13 +894,23 @@ internal sealed class downloadWindow : Form
             || (uri.Host != new Uri(address).Host && uri.Host != "github.com" && uri.Host != "release-assets.githubusercontent.com"
                 && uri.Host != "registry.npmmirror.com" && uri.Host != "cdn.npmmirror.com" && uri.Host != "cnpmcore.oss-accelerate.aliyuncs.com"
                 && uri.Host != "downloads.sourceforge.net" && !uri.Host.EndsWith(".dl.sourceforge.net", StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidDataException("下载源必须使用 HTTPS，跨域跳转仅允许所选源及已知官方或镜像 CDN。自定义源可填写最终 ZIP 地址。");
+            throw new InvalidDataException("下载源必须使用 HTTPS，跨域跳转仅允许所选源及已知官方或镜像 CDN。");
     }
 
-    private void downloadArchive(string archivePath, string preferredAddress, bool preferredDirect, string preferredName)
+    private void downloadArchive(string archivePath, string preferredAddress, bool preferredDirect, string preferredName,
+        string[] sourceAddresses, string[] sourceNames, long expectedSize, string expectedDigest,
+        string componentCacheDirectory, string componentKey, byte[] componentMagic)
     {
+        transferSize = expectedSize;
+        transferDigest = expectedDigest;
+        transferCacheDirectory = componentCacheDirectory;
+        transferKey = componentKey;
+        transferSourceAddresses = sourceAddresses;
+        transferSourceNames = sourceNames;
+        transferMagic = componentMagic;
+        Directory.CreateDirectory(transferCacheDirectory);
         var addresses = new List<string> { preferredAddress };
-        foreach (string candidate in runtimeConfig.sourceAddresses)
+        foreach (string candidate in transferSourceAddresses)
             if (!addresses.Exists(value => String.Equals(value, candidate, StringComparison.Ordinal))) addresses.Add(candidate);
         var routes = new List<downloadRoute>();
         var checkedParts = new HashSet<string>(StringComparer.Ordinal);
@@ -683,7 +918,7 @@ internal sealed class downloadWindow : Form
         {
             throwIfCancelled();
             string partPath = archivePartPath(address);
-            if (checkedParts.Add(partPath) && fileMatches(partPath, archiveSize, archiveDigest))
+            if (checkedParts.Add(partPath) && fileMatches(partPath, transferSize, transferDigest))
             {
                 throwIfCancelled();
                 publishFile(partPath, archivePath);
@@ -694,8 +929,8 @@ internal sealed class downloadWindow : Form
         {
             foreach (string address in addresses)
             {
-                int sourceIndex = Array.FindIndex(runtimeConfig.sourceAddresses, value => String.Equals(value, address, StringComparison.Ordinal));
-                string name = sourceIndex >= 0 ? runtimeConfig.sourceNames[sourceIndex] : preferredName;
+                int sourceIndex = Array.FindIndex(transferSourceAddresses, value => String.Equals(value, address, StringComparison.Ordinal));
+                string name = sourceIndex >= 0 ? transferSourceNames[sourceIndex] : preferredName;
                 routes.Add(new downloadRoute { address = address, name = name, direct = direct, order = routes.Count });
             }
         }
@@ -711,9 +946,9 @@ internal sealed class downloadWindow : Form
             try
             {
                 long retained = File.Exists(partPath) ? new FileInfo(partPath).Length : 0;
-                if (retained >= archiveSize)
+                if (retained >= transferSize)
                 {
-                    if (fileMatches(partPath, archiveSize, archiveDigest))
+                    if (fileMatches(partPath, transferSize, transferDigest))
                     {
                         throwIfCancelled();
                         publishFile(partPath, archivePath);
@@ -732,8 +967,8 @@ internal sealed class downloadWindow : Form
                     long resumeBytes = File.Exists(partPath) ? new FileInfo(partPath).Length : 0;
                     downloadZip(partPath, route.address, route.direct, timer);
                     throwIfCancelled();
-                    updateProgress("正在检查下载内容…", "即将完成，请稍候。", archiveSize);
-                    if (!fileMatches(partPath, archiveSize, archiveDigest))
+                    updateProgress("正在检查下载内容…", "即将完成，请稍候。", transferSize);
+                    if (!fileMatches(partPath, transferSize, transferDigest))
                     {
                         File.Delete(partPath);
                         updateProgress("正在重新获取必要组件…", "下载内容未通过检查，将重新下载。", 0);
@@ -828,12 +1063,12 @@ internal sealed class downloadWindow : Form
                         long from, to, total;
                         if (!range.Success || !Int64.TryParse(range.Groups[1].Value, out from)
                             || !Int64.TryParse(range.Groups[2].Value, out to) || !Int64.TryParse(range.Groups[3].Value, out total)
-                            || from != offset || total != archiveSize || to != archiveSize - 1)
+                            || from != offset || total != transferSize || to != transferSize - 1)
                             throw new InvalidDataException("下载源返回的续传范围不匹配。");
                         start = offset;
                     }
                     else if (status != 200) throw new InvalidDataException("下载源返回 HTTP " + status + "。");
-                    if (response.ContentLength >= 0 && response.ContentLength != archiveSize - start)
+                    if (response.ContentLength >= 0 && response.ContentLength != transferSize - start)
                         throw new InvalidDataException("下载包长度与锁定版本不匹配。");
                     using (var input = response.GetResponseStream())
                     using (var output = new FileStream(partPath, start > 0 ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None))
@@ -850,18 +1085,18 @@ internal sealed class downloadWindow : Form
                             if (count == 0) break;
                             throwIfCancelled();
                             received += count;
-                            if (received > archiveSize) throw new InvalidDataException("下载内容超过预期大小。");
+                            if (received > transferSize) throw new InvalidDataException("下载内容超过预期大小。");
                             output.Write(buffer, 0, count);
                             if (transferTimer.ElapsedMilliseconds - lastProgress >= 200)
                             {
                                 lastProgress = transferTimer.ElapsedMilliseconds;
                                 double speed = (received - start) / Math.Max(0.001, transferTimer.Elapsed.TotalSeconds);
                                 updateProgress("正在下载必要组件…", String.Format("{0:F1} / {1:F1} MB · {2:F0} KB/s",
-                                    received / 1000000.0, archiveSize / 1000000.0, speed / 1000.0), received);
+                                    received / 1000000.0, transferSize / 1000000.0, speed / 1000.0), received);
                             }
                         }
                         output.Flush(true);
-                        if (received != archiveSize) throw new EndOfStreamException("下载中断，已保留部分内容，点击重试可续传。");
+                        if (received != transferSize) throw new EndOfStreamException("下载中断，已保留部分内容，点击重试可续传。");
                     }
                     log("download complete");
                     return;

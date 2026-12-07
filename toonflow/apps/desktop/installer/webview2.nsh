@@ -48,11 +48,27 @@ Function ensureWebView2
     Return
   ${EndIf}
 !ifdef eVideoOfflinePrerequisites
-  StrCpy $installDetail "请管理员使用已核验的 WebView2 x64 离线安装器准备或修复 Runtime，然后复测。未启动在线安装或修复。"
-  DetailPrint "$installDetail"
-  IfSilent +2
-  MessageBox MB_OK|MB_ICONSTOP "$installDetail$\r$\n诊断日志：$TEMP\toonflowWebView2Check.log"
-  Goto webView2Abort
+  File "/oname=$PLUGINSDIR\MicrosoftEdgeWebView2RuntimeInstallerX64.exe" "${webView2Standalone}"
+  StrCpy $5 $0
+  SetDetailsPrint textonly
+  DetailPrint "正在安装或更新 WebView2 渲染环境…"
+  SetDetailsPrint none
+  ExecWait '"$PLUGINSDIR\MicrosoftEdgeWebView2RuntimeInstallerX64.exe" /silent /install' $2
+  StrCpy $0 $2
+  StrCpy $1 "Bundled Microsoft WebView2 Runtime installer finished."
+  StrCpy $4 "offline-install"
+  Call logWebView2Check
+  StrCpy $4 "offline-recheck"
+  Call runWebView2Check
+  ${If} $0 != 0
+    StrCpy $installDetail "安装包内的 WebView2 未能完成安装或启动验证。请重启 Windows 后重试；仍失败时联系管理员检查系统策略。"
+    DetailPrint "$installDetail"
+    IfSilent +2
+    MessageBox MB_OK|MB_ICONSTOP "$installDetail$\r$\n检测返回码：$0$\r$\n诊断日志：$TEMP\toonflowWebView2Check.log" /SD IDOK
+    Goto webView2Abort
+  ${EndIf}
+  SetDetailsPrint both
+  Return
 !else
   StrCpy $5 $0
   File "/oname=$PLUGINSDIR\MicrosoftEdgeWebview2Setup.exe" "${webView2Dir}\MicrosoftEdgeWebview2Setup.exe"

@@ -1,5 +1,7 @@
 # eVideo Windows x64：新机环境包与修复顺序
 
+> **2026-12-03 更新：** `toonflow/` 已提供在线精简包与离线完整包的源码实现及一键打包命令，见[双包说明](windowsInstallerBeta.md)。本页环境 ZIP 在新的双包方案完成干净机安装、升级和卸载验收前继续作为保守回退路径；旧环境包及其记录不能被当作新版安装结果。
+
 这不是「下载一个 EXE 就能安装」的交付。环境工具只准备私有运行时和检查已注册的组件，不安装 eVideo、不提升权限、不改 PATH/代理/注册表、不修改项目或 `settings.json`。环境检查即使全部满足，也不解除 Windows 原生出网隔离的放行阻断。仅限团队内部、授权的离线测试环境。
 
 ## 先判断缺的是哪一层
@@ -18,7 +20,7 @@
 2. 在包目录用 **64 位 PowerShell** 运行 ` .\prepareWindowsEnvironment.ps1 -Mode Inspect -Json `。此操作只读，显示应用私有与 PATH 分开、已安装 Bun 与安装缓存分开、WebView2 注册与离线安装介质分开。`false` 是检查项状态，不是脚本崩溃；脚本异常返回非零。`OsAndCachePrepared` 不是放行结论。
 3. **缺 WebView2 或低于 120：** 在隔离网络、专用快照并获 IT 批准后，先核 `materials\MicrosoftEdgeWebView2RuntimeInstallerX64.exe` 的固定 SHA-256 及 Microsoft Corporation 的有效 Authenticode 签名，再运行该完整离线安装器（组织允许的静默参数：`/silent /install`）。不要改用在线 Bootstrapper。已注册且版本足够则跳过，不降级、不因原生探测失败而强行修复。重跑 `Inspect`；仍不满足则停止。本包签名外壳文件版本为 `1.3.319.41`，其离线清单内的 x64 WebView2 安装项为 `158.0.4370.45`。两者不要混淆；以安装后的注册和实际启动结果为准。
 4. **准备 Bun 和媒体工具：** 关闭测试实例后执行 ` .\prepareWindowsEnvironment.ps1 -Mode Prepare -Json `。优先取已注册 eVideo 安装根，未装时取 `%LOCALAPPDATA%\local.evideo.desktop\stable`；自定义安装根用 `-InstallRoot 'D:\eVideoTest'` 明确指定，与之后 NSIS 目标一致。宿主使用数据目录覆盖时还要传 `-DataDirectory`。`-LocalAppDataRoot` 仅用于隔离准备演练；实际安装须与 NSIS 当前用户一致。该步骤校验 gzip 和解出的两个 EXE，只补缺件；已有不同文件、目录链接或 system 模式会停止，不覆盖、不改用户偏好。如果已有合法的私有 FFmpeg 与 FFprobe、Bun 缓存一致，重复执行不重写它们。
-5. 复核 `BunCachePinned`、`WebView2Registered120OrLater`、`Framework48Baseline`、`ffmpegPrivatePinned`、`ffprobePrivatePinned` 和 `PrivateMediaPrepared`。新机安装前 `BunInstalledPinned=false` 正常。**仅在放行阻断解除及试装授权到位后**才安装应用。新的 x64 内测安装器只从已验证缓存恢复 Bun；缺失/损坏时不访问下载源。WebView2 探测失败时，不自动运行在线安装/提权修复。旧 0.1.2/0.1.3 安装器并未获得这两项改动。
+5. 复核 `BunCachePinned`、`WebView2Registered120OrLater`、`Framework48Baseline`、`ffmpegPrivatePinned`、`ffprobePrivatePinned` 和 `PrivateMediaPrepared`。新机安装前 `BunInstalledPinned=false` 正常。**仅在放行阻断解除及试装授权到位后**才安装应用。新版在线安装器可在固定白名单内补齐 Bun、FFmpeg/FFprobe 与 WebView2；离线完整包只读取包内已校验物料。旧 0.1.2/0.1.3 安装器不包含本页所述双包改动。
 6. 安装后重新检查私有 Bun 和工具；再用合成素材验 `ffprobe` 识别流、`ffmpeg` 读取首帧、应用的 worker 能检测两者，并分别做桌面正常退出重开及安装/升级验收。减少动态、只读权限、代理与卸载共存不能用版本输出代替。
 
 ## 物料来源与固定范围

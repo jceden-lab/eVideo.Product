@@ -3,6 +3,8 @@
 本分支使用 Toonflow-app 的桌面、项目、画布和节点；当前只批准零云费的 Windows x64 构建与团队内测。[源码版本、来源及排除项](docs/TOONFLOW_WINDOWS_BASELINE.md)见基线记录。正式商用、客户部署和真实模型生成未获本次授权。
 
 - **产品源目录：** `toonflow/`。用固定 Bun 1.4.3 和 `bun.lock`，不要在仓库根目录运行旧构建脚本。运行前核对 Windows/WebView2、.NET 编译器、Electrobun 与采用的打包物料；不在开发机现有 Toonflow 配置、数据目录或安装位置试装。
+- **Windows 双包与一键打包：** [在线/离线安装器、固定下载白名单和一键命令](docs/windowsInstallerBeta.md)。该文是源码实现说明，不替代原生安装验收。
+- **0.1.11 修复候选：** 使用 SDK 原生拖动区域，固定 `Segoe UI`/微软雅黑字体渲染；安装器结束前强校验实际落盘版本与构建标识，旧资源残留会使安装失败。在线包 SHA-256 `C6C9CEE6D5CE4037C96B89DD953A15CD6D70D88C563D3040651EBCACAEC979B9`。
 - **新机运行环境：** [离线准备步骤](docs/windowsEnvironment.md)和[0.1.4 环境物料、实测与暂缓试装原因](docs/windowsEnvironmentAudit.md)。环境包与应用安装器分开，准备好依赖不表示原生隔离已经验收。
 - **人工验证候选 0.1.6（开发机打包，未执行原生安装）：** [本轮 UI、模型管理与 Windows 候选记录](docs/windowsManual016.md)。已从最终 EXE 核验安装载荷和关键节点；指定机器原生隔离、试装和 125% 缩放仍须单独确认。
 - **历史人工验证候选 0.1.5（未放行）：** [本地安装包、合成资料、操作手册与记录单](docs/windowsManual015.md)。下方各工作台交付记录保留其当时的安装包状态。

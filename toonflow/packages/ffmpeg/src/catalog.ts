@@ -117,11 +117,17 @@ export const builds = {
     version: "6.1.1",
     ffmpeg: {
       fileName: "ffmpeg-win32-x64.gz",
+      archiveSize: 29581307,
       sha256: "8883a3dffbd0a16cf4ef95206ea05283f78908dbfb118f73c83f4951dcc06d77",
+      binarySize: 82797568,
+      binarySha256: "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00",
     },
     ffprobe: {
       fileName: "ffprobe-win32-x64.gz",
+      archiveSize: 29521644,
       sha256: "f309e6223ad89d2fe54bccd420a7709b66fd27540674e92309578ed491a43c8d",
+      binarySize: 82668032,
+      binarySha256: "3a7e2dc003dc2cd1472827e4c7c4f056ae1ae0ae7c5bbc580c99b49827351ba4",
     },
   },
   "darwin-x64": {

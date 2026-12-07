@@ -1,7 +1,7 @@
 import logger from "morgan";
 import express from "express";
 import cors from "cors";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, sep } from "node:path";
 import { lstat, readdir, unlink } from "@toonflow/file";
 import type { Request, Response, NextFunction } from "express";
 import buildRoute from "@/core";
@@ -115,7 +115,12 @@ export async function createApp({
   }));
   const { createA2aRouter } = await import("@/agent/a2a");
   app.use("/a2a", createA2aRouter());
-  app.use(express.static(webRoot));
+  app.use(express.static(webRoot, {
+    setHeaders(response, filePath) {
+      if (filePath.endsWith("index.html")) response.setHeader("Cache-Control", "no-store");
+      else if (filePath.includes(`${sep}assets${sep}`)) response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    },
+  }));
 
   // 错误处理
   app.use((err: Error & { status?: number }, request: Request, response: Response, next: NextFunction) => {

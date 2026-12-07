@@ -47,6 +47,7 @@
     "build:mcp": "bun run --filter '@toonflow/mcp' build",
     "build:teams": "NODE_ENV=production bun run --filter './packages/teams/*' build",
     "package:desktop": "bun run --cwd apps/desktop package",
+    "package:windows:beta": "bun run apps/desktop/scripts/packageWindowsBeta.ts",
     "release:desktop": "bun run apps/desktop/scripts/release.ts",
     "typecheck": "bun run --filter '@toonflow/*' typecheck",
     "build:tools": "bun -e \"import { rmSync } from '@toonflow/file'; import { resolve } from 'node:path'; rmSync(resolve('build/tools'), { recursive: true, force: true });\" && NODE_ENV=production bun run --filter './packages/tools/*' build"

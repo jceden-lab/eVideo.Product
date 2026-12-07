@@ -161,7 +161,7 @@ import {
   IconRestore,
 } from "@tabler/icons-vue";
 import { accentSchemes, type AccentScheme } from "@/lib/accentSchemes";
-import { defaultUiSettings, uiSettings, updateUiSettings } from "@/stores/settings";
+import { defaultUiSettings, defaultWorkbenchUiSettings, uiSettings, updateUiSettings } from "@/stores/settings";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { isMobile } from "@/lib/platform";
 import { publicWeb } from "@/stores/multiTenant";
@@ -171,8 +171,9 @@ const localAppearance = computed(() => windowsInternalAlpha && !publicWeb.value)
 
 function resetAppearance() {
   if (!windowsInternalAlpha) return updateUiSettings({ ...defaultUiSettings, language: uiSettings.value.language, startupAnimation: uiSettings.value.startupAnimation });
-  const { theme, primaryColor, fontScale, radius } = defaultUiSettings;
-  updateUiSettings({ theme, primaryColor, fontScale, radius, ...(localAppearance.value ? { backgroundMode: "neutral" as const, backgroundTint: null, colorScheme: "default" as const } : {}) });
+  const defaults = localAppearance.value ? defaultWorkbenchUiSettings : defaultUiSettings;
+  const { theme, primaryColor, fontScale, radius, backgroundMode, backgroundTint, colorScheme, appearancePresetVersion } = defaults;
+  updateUiSettings({ theme, primaryColor, fontScale, radius, backgroundMode, backgroundTint, colorScheme, appearancePresetVersion });
 }
 const mobileScale = ref(uiSettings.value.mobileScale);
 const fontScale = ref(uiSettings.value.fontScale);
@@ -219,6 +220,7 @@ function captureThemeClickPoint(event: MouseEvent) {
   themeClickPoint = { x: event.clientX, y: event.clientY };
 }
 function changeTheme(value: string) {
+  if (value !== "studio" && value !== "light" && value !== "dark" && value !== "system") return;
   const { x, y } = themeClickPoint;
   const root = document.documentElement;
   root.style.setProperty("--themeX", `${x}px`);
