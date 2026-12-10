@@ -3,7 +3,7 @@ import { z } from "zod";
 import conf from "@/utils/conf";
 import { t } from "@/lib/i18n";
 import { readSystemProxy } from "./system";
-import { configureNetwork, requestNetwork } from "./transport";
+import { configureNetwork, endpointFetch, requestEndpoint, requestNetwork } from "./transport";
 
 const initialEnvironment = {
   httpProxy: process.env.http_proxy || process.env.HTTP_PROXY || process.env.all_proxy || process.env.ALL_PROXY || "",
@@ -46,7 +46,7 @@ export async function prepareNetwork(value: unknown) {
   return { httpProxy: url.href, httpsProxy: url.href };
 }
 
-export { configureNetwork };
+export { configureNetwork, endpointFetch, requestEndpoint };
 
 export async function initializeNetwork() {
   if (!process.versions.bun) return;

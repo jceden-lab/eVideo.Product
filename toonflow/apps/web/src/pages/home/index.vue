@@ -11,7 +11,7 @@
         <span>本机工作区　/　{{ sectionNames[activeSection] }}</span>
         <small>●　Windows 内测版</small>
       </header>
-      <homeComposer v-if="windowsInternalAlpha" v-show="activeSection === 'home'" ref="homeInput" :busy="creating || opening" @openProject="openHomeProject" />
+      <homeComposer v-if="windowsInternalAlpha" v-show="activeSection === 'home'" ref="homeInput" :busy="creating || opening" @openProject="openHomeProject" @create="openHomeProject" />
       <el-scrollbar v-if="activeSection !== 'assets' && (!windowsInternalAlpha || activeSection !== 'home')" ref="pageScroll" class="pageScroll">
         <div class="pageContent">
           <creativeDesk
@@ -65,6 +65,7 @@ import { computed, nextTick, onUnmounted, provide, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { ElMessage, ElMessageBox, type ButtonInstance, type ScrollbarInstance } from "element-plus";
 import { checkProjectDirectory, useWorkspaceStore, type Project } from "@/stores/workspace";
+import type { AgentAttachment } from "@/components/agent/types";
 import { currentUser } from "@/stores/multiTenant";
 import useWorkspaceFiles from "@/lib/workspaceFiles";
 import { waitForControlValue } from "@/lib/mcpControl";
@@ -265,11 +266,18 @@ async function openProject(project: Project) {
   }
 }
 
-async function openHomeProject(directory: string) {
-  if (directory) await createProject('openOrCreate', directory);
+async function openHomeProject(
+  directory: string,
+  request?: { prompt: string; attachments: AgentAttachment[]; model: string; reasoningEffort: string },
+) {
+  if (directory) await createProject('openOrCreate', directory, request);
 }
 
-async function createProject(intent: 'new' | 'openOrCreate' = 'openOrCreate', selectedDirectory?: string) {
+async function createProject(
+  intent: 'new' | 'openOrCreate' = 'openOrCreate',
+  selectedDirectory?: string,
+  request?: { prompt: string; attachments: AgentAttachment[]; model: string; reasoningEffort: string },
+) {
   if (creating.value || opening.value) return;
   const path = selectedDirectory ?? await relocationPicker.value?.chooseDirectory();
   if (!path || creating.value || opening.value || pageLifetime.signal.aborted) return;
@@ -286,6 +294,9 @@ async function createProject(intent: 'new' | 'openOrCreate' = 'openOrCreate', se
         true,
       );
     await workspaceStore.openProject(directory, directory, pageLifetime.signal);
+    if (request && (request.prompt.trim() || request.attachments.length)) {
+      workspaceStore.setPendingAgentMessage({ ...request, directory: workspaceStore.project!.directory });
+    }
     await enterWorkspace(selectedDirectory ? 'homeComposer' : 'projects');
   } catch (err) {
     ElMessage.error(

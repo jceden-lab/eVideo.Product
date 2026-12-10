@@ -13,11 +13,19 @@ import { readDocument } from "@/utils/documents";
 import { getConfiguredProviders, getModelLimits, getModelReasoning, getProviderBaseUrl, providerSchema } from "@/utils/ai/provider";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import { createBillingUsageTracker } from "@/utils/ai/billingUsage";
+import { getLocalChatCatalog, resolveLocalChatModel } from "@/utils/ai/chatV2";
+import { getLocalModelCatalogHost } from "../../../../../packages/modelCatalog/host";
+import { windowsInternalAlpha } from "../../../../../packages/assets/productBrand";
+import { endpointFetch } from "@/utils/network/transport";
 
 export { fetchProviderModels } from "@/utils/ai/models";
 export { accountProviderSchema, getAccountProvider, getAccountToken, getConfiguredProviders, getModelLimits, getModelReasoning, providerSchema, reasoningEffortsSchema } from "@/utils/ai/provider";
+export { getLocalChatCatalog, resolveLocalChatModel } from "@/utils/ai/chatV2";
 
 export async function getConfiguredModel(providerId: string, modelId: string) {
+  if (getLocalModelCatalogHost() || windowsInternalAlpha && process.platform === "win32") {
+    return resolveLocalChatModel(providerId, modelId);
+  }
   const execution = modelGateway.enabled() ? await modelGateway.resolve("text", providerId, modelId) : undefined;
   const resolved = execution?.upstream;
   const parsed = providerSchema.safeParse(resolved?.provider ?? getConfiguredProviders().find(item => item?.id === providerId));
@@ -41,6 +49,7 @@ export async function getConfiguredModel(providerId: string, modelId: string) {
 export type ConfiguredModel = Awaited<ReturnType<typeof getConfiguredModel>>;
 
 export async function listAiModels() {
+  if (windowsInternalAlpha && process.platform === "win32") return getLocalChatCatalog().models;
   if (modelGateway.enabled()) return modelGateway.catalog(["text"]);
   return getConfiguredProviders().flatMap(item => {
     const parsed = providerSchema.extend({ id: z.string().min(1), label: z.string() }).safeParse(item);
@@ -191,6 +200,7 @@ export function streamAi(
   references: Awaited<ReturnType<typeof readAiReferences>> = [],
 ) {
   const { provider, model: configuredModel, baseUrl } = configured;
+  const requestOptions = configured as ConfiguredModel & { disableAutoRetry?: boolean };
   const model: Model<typeof provider.protocol> = {
     id: configuredModel.id, name: configuredModel.label, provider: "toonflow", api: provider.protocol, baseUrl,
     reasoning: false, input: ["text", "image"],
@@ -199,8 +209,9 @@ export function streamAi(
     maxTokens: configuredModel.maxOutputTokens,
   };
   const usageTracker = createBillingUsageTracker(provider.protocol);
+  const modelFetch = "modelReference" in configured ? endpointFetch : globalThis.fetch;
   const files = createFileTransport({ ...provider, apiUrl: baseUrl }, {
-    signal, ...(configured.route ? { fetch: usageTracker.fetch(globalThis.fetch) } : {}),
+    signal, fetch: configured.route ? usageTracker.fetch(modelFetch) : modelFetch,
   });
   const requestContext = configured.route ? {
     ...context,
@@ -216,12 +227,12 @@ export function streamAi(
     signal,
     ...(configured.route ? { maxTokens: configuredModel.maxOutputTokens } : {}),
     // 此入口没有 AgentSession，仅重试尚未交付响应的请求，已输出的流不能直接拼接重放。
-    maxRetries: configured.route ? 0 : 3,
+    maxRetries: configured.route || requestOptions.disableAutoRetry ? 0 : 3,
     fetch: Object.assign((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       if (!configured.execution) requireDirectModelAccess();
       return files.fetch(input, init);
     }, files.fetch),
-    onPayload: async (payload) => {
+    onPayload: async (payload: unknown) => {
       let body = payload as Record<string, unknown>;
       if (references.length) {
         const field = provider.protocol === "openai-responses" ? "input" : "messages";

@@ -18,25 +18,30 @@
           </el-dropdown-item>
         </el-dropdown-menu></template>
       </el-dropdown>
-      <button type="button" class="model" disabled aria-label="选择模型：暂无可用模型">暂无可用模型 <icon-chevron-down :size="12" /></button>
-      <button type="button" class="send" disabled aria-label="发送（暂无可用模型）"><icon-send-2 :size="16" /></button>
+      <modelPopover v-model="selectedModel" v-model:reasoningEffort="reasoningEffort" class="model" :active="active" :disabled="disabled" />
+      <button type="button" class="send" :disabled="!canSend" :aria-label="canSend ? '发送' : '请输入内容并选择模型'" @click="submit"><icon-send-2 :size="16" /></button>
     </div>
     <slot />
   </div>
 </template>
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { IconAlertTriangle, IconCheck, IconChevronDown, IconCircleCheck, IconClock, IconLock, IconPaperclip, IconSend2, IconShieldCheck, IconX } from "@tabler/icons-vue";
+import { IconAlertTriangle, IconCheck, IconCircleCheck, IconClock, IconLock, IconPaperclip, IconSend2, IconShieldCheck, IconX } from "@tabler/icons-vue";
 import { ElMessage } from "element-plus";
 import { getReadableFileMimeType, readableFileAccept } from "@toonflow/server/documentFormats";
 import { uiSettings } from "@/stores/settings";
 import cloudMotion from "./cloudMotion.vue";
 import { approvalMode, sessionDraft } from "./draftSession";
+import modelPopover from "@/components/modelPopover.vue";
+import type { AgentAttachment } from "@/components/agent/types";
 
-const props = defineProps<{ directory?: string }>();
+const props = withDefaults(defineProps<{ directory?: string; active?: boolean; disabled?: boolean }>(), { active: true, disabled: false });
+const emit = defineEmits<{ submit: [request: { prompt: string; attachments: AgentAttachment[]; model: string; reasoningEffort: string }] }>();
 const draft = computed(() => sessionDraft(props.directory));
 const input = ref<HTMLTextAreaElement>();
 const fileInput = ref<HTMLInputElement>();
+const selectedModel = ref("");
+const reasoningEffort = ref("");
 const modes = [
   { key: "ask", title: "请求批准", detail: "每次执行需要授权的操作前，都先询问我。", icon: IconCircleCheck },
   { key: "risk", title: "帮我批准", detail: "仅遇到风险操作时询问我。", icon: IconClock },
@@ -60,6 +65,21 @@ function append(text: string) {
   draft.value.text += (draft.value.text ? "\n" : "") + text;
   focus();
 }
+const canSend = computed(() => !props.disabled && !!selectedModel.value && (!!draft.value.text.trim() || draft.value.files.length > 0));
+function submit() {
+  if (!canSend.value) return;
+  emit("submit", {
+    prompt: draft.value.text.trim(),
+    attachments: draft.value.files.map(file => ({
+      name: file.name,
+      path: "",
+      mimeType: getReadableFileMimeType(file.name, file.type) ?? file.type.split(";")[0]!.trim().toLowerCase(),
+      file,
+    })),
+    model: selectedModel.value,
+    reasoningEffort: reasoningEffort.value,
+  });
+}
 defineExpose({ focus, append });
 </script>
 <style scoped lang="scss">
@@ -73,8 +93,8 @@ defineExpose({ focus, append });
   button:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: -2px; }
   .actions,.attachments { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 6px 12px 10px; font-size: .85rem; }
   .attachments { max-height: 80px; overflow: auto; button { max-width: 100%; background: var(--el-fill-color-light); } span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
-  .model { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; color: var(--el-text-color-secondary); cursor:not-allowed; }
-  .send { background: var(--el-fill-color-light); color: var(--el-text-color-placeholder); cursor: not-allowed; }
+  .model { margin-inline-start: auto; color: var(--el-text-color-secondary); }
+  .send { background: var(--el-fill-color-light); &:disabled { color: var(--el-text-color-placeholder); cursor: not-allowed; } }
 }
 </style>
 <style lang="scss">

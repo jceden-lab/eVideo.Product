@@ -94,6 +94,11 @@ export function openModelCatalog(
     const paths = [databasePath, walPath, shmPath].filter(existsSync);
     if (paths.length) verifyPrivateModelCatalogPaths(security.helperPath, paths);
   };
+  const secureRuntimeFiles = () => {
+    if (!security) return;
+    const paths = [databasePath, walPath, shmPath].filter(existsSync);
+    if (paths.length) securePrivateModelCatalogFiles(security.helperPath, directory, paths);
+  };
   verifyExistingFiles();
   const activeProtection = typeof protection === "function" ? protection() : protection;
   let db: Database;
@@ -112,7 +117,7 @@ export function openModelCatalog(
         .filter(path => existsSync(path) && !existingRuntimeFiles.has(path));
       if (appearedFiles.length) securePrivateModelCatalogFiles(security.helperPath, directory, appearedFiles);
     }
-    verifyExistingFiles();
+    secureRuntimeFiles();
     const schemaState = catalogSchemaState(db);
     if (schemaState === "missing") {
       initializeCatalogV2(db, buildScope);
@@ -126,6 +131,7 @@ export function openModelCatalog(
       migration = { from: 1, to: 2, backupPath };
     }
     readCatalogV2(db, buildScope);
+    secureRuntimeFiles();
   } catch (error) {
     db.close();
     activeProtection.close?.();
@@ -133,10 +139,7 @@ export function openModelCatalog(
   }
 
   function readSnapshot(): CatalogSnapshotV2 {
-    if (security) {
-      const runtimeFiles = [databasePath, walPath, shmPath].filter(existsSync);
-      securePrivateModelCatalogFiles(security.helperPath, directory, runtimeFiles);
-    }
+    secureRuntimeFiles();
     const snapshot = readCatalogV2(db, buildScope);
     const row = db.query<{ keys: string }, []>("SELECT keys FROM catalog WHERE id = 1").get();
     const keys = row ? JSON.parse(row.keys) as Record<string, string> : {};
@@ -174,6 +177,7 @@ export function openModelCatalog(
         result: mutation.result,
       };
     });
+    secureRuntimeFiles();
     return readSnapshot();
   }
 

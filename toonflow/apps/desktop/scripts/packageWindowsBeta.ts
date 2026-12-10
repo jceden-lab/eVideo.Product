@@ -32,7 +32,10 @@ if (!expectedBun || process.versions.bun !== expectedBun) {
 const nsis = process.env.NSIS_PATH ?? "C:/Program Files (x86)/NSIS/makensis.exe";
 if (!existsSync(nsis)) errors.push(`缺少 NSIS：${nsis}；请设置 NSIS_PATH`);
 const nsisVersion = existsSync(nsis) ? (await $`${nsis} /VERSION`.quiet().text()).trim() : "";
-if (nsisVersion && !nsisVersion.startsWith("v3.11")) errors.push(`需要 NSIS 3.11，当前为 ${nsisVersion}`);
+const nsisMatch = nsisVersion.match(/^v(\d+)\.(\d+)/);
+if (nsisVersion && (!nsisMatch || Number(nsisMatch[1]) !== 3 || Number(nsisMatch[2]) < 11)) {
+  errors.push(`需要 NSIS 3.11 或更高版本，当前为 ${nsisVersion}`);
+}
 const csc = join(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
 if (!existsSync(csc)) errors.push(`缺少 .NET Framework x64 编译器：${csc}`);
 const electrobunCli = join(projectDir, "apps/desktop/node_modules/electrobun/bin/electrobun.cjs");

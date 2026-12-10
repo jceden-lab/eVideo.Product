@@ -10,6 +10,7 @@ import { getMobileLinkConfig, getMobileLinkStatus, startMobileLinkRuntime, stopM
 import { initializeMcpRuntime, stopMcpRuntime } from "@toonflow/server/mcp";
 import { languageRequest, translateError, translateMessage } from "@toonflow/server/i18n";
 import { isEnabled, startMultiTenantRuntime, stopMultiTenantRuntime } from "@toonflow/server/multiTenant";
+import { localAlphaRouteDisposition } from "./localGatewayPolicy";
 
 export default async function createDesktopConnection(app: express.Express, directory: string, mcpEntry: string,
   onNavigate: (port: number, remote: boolean, hostMode: boolean) => void, onError: (error: unknown) => void) {
@@ -111,17 +112,14 @@ export default async function createDesktopConnection(app: express.Express, dire
       next();
     });
     if (localAlpha) {
-      // ACT: 本机模型目录只开放静态 Kling 适配器所需的媒体任务接口；动态供应商与文本模型仍被拦截。
-      gateway.get("/api/ai/media/models", (req, res, next) => app(req, res, next));
-      gateway.post(["/api/ai/media/generate", "/api/ai/media/tasks/status", "/api/ai/media/tasks/cancel"],
-        (req, res, next) => app(req, res, next));
-      gateway.get("/api/ai/models", (_req, res) => { res.json({ code: 200, data: [] }); });
-      // ACT: 这版只验本机创作；不把隐藏控件当成阻止提交、发货或动态安装的边界。
-      gateway.use(["/api/ai", "/api/channel", "/api/providers", "/api/agent/create", "/api/agent/answer", "/api/singleAgent/run",
-        "/api/multiTenant/setup", "/api/multiTenant/models", "/api/multiTenant/providers", "/api/desktop/plugins/install",
-        "/api/desktop/providerFile", "/api/nodes/install", "/api/tools/install", "/api/skills/install", "/api/ext/install",
-        "/api/ffmpeg/download", "/api/mcp/servers", "/api/browser", "/api/settings/network/test", "/a2a", "/mcp"], (_req, res) => {
-        res.status(403).json({ code: 403, message: translateMessage("eVideo 内测版只提供本地创作，未开放此功能") });
+      // ACT: 只按路径开放本机媒体、V2 Chat 目录和 Agent 会话控制，其余文本供应商入口继续阻断。
+      gateway.use((req, res, next) => {
+        const disposition = localAlphaRouteDisposition(req.method, req.path);
+        if (disposition === "app") return void app(req, res, next);
+        if (disposition === "forbidden") {
+          return void res.status(403).json({ code: 403, message: translateMessage("eVideo 内测版只提供本地创作，未开放此功能") });
+        }
+        next();
       });
     }
     gateway.use("/api/connection", connection.router);

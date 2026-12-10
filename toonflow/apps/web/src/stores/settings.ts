@@ -10,6 +10,7 @@ import { normalizeNodeMenu, type StoredNodeMenuItem } from "@toonflow/server/nod
 import { nodeToolPermissionsSchema } from "@toonflow/tool-canvas/runtime";
 import type { ReasoningEfforts, ThinkingLevel } from "@toonflow/server/modelReasoning";
 import type { ProviderSources } from "@toonflow/server/channel";
+import type { ChatCatalogItemV2, ChatCatalogResponseV2, ChatCatalogState } from "../../../../packages/modelCatalog/chat";
 import http from "@/lib/http";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import "element-plus/es/components/message/style/css";
@@ -218,9 +219,38 @@ export async function refreshToonflowProvider() {
   }
 }
 
-type ResolvedAiModel = { providerId: string; providerLabel: string; modelId: string; routeId?: string; label: string; contextWindow: number; reasoningLevels: ThinkingLevel[] };
+type ResolvedAiModel = {
+  providerId: string;
+  providerLabel: string;
+  modelId: string;
+  routeId?: string;
+  label: string;
+  protocol?: "openai-completions" | "openai-responses" | "anthropic-messages";
+  contextWindow: number;
+  maxOutputTokens?: number;
+  reasoningLevels: ThinkingLevel[];
+  connectionId?: string;
+  remoteModelId?: string;
+  reference?: { connectionId: string; modelId: string };
+  credentialStatus?: "stored" | "missing" | "unavailable";
+  isDefault?: boolean;
+};
 const availableModels = ref<ResolvedAiModel[]>([]);
 export const modelChoices = computed(() => availableModels.value.map(model => ({ ...model, value: getNodeModelKey(model) })));
+export const chatCatalog = ref<ChatCatalogResponseV2 | null>(null);
+export const chatCatalogLoading = ref(false);
+export const chatCatalogError = ref("");
+let chatCatalogRequest = 0;
+
+export const chatCatalogLabel = computed(() => {
+  if (chatCatalogLoading.value) return "正在读取模型…";
+  if (chatCatalogError.value) return "模型列表读取失败";
+  if (!chatCatalog.value || chatCatalog.value.state === "not_initialized") return "模型配置尚未初始化";
+  if (chatCatalog.value.state === "empty") return "暂无可用模型";
+  if (chatCatalog.value.state === "credentials_missing") return "模型凭据缺失";
+  if (chatCatalog.value.defaultStatus === "invalid") return "默认模型已失效";
+  return "选择模型";
+});
 
 function applyModelReasoning(models: ResolvedAiModel[]) {
   availableModels.value = models;
@@ -228,6 +258,55 @@ function applyModelReasoning(models: ResolvedAiModel[]) {
 
 export async function refreshModelChoices(fresh = false, signal?: AbortSignal) {
   const version = multiTenantVersion;
+  if (windowsInternalAlpha) {
+    const request = ++chatCatalogRequest;
+    chatCatalogLoading.value = true;
+    chatCatalogError.value = "";
+    try {
+      const timeout = AbortSignal.timeout(15000);
+      const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+      const { data, headers } = await axios.get<{ code: number; data: ChatCatalogItemV2[]; message?: string }>("/api/ai/models", {
+        headers: { "x-toonflow-workspace": "1" },
+        signal: requestSignal,
+      });
+      requestSignal.throwIfAborted();
+      if (data.code !== 200 || !Array.isArray(data.data)) throw new Error(data.message || "读取模型目录失败");
+      if (version !== multiTenantVersion || request !== chatCatalogRequest) return;
+      const defaultStatus = headers["x-toonflow-chat-default-status"];
+      chatCatalog.value = {
+        state: (headers["x-toonflow-chat-catalog-state"] ?? (data.data.length ? "ready" : "empty")) as ChatCatalogState,
+        revision: Number(headers["x-toonflow-chat-catalog-revision"] ?? 0),
+        models: data.data,
+        defaultChat: data.data.find(model => model.isDefault)?.reference ?? null,
+        defaultStatus: defaultStatus === "valid" || defaultStatus === "invalid" ? defaultStatus : "none",
+      };
+      applyModelReasoning(data.data.map(model => ({
+        providerId: model.providerId,
+        providerLabel: model.providerLabel,
+        modelId: model.modelId,
+        label: model.label,
+        protocol: model.protocol,
+        contextWindow: model.contextWindow,
+        maxOutputTokens: model.maxOutputTokens,
+        reasoningLevels: [],
+        connectionId: model.connectionId,
+        remoteModelId: model.remoteModelId,
+        reference: model.reference,
+        credentialStatus: model.credentialStatus,
+        isDefault: model.isDefault,
+      })));
+    } catch (error) {
+      if (request !== chatCatalogRequest || signal?.aborted) return;
+      chatCatalog.value = null;
+      chatCatalogError.value = axios.isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message || "模型列表读取失败"
+        : error instanceof Error ? error.message : "模型列表读取失败";
+      applyModelReasoning([]);
+    } finally {
+      if (request === chatCatalogRequest) chatCatalogLoading.value = false;
+    }
+    return;
+  }
   const models = await readNodeModels<ResolvedAiModel>("language", signal, fresh);
   if (version === multiTenantVersion) applyModelReasoning(models);
 }

@@ -118,11 +118,31 @@ const pendingRunIds = new Set<string>();
 let connected = false;
 let receivingForwardedStream = false;
 const pendingMessage = props.initialSession?.parentFile ? undefined : workspaceStore.pendingAgentMessage;
-const selectedModel = ref(pendingMessage?.model ?? (props.initialSession?.providerId && props.initialSession.modelId
-  ? JSON.stringify([props.initialSession.providerId, props.initialSession.modelId]) : props.initialModel ?? ""));
+const rememberedChatModel = directory ? workspaceStore.lastChatModelByDirectory[directory] : "";
+const selectedModel = ref(pendingMessage?.model || (props.initialSession?.providerId && props.initialSession.modelId
+  ? JSON.stringify([props.initialSession.providerId, props.initialSession.modelId])
+  : props.initialModel || rememberedChatModel || ""));
 const reasoningEffort = ref(pendingMessage?.reasoningEffort ?? props.initialSession?.thinkingLevel ?? "");
 const selectedModelChoice = useNodeModelSelection(modelChoices, selectedModel);
 const contextWindow = computed(() => contextUsage.value?.contextWindow ?? selectedModelChoice.value?.contextWindow ?? 262144);
+let pendingRequestId = pendingMessage?.requestId;
+let pendingConsuming = false;
+const restoredFailedPendingIds = new Set<string>();
+
+function acceptPendingRequest() {
+  if (!pendingRequestId) return;
+  workspaceStore.acceptPendingAgentMessage(pendingRequestId);
+  pendingRequestId = undefined;
+}
+
+function failPendingRequest(message: string) {
+  if (!pendingRequestId) return;
+  workspaceStore.failPendingAgentMessage(pendingRequestId, message);
+}
+
+watch(selectedModel, value => {
+  if (directory) workspaceStore.rememberChatModel(directory, value);
+}, { flush: "post" });
 function showSteeringMessage(message: AgentQueuedMessage) {
   if (messages.value.some(item => item.role === "user" && (item.queueId === message.id || item.id === message.id))) return;
   const user = messages.value.findLast(item => item.role === "user");
@@ -480,18 +500,28 @@ async function sendMessage(source?: AgentMessage) {
     : draft?.mentionedIds ?? [];
   const references = source && !editing ? source.mentions ?? [] : draft?.mentions ?? [];
   const mentions = references.filter(mention => mentionedIds.includes(mention.id)).map(mention => ({ ...mention }));
-  if (mentionedIds.some(id => !mentions.some(mention => mention.id === id))) return ElMessage.warning("存在无法读取的提及，请删除后重新选择");
+  if (mentionedIds.some(id => !mentions.some(mention => mention.id === id))) {
+    ElMessage.warning("存在无法读取的提及，请删除后重新选择");
+    return false;
+  }
   if (!source && editingId.value !== undefined) return;
   const resendIndex = source ? messages.value.findIndex(item => item.id === source.id) : -1;
   if (source && (source.role !== "user" || resendIndex < 0)) return;
   const resendFrom = source ? source.entryId ?? messages.value.slice(resendIndex + 1).find(item => item.role === "user" && item.entryId)?.entryId : undefined;
   if (locked.value || !instance || (!prompt && !attachments.length)) return;
   const model = selectedModelChoice.value;
-  if (!directory) return ElMessage.warning("请先打开项目");
-  if (!model) return ElMessage.warning("请先选择模型");
+  if (!directory) {
+    ElMessage.warning("请先打开项目");
+    return false;
+  }
+  if (!model) {
+    ElMessage.warning("请先选择模型");
+    return false;
+  }
 
   const requestController = new AbortController();
   const requestRunId = crypto.randomUUID();
+  const submittedDraft = !source && draft ? { prompt: draft.prompt, attachmentCount: draft.attachments.length } : undefined;
   const wasRemoteRunning = remoteRunning.value;
   const initialSessionRunId = lastSessionRunId;
   const isSuperseded = () => lastSessionRunId !== initialSessionRunId && lastSessionRunId !== requestRunId;
@@ -523,7 +553,6 @@ async function sendMessage(source?: AgentMessage) {
   });
   const finishStats = anonymousData.startAgent();
   try {
-    if (!source) await instance.clearDraft();
     requestController.signal.throwIfAborted();
     await uploadAttachments(attachments, directory, requestController.signal);
     await refreshModelChoices(true, requestController.signal);
@@ -634,6 +663,13 @@ async function sendMessage(source?: AgentMessage) {
             }
             accepted = true;
             ownsStream = true;
+            acceptPendingRequest();
+            if (submittedDraft && input.value === instance) {
+              const currentDraft = instance.getDraft();
+              if (currentDraft.prompt === submittedDraft.prompt && currentDraft.attachments.length === submittedDraft.attachmentCount) {
+                await instance.clearDraft();
+              }
+            }
           }
           applyEvent(event);
           break;
@@ -658,6 +694,7 @@ async function sendMessage(source?: AgentMessage) {
       void showNotification({ title: "Toonflow", body: translate("Agent 已完成回复") })
         .catch(error => console.warn("系统通知发送失败", error));
     }
+    return true;
   } catch (error) {
     if ((error as { terminal?: boolean })?.terminal) {
       pendingRunIds.delete(requestRunId);
@@ -670,6 +707,7 @@ async function sendMessage(source?: AgentMessage) {
     finishStats(requestController.signal.aborted ? "cancelled" : "failed");
     const responseMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message;
     const message = requestController.signal.aborted || stoppedRunIds.has(requestRunId) ? translate("已停止生成") : responseMessage || (error instanceof Error ? error.message : translate("发送失败，请重试"));
+    failPendingRequest(message);
     if ((source && !accepted) || !ownsStream) { userMessage.error = message; ElMessage.error(message); }
     else if (isSuperseded()) {
       reply.error = message;
@@ -677,6 +715,7 @@ async function sendMessage(source?: AgentMessage) {
       if (!messages.value.includes(reply)) { userMessage.error = message; ElMessage.error(message); }
     }
     else stream.receive({ type: "error", message });
+    return false;
   } finally {
     unlistenStop();
     // ACT: Bun 的流断开事件可能不触发；主动结束仍在等待的提问，不依赖断开通知。
@@ -699,14 +738,54 @@ async function sendMessage(source?: AgentMessage) {
   }
 }
 
-watch(() => !props.initialSession?.parentFile && props.active && !locked.value && !!input.value && !!createCanvasContext?.()
-  && (!(busy.value || remoteRunning.value) || !workspaceStore.pendingAgentMessage?.attachments?.length) ? workspaceStore.pendingAgentMessage : null, async message => {
+watch(() => {
+  const message = workspaceStore.pendingAgentMessage;
+  return message?.state === "queued" && !props.initialSession?.parentFile && props.active && !locked.value && !!input.value
+    && !!createCanvasContext?.() && (!(busy.value || remoteRunning.value) || !message.attachments?.length) ? message : null;
+}, async message => {
+  if (!message || pendingConsuming) return;
   const instance = input.value;
   if (!message || !instance || message.directory !== directory) return;
-  const filled = await instance.fillPrompt(message.prompt, message.attachments ?? []);
-  if (!filled || input.value !== instance || !props.active || workspaceStore.pendingAgentMessage !== message) return;
-  workspaceStore.pendingAgentMessage = null;
-  void submitMessage();
+  pendingConsuming = true;
+  pendingRequestId = message.requestId;
+  let filled = false;
+  try {
+    filled = await instance.fillPrompt(message.prompt, message.attachments ?? []);
+  } catch {
+    failPendingRequest("首条消息未能载入项目对话，请重试");
+    pendingConsuming = false;
+    return;
+  }
+  if (!filled || input.value !== instance || !props.active || workspaceStore.pendingAgentMessage?.requestId !== message.requestId) {
+    failPendingRequest("首条消息未能载入项目对话，请重试");
+    pendingConsuming = false;
+    return;
+  }
+  if (!workspaceStore.beginPendingAgentMessage(message.requestId)) {
+    pendingConsuming = false;
+    return;
+  }
+  const accepted = await submitMessage();
+  if (!accepted && workspaceStore.pendingAgentMessage?.requestId === message.requestId
+    && workspaceStore.pendingAgentMessage.state === "submitting") {
+    failPendingRequest("首条消息尚未提交，请选择可用模型后重试");
+  }
+  pendingConsuming = false;
+}, { flush: "post" });
+
+watch(() => {
+  const message = workspaceStore.pendingAgentMessage;
+  return message?.state === "failed" && !props.initialSession?.parentFile && props.active && !!input.value
+    && message.directory === directory && !restoredFailedPendingIds.has(message.requestId) ? message : null;
+}, async message => {
+  const instance = input.value;
+  if (!message || !instance) return;
+  restoredFailedPendingIds.add(message.requestId);
+  pendingRequestId = message.requestId;
+  const filled = await instance.fillPrompt(message.prompt, message.attachments ?? []).catch(() => false);
+  if (!filled && workspaceStore.pendingAgentMessage?.requestId === message.requestId) {
+    restoredFailedPendingIds.delete(message.requestId);
+  }
 }, { flush: "post" });
 
 onBeforeUnmount(abortRequest);

@@ -10,9 +10,9 @@
       popperClass="agentModelPopover"
       :popperStyle="{ padding: '20px', maxWidth: 'calc(100vw - 24px)' }">
       <template #reference>
-        <el-button class="modelButton" text :disabled="disabled" aria-label="模型与思考强度设置">
+        <el-button class="modelButton" text :disabled="controlsDisabled" aria-label="模型与思考强度设置">
           <modelIcon v-if="selectedModelChoice" :model="selectedModelChoice.modelId" :size="14" />
-          <modelLabel class="modelName" :label="selectedModelChoice?.label ?? '选择模型'" :providerId="selectedModelChoice?.providerId" />
+          <modelLabel class="modelName" :label="selectedModelChoice?.label ?? chatCatalogLabel" :providerId="selectedModelChoice?.providerId" />
           <template v-if="reasoningLevels.length">
             ·
             <span class="reasoningLabel">{{ reasoningLabel }}</span>
@@ -22,17 +22,20 @@
       </template>
       <el-form class="modelOptions" labelPosition="top">
         <el-form-item label="模型">
-          <el-select :modelValue="selectedModelChoice ? selectedModel : ''" filterable :disabled="disabled" :teleported="false" placeholder="选择模型" aria-label="选择模型" noDataText="请先在设置中添加模型" @update:modelValue="selectedModel = $event" @change="reasoningEffort = ''">
+          <el-select :modelValue="selectedModelChoice ? selectedModel : ''" filterable :disabled="controlsDisabled" :teleported="false" placeholder="选择模型" aria-label="选择模型" :noDataText="chatCatalogLabel" @update:modelValue="selectedModel = $event" @change="reasoningEffort = ''">
             <template #prefix><modelIcon v-if="selectedModelChoice" :model="selectedModelChoice.modelId" :size="18" /></template>
             <template #label="{ label }"><modelLabel :label="label" :providerId="selectedModelChoice?.providerId" /></template>
-            <template v-if="!modelChoices.length && (windowsInternalAlpha || (!multiTenantEnabled && !toonflowAccountToken && openSettingsPanel))" #empty>
-              <modelLoginGuide @login="visible = false" />
+            <template v-if="!modelChoices.length" #empty>
+              <modelLoginGuide v-if="!windowsInternalAlpha && !multiTenantEnabled && !toonflowAccountToken && openSettingsPanel" @login="visible = false" />
+              <div v-else class="catalogEmpty">{{ chatCatalogLabel }}</div>
             </template>
             <el-option-group v-for="provider in modelGroups" :key="provider.id" :label="provider.label">
-              <el-option v-for="model in provider.models" :key="model.value" :label="model.label" :value="model.value">
+              <el-option v-for="model in provider.models" :key="model.value" :label="model.label" :value="model.value" :disabled="model.credentialStatus === 'missing' || model.credentialStatus === 'unavailable'">
                 <div class="modelOption">
                   <modelIcon :model="model.modelId" :size="16" />
                   <modelLabel class="modelOptionLabel" :label="model.label" :providerId="provider.id" />
+                  <small v-if="model.credentialStatus === 'missing'">凭据缺失</small>
+                  <small v-else-if="model.credentialStatus === 'unavailable'">凭据不可用</small>
                 </div>
               </el-option>
             </el-option-group>
@@ -42,7 +45,7 @@
           <div class="reasoningSettings">
             <div class="reasoningGrid" role="radiogroup" aria-label="思考强度" :aria-describedby="`${reasoningId}Hint`" :style="{ gridTemplateColumns: `repeat(${reasoningColumns}, minmax(0, 1fr))` }">
               <label v-for="option in reasoningOptions" :key="option.value" class="reasoningOption">
-                <input v-model="reasoningEffort" type="radio" :name="reasoningId" :value="option.value" :disabled="disabled" />
+                <input v-model="reasoningEffort" type="radio" :name="reasoningId" :value="option.value" :disabled="controlsDisabled" />
                 <span class="reasoningOptionLabel">{{ option.label }}</span>
               </label>
             </div>
@@ -61,7 +64,7 @@ import { modelIcon } from "@toonflow/model-icons";
 import { useNodeModelSelection } from "@toonflow/nodes-scaffold/nodeAi";
 import modelLabel from "@toonflow/node-shared/modelLabel";
 import type { ThinkingLevel } from "@toonflow/server/modelReasoning";
-import { modelChoices, multiTenantEnabled, refreshModelChoices, toonflowAccountToken } from "@/stores/settings";
+import { chatCatalogLabel, chatCatalogLoading, modelChoices, multiTenantEnabled, refreshModelChoices, toonflowAccountToken } from "@/stores/settings";
 import modelLoginGuide from "./modelLoginGuide.vue";
 import { windowsInternalAlpha } from '@toonflow/assets/productBrand';
 
@@ -69,6 +72,7 @@ const selectedModel = defineModel<string>({ default: "" });
 const reasoningEffort = defineModel<string>("reasoningEffort", { default: "" });
 const props = withDefaults(defineProps<{ active?: boolean; disabled?: boolean }>(), { active: true, disabled: false });
 const visible = ref(false);
+const controlsDisabled = computed(() => props.disabled || chatCatalogLoading.value);
 const openSettingsPanel = inject<(id: string) => void>("openSettingsPanel");
 const reasoningId = useId();
 const reasoningLabels: Record<ThinkingLevel, string> = { off: "关闭", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
@@ -88,7 +92,11 @@ const reasoningColumns = computed(() => Math.min(4, reasoningOptions.value.lengt
 const reasoningLabel = computed(() => reasoningOptions.value.find(item => item.value === reasoningEffort.value)?.label ?? "默认");
 
 watch(modelChoices, items => {
-  if (!selectedModel.value) selectedModel.value = items[0]?.value ?? "";
+  if (selectedModelChoice.value) return;
+  const next = windowsInternalAlpha
+    ? items.find(item => item.isDefault && item.credentialStatus === "stored")?.value
+    : items[0]?.value;
+  selectedModel.value = next ?? "";
 }, { immediate: true });
 watch([() => selectedModelChoice.value?.reasoningLevels, reasoningEffort], ([levels, effort]) => {
   if (levels && effort && !levels.includes(effort as ThinkingLevel)) reasoningEffort.value = "";
@@ -159,6 +167,12 @@ watch(visible, value => { if (value) void refreshModelChoices().catch(() => {});
           .modelOptionLabel {
             flex: 1;
           }
+
+          small {
+            flex: none;
+            color: var(--el-text-color-secondary);
+            font-size: 11px;
+          }
         }
       }
       .reasoningSettings {
@@ -224,5 +238,12 @@ watch(visible, value => { if (value) void refreshModelChoices().catch(() => {});
       }
     }
   }
+}
+
+.catalogEmpty {
+  padding: 8px 0;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  text-align: center;
 }
 </style>

@@ -48,6 +48,7 @@ import type { AgentConversation, AgentHistory, AgentMessage } from "./types";
 import type { AgentEvent, AgentSubAgent } from "@toonflow/server/agent/types";
 import agentMenu from "./menu.vue";
 import conversation from "./conversation.vue";
+import { preferredAgentSession } from "./sessionSelection";
 
 const visible = defineModel<boolean>({ default: false });
 type OpenConversation = { key: number; name: string; file?: string; parentFile?: string; runId?: string; retiredRunIds: Set<string>; subAgents: AgentSubAgent[]; session: AgentConversation | null; initialModel?: string };
@@ -74,6 +75,9 @@ const conversationRefs = new Map<number, InstanceType<typeof conversation>>();
 const pendingEvents = new Map<number, AgentEvent[]>();
 
 function showConversation(session: AgentConversation | null, activate = true) {
+  if (activate && session?.file && !session.parentFile && workspaceStore.project?.directory) {
+    workspaceStore.rememberChatSession(workspaceStore.project.directory, session.file);
+  }
   const existing = session && conversations.value.find(item => item.file === session.file);
   if (existing) {
     if (activate) conversationKey.value = existing.key;
@@ -171,6 +175,7 @@ function setSessionFile(item: OpenConversation, file: string) {
   const runId = conversationRefs.get(item.key)?.getRunId();
   if (runId) setConversationRun(item, runId);
   if (item.parentFile) return;
+  if (workspaceStore.project?.directory) workspaceStore.rememberChatSession(workspaceStore.project.directory, file);
   if (!history.value.some(entry => entry.file === file)) {
     history.value.unshift({ file, name: item.name, modified: new Date().toISOString(), messageCount: 0 });
   }
@@ -240,7 +245,9 @@ async function loadHistory(openLatest = false) {
     // 首条回复结束前会话可能尚未落盘，仍允许从历史菜单切回。
     for (const item of conversations.value) if (item.file) setSessionFile(item, item.file);
     if (openLatest) {
-      const session = !workspaceStore.pendingAgentMessage && data.data[0] ? await readConversation(directory, data.data[0].file) : null;
+      const remembered = workspaceStore.lastChatSessionByDirectory[directory];
+      const preferred = preferredAgentSession(data.data, remembered);
+      const session = !workspaceStore.pendingAgentMessage && preferred ? await readConversation(directory, preferred.file) : null;
       if (currentRequest !== requestId) return;
       showConversation(session);
       initialized.value = true;
@@ -261,6 +268,7 @@ async function selectConversation(file: string) {
   const existing = conversations.value.find(item => item.file === file);
   if (existing) {
     conversationKey.value = existing.key;
+    if (directory) workspaceStore.rememberChatSession(directory, file);
     return;
   }
   const currentRequest = ++requestId;
@@ -314,6 +322,7 @@ async function removeConversation(file: string) {
     await useWorkspaceFiles(directory).remove(`.agent/sessions/${file}`);
     if (currentRequest !== requestId) return;
     history.value = history.value.filter(item => item.file !== file);
+    if (directory) workspaceStore.forgetChatSession(directory, file);
     if (file === sessionFile.value) {
       showConversation(null);
       initialized.value = true;

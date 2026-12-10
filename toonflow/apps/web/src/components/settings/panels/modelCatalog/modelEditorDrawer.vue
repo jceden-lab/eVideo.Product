@@ -15,7 +15,7 @@
           </select>
           <small v-if="originalKey">已有模型不能直接迁移到其他连接。</small>
         </label>
-        <section v-if="isKlingConnection && !originalKey" class="klingCatalogSection" aria-labelledby="klingCatalogTitle">
+        <section v-if="isKlingConnection" class="klingCatalogSection" aria-labelledby="klingCatalogTitle">
           <header>
             <b id="klingCatalogTitle">Kling 内置模型</b>
             <small>仅“可用”模型会进入模型目录。</small>
@@ -38,16 +38,18 @@
             </option>
           </select>
           <small v-if="selectedKlingModel">{{ selectedKlingModel.displayName }} · {{ selectedKlingModel.modelId }}</small>
+          <small v-if="originalKey">编辑现有模型时选择内置模型，会同步更新本地和远端 Model ID 以及 Profile。</small>
         </section>
         <label>模型名称
           <el-input ref="nameInput" v-model="draft.displayName" maxlength="160" placeholder="例如：GPT 文本模型" />
         </label>
         <label>本地 Model ID
-          <el-input v-model.trim="draft.id" maxlength="160" :readonly="!!originalKey || isKlingConnection" autocomplete="off" spellcheck="false" placeholder="本地唯一 ID" />
+          <el-input v-model.trim="draft.id" maxlength="160" :readonly="!!originalKey && !isKlingConnection" autocomplete="off" spellcheck="false" placeholder="本地唯一 ID" />
         </label>
         <label>远端 Model ID
-          <el-input v-model.trim="draft.remoteModelId" maxlength="256" :readonly="isKlingConnection" autocomplete="off" spellcheck="false" placeholder="供应商请求使用的 ID" @input="syncNewModelId" />
+          <el-input v-model.trim="draft.remoteModelId" maxlength="256" autocomplete="off" spellcheck="false" placeholder="供应商请求使用的 ID" @input="syncNewModelId" />
         </label>
+        <small v-if="isKlingConnection">手工修改模型身份前请确认 Profile 与远端 Model ID 对应；优先使用上方 Kling 内置模型选择。</small>
         <div class="summaryBox">
           <b>模型说明</b>
           <span>{{ modelSummary }}</span>
@@ -192,13 +194,14 @@ const props = defineProps<{
   models: Model[];
 }>();
 const emit = defineEmits<{
-  apply: [payload: { connectionId: string; model: ModelEditorInput }];
+  apply: [payload: { connectionId: string; originalId?: string; model: ModelEditorInput }];
   openChange: [open: boolean];
 }>();
 
 const visible = ref(false);
 const draft = ref<DraftModel>();
 const originalKey = ref("");
+const originalModelId = ref("");
 const selectedKlingModelKey = ref("");
 const klingCapabilityFilter = ref<"image" | "video">("video");
 const error = ref("");
@@ -215,7 +218,7 @@ const existingKlingModelIds = computed(() => {
   const ids = new Set(props.models
     .filter(model => model.connectionId === draft.value?.connectionId)
     .map(model => model.id));
-  if (props.models.some(model => model.connectionId === draft.value?.connectionId
+  if (!originalKey.value && props.models.some(model => model.connectionId === draft.value?.connectionId
     && model.remoteModelId === "kling-video-omni-4.0"
     && model.capabilities.some(capability => capability.id === "video"))) {
     ids.add("kling-video-4.0");
@@ -264,6 +267,7 @@ async function openNew(preferredConnectionId?: string) {
     ?? availableConnections.value[0];
   if (!connection) return;
   originalKey.value = "";
+  originalModelId.value = "";
   error.value = "";
   resetDraft(connection);
   visible.value = true;
@@ -275,6 +279,7 @@ async function openModel(model: Model) {
   const connection = availableConnections.value.find(item => item.id === model.connectionId);
   if (!connection) return;
   originalKey.value = `${model.connectionId}:${model.id}`;
+  originalModelId.value = model.id;
   error.value = "";
   resetDraft(connection, model);
   visible.value = true;
@@ -430,6 +435,7 @@ function submit() {
     const { connectionId: selectedConnectionId, ...model } = draft.value;
     emit("apply", {
       connectionId: selectedConnectionId,
+      originalId: originalModelId.value || undefined,
       model: {
         ...model,
         limits: Object.fromEntries(Object.entries(model.limits ?? {}).filter(([, value]) => value !== undefined && value !== null)),

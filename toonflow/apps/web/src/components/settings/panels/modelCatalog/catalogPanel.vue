@@ -492,14 +492,24 @@ function openModel(value?: unknown) {
 function openModelForConnection(value: unknown) {
   editorDrawer.value?.openNew((value as Connection).id);
 }
-async function saveModel(payload: { connectionId: string; model: ModelEditorInput }) {
+async function saveModel(payload: { connectionId: string; originalId?: string; model: ModelEditorInput }) {
   const connection = activeConnections.value.find(item => item.id === payload.connectionId);
   if (!connection) {
     editorDrawer.value?.showError("模型所属连接不存在。");
     return;
   }
-  const models = modelsForChange(connection, model => model.id === payload.model.id ? payload.model : model);
-  if (!models.some(model => model.id === payload.model.id)) models.push(payload.model);
+  const targetId = payload.originalId ?? payload.model.id;
+  let replaced = false;
+  const models = modelsForChange(connection, model => {
+    if (model.id !== targetId) return model;
+    replaced = true;
+    return payload.model;
+  });
+  if (payload.originalId && !replaced) {
+    editorDrawer.value?.showError("原模型已不存在，请关闭编辑并重新读取模型配置。");
+    return;
+  }
+  if (!replaced) models.push(payload.model);
   await change(connectionChange(connection, models), "model");
 }
 async function testConnection(value: unknown) {

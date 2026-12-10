@@ -2,7 +2,7 @@
   <section class="homeComposer" aria-labelledby="deskTitle"><div class="desk">
     <h1 id="deskTitle">欢迎使用 eVideo</h1>
     <div class="shortcuts" aria-label="快捷指令"><button v-for="item in shortcuts" :key="item.name" type="button" @click="composer?.append(item.text)"><component :is="item.icon" :size="15" />{{ item.name }}</button></div>
-    <draftComposer ref="composer">
+    <draftComposer ref="composer" :active="!busy" :disabled="busy" @submit="submit">
       <div class="pickerBar"><el-dropdown trigger="click" placement="bottom-start" popperClass="homeProjectMenu" :showArrow="false" @command="selectTarget">
         <button type="button" aria-haspopup="menu" :title="homeDirectory || '选择项目'"><icon-folder-open :size="17" /><span>{{ targetName || '选择项目' }}</span><icon-chevron-down :size="13" /></button>
         <template #dropdown><el-dropdown-menu>
@@ -25,9 +25,13 @@ import { checkProjectDirectory, useWorkspaceStore, type Project } from "@/stores
 import workspacePicker from "@/pages/home/workspacePicker.vue";
 import draftComposer from "./draftComposer.vue";
 import { homeDirectory } from "./draftSession";
+import type { AgentAttachment } from "@/components/agent/types";
 
-defineProps<{ busy?: boolean }>();
-const emit = defineEmits<{ openProject: [directory: string] }>();
+const props = defineProps<{ busy?: boolean }>();
+const emit = defineEmits<{
+  openProject: [directory: string];
+  create: [directory: string, request: { prompt: string; attachments: AgentAttachment[]; model: string; reasoningEffort: string }];
+}>();
 const workspace = useWorkspaceStore();
 const composer = ref<InstanceType<typeof draftComposer>>();
 const picker = ref<InstanceType<typeof workspacePicker>>();
@@ -45,6 +49,15 @@ async function selectTarget(target: Project | 'browse') {
   if (!directory) return;
   try { homeDirectory.value = await checkProjectDirectory(directory); }
   catch (error) { ElMessage.error(axios.isAxiosError(error) ? error.response?.data?.message || '无法选择项目目录' : '无法选择项目目录'); }
+}
+
+function submit(request: { prompt: string; attachments: AgentAttachment[]; model: string; reasoningEffort: string }) {
+  if (props.busy) return;
+  if (!homeDirectory.value) {
+    ElMessage.warning("请先选择项目文件夹");
+    return;
+  }
+  emit("create", homeDirectory.value, request);
 }
 </script>
 <style scoped lang="scss">

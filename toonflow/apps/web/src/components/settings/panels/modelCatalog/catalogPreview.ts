@@ -66,7 +66,11 @@ export async function readCatalog() {
 export async function saveCatalog(change: CatalogChange) {
   // Vue drafts contain reactive proxies; the bridge uses plain JSON and never caches the secret.
   const request = JSON.parse(JSON.stringify(change)) as CatalogChange;
-  if (bridge) return await bridge.request("save", request) as CatalogSnapshotV2;
+  if (bridge) {
+    const snapshot = await bridge.request("save", request) as CatalogSnapshotV2;
+    window.dispatchEvent(new CustomEvent("toonflow:provider-config-changed"));
+    return snapshot;
+  }
   if (request.kind === "connection" && request.credentialAction === "replace") {
     if (!request.secret?.trim()) throw new Error("请输入新的 API Key。");
     request.secret = `preview:${crypto.randomUUID()}`;
@@ -85,6 +89,7 @@ export async function saveCatalog(change: CatalogChange) {
     catalog: mutation.catalog,
     compatibility: inspectCapabilityCompatibility(mutation.catalog),
   };
+  window.dispatchEvent(new CustomEvent("toonflow:provider-config-changed"));
   return previewSnapshot();
 }
 

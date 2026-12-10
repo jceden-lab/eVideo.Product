@@ -14,7 +14,7 @@ export default {
   app: {
     name: isWindows ? productName : "toonflow",
     identifier: isWindows ? productIdentifier : "local.toonflow.desktop",
-    version: process.env.appVersion ?? (isWindows ? "0.1.2" : "2.0.0"),
+    version: process.env.appVersion ?? (isWindows ? "1.0.0" : "2.0.0"),
     urlSchemes: isWindows ? [] : ["toonflow"],
   },
   build: {

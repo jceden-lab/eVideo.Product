@@ -1,6 +1,7 @@
 import { t } from "@/lib/i18n";
 import { z } from "zod";
 import { getProviderBaseUrl } from "@/utils/ai/provider";
+import { endpointFetch } from "@/utils/network/transport";
 
 const modelSchema = z.object({
   id: z.string().optional(), name: z.string().optional(),
@@ -25,7 +26,7 @@ export async function fetchProviderModels({ apiUrl, protocol, apiKey, headers: c
   const timeoutSignal = AbortSignal.timeout(30000);
   const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
   while (true) {
-    const response = await fetch(url, { headers, signal: requestSignal, redirect: "error" });
+    const response = await endpointFetch(url, { headers, signal: requestSignal, redirect: "error" });
     if (!response.ok) throw new Error(t`模型列表获取失败（HTTP ${response.status}），请检查 API 地址、连接协议和密钥是否正确。`);
     const result = z.object({
       data: z.array(modelSchema),

@@ -588,12 +588,25 @@ export async function getAgentSession(cwd: string, path: string) {
   const firstUserMessage = messages.find((item) => item.role === "user");
   const context = history.buildSessionContext();
   const lastReply = history.getBranch().findLast((entry) => entry.type === "message" && entry.message.role === "assistant");
-  const model =
-    lastReply?.type === "message" && lastReply.message.role === "assistant"
+  const chatModelReference = history.getBranch().findLast(entry =>
+    entry.type === "custom" && entry.customType === "toonflowChatModelReference");
+  const parsedChatModelReference = z.object({
+    connectionId: z.string().min(1),
+    modelId: z.string().min(1),
+    remoteModelId: z.string().min(1),
+    protocolId: z.enum(["openai-completions", "openai-responses", "anthropic-messages"]),
+    contextWindow: z.number().int().positive(),
+    maxOutputTokens: z.number().int().positive(),
+  }).safeParse(chatModelReference?.type === "custom" ? chatModelReference.data : undefined);
+  const model = parsedChatModelReference.success
+    ? { provider: parsedChatModelReference.data.connectionId, modelId: parsedChatModelReference.data.modelId }
+    : lastReply?.type === "message" && lastReply.message.role === "assistant"
       ? { provider: lastReply.message.provider, modelId: lastReply.message.model }
       : context.model;
-  const provider = providerSchema.safeParse(getConfiguredProviders().find((item) => item?.id === model?.provider));
-  const configuredModel = provider.success ? provider.data.models.find((item) => item.id === model?.modelId) : undefined;
+  const provider = parsedChatModelReference.success
+    ? undefined
+    : providerSchema.safeParse(getConfiguredProviders().find((item) => item?.id === model?.provider));
+  const configuredModel = provider?.success ? provider.data.models.find((item) => item.id === model?.modelId) : undefined;
   const subAgents = new Map<string, AgentSubAgent>();
   for (const entry of history.getEntries()) {
     if (entry.type !== "custom" || entry.customType !== "toonflowSubAgent") continue;
@@ -607,7 +620,9 @@ export async function getAgentSession(cwd: string, path: string) {
     name: history.getSessionName() || (firstUserMessage?.content.trim() || firstUserMessage?.attachments?.[0]?.name)?.slice(0, 60) || translateMessage("新对话"),
     messages,
     stats: getAgentStats(history),
-    contextUsage: getAgentContext(history, active?.session?.model?.contextWindow ?? (configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0)),
+    contextUsage: getAgentContext(history, active?.session?.model?.contextWindow
+      ?? (parsedChatModelReference.success ? parsedChatModelReference.data.contextWindow
+        : configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0)),
     providerId: model?.provider,
     modelId: model?.modelId,
     thinkingLevel: reasoningSelection.success ? reasoningSelection.data.thinkingLevel ?? undefined : context.thinkingLevel,

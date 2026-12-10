@@ -129,7 +129,11 @@ export async function run(
     send({ type: "accepted", runId: active.runId, message: { id: queueId, content: prompt.trim(), mode } });
     return;
   }
-  const { provider, runtime, runtimeModel, effectiveThinkingLevel } = await createAgentModel(providerId, modelId, thinkingLevel);
+  const createdModel = await createAgentModel(providerId, modelId, thinkingLevel);
+  const { provider, runtime, runtimeModel, effectiveThinkingLevel } = createdModel;
+  const modelReference = (createdModel as typeof createdModel & {
+    modelReference?: { connectionId: string; modelId: string; remoteModelId: string; protocolId: string; contextWindow: number; maxOutputTokens: number };
+  }).modelReference;
   if (sessionPath) {
     const file = await stat(sessionPath).catch((error: NodeJS.ErrnoException) => {
       if (error.code === "ENOENT") throw Object.assign(new Error("会话不存在，请重新打开对话"), { status: 404 });
@@ -219,6 +223,12 @@ export async function run(
     if (previous.model && (previous.model.provider !== providerId || previous.model.modelId !== modelId))
       history.appendModelChange(providerId, modelId);
     if (previous.messages.length && previous.thinkingLevel !== effectiveThinkingLevel) history.appendThinkingLevelChange(effectiveThinkingLevel);
+    const previousModelReference = history.getBranch().findLast(entry =>
+      entry.type === "custom" && entry.customType === "toonflowChatModelReference");
+    if (modelReference && (previousModelReference?.type !== "custom"
+      || JSON.stringify(previousModelReference.data) !== JSON.stringify(modelReference))) {
+      history.appendCustomEntry("toonflowChatModelReference", modelReference);
+    }
     history.appendCustomEntry("toonflowReasoning", { thinkingLevel: thinkingLevel ?? null });
     const { session } = await createAgentSession({
       cwd,

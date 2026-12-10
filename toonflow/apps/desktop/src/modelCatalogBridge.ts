@@ -89,9 +89,17 @@ export function registerModelCatalog(
           },
         },
       );
-      setLocalModelCatalogHost({ read: store.read, readSecret: store.readSecret });
     }
     return store;
+  }
+  setLocalModelCatalogHost({
+    read: () => localStore().read(),
+    readSecret: connectionId => localStore().readSecret(connectionId),
+  });
+  try {
+    localStore();
+  } catch {
+    // ACT: Host 保持已注册；首次读取会重试并让 API 返回明确加载失败，而不是伪装成空目录。
   }
   async function handle(detail: { id?: unknown; action?: unknown; payload?: unknown }) {
     const { id, action, payload } = detail;

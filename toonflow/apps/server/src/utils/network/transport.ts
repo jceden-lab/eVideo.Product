@@ -1,6 +1,13 @@
 // Bun 的同名内置兼容模块仍走原生 fetch，显式使用已安装包的入口。
 import * as undici from "undici/index.js";
 import { BlockList, isIP } from "node:net";
+import {
+  EndpointSecurityError,
+  endpointError,
+  normalizeEndpointHost,
+  parseEndpointUrl,
+  resolveEndpoint,
+} from "./endpointPolicy";
 
 export type NetworkProfile = { httpProxy?: string; httpsProxy?: string; noProxy?: string };
 
@@ -39,6 +46,39 @@ function bypassProxy(url: URL, noProxy = "") {
   });
 }
 
+function endpointLookup(
+  hostname: string,
+  options: { all?: boolean; family?: number },
+  callback: (error: NodeJS.ErrnoException | null, address?: string | { address: string; family: number }[], family?: number) => void,
+) {
+  void resolveEndpoint(hostname).then(addresses => {
+    const family = options.family === 4 || options.family === 6 ? options.family : undefined;
+    const approved = family ? addresses.filter(item => item.family === family) : addresses;
+    if (!approved.length) throw endpointError("ENDPOINT_DNS_EMPTY");
+    if (options.all) return callback(null, approved);
+    return callback(null, approved[0]!.address, approved[0]!.family);
+  }).catch((error: unknown) => {
+    callback(error instanceof Error ? error as NodeJS.ErrnoException : endpointError("ENDPOINT_DNS_FAILED"));
+  });
+}
+
+function endpointConnector() {
+  const connector = undici.buildConnector({
+    allowH2: false,
+    autoSelectFamily: true,
+    autoSelectFamilyAttemptTimeout: 250,
+    lookup: endpointLookup as never,
+  });
+  return ((options, callback) => {
+    const hostname = normalizeEndpointHost(options.hostname);
+    if (isIP(hostname)) {
+      void resolveEndpoint(hostname).then(() => connector(options, callback)).catch((error: Error) => callback(error, null));
+      return;
+    }
+    connector(options, callback);
+  }) as typeof connector;
+}
+
 function proxyPool(origin: string | URL, options: undici.Pool.Options) {
   const connect = options.connect;
   if (typeof connect !== "function") return new undici.Pool(origin, options);
@@ -55,7 +95,7 @@ function proxyPool(origin: string | URL, options: undici.Pool.Options) {
 function createTransport(profile: NetworkProfile, failure?: Error) {
   // 与模型 SDK 的 dispatcher 保持一致；H2 会忽略单请求的 Connection: close，无法隔离失效连接。
   const options = { allowH2: false, headersTimeout: 0, bodyTimeout: 0 };
-  const direct = new undici.Agent(options);
+  const direct = new undici.Agent({ ...options, connect: endpointConnector() });
   const proxies = new Map<string, undici.ProxyAgent>();
   const close = () => Promise.all([direct.close(), ...[...proxies.values()].map(proxy => proxy.close())]);
   try {
@@ -66,15 +106,20 @@ function createTransport(profile: NetworkProfile, failure?: Error) {
     void close().catch(() => {});
     throw new Error("代理配置无效，请检查代理地址、端口和认证信息");
   }
+  function proxyFor(url: URL) {
+    if (localHost(url.hostname)) return undefined;
+    const address = url.protocol === "https:" ? profile.httpsProxy : profile.httpProxy;
+    const proxy = address && !bypassProxy(url, profile.noProxy) ? proxies.get(address) : undefined;
+    return proxy;
+  }
   const dispatcher = direct.compose(dispatch => (options, handler) => {
     const url = new URL(options.origin!);
     if (localHost(url.hostname)) return dispatch(options, handler);
     if (failure) throw failure;
-    const address = url.protocol === "https:" ? profile.httpsProxy : profile.httpProxy;
-    const proxy = address && !bypassProxy(url, profile.noProxy) ? proxies.get(address) : undefined;
+    const proxy = proxyFor(url);
     return proxy ? proxy.dispatch(options, handler) : dispatch(options, handler);
   });
-  return { dispatcher, failure, close };
+  return { dispatcher, direct, proxyFor, failure, close };
 }
 
 let activeTransport: ReturnType<typeof createTransport> | undefined;
@@ -90,6 +135,63 @@ function responseMetadata(response: Response, source: { url: string; redirected:
   return response;
 }
 
+function endpointSecurityCause(error: unknown) {
+  let current = error;
+  for (let depth = 0; depth < 5 && current && typeof current === "object"; depth++) {
+    if (current instanceof EndpointSecurityError) return current;
+    current = "cause" in current ? current.cause : undefined;
+  }
+  return undefined;
+}
+
+async function performFetch(
+  input: Parameters<typeof fetch>[0],
+  init: Parameters<typeof fetch>[1],
+  dispatcher: undici.Dispatcher,
+) {
+  const request = input instanceof Request || input instanceof undici.Request ? input : undefined;
+  const url = request?.url ?? String(input);
+  // ACT: Bun Request 只能通过公开 body 流转换；不全量缓冲上传。需重放正文的调用方使用 URL + body 或 Undici Request。
+  const nativeRequest = input instanceof Request ? input : undefined;
+  if (nativeRequest && init?.body == null && (nativeRequest.bodyUsed || nativeRequest.body?.locked)) {
+    throw new TypeError("Request body has already been used");
+  }
+  const requestOptions = {
+    ...(nativeRequest ? {
+      method: nativeRequest.method,
+      body: nativeRequest.body,
+      headers: nativeRequest.headers,
+      signal: nativeRequest.signal,
+      redirect: nativeRequest.redirect,
+      credentials: nativeRequest.credentials,
+      cache: nativeRequest.cache,
+      integrity: nativeRequest.integrity,
+      referrer: nativeRequest.referrer,
+      referrerPolicy: nativeRequest.referrerPolicy,
+    } : {}),
+    ...Object.fromEntries(Object.entries(init ?? {}).filter(([, value]) => value !== undefined)),
+  };
+  if (nativeRequest && init?.body == null) requestOptions.body = nativeRequest.body;
+  let body = requestOptions.body as undici.RequestInit["body"];
+  if (body instanceof FormData) {
+    const data = new undici.FormData();
+    for (const [name, value] of body.entries()) data.append(String(name), value);
+    body = data;
+  }
+  const response = await undici.fetch(input instanceof undici.Request ? input : url, {
+    ...requestOptions,
+    headers: requestOptions.headers ? [...new Headers(requestOptions.headers as ConstructorParameters<typeof Headers>[0])] : undefined,
+    body,
+    duplex: "half",
+    dispatcher,
+  } as undici.RequestInit);
+  return responseMetadata(new Response(response.body as ReadableStream<Uint8Array> | null, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: [...response.headers],
+  }), response);
+}
+
 export async function requestNetwork(input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1], profile?: NetworkProfile): Promise<Response> {
   const request = input instanceof Request || input instanceof undici.Request ? input : undefined;
   const url = request?.url ?? String(input);
@@ -97,45 +199,7 @@ export async function requestNetwork(input: Parameters<typeof fetch>[0], init?: 
   const transport = profile ? createTransport(profile) : activeTransport;
   if (!transport) return nativeFetch(input, init);
   try {
-    // ACT: Bun Request 只能通过公开 body 流转换；不全量缓冲上传。需重放正文的调用方使用 URL + body 或 Undici Request。
-    const nativeRequest = input instanceof Request ? input : undefined;
-    if (nativeRequest && init?.body == null && (nativeRequest.bodyUsed || nativeRequest.body?.locked)) {
-      throw new TypeError("Request body has already been used");
-    }
-    const requestOptions = {
-      ...(nativeRequest ? {
-        method: nativeRequest.method,
-        body: nativeRequest.body,
-        headers: nativeRequest.headers,
-        signal: nativeRequest.signal,
-        redirect: nativeRequest.redirect,
-        credentials: nativeRequest.credentials,
-        cache: nativeRequest.cache,
-        integrity: nativeRequest.integrity,
-        referrer: nativeRequest.referrer,
-        referrerPolicy: nativeRequest.referrerPolicy,
-      } : {}),
-      ...Object.fromEntries(Object.entries(init ?? {}).filter(([, value]) => value !== undefined)),
-    };
-    if (nativeRequest && init?.body == null) requestOptions.body = nativeRequest.body;
-    let body = requestOptions.body as undici.RequestInit["body"];
-    if (body instanceof FormData) {
-      const data = new undici.FormData();
-      for (const [name, value] of body.entries()) data.append(String(name), value);
-      body = data;
-    }
-    const response = await undici.fetch(input instanceof undici.Request ? input : url, {
-      ...requestOptions,
-      headers: requestOptions.headers ? [...new Headers(requestOptions.headers as ConstructorParameters<typeof Headers>[0])] : undefined,
-      body,
-      duplex: "half",
-      dispatcher: transport.dispatcher,
-    } as undici.RequestInit);
-    return responseMetadata(new Response(response.body as ReadableStream<Uint8Array> | null, {
-      status: response.status,
-      statusText: response.statusText,
-      headers: [...response.headers],
-    }), response);
+    return await performFetch(input, init, transport.dispatcher);
   } catch (error) {
     if (transport.failure && error instanceof Error && error.cause === transport.failure) throw transport.failure;
     throw error;
@@ -144,6 +208,24 @@ export async function requestNetwork(input: Parameters<typeof fetch>[0], init?: 
     if (profile) void transport.close().catch(() => {});
   }
 }
+
+export async function requestEndpoint(input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]): Promise<Response> {
+  const request = input instanceof Request || input instanceof undici.Request ? input : undefined;
+  const url = parseEndpointUrl(request?.url ?? String(input));
+  if (activeTransport?.failure) throw activeTransport.failure;
+  if (activeTransport?.proxyFor(url)) throw endpointError("ENDPOINT_PROXY_UNCONFIRMED");
+  const temporary = activeTransport ? undefined : createTransport({});
+  const transport = activeTransport ?? temporary!;
+  try {
+    return await performFetch(input, { ...init, redirect: "error" }, transport.direct);
+  } catch (error) {
+    throw endpointSecurityCause(error) ?? error;
+  } finally {
+    if (temporary) void temporary.close().catch(() => {});
+  }
+}
+
+export const endpointFetch = Object.assign(requestEndpoint, { preconnect() {} }) as typeof fetch;
 
 export function configureNetwork(profile: NetworkProfile, failure?: Error, commit?: () => void) {
   const next = createTransport(profile, failure);

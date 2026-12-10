@@ -14,6 +14,7 @@ import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gate
 import type { ModelOutcome } from "@toonflow/multi-tenant-gateway/types";
 import { getRuntimeModelConfiguration } from "@/agent/runtime/model";
 import { t } from "@/lib/i18n";
+import { endpointFetch } from "@/utils/network/transport";
 
 function contentHash(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -21,7 +22,8 @@ function contentHash(value: unknown) {
 
 export function configureAgentRequests(session: AgentSession, limits?: { maxRequestImageBytes?: number; maxRequestBytes?: number }, runSignal?: AbortSignal, onRetry?: (replyTo?: string) => void) {
   const configured = getRuntimeModelConfiguration(session.modelRuntime);
-  if (configured?.route) session.setAutoRetryEnabled(false);
+  const requestOptions = configured as (NonNullable<typeof configured> & { disableAutoRetry?: boolean; timeoutMs?: number }) | undefined;
+  if (configured?.route || requestOptions?.disableAutoRetry) session.setAutoRetryEnabled(false);
   for (const value of Object.values(limits ?? {})) {
     if (value !== undefined && (!Number.isSafeInteger(value) || value <= 0)) throw new Error("图片请求预算必须为正安全整数");
   }
@@ -108,13 +110,14 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
         if (!configured?.route && model.provider.toLowerCase() === "toonflow" && (!provider || provider.apiKey !== apiKey)) {
           throw new Error("Toonflow 账号已变更，请重新发起请求");
         }
+        const modelFetch = options?.fetch ?? (configured && "modelReference" in configured ? endpointFetch : globalThis.fetch);
         const files = createFileTransport({
           apiUrl: auth?.auth.baseUrl ?? model.baseUrl,
           apiKey: apiKey ?? "",
           protocol: model.api,
           headers: Object.fromEntries([model.headers, auth?.auth.headers, options?.headers].flatMap(headers =>
             Object.entries(headers ?? {}).map(([name, value]) => [name.toLowerCase(), value]))),
-        }, { fetch: configured?.execution ? usageTracker.fetch(options?.fetch ?? globalThis.fetch) : options?.fetch, signal: options?.signal });
+        }, { fetch: configured?.execution ? usageTracker.fetch(modelFetch) : modelFetch, signal: options?.signal });
         const maxRequestImageBytes = limits?.maxRequestImageBytes ?? provider?.maxRequestImageBytes ?? 20 * 1024 * 1024;
         const maxRequestBytes = limits?.maxRequestBytes ?? provider?.maxRequestBytes ?? 32 * 1024 * 1024;
         for (const value of [maxRequestImageBytes, maxRequestBytes]) {
@@ -245,7 +248,8 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
           const stream = await raceWithAbortSignal(Promise.resolve(streamFunction(model, requestContext, {
             ...options,
             apiKey,
-            ...(configured?.route ? { maxRetries: 0, maxTokens: configured.model.maxOutputTokens } : {}),
+            ...(configured?.route || requestOptions?.disableAutoRetry ? { maxRetries: 0 } : {}),
+            ...(configured?.route ? { maxTokens: configured.model.maxOutputTokens } : {}),
             onPayload: async (payload, requestModel) => {
               try {
                 streamSignal.throwIfAborted();
@@ -309,7 +313,9 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
               if (!configured?.execution) requireDirectModelAccess();
               const inputRequest = typeof input === "object" && "url" in input ? input : undefined;
               const requestSignal = init?.signal === undefined ? inputRequest?.signal : init.signal;
-              const signal = options?.signal && requestSignal ? AbortSignal.any([options.signal, requestSignal]) : options?.signal ?? requestSignal;
+              const timeoutSignal = requestOptions?.timeoutMs ? AbortSignal.timeout(requestOptions.timeoutMs) : undefined;
+              const signals = [options?.signal, requestSignal, timeoutSignal].filter((signal): signal is AbortSignal => !!signal);
+              const signal = signals.length ? AbortSignal.any(signals) : undefined;
               signal?.throwIfAborted();
               if (typeof init?.body === "string" && Buffer.byteLength(init.body, "utf8") > maxRequestBytes) {
                 try {
@@ -320,7 +326,7 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
                   status: 413, headers: { "content-type": "application/json", "x-should-retry": "false" },
                 });
               }
-              const response = await request(input, { ...init, signal });
+              const response = await request(input, { ...init, signal, ...(requestOptions?.disableAutoRetry ? { redirect: "error" as const } : {}) });
               if (response.status !== 413) return response;
               http413 = true;
               const headers = new Headers(response.headers);

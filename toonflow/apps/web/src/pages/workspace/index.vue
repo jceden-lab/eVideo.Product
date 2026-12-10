@@ -175,6 +175,7 @@ import { studioExtrasEnabled } from '@/components/studio/studioFeatures';
 import { translate } from "@toonflow/i18n/vue";
 import { computed, defineAsyncComponent, nextTick, onMounted, onScopeDispose, provide, ref, shallowRef, useId, watch, type ComponentPublicInstance } from "vue";
 import projectChat from '@/components/studio/projectChat.vue';
+import { shouldOpenProjectChat } from '@/components/studio/projectChatEntry';
 import guideBook from "@/components/studio/guideBook.vue";
 import cloudMotion from "@/components/studio/cloudMotion.vue";
 import studioShell from "@/components/studio/studioShell.vue";
@@ -505,6 +506,16 @@ async function switchPanel(value: string | number | boolean, auxiliaryPage?: Dra
     return false;
   } finally { drawerChanging.value = false; }
 }
+
+watch([
+  () => workspaceStore.project?.directory,
+  () => workspaceStore.pendingAgentMessage?.requestId,
+], async ([directory]) => {
+  const pending = workspaceStore.pendingAgentMessage;
+  if (!shouldOpenProjectChat({ embedded: !!props.embedded, directory, pending, drawerPage: drawerPage.value })) return;
+  await nextTick();
+  await switchPanel("canvas", "chat");
+}, { immediate: true, flush: "post" });
 
 defineExpose({ guardLeave, showCanvas: () => switchPanel('canvas'), enterReview });
 

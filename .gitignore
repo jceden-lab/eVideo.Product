@@ -1,5 +1,6 @@
 /dist/
 /out/
+/output/
 /toonflow/out/
 /toonflow/.playwright-cli/
 /.local/

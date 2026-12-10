@@ -18,13 +18,26 @@ export type Project = {
   lastOpenedAt: number;
 };
 
+export type PendingAgentMessage = {
+  requestId: string;
+  directory: string;
+  prompt: string;
+  attachments?: AgentAttachment[];
+  model: string;
+  reasoningEffort: string;
+  state: "queued" | "submitting" | "failed";
+  error?: string;
+};
+
 export const useWorkspaceStore = defineStore("workspace", () => {
   const project = ref<Project | null>(null);
   const projectList = ref<Project[]>([]);
   const projectLoading = ref(false);
   const projectLoadingDrawn = ref(false);
   const projectLoadingVisible = ref(false);
-  const pendingAgentMessage = ref<{ directory: string; prompt: string; attachments?: AgentAttachment[]; model: string; reasoningEffort: string } | null>(null);
+  const pendingAgentMessage = ref<PendingAgentMessage | null>(null);
+  const lastChatSessionByDirectory = ref<Record<string, string>>({});
+  const lastChatModelByDirectory = ref<Record<string, string>>({});
   // 白模预演打开过的场景文件夹，与普通项目列表分开；最近打开的排在最前。
   const sceneList = ref<Project[]>([]);
 
@@ -62,6 +75,57 @@ export const useWorkspaceStore = defineStore("workspace", () => {
     pendingAgentMessage.value = null;
   }
 
+  function setPendingAgentMessage(request: Omit<PendingAgentMessage, "requestId" | "state" | "error"> & { requestId?: string }) {
+    pendingAgentMessage.value = {
+      ...request,
+      requestId: request.requestId ?? crypto.randomUUID(),
+      state: "queued",
+      error: undefined,
+    };
+    return pendingAgentMessage.value.requestId;
+  }
+
+  function beginPendingAgentMessage(requestId: string) {
+    const current = pendingAgentMessage.value;
+    if (!current || current.requestId !== requestId || current.state !== "queued") return false;
+    pendingAgentMessage.value = { ...current, state: "submitting", error: undefined };
+    return true;
+  }
+
+  function failPendingAgentMessage(requestId: string, error: string) {
+    const current = pendingAgentMessage.value;
+    if (!current || current.requestId !== requestId) return false;
+    pendingAgentMessage.value = { ...current, state: "failed", error };
+    return true;
+  }
+
+  function acceptPendingAgentMessage(requestId: string) {
+    const current = pendingAgentMessage.value;
+    if (!current || current.requestId !== requestId) return false;
+    pendingAgentMessage.value = null;
+    return true;
+  }
+
+  function rememberChatSession(directory: string, file: string) {
+    if (!directory || !file) return;
+    lastChatSessionByDirectory.value = { ...lastChatSessionByDirectory.value, [directory]: file };
+  }
+
+  function forgetChatSession(directory: string, file: string) {
+    if (lastChatSessionByDirectory.value[directory] !== file) return;
+    const next = { ...lastChatSessionByDirectory.value };
+    delete next[directory];
+    lastChatSessionByDirectory.value = next;
+  }
+
+  function rememberChatModel(directory: string, model: string) {
+    if (!directory) return;
+    const next = { ...lastChatModelByDirectory.value };
+    if (model) next[directory] = model;
+    else delete next[directory];
+    lastChatModelByDirectory.value = next;
+  }
+
   function renameProject(path: string, name: string) {
     const target = projectList.value.find(item => item.directory === path);
     if (!target || !name.trim()) return;
@@ -74,10 +138,16 @@ export const useWorkspaceStore = defineStore("workspace", () => {
     if (project.value?.directory === path) project.value = null;
   }
 
-  return { project, projectList, sceneList, projectLoading, projectLoadingDrawn, projectLoadingVisible, pendingAgentMessage, addProject, addScene, renameScene, removeScene, openProject, renameProject, removeProject };
+  return {
+    project, projectList, sceneList, projectLoading, projectLoadingDrawn, projectLoadingVisible, pendingAgentMessage,
+    lastChatSessionByDirectory, lastChatModelByDirectory,
+    addProject, addScene, renameScene, removeScene, openProject, renameProject, removeProject,
+    setPendingAgentMessage, beginPendingAgentMessage, failPendingAgentMessage, acceptPendingAgentMessage,
+    rememberChatSession, forgetChatSession, rememberChatModel,
+  };
 }, {
   persist: {
     key: "toonflow.projectList",
-    pick: ["project", "projectList", "sceneList"],
+    pick: ["project", "projectList", "sceneList", "lastChatSessionByDirectory", "lastChatModelByDirectory"],
   },
 });

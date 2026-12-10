@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { ProviderTaskData } from "@toonflow/providers";
 import { getLocalModelCatalogHost } from "../../../../../packages/modelCatalog/host";
+import { endpointFetch } from "@/utils/network/transport";
 import { projectLocalMediaV2 } from "../../../../../packages/modelCatalog/media";
 import { createExecutionSnapshot, type Connection, type ExecutionSnapshotV2, type Model } from "../../../../../packages/modelCatalog/catalogV2";
 import {
@@ -180,7 +181,7 @@ async function requestKling(url: string, apiKey: string, timeoutSeconds: number,
   const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await endpointFetch(url, {
       ...init,
       redirect: "error",
       headers: {
