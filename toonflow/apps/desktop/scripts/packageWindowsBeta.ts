@@ -128,7 +128,7 @@ const artifacts: {
   authenticodeStatus: string;
 }[] = [];
 for (const item of variants) {
-  const name = `${desktopConfig.app.name}-${version}${item === "offline" ? "-Offline" : ""}-Setup.exe`;
+  const name = `${desktopConfig.app.name}-Setup-${version}${item === "offline" ? "-Offline" : ""}.exe`;
   const source = join(artifactDir, name);
   if (!existsSync(source)) throw new Error(`构建成功但缺少安装包：${source}`);
   const target = join(runDir, name);

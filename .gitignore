@@ -1,6 +1,7 @@
 /dist/
 /out/
 /output/
+/artifacts/
 /toonflow/out/
 /toonflow/tests/
 /toonflow/.playwright-cli/

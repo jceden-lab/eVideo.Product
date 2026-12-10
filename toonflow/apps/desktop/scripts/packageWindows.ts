@@ -45,7 +45,7 @@ if (installerVariants.includes("offline") && (!windowsInternalAlpha || process.a
   throw new Error("离线完整安装包仅用于 eVideo Windows x64 内测。");
 }
 const variantName = (variant: "online" | "offline") =>
-  `${desktopConfig.app.name}-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}${variant === "offline" ? "-Offline" : ""}-Setup.exe`;
+  `${desktopConfig.app.name}-Setup-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}${variant === "offline" ? "-Offline" : ""}.exe`;
 const sha256 = async (path: string) => new Bun.CryptoHasher("sha256").update(await file(path).arrayBuffer()).digest("hex");
 async function downloadPinned(address: string, output: string, expectedSize: number, expectedSha256: string, maximumSize: number) {
   if (existsSync(output) && (await file(output).size) === expectedSize && await sha256(output) === expectedSha256) return;

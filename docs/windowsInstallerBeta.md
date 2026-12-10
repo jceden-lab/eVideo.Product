@@ -4,8 +4,8 @@
 
 ## 产物
 
-- `eVideo-<版本>-Setup.exe`：在线精简安装包。缺少 Bun、FFmpeg、FFprobe 或 WebView2 时，自动从固定 HTTPS 白名单下载并校验。
-- `eVideo-<版本>-Offline-Setup.exe`：离线完整安装包。内置固定 Bun、FFmpeg、FFprobe、WebView2 Standalone 及许可文本，安装阶段不访问网络。
+- `eVideo-Setup-<版本>.exe`：在线精简安装包。缺少 Bun、FFmpeg、FFprobe 或 WebView2 时，自动从固定 HTTPS 白名单下载并校验。
+- `eVideo-Setup-<版本>-Offline.exe`：离线完整安装包。内置固定 Bun、FFmpeg、FFprobe、WebView2 Standalone 及许可文本，安装阶段不访问网络。
 
 两种安装包共用同一应用载荷、安装身份 `local.evideo.desktop`、安装根目录和数据目录。卸载默认保留 `<InstallRoot>\data`；只有用户明确勾选删除数据时才移除 FFmpeg/FFprobe 和项目数据。
 
@@ -36,8 +36,8 @@ out/windowsBeta/<版本>-<时间戳>-<短提交>/
 ## 构建前置
 
 - 原生 Windows x64。
-- 项目锁定 Bun `1.4.3`，不要使用 PATH 中的其他版本。
-- NSIS `3.11`；默认查找 `C:/Program Files (x86)/NSIS/makensis.exe`，也可设置 `NSIS_PATH`。
+- 项目锁定 Bun `1.4.4`，不要使用 PATH 中的其他版本。
+- NSIS `3.11` 或更高版本；V1.0.0 实际使用 `3.13`。默认查找 `C:/Program Files (x86)/NSIS/makensis.exe`，也可设置 `NSIS_PATH`。
 - .NET Framework 4.x x64 编译器。
 - 已准备的 Electrobun `2.0.5` / Hutch 缓存；默认使用仓内 `.hutch/`，也可设置 `HUTCH_HOME`。
 - 输出磁盘至少 4 GiB 可用空间。

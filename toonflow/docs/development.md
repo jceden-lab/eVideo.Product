@@ -56,7 +56,7 @@ Windows 安装器负责注册协议；macOS 需要将应用放入 `/Applications
 
 | 层级 | 技术 |
 | --- | --- |
-| 运行时与包管理 | Bun 1.4.3、Bun Workspaces |
+| 运行时与包管理 | Bun 1.4.4、Bun Workspaces |
 | 前端 | Vue 3、Vite、TypeScript、Pinia、Element Plus、Vue Flow |
 | 服务端 | Bun、Express 5、Zod |
 | Agent | Pi Agent SDK、工具插件、Markdown 技能与记忆 |
@@ -164,7 +164,7 @@ bun run build:desktop
 bun run package:desktop
 ```
 
-Windows x64 安装包为 `toonflow-<版本>-Setup.exe`，ARM64 为 `toonflow-<版本>-win-arm64-Setup.exe`，分别位于 `build/desktop/artifacts/`、`build/desktop/artifacts/windowsArm64/`。eVideo 内测可额外生成 `eVideo-<版本>-Offline-Setup.exe`；推荐使用根目录的一键命令 `bun run package:windows:beta -- <版本>`，它会预检固定工具、生成在线/离线双包并写入摘要与收据。
+Windows x64 安装包为 `toonflow-Setup-<版本>.exe`，ARM64 为 `toonflow-Setup-<版本>-win-arm64.exe`，分别位于 `build/desktop/artifacts/`、`build/desktop/artifacts/windowsArm64/`。eVideo 内测可额外生成 `eVideo-Setup-<版本>-Offline.exe`；推荐使用根目录的一键命令 `bun run package:windows:beta -- <版本>`，它会预检固定工具、生成在线/离线双包并写入摘要与收据。
 
 在线 NSIS 安装包不内置 Bun、FFmpeg 或 FFprobe，缺少组件时从固定 HTTPS 白名单自动下载；离线完整包内置这些组件和 WebView2 Standalone，安装阶段不联网。在线下载提供 npmmirror、CNPM 备用线路、GitHub 官方源、SourceForge 镜像，并在系统代理和直连之间自动回退；npmmirror 与 CNPM 属于同一维护体系，不视为两个独立镜像运营方。下载的 ZIP、gzip 和可执行文件均校验固定大小与 SHA-256，不接受任意版本或任意安装时地址。安装器在下载前检查运行实例、安装目录身份、磁盘空间和现有缓存；组件不匹配时停止而不覆盖。`/S` 安装使用相同组件流程，不显示交互窗口。首次下载成功后，重新安装可以复用已校验缓存。
 
