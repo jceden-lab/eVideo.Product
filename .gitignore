@@ -2,6 +2,7 @@
 /out/
 /output/
 /toonflow/out/
+/toonflow/tests/
 /toonflow/.playwright-cli/
 /.local/
 /node_modules/
