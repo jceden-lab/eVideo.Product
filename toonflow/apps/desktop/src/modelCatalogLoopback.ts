@@ -1,10 +1,12 @@
 import { interfaces, isInterface, simulatedModels, type InterfaceId } from "../../../packages/modelCatalog/catalog";
+import { profileForCapability, stableModelId, type ModelEditorInput } from "../../../packages/modelCatalog/catalogOperations";
 
 const sample = "eVideo 本机模拟连接正常。";
 const requests: Record<InterfaceId, object> = {
   "openai-completions": { messages: [{ role: "user", content: "synthetic check" }], stream: true },
   "openai-responses": { input: "synthetic check", stream: true },
   "anthropic-messages": { messages: [{ role: "user", content: "synthetic check" }], max_tokens: 32, stream: true },
+  "kling-video": {},
 };
 function eventData(api: InterfaceId, text: string) {
   if (api === "openai-completions") return { choices: [{ delta: { content: text } }] };
@@ -18,6 +20,28 @@ function readDelta(api: InterfaceId, value: string): string {
   if (api === "openai-responses" && data.type === "response.output_text.delta") return data.delta;
   if (api === "anthropic-messages" && data.type === "content_block_delta" && data.delta?.type === "text_delta") return data.delta.text;
   return "";
+}
+
+function toModelEditorInput(api: InterfaceId, model: ReturnType<typeof simulatedModels>[number]): ModelEditorInput {
+  return {
+    id: stableModelId(model.id),
+    remoteModelId: model.id,
+    displayName: model.name || model.id,
+    enabled: model.enabled,
+    capabilities: model.capabilities.map(capability => ({
+      id: capability,
+      profile: profileForCapability(api, capability),
+    })),
+    ...(model.contextWindow != null || model.maxOutput != null || model.reasoning != null
+      ? {
+          limits: {
+            contextWindow: model.contextWindow,
+            maxOutput: model.maxOutput,
+            reasoning: model.reasoning,
+          },
+        }
+      : {}),
+  };
 }
 
 // The address, prompt, headers and payload are chosen by the host, never by the form.
@@ -48,7 +72,10 @@ export async function inspectLoopbackModels(action: "discover" | "test", api: un
       const response = await fetch(new URL("/v1/models", server.url), options);
       if (!response.ok) throw new Error("本机模拟发现失败。");
       const result = await response.json() as { data: { id: string }[] };
-      return { models: simulatedModels(api, false).filter(item => result.data.some(entry => entry.id === item.id)) };
+      const models = simulatedModels(api, false)
+        .filter(item => result.data.some(entry => entry.id === item.id))
+        .map(item => toModelEditorInput(api, item));
+      return { models };
     }
     const response = await fetch(new URL(route, server.url), { ...options, method: "POST",
       headers: { "content-type": "application/json", ...(api === "anthropic-messages" ? { "anthropic-version": "2023-06-01" } : {}) },

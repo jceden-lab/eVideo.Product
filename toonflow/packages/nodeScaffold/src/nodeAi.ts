@@ -130,8 +130,27 @@ export type NodeMediaResult = NodeImageResult | NodeVideoResult | NodeAudioResul
 type MediaTaskResult = { code: number; data: NodeMediaResult[] | null; message: string };
 export type NodeMediaTaskStatus = {
   taskId: string;
-  state?: "running" | "interrupted" | "succeeded" | "failed" | "cancelled";
+  state?: "submitted" | "running" | "unknown" | "reconciling" | "interrupted" | "succeeded" | "failed" | "cancelled";
   resumable?: boolean;
+  providerStatus?: string;
+  providerTaskId?: string;
+  providerRequestId?: string;
+  queriedAt?: number;
+  usage?: Record<string, unknown>;
+  billing?: Record<string, unknown>[];
+  modelSnapshot?: {
+    connectionId: string;
+    modelId: string;
+    remoteModelId: string;
+    displayName: string;
+    protocolId: string;
+    capabilityId: string;
+    profile?: { id: string; version: number };
+    adapterId: string;
+    executionKind: "real" | "synthetic";
+    capabilityDescriptorVersion: number;
+    capabilitySettingsVersion?: number;
+  };
   providerData?: unknown;
   nodeId?: string;
   canvasPath?: string;

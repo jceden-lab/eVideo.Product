@@ -1,5 +1,7 @@
 /dist/
 /out/
+/toonflow/out/
+/toonflow/.playwright-cli/
 /.local/
 /node_modules/
 *.log
@@ -15,6 +17,8 @@
 credentials*
 secrets*/
 media/
+!/toonflow/apps/server/src/utils/media/
+!/toonflow/apps/server/src/utils/media/**
 *.png
 *.jpg
 *.mp4

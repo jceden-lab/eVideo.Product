@@ -21,6 +21,7 @@ import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
 import registerWindowCaption from "./windowCaption";
 import { modelCatalogPreload, registerModelCatalog } from "./modelCatalogBridge";
+import { loadManualTestProfile, manualTestProfilePreload } from "./manualTestProfile";
 
 const execFileAsync = promisify(execFile);
 const isWindows = process.platform === "win32";
@@ -87,8 +88,21 @@ async function start() {
   try {
     // Linux 安装目录由包管理器管理，数据使用 XDG 用户目录；Windows/macOS 保留原位置。
     const installDirectory = resolve(PATHS.RESOURCES_FOLDER, process.platform === "darwin" ? "../../.." : "../..");
-    const dataDirectory = process.env.TOONFLOW_DATA_DIR ?? (process.platform === "linux"
+    const dataOverride = process.env.TOONFLOW_DATA_DIR?.trim();
+    const dataDirectory = dataOverride ? resolve(dataOverride) : (process.platform === "linux"
       ? resolve(Utils.paths.appData, "toonflow/data") : resolve(installDirectory, "data"));
+    const localAppDataRoot = resolve(Utils.paths.appData);
+    const manualTestProfileDirectory = dataOverride ? resolve(dataOverride) : resolve(localAppDataRoot, "eVideo/data");
+    // ACT: 自定义模型目录保留原始路径形态，由 ACL helper 拒绝非绝对路径；其他应用数据仍沿用既有 resolve 语义。
+    const modelCatalogDataRoot = isWindows
+      ? (dataOverride ?? resolve(localAppDataRoot, "eVideo/data"))
+      : dataDirectory;
+    const modelCatalogSecurity = isWindows ? {
+      helperPath: resolve(PATHS.RESOURCES_FOLDER, "app/modelCatalogAcl.exe"),
+      scope: dataOverride ? "custom" as const : "default" as const,
+      localAppDataRoot,
+      legacyCatalogDirectory: dataOverride ? undefined : resolve(dataDirectory, "localModelCatalog"),
+    } : undefined;
     // ACT: 先显示原生动画，再加载服务，避免初始化期间没有反馈。
     const startupSettings = await file(resolve(dataDirectory, "settings.json")).json().catch((error) => {
       if (error.code !== "ENOENT") console.error("读取启动设置失败，使用默认启动动画：", error);
@@ -168,6 +182,9 @@ async function start() {
     });
     if (isClosing) { await connection.close(); return; }
     console.log(`桌面服务：http://127.0.0.1:${connection.port}`);
+    const localTestProfile = windowsInternalAlpha && isWindows && !connection.remote && !connection.hostMode
+      ? loadManualTestProfile(manualTestProfileDirectory)
+      : undefined;
 
     const { workArea } = Screen.getPrimaryDisplay();
     // ACT: 宽高分别限制在屏幕可用区域内，预留标题栏和边距，不固定比例。
@@ -187,6 +204,7 @@ async function start() {
       preload: `
         (() => {
           ${useLocalCatalog ? modelCatalogPreload(localOrigin, catalogToken) : ''}
+          ${localTestProfile && !connection.remote && !connection.hostMode ? manualTestProfilePreload(localOrigin, localTestProfile) : ''}
           ${customCaption ? `
           if (window === window.top && location.origin === ${JSON.stringify(localOrigin)} && !new URLSearchParams(location.search).has('remote')) {
             Object.defineProperty(window, 'evideoWindow', { value: Object.freeze({ action(action) {
@@ -256,7 +274,12 @@ async function start() {
       }
     } else mainWindow = createMainWindow(false);
     registerWindowAppearance(mainWindow);
-    const modelCatalog = useLocalCatalog ? registerModelCatalog(dataDirectory, localOrigin, script => mainWindow.webview.executeJavascript(script)) : undefined;
+    const modelCatalog = useLocalCatalog && modelCatalogSecurity
+      ? registerModelCatalog({
+          modelCatalogDataRoot,
+          ...modelCatalogSecurity,
+        }, localOrigin, script => mainWindow.webview.executeJavascript(script))
+      : undefined;
     mainWindow.on("close", () => modelCatalog?.close());
     const quitApproval = new AsyncLocalStorage<boolean>();
     let quitReady = false;

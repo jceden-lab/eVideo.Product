@@ -1,8 +1,22 @@
 import { join } from "node:path";
 import { localModelCatalogDirectory } from "../../../packages/modelCatalog/catalog";
+import { CatalogV2Error } from "../../../packages/modelCatalog/catalogV2";
+import { klingCatalogDefinitionToInput, type ModelEditorInput } from "../../../packages/modelCatalog/catalogOperations";
+import { klingReadyCatalogModels } from "../../../packages/modelCatalog/klingCatalog";
+import { setLocalModelCatalogHost } from "../../../packages/modelCatalog/host";
 import { openModelCatalog } from "./modelCatalogStore";
 import { openModelCredentialProtection } from "./modelCredential";
+import { ModelCatalogSecurityError, type ModelCatalogAclScope } from "./modelCatalogAcl";
 import { inspectLoopbackModels } from "./modelCatalogLoopback";
+import { testLocalMediaProvider } from "@toonflow/server/localModelProvider";
+
+export type LocalModelCatalogRegistration = {
+  modelCatalogDataRoot: string;
+  helperPath: string;
+  scope: ModelCatalogAclScope;
+  localAppDataRoot: string;
+  legacyCatalogDirectory?: string;
+};
 
 export function modelCatalogPreload(origin: string, token: string) {
   return `
@@ -27,13 +41,22 @@ export function modelCatalogPreload(origin: string, token: string) {
             pending.delete(id);
             signal?.removeEventListener('abort', cancel);
             clearTimeout(timer);
-            if (result.error) reject(new Error(result.error)); else resolve(result.value);
+            if (result.error) {
+              const error = new Error(result.error);
+              if (result.code) error.code = result.code;
+              reject(error);
+            } else resolve(result.value);
           };
           const cancel = () => {
             finish({ error: '已取消' });
             if (send) dispatch(id, 'cancel');
           };
-          const timer = setTimeout(() => { finish({ error: '本机模型设置响应超时。' }); if (send) dispatch(id, 'cancel'); }, 12000);
+          const configuredTimeout = payload && payload.connection && payload.connection.config
+            && typeof payload.connection.config.timeout === "number" ? payload.connection.config.timeout : 60;
+          const timeoutMs = action === 'test'
+            ? Math.min(600000, Math.max(12000, configuredTimeout * 1000 + 5000))
+            : 12000;
+          const timer = setTimeout(() => { finish({ error: '本机模型设置响应超时。' }); if (send) dispatch(id, 'cancel'); }, timeoutMs);
           pending.set(id, finish);
           signal?.addEventListener('abort', cancel, { once: true });
           try { dispatch(id, action, payload); } catch { finish({ error: '本机模型设置不可用。' }); }
@@ -42,14 +65,33 @@ export function modelCatalogPreload(origin: string, token: string) {
     }`;
 }
 
-export function registerModelCatalog(directory: string, origin: string, replyTo: (script: string) => void) {
+export function registerModelCatalog(
+  options: LocalModelCatalogRegistration,
+  origin: string,
+  replyTo: (script: string) => void,
+) {
   let store: ReturnType<typeof openModelCatalog> | undefined;
-  let protection: ReturnType<typeof openModelCredentialProtection> | undefined;
   const active = new Map<string, AbortController>();
   let closed = false;
   function localStore() {
-    protection ??= openModelCredentialProtection();
-    return store ??= openModelCatalog(join(directory, localModelCatalogDirectory), protection);
+    if (!store) {
+      store = openModelCatalog(
+        join(options.modelCatalogDataRoot, localModelCatalogDirectory),
+        () => openModelCredentialProtection(),
+        {
+          buildScope: "production",
+          security: {
+            helperPath: options.helperPath,
+            scope: options.scope,
+            userDataRoot: options.modelCatalogDataRoot,
+            localAppDataRoot: options.localAppDataRoot,
+            legacyCatalogDirectory: options.legacyCatalogDirectory,
+          },
+        },
+      );
+      setLocalModelCatalogHost({ read: store.read, readSecret: store.readSecret });
+    }
+    return store;
   }
   async function handle(detail: { id?: unknown; action?: unknown; payload?: unknown }) {
     const { id, action, payload } = detail;
@@ -58,19 +100,76 @@ export function registerModelCatalog(directory: string, origin: string, replyTo:
     if (active.has(id) || active.size >= 8) return;
     const controller = new AbortController();
     active.set(id, controller);
-    function reply(result: { value?: unknown; error?: string }) {
+    function reply(result: { value?: unknown; error?: string; code?: string }) {
       if (!closed && !controller.signal.aborted) replyTo(`if (window === window.top && location.origin === ${JSON.stringify(origin)} && !new URLSearchParams(location.search).has('remote') && !new URLSearchParams(location.search).has('host')) window.dispatchEvent(new CustomEvent('evideo:modelCatalogReply', {detail:${JSON.stringify({ id, ...result })}}));`);
     }
     try {
       if (action === "read") return reply({ value: localStore().read() });
       if (action === "save") return reply({ value: localStore().save(payload) });
-      if (action === "discover" || action === "test") return reply({ value: await inspectLoopbackModels(action, payload, controller.signal) });
+      if (action === "discover" || action === "test") {
+        localStore();
+        const request = payload && typeof payload === "object" ? payload as { connection?: unknown; secret?: unknown } : {};
+        const connection = request.connection && typeof request.connection === "object"
+          ? request.connection as { id?: unknown; protocolId?: unknown; name?: unknown; endpoint?: unknown; config?: unknown }
+          : {};
+        if (connection.protocolId === "kling-video") {
+          if (typeof connection.id !== "string") throw new Error("供应商配置无效。");
+          if (action === "discover") return reply({ value: {
+            source: "builtin",
+            models: klingReadyCatalogModels().map(model => klingCatalogDefinitionToInput(model) satisfies ModelEditorInput),
+          } });
+          const secret = typeof request.secret === "string" && request.secret ? request.secret : localStore().readSecret(connection.id);
+          if (!secret) throw new Error("请先设置 Kling API Key。");
+          return reply({ value: {
+            source: "real",
+            ...await testLocalMediaProvider(
+              "kling-video-omni",
+              connection as Parameters<typeof testLocalMediaProvider>[1],
+              secret,
+              controller.signal,
+            ),
+          } });
+        }
+        return reply({ value: {
+          source: "synthetic",
+          ...await inspectLoopbackModels(action, connection.protocolId, controller.signal),
+        } });
+      }
       reply({ error: "不支持此模型配置操作。" });
     } catch (error) {
       // Do not echo arbitrary exception messages (including their filesystem paths or input values).
-      const message = error instanceof Error && /^[\u3400-\u9fff]/.test(error.message) ? error.message : "本机模型配置操作失败。";
-      reply({ error: message });
+      const known = error instanceof CatalogV2Error;
+      const security = error instanceof ModelCatalogSecurityError;
+      const message = known ? catalogErrorMessage(error.code)
+        : security ? "模型配置目录安全检查失败，模型配置中心暂不可用。"
+          : error instanceof Error && /^[\u3400-\u9fff]/.test(error.message) ? error.message : "本机模型配置操作失败。";
+      reply({ error: message, ...(known || security ? { code: error.code } : {}) });
     } finally { active.delete(id); }
   }
-  return { handle, close() { closed = true; active.forEach(controller => controller.abort()); store?.close(); protection?.close(); } };
+  return { handle, close() {
+    closed = true;
+    active.forEach(controller => controller.abort());
+    setLocalModelCatalogHost();
+    store?.close();
+  } };
+}
+
+function catalogErrorMessage(code: CatalogV2Error["code"]) {
+  const messages: Partial<Record<CatalogV2Error["code"], string>> = {
+    INVALID_CATALOG: "模型配置格式无效。",
+    INVALID_ENDPOINT: "供应商地址无效。",
+    PROTOCOL_IMMUTABLE: "已有连接的协议不能修改，请新建连接。",
+    CONNECTION_NOT_FOUND: "供应商连接不存在。",
+    MODEL_NOT_FOUND: "模型不存在。",
+    DUPLICATE_MODEL: "模型 ID 重复。",
+    DUPLICATE_REMOTE_MODEL: "同一连接内的远端模型 ID 重复。",
+    INVALID_DEFAULT_REFERENCE: "默认模型不可执行或能力不匹配。",
+    DEFAULT_REFERENCE_CONFLICT: "此变更会影响默认模型，请确认后重试。",
+    REVISION_CONFLICT: "模型配置已被修改，请重新读取。",
+    CREDENTIAL_MATERIAL_FORBIDDEN: "凭据不能写入模型配置。",
+    INVALID_CREDENTIAL_ACTION: "API Key 操作无效。",
+    ARCHIVED_FOR_NEW_TASK: "归档的连接不能启动新任务。",
+    ADAPTER_UNAVAILABLE: "没有匹配的静态适配器。",
+  };
+  return messages[code] ?? "模型配置校验失败。";
 }

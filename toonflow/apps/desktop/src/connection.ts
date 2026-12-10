@@ -111,10 +111,11 @@ export default async function createDesktopConnection(app: express.Express, dire
       next();
     });
     if (localAlpha) {
-      // ACT: 无模型是空目录，不是启动失败；读接口不进入上游供应商解析。
-      gateway.get(["/api/ai/models", "/api/ai/media/models"], (_req, res) => {
-        res.json({ code: 200, data: [] });
-      });
+      // ACT: 本机模型目录只开放静态 Kling 适配器所需的媒体任务接口；动态供应商与文本模型仍被拦截。
+      gateway.get("/api/ai/media/models", (req, res, next) => app(req, res, next));
+      gateway.post(["/api/ai/media/generate", "/api/ai/media/tasks/status", "/api/ai/media/tasks/cancel"],
+        (req, res, next) => app(req, res, next));
+      gateway.get("/api/ai/models", (_req, res) => { res.json({ code: 200, data: [] }); });
       // ACT: 这版只验本机创作；不把隐藏控件当成阻止提交、发货或动态安装的边界。
       gateway.use(["/api/ai", "/api/channel", "/api/providers", "/api/agent/create", "/api/agent/answer", "/api/singleAgent/run",
         "/api/multiTenant/setup", "/api/multiTenant/models", "/api/multiTenant/providers", "/api/desktop/plugins/install",

@@ -13,6 +13,7 @@ import { generateMedia, isMediaNotSubmitted, type MediaGenerationCheckpoint } fr
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { readPriceReference } from "@/utils/media/priceReference";
+import { isLocalMediaProvider, resolveLocalMediaExecutionSnapshot } from "@/utils/media/localProviders";
 
 const maxRecordSize = 16 * 1024 * 1024;
 const maxBlobSize = 140 * 1024 * 1024;
@@ -34,16 +35,47 @@ const blobSchema = z.strictObject({
   path: z.array(z.union([z.string(), z.number().int().nonnegative()])).min(1).max(32),
   hash: hashSchema, size: z.number().int().positive().max(maxBlobSize),
 });
+const modelSnapshotSchema = z.strictObject({
+  connectionId: z.string().min(1).max(160),
+  modelId: z.string().min(1).max(160),
+  remoteModelId: z.string().min(1).max(256),
+  displayName: z.string().min(1).max(160),
+  protocolId: z.enum(["openai-completions", "openai-responses", "anthropic-messages", "kling-video"]),
+  capabilityId: z.enum(["chat", "vision", "image", "video", "transcription"]),
+  profile: z.strictObject({
+    id: z.enum([
+      "klingVideoOmni",
+      "klingVideo4",
+      "klingVideo4Flash",
+      "klingVideo3",
+      "klingVideo3Omni",
+      "klingVideoO1",
+      "klingImage4",
+      "klingImage3",
+      "klingImage3Omni",
+      "klingImageO1",
+      "loopbackImage",
+      "loopbackVideo",
+    ]),
+    version: z.number().int().positive(),
+  }).optional(),
+  adapterId: z.string().min(1).max(160),
+  executionKind: z.enum(["real", "synthetic"]),
+  capabilityDescriptorVersion: z.number().int().positive(),
+  capabilitySettingsVersion: z.number().int().positive().optional(),
+});
 const requestSchemas = { image: imageGenerationSchema, video: videoGenerationSchema, audio: audioGenerationSchema };
+const activeStates = new Set(["submitted", "running", "reconciling"]);
 const recordSchema = z.strictObject({
   version: z.literal(1), taskId: z.uuid(), cwd: z.string().min(1).max(4096),
   mediaType: mediaTypeSchema.optional(),
   request: z.union([imageGenerationSchema, videoGenerationSchema, audioGenerationSchema]).optional(),
+  modelSnapshot: modelSnapshotSchema.optional(),
   nodeId: z.string().min(1).max(512).optional(), canvasPath: relativePathSchema.optional(),
   ownerUserId: z.uuid().optional(), modelRouteCipher: z.string().min(1).max(8 * 1024 * 1024).optional(),
   chargeId: z.string().min(1).max(128).optional(),
   chargeStatus: z.enum(["settled", "released", "pendingReview"]).optional(),
-  state: z.enum(["running", "interrupted", "succeeded", "failed", "cancelled"]),
+  state: z.enum(["submitted", "running", "unknown", "reconciling", "interrupted", "succeeded", "failed", "cancelled"]),
   createdAt: z.number().finite().nonnegative(), updatedAt: z.number().finite().nonnegative(),
   checkpoint: checkpointSchema,
   blobs: z.array(blobSchema).optional(),
@@ -53,7 +85,7 @@ const recordSchema = z.strictObject({
   if (!record.request || !record.mediaType) {
     if (record.state !== "cancelled" || record.request || record.mediaType) issue("任务缺少生成请求");
   } else if (!requestSchemas[record.mediaType].safeParse(record.request).success) issue("任务生成请求无效");
-  if (record.state === "running" ? record.result !== undefined : record.result === undefined) issue("任务状态与结果不一致");
+  if (activeStates.has(record.state) ? record.result !== undefined : record.result === undefined) issue("任务状态与结果不一致");
   if (record.state === "succeeded" && (record.result?.code !== 200 || !record.result.data?.length)) issue("任务成功结果无效");
   if (record.result && record.state !== "succeeded" && (record.result.code === 200 || record.result.data !== null)) issue("任务错误结果无效");
   const { assetCount, assets, files } = record.checkpoint;
@@ -232,7 +264,7 @@ async function load(cwd: string, taskId: string, key: string, owner?: AuthIdenti
 
 async function resumable(task: MediaTask) {
   const { checkpoint, state } = task.record;
-  if (state !== "running" && state !== "interrupted") return false;
+  if (!activeStates.has(state) && state !== "unknown" && state !== "interrupted") return false;
   if (checkpoint.providerData || checkpoint.assets?.length) return true;
   if (!checkpoint.assetCount || checkpoint.files?.length !== checkpoint.assetCount) return false;
   for (const file of checkpoint.files) {
@@ -261,8 +293,18 @@ function publicData(task: MediaTask) {
 }
 
 async function snapshot(task: MediaTask, owner?: AuthIdentity | null) {
-  const { taskId, state, nodeId, canvasPath, result } = task.record;
-  return { taskId, state, resumable: await resumable(task), nodeId, canvasPath,
+  const { taskId, state, nodeId, canvasPath, result, modelSnapshot } = task.record;
+  const data = task.record.checkpoint.providerData;
+  const providerStatus = data?.remoteStatus ?? data?.phase;
+  const providerTaskId = typeof data?.providerTaskId === "string" ? data.providerTaskId : undefined;
+  const providerRequestId = typeof data?.requestId === "string" ? data.requestId : undefined;
+  const queriedAt = typeof data?.queriedAt === "number" ? data.queriedAt : undefined;
+  const usage = data?.usage && typeof data.usage === "object" ? data.usage : undefined;
+  const billing = Array.isArray(data?.billing) ? data.billing : undefined;
+  return { taskId, state, resumable: await resumable(task), nodeId, canvasPath, ...(modelSnapshot ? { modelSnapshot } : {}),
+    ...(providerStatus ? { providerStatus } : {}), ...(providerTaskId ? { providerTaskId } : {}),
+    ...(providerRequestId ? { providerRequestId } : {}), ...(queriedAt ? { queriedAt } : {}),
+    ...(usage ? { usage } : {}), ...(billing ? { billing } : {}),
     ...(owner?.role === "user" ? {} : { providerData: publicData(task) }), ...(result ? { result } : {}) };
 }
 
@@ -370,13 +412,16 @@ async function execute(task: MediaTask, resume: boolean) {
     const files = await generateMedia(record.cwd, record.mediaType!, record.request!, task.controller!.signal, {
       taskId: record.taskId, resume, checkpoint: record.checkpoint, modelRouteCipher: record.modelRouteCipher,
       save: patch => locked(task.key, async () => {
-        if (record.state !== "running") throw new Error("生成已停止");
+        if (!activeStates.has(record.state)) throw new Error("生成已停止");
         Object.assign(record.checkpoint, patch);
+        const providerStatus = record.checkpoint.providerData?.remoteStatus;
+        if (providerStatus === "processing") record.state = "running";
+        else if (providerStatus === "submitted") record.state = "submitted";
         await persist(task);
       }),
     });
     await locked(task.key, async () => {
-      if (record.state !== "running") return;
+      if (!activeStates.has(record.state)) return;
       await settleCharge(task, files);
       record.state = "succeeded";
       record.result = success(files);
@@ -385,9 +430,11 @@ async function execute(task: MediaTask, resume: boolean) {
   } catch (cause) {
     try {
       await locked(task.key, async () => {
-        if (record.state !== "running") return;
+        if (!activeStates.has(record.state)) return;
         const notSubmitted = isMediaNotSubmitted(cause);
-        record.state = notSubmitted || (cause as { code?: string } | null)?.code === "MEDIA_TASK_FAILED" ? "failed" : "interrupted";
+        const code = (cause as { code?: string } | null)?.code;
+        record.state = code === "MEDIA_TASK_UNKNOWN" ? "unknown"
+          : notSubmitted || code === "MEDIA_TASK_FAILED" ? "failed" : "interrupted";
         const result = errorFromCause(cause);
         record.result = { ...result, code: result.code === 200 ? 500 : result.code, data: null };
         await persist(task);
@@ -439,7 +486,7 @@ async function launch(task: MediaTask, resume: boolean, exclusive = false) {
   const previousResult = task.record.result;
   try {
     await restoreBlobs(task);
-    task.record.state = "running";
+    task.record.state = resume ? "reconciling" : "submitted";
     task.record.result = undefined;
     task.controller = new AbortController();
     await persist(task, exclusive);
@@ -472,19 +519,31 @@ export async function start(cwd: string, taskId: string, mediaType: "image" | "v
       if (current.record.request && serialize({ mediaType: current.record.mediaType, request: current.record.request, nodeId: current.record.nodeId, canvasPath: current.record.canvasPath })
         !== serialize({ mediaType, request: parsed, nodeId: attachment.nodeId, canvasPath: attachment.canvasPath })) invalid("相同任务 ID 不能用于不同的生成请求", 409);
       if (current.persistenceError) await persist(current);
-      if (current.record.state === "running" && !current.active && await prepareCharge(current, true)) await launch(current, false);
+      if (activeStates.has(current.record.state) && !current.active) {
+        await prepareCharge(current, true);
+        await launch(current, true);
+      }
       await reconcileCharge(current);
       return snapshot(current, owner);
+    }
+    if (isLocalMediaProvider(parsed.providerId) && [...tasks.values()].some(task => task.key !== key
+      && task.record.request?.providerId === parsed.providerId
+      && (activeStates.has(task.record.state) || task.record.state === "unknown"))) {
+      invalid("该 Kling 供应商还有未结束的任务，请先查询或结束当前任务", 409);
     }
     if (activeCount >= 1000) invalid("生成任务过多，请稍后重试", 429);
     const modelRouteCipher = modelGateway.enabled()
       ? await modelGateway.capture(mediaType, parsed.providerId, parsed.modelId, parsed) : undefined;
+    const modelSnapshot = modelRouteCipher || mediaType === "audio"
+      ? undefined
+      : resolveLocalMediaExecutionSnapshot(parsed, mediaType);
     if (owner?.role === "user" && !modelRouteCipher) invalid("多租户模型路由尚未开启", 403);
     const now = Date.now();
     const task: MediaTask = { key, blobs: [], active: false, record: {
       version: 1, taskId, cwd, mediaType, request: parsed, ...attachment,
+      ...(modelSnapshot ? { modelSnapshot } : {}),
       ownerUserId: owner?.role === "user" ? owner.id : undefined, modelRouteCipher,
-      state: "running", createdAt: now, updatedAt: now, checkpoint: {},
+      state: "submitted", createdAt: now, updatedAt: now, checkpoint: {},
     } };
     try {
       // SQL 预占与文件提交不能原子完成；先保留提交意图，chargeId 成功落盘后才允许调用上游。
@@ -517,10 +576,11 @@ export async function status(cwd: string, taskIds: string[], resume = false, own
       if (!task) return { taskId, state: "interrupted" as const, resumable: false, result: error<GeneratedMedia[]>("生成任务不存在", null, 404) };
       if (task.persistenceError) await persist(task);
       await reconcileCharge(task);
-      if (!task.active && task.record.state === "running" && await prepareCharge(task, true)) await launch(task, false);
-      if (!task.active && (task.record.state === "running" || (resume && task.record.state === "interrupted"))) {
-        if (await resumable(task)) await launch(task, true);
-        else {
+      if (!task.active && (activeStates.has(task.record.state) || resume && (task.record.state === "unknown" || task.record.state === "interrupted"))) {
+        if (await resumable(task)) {
+          await prepareCharge(task, true);
+          await launch(task, true);
+        } else if (activeStates.has(task.record.state)) {
           task.record.state = "interrupted";
           task.record.result ??= error("上次生成已中断，缺少可恢复的任务凭据，请先确认供应商任务状态", null, 409);
           await persist(task);
@@ -550,6 +610,17 @@ export async function cancel(cwd: string, taskIds: string[], owner?: AuthIdentit
       } else if (["succeeded", "failed", "cancelled"].includes(task.record.state)) {
         if (task.persistenceError) await persist(task);
         await reconcileCharge(task);
+        return;
+      }
+      // ACT: Kling 没有可安全确认的远端取消接口；本地停止等待不能等同于远端已取消。
+      if (task.record.request && isLocalMediaProvider(task.record.request.providerId)) {
+        const providerData = task.record.checkpoint.providerData;
+        if (providerData && typeof providerData === "object") providerData.phase = "unknown";
+        task.record.state = "unknown";
+        task.record.result = error<GeneratedMedia[]>("本地已停止等待；Kling 远端任务未确认取消，请查询原任务核对", null, 499);
+        if (task.record.chargeId) task.record.chargeStatus = "pendingReview";
+        await persist(task);
+        task.controller?.abort(new Error("本地已停止等待 Kling 任务"));
         return;
       }
       task.record.state = "cancelled";

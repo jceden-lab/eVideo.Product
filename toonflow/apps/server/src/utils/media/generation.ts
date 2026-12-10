@@ -2,6 +2,10 @@ import { t, translateMessage } from "@/lib/i18n";
 import { mkdir, readFile, realpath, stat, unlink } from "@toonflow/file";
 import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
+import type { IncomingMessage } from "node:http";
+import { lookup } from "node:dns/promises";
+import { request as httpsRequest, type RequestOptions } from "node:https";
+import { BlockList, isIP } from "node:net";
 import type { Provider, ProviderTaskData } from "@toonflow/providers";
 import type { GeneratedMedia, MediaGenerationRequest, MediaModel, MediaReference } from "@toonflow/tools-scaffold/runtime";
 import conf from "@/utils/conf";
@@ -12,8 +16,24 @@ import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { isolatedMediaCatalog } from "@/utils/isolatedMediaCatalog";
+import { getLocalModelCatalogHost } from "../../../../../packages/modelCatalog/host";
+import { isLocalMediaProvider, listLocalMediaModels, resolveLocalMediaProvider } from "@/utils/media/localProviders";
 
 const maxMediaSize = 100 * 1024 * 1024;
+const klingResultHosts = ["klingai.com", "kechuangai.com"] as const;
+const blockedIpv4 = new BlockList();
+for (const [network, prefix] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8],
+  ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.0.2.0", 24],
+  ["192.88.99.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["198.51.100.0", 24],
+  ["203.0.113.0", 24], ["224.0.0.0", 4], ["240.0.0.0", 4], ["255.255.255.255", 32],
+] as const) blockedIpv4.addSubnet(network, prefix, "ipv4");
+const publicIpv6 = new BlockList();
+publicIpv6.addSubnet("2000::", 3, "ipv6");
+const blockedIpv6 = new BlockList();
+for (const [network, prefix] of [
+  ["2001::", 23], ["2001:db8::", 32], ["2002::", 16], ["3fff::", 20], ["5f00::", 16],
+] as const) blockedIpv6.addSubnet(network, prefix, "ipv6");
 export type MediaGenerationCheckpoint = {
   providerData?: ProviderTaskData;
   assets?: Extract<MediaAsset, { type: "url" }>[];
@@ -27,6 +47,10 @@ type MediaGenerationTask = {
   checkpoint: MediaGenerationCheckpoint;
   modelRouteCipher?: string;
   save: (patch: Partial<MediaGenerationCheckpoint>) => Promise<void>;
+};
+type KlingDownloadDependencies = {
+  resolver?: typeof lookup;
+  request?: (options: RequestOptions, callback: (response: IncomingMessage) => void) => ReturnType<typeof httpsRequest>;
 };
 const notSubmittedFailures = new WeakSet<object>();
 
@@ -63,6 +87,7 @@ function imageOptions(value: unknown, pattern: RegExp) {
 
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
+  if (getLocalModelCatalogHost()) return listLocalMediaModels();
   const isolated = isolatedMediaCatalog.getStore();
   if (isolated) return isolated.models;
   const installedProviders = await listMediaProviders();
@@ -96,9 +121,94 @@ export async function readReference(cwd: string, reference: MediaReference, medi
   return { type: "base64", data: bytes.toString("base64"), mimeType, name: reference.path };
 }
 
-async function downloadAsset(url: string, signal?: AbortSignal) {
+export function isKlingResultUrl(url: URL) {
+  const hostname = url.hostname.toLowerCase();
+  return url.protocol === "https:" && !url.username && !url.password && !url.hash && (!url.port || url.port === "443")
+    && klingResultHosts.some(host => hostname === host || hostname.endsWith(`.${host}`));
+}
+
+export function isPublicNetworkAddress(address: string): boolean {
+  const family = isIP(address);
+  if (address.includes("%")) return false;
+  if (family === 4) return !blockedIpv4.check(address, "ipv4");
+  if (family === 6) return publicIpv6.check(address, "ipv6") && !blockedIpv6.check(address, "ipv6");
+  return false;
+}
+
+export async function assertPublicKlingTarget(url: URL, resolver: typeof lookup = lookup) {
+  if (!isKlingResultUrl(url)) invalid("Kling 生成结果地址不在许可域名内");
+  const addresses = await resolver(url.hostname, { all: true, verbatim: true }).catch(() => []);
+  if (!addresses.length || addresses.some(({ address }) => !isPublicNetworkAddress(address))) {
+    invalid("Kling 生成结果域名解析到非公网地址");
+  }
+  return addresses;
+}
+
+export async function downloadKlingAsset(url: string, signal?: AbortSignal, dependencies: KlingDownloadDependencies = {}) {
+  if (!/^https:\/\//i.test(url)) invalid("Kling 生成结果必须使用 HTTPS");
+  const parsed = new URL(url);
+  const addresses = await assertPublicKlingTarget(parsed, dependencies.resolver ?? lookup);
+  const address = addresses[0]!;
+  const timeout = AbortSignal.timeout(60_000);
+  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const response = await new Promise<IncomingMessage>((resolve, reject) => {
+    const request = (dependencies.request ?? httpsRequest)({
+      protocol: "https:",
+      hostname: address.address,
+      port: parsed.port ? Number(parsed.port) : 443,
+      path: `${parsed.pathname}${parsed.search}`,
+      method: "GET",
+      servername: parsed.hostname,
+      rejectUnauthorized: true,
+      agent: false,
+      signal: requestSignal,
+      headers: {
+        "Accept": "image/*,video/*,application/octet-stream;q=0.9,*/*;q=0.1",
+        "Host": parsed.host,
+      },
+    }, resolve);
+    request.once("error", reject);
+    request.end();
+  });
+  const status = response.statusCode ?? 0;
+  if (status >= 300 && status < 400) {
+    response.resume();
+    throw Object.assign(new Error(t`Kling 生成结果返回了重定向（HTTP ${status}），已拒绝跟随`), {
+      code: "MEDIA_ASSET_REDIRECT_FORBIDDEN",
+    });
+  }
+  if (status < 200 || status >= 300) {
+    response.resume();
+    throw Object.assign(new Error(t`下载生成结果失败（HTTP ${status}）`), {
+      code: [401, 403, 404, 410].includes(status) ? "MEDIA_ASSET_URL_EXPIRED" : "MEDIA_ASSET_DOWNLOAD_FAILED",
+    });
+  }
+  const contentLength = Number(response.headers["content-length"]);
+  if (Number.isFinite(contentLength) && contentLength > maxMediaSize) {
+    response.destroy();
+    invalid("生成文件不能超过 100 MB");
+  }
+  const chunks: Buffer[] = [];
+  let size = 0;
+  try {
+    for await (const chunk of response) {
+      signal?.throwIfAborted();
+      const value = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      size += value.byteLength;
+      if (size > maxMediaSize) invalid("生成文件不能超过 100 MB");
+      chunks.push(value);
+    }
+  } finally { response.destroy(); }
+  return { bytes: Buffer.concat(chunks, size), mimeType: String(response.headers["content-type"] ?? "") };
+}
+
+async function downloadAsset(url: string, signal?: AbortSignal, klingOnly = false) {
+  if (klingOnly) return downloadKlingAsset(url, signal);
   if (!/^https?:\/\//i.test(url)) invalid("生成结果必须使用 HTTP 或 HTTPS 地址");
-  const response = await fetch(url, { signal });
+  const parsed = new URL(url);
+  const timeout = AbortSignal.timeout(60_000);
+  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const response = await fetch(parsed, { signal: requestSignal, redirect: "follow" });
   if (!response.ok) {
     await response.body?.cancel();
     throw Object.assign(new Error(t`下载生成结果失败（HTTP ${response.status}）`), {
@@ -126,12 +236,12 @@ async function downloadAsset(url: string, signal?: AbortSignal) {
   return { bytes: Buffer.concat(chunks, size), mimeType: response.headers.get("content-type") ?? "" };
 }
 
-async function assetBytes(asset: MediaAsset, mediaType: "image" | "video" | "audio", signal?: AbortSignal) {
+async function assetBytes(asset: MediaAsset, mediaType: "image" | "video" | "audio", signal?: AbortSignal, klingOnly = false) {
   if (!asset || asset.mediaType !== mediaType) invalid("供应商返回的媒体类型不正确");
   let bytes: Uint8Array;
   let mimeType = asset.mimeType ?? "";
   if (asset.type === "url") {
-    const result = await downloadAsset(asset.url, signal);
+    const result = await downloadAsset(asset.url, signal, klingOnly);
     bytes = result.bytes;
     const responseMimeType = result.mimeType.split(";")[0].trim().toLowerCase();
     mimeType = responseMimeType && responseMimeType !== "application/octet-stream" ? result.mimeType : mimeType;
@@ -202,23 +312,26 @@ async function prepareRequest<T>(directory: string | undefined, mediaType: "imag
 }
 
 async function configuredProvider(request: MediaGenerationRequest, mediaType: "image" | "video" | "audio", signal?: AbortSignal, directory?: string,
-  saveTaskData?: (data: ProviderTaskData) => Promise<void>, resume = false, modelRouteCipher?: string) {
+  saveTaskData?: (data: ProviderTaskData) => Promise<void>, resume = false, modelRouteCipher?: string, taskId?: string) {
   if (modelGateway.enabled() || modelRouteCipher) {
     const { upstream } = await modelGateway.resolve(mediaType, request.providerId, request.modelId, modelRouteCipher, request);
     const provider = await loadMediaProviderSource(upstream.source, upstream.config, signal, undefined, directory, saveTaskData, upstream.cloud);
-    return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId }, isolated: false as const };
+    return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId }, isolated: false as const, kling: false as const };
   }
+  const local = resolveLocalMediaProvider(request, mediaType, { taskId, signal, save: saveTaskData, resume });
+  if (local) return { provider: { ...local.adapter, id: local.providerId, config: {} }, request, isolated: true as const, kling: true as const };
+  if (getLocalModelCatalogHost()) invalid("本机内测只允许执行已注册的静态媒体适配器");
   const isolated = isolatedMediaCatalog.getStore();
   if (isolated) {
     const adapter = mediaType === "audio" ? undefined : isolated.resolve(request, mediaType, { directory, signal, save: saveTaskData, resume });
     if (!adapter) invalid("模拟目录中的模型不可用或类型不匹配，未调用旧供应商。");
-    return { provider: adapter, request, isolated: true as const };
+    return { provider: adapter, request, isolated: true as const, kling: false as const };
   }
   const info = await getMediaProvider(request.providerId);
   if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
   const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   const provider = await loadMediaProviderSource(info.source, record(configurations[info.id]), signal, undefined, directory, saveTaskData);
-  return { provider, request, isolated: false as const };
+  return { provider, request, isolated: false as const, kling: false as const };
 }
 
 async function preparePriceRequest(directory: string | undefined, mediaType: "image" | "video" | "audio", request: MediaGenerationRequest, signal?: AbortSignal) {
@@ -302,8 +415,10 @@ async function executeMedia(
     return Array.from({ length: checkpoint.assetCount }, (_, index) => saved.get(index)!);
   }
   let finish = () => {};
+  let klingOnly = isLocalMediaProvider(request.providerId);
   const resumeAssets = async () => {
-    const { provider, isolated } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher);
+    const { provider, isolated, kling } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher, task?.taskId);
+    klingOnly = kling;
     const resume = isolated ? provider.resumeTask : provider.resumeTask?.bind(provider);
     if (!checkpoint?.providerData || !resume) invalid("该任务没有可恢复的供应商凭据，不能重新提交生成");
     requireGenerationMode(task);
@@ -320,8 +435,9 @@ async function executeMedia(
     if (task?.resume) {
       assets = checkpoint?.assets ?? await resumeAssets();
     } else {
-      const { provider, request: upstreamRequest, isolated } = await configuredProvider(request, mediaType, signal, directory,
-        task ? data => task.save({ providerData: data }) : undefined, false, modelRouteCipher);
+      const { provider, request: upstreamRequest, isolated, kling } = await configuredProvider(request, mediaType, signal, directory,
+        task ? data => task.save({ providerData: data }) : undefined, false, modelRouteCipher, task?.taskId);
+      klingOnly = kling;
       const generate = mediaType === "image" ? provider.generateImage : mediaType === "video" ? provider.generateVideo : provider.generateAudio;
       if (typeof generate !== "function") invalid(t`此供应商不支持${translateMessage({ image: "图片", video: "视频", audio: "音频" }[mediaType])}生成`);
       const rules = !isolated && Array.isArray(provider.rules) ? provider.rules : [];
@@ -349,7 +465,7 @@ async function executeMedia(
       const existing = saved.get(index);
       if (existing) { result.push(existing); continue; }
       let content: Awaited<ReturnType<typeof assetBytes>>;
-      try { content = await assetBytes(assets[index]!, mediaType, signal); }
+      try { content = await assetBytes(assets[index]!, mediaType, signal, klingOnly); }
       catch (cause) {
         if (refreshed || !checkpoint?.providerData || (cause as { code?: string } | null)?.code !== "MEDIA_ASSET_URL_EXPIRED") throw cause;
         // 下载地址过期时只重新查询原任务一次，不重提生成，也不无限重试同一失效地址。
@@ -357,7 +473,7 @@ async function executeMedia(
         refreshed = true;
         if (!Array.isArray(assets) || assets.length !== checkpoint.assetCount) invalid("恢复任务的结果数量发生变化");
         await task!.save({ assets: resumableAssets(assets, mediaType) });
-        content = await assetBytes(assets[index]!, mediaType, signal);
+        content = await assetBytes(assets[index]!, mediaType, signal, klingOnly);
       }
       const { bytes, mimeType } = content;
       signal?.throwIfAborted();

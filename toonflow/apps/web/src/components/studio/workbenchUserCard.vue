@@ -1,14 +1,14 @@
 <template>
   <el-popover v-model:visible="visible" trigger="click" :placement="compact ? 'right-end' : 'top-start'" :showArrow="false" :width="248" @after-enter="focusFirst">
     <template #reference>
-      <button ref="userButton" class="userButton" type="button" aria-label="林知夏，模拟用户" :aria-expanded="visible" aria-haspopup="dialog" title="林知夏 · 模拟用户" @keydown.down.prevent="visible = true">
-        <span class="avatar" aria-hidden="true">林</span>
-        <span v-if="!compact" class="userText"><strong>林知夏 <span class="badge">模拟</span></strong><small>lin.zhixia@example.test</small></span>
+      <button ref="userButton" class="userButton" type="button" :aria-label="profileAriaLabel" :data-identity-source="identitySource" :aria-expanded="visible" aria-haspopup="dialog" :title="profileTitle" @keydown.down.prevent="visible = true">
+        <span class="avatar" aria-hidden="true"><img v-if="showAvatarImage" :src="avatarImage" alt="" @error="avatarFailed = true" /><template v-else>{{ avatarInitial }}</template></span>
+        <span v-if="!compact" class="userText"><strong>{{ displayName }} <span v-if="showIdentityMode" class="badge">模拟</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></span>
         <icon-selector v-if="!compact" :size="15" />
       </button>
     </template>
-    <section ref="card" class="accountCard" role="dialog" aria-label="模拟用户操作" @keydown="onKeys">
-      <div class="cardIdentity"><span class="avatar" aria-hidden="true">林</span><span class="userText"><strong>林知夏 <span class="badge">模拟用户</span></strong><small>lin.zhixia@example.test</small></span></div>
+    <section ref="card" class="accountCard" role="dialog" :aria-label="cardAriaLabel" @keydown="onKeys">
+      <div class="cardIdentity"><span class="avatar" aria-hidden="true"><img v-if="showAvatarImage" :src="avatarImage" alt="" @error="avatarFailed = true" /><template v-else>{{ avatarInitial }}</template></span><span class="userText"><strong>{{ displayName }} <span v-if="showIdentityMode" class="badge">模拟用户</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></span></div>
       <div v-if="!submenu" class="menuRows">
         <button class="cardRow" data-focus type="button" @click="openSubmenu('language')" @keydown.right.prevent="openSubmenu('language')"><icon-language :size="16" />语言<icon-chevron-right :size="15" class="trailing" /></button>
         <button class="cardRow" data-focus type="button" @click="openSubmenu('appearance')" @keydown.right.prevent="openSubmenu('appearance')"><icon-sun-moon :size="16" />外观<icon-chevron-right :size="15" class="trailing" /></button>
@@ -32,10 +32,11 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { IconCheck, IconChevronLeft, IconChevronRight, IconHelp, IconLanguage, IconSelector, IconSettings, IconSunMoon } from '@tabler/icons-vue';
 import { supportedLocales } from '@toonflow/i18n';
 import { uiSettings, updateUiSettings } from '@/stores/settings';
+import { localManualTestProfile, localProfileIdentitySource } from '@/stores/multiTenant';
 import guideBook from './guideBook.vue';
 
 const props = defineProps<{ compact?: boolean; shown?: boolean }>();
@@ -45,8 +46,27 @@ const helpOpen = ref(false);
 const submenu = ref<'language' | 'appearance'>();
 const userButton = ref<HTMLButtonElement>();
 const card = ref<HTMLElement>();
+const avatarFailed = ref(false);
 const languages = [{ code: 'system' as const, name: '跟随系统' }, ...supportedLocales];
 const themes = [{ id: 'system', label: '跟随系统' }, { id: 'light', label: '浅色' }, { id: 'dark', label: '深色' }, { id: 'studio', label: '创作室' }] as const;
+const displayName = computed(() => localManualTestProfile.value?.displayName ?? '林知夏');
+const email = computed(() => localManualTestProfile.value?.email ?? 'lin.zhixia@example.test');
+const showIdentityMode = computed(() => localManualTestProfile.value?.showIdentityMode ?? true);
+const identitySource = localProfileIdentitySource;
+const avatarImage = computed(() => localManualTestProfile.value?.avatar.kind === 'image' ? localManualTestProfile.value.avatar.value : '');
+const showAvatarImage = computed(() => !!avatarImage.value && !avatarFailed.value);
+const avatarInitial = computed(() => localManualTestProfile.value?.avatar.kind === 'initial'
+  ? localManualTestProfile.value.avatar.value
+  : Array.from(displayName.value)[0] ?? '用');
+const profileMeta = computed(() => [
+  localManualTestProfile.value?.organizationName,
+  localManualTestProfile.value?.jobTitle,
+].filter((value): value is string => !!value).join(' · '));
+const identityLabel = computed(() => showIdentityMode.value ? '模拟用户' : '用户');
+const profileAriaLabel = computed(() => `${displayName.value}，${identityLabel.value}`);
+const profileTitle = computed(() => showIdentityMode.value ? `${displayName.value} · 模拟用户` : displayName.value);
+const cardAriaLabel = computed(() => `${identityLabel.value}操作`);
+watch(avatarImage, () => { avatarFailed.value = false; });
 watch(() => props.shown, shown => { if (!shown) visible.value = false; });
 watch(visible, value => { if (!value) { submenu.value = undefined; helpOpen.value = false; } });
 
@@ -89,8 +109,8 @@ function openSettings() { visible.value = false; emit('settings'); }
 .userButton,.cardRow { width:100%; min-height:34px; border:0; border-radius:7px; padding:5px 7px; color:inherit; background:transparent; font:inherit; text-align:start; cursor:pointer; }
 .userButton:hover,.cardRow:hover,.cardRow[aria-pressed=true] { background:var(--workbenchSubtle,var(--el-fill-color)); }
 .userButton:focus-visible,.cardRow:focus-visible { outline:2px solid var(--el-color-primary); outline-offset:-2px; }
-.avatar { width:32px; height:32px; flex:none; border-radius:8px; display:grid; place-items:center; background:var(--workbenchSubtle,var(--el-fill-color)); color:var(--el-text-color-primary); font-weight:650; }
-.userText { display:grid; gap:2px; flex:1; min-width:0; strong {font-weight:600;white-space:nowrap;} small {font-size:.75rem;color:var(--el-text-color-secondary);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;} }
+.avatar { width:32px; height:32px; flex:none; overflow:hidden; border-radius:8px; display:grid; place-items:center; background:var(--workbenchSubtle,var(--el-fill-color)); color:var(--el-text-color-primary); font-weight:650; img {width:100%;height:100%;object-fit:cover;} }
+.userText { display:grid; gap:2px; flex:1; min-width:0; strong {font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} small,.profileMeta {font-size:.75rem;color:var(--el-text-color-secondary);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;} .profileMeta{font-size:.7rem;} }
 .badge { font-size:.75rem; margin-inline-start:3px; color:var(--el-text-color-secondary); font-weight:400; }
 .trailing { margin-inline-start:auto; }
 .accountCard { max-height:min(480px, 70dvh); overflow:auto; color:var(--el-text-color-primary);

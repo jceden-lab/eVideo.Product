@@ -37,6 +37,7 @@ export default {
         "build/desktop/protocol/saveFileDialog.exe": "saveFileDialog.exe",
         "build/desktop/protocol/updateHelper.exe": "updateHelper.exe",
         "build/desktop/protocol/runtimeDownloader.exe": "runtimeDownloader.exe",
+        "build/desktop/protocol/modelCatalogAcl.exe": "modelCatalogAcl.exe",
       } : {}),
       ...(process.platform === "win32" && process.arch === "x64" ? {
         "build/desktop/startup/windowsSplashWorker.js": "startup/windowsSplashWorker.js",

@@ -55,6 +55,7 @@ import { multiTenantEnabled, settingsSaveIssue } from "@/stores/settings";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import http from "@/lib/http";
 import aboutPanel from "./panels/about/index.vue";
+import modelCatalogPanel from "./panels/modelCatalog/catalogPanel.vue";
 import { isMobile } from "@/lib/platform";
 import {
   IconSettings,
@@ -112,7 +113,7 @@ const generalPanel = allSettingsPanels.find(p => p.id === "general")!;
 const localPanels = [
   { ...generalPanel, label: "外观" },
   { ...generalPanel, id: "canvasPreferences", label: "画布与素材", icon: IconLayoutDashboard },
-  { id: "modelCatalog", label: "模型", icon: IconPlugConnected, component: defineAsyncComponent(() => import("./panels/modelCatalog/catalogPanel.vue")) },
+  { id: "modelCatalog", label: "模型", icon: IconPlugConnected, component: modelCatalogPanel },
   { ...allSettingsPanels.find(p => p.id === "about")!, label: "关于" },
 ];
 const settingsPanels = computed(() => windowsInternalAlpha ? localPanels : allSettingsPanels.filter(item => {

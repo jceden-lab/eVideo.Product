@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "profile": {
+    "displayName": "林知夏",
+    "email": "lin.zhixia@evideo.local",
+    "avatar": {
+      "type": "initial",
+      "value": "林"
+    },
+    "organizationName": "eVideo 测试团队",
+    "jobTitle": "产品体验人员"
+  },
+  "presentation": {
+    "showIdentityMode": false
+  }
+}

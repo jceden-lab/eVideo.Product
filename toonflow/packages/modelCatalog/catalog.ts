@@ -9,9 +9,10 @@ export const interfaces = {
   "openai-completions": { label: "Chat Completions", route: "/chat/completions", family: "OpenAI" },
   "openai-responses": { label: "Responses", route: "/responses", family: "OpenAI" },
   "anthropic-messages": { label: "Messages", route: "/messages", family: "Anthropic" },
+  "kling-video": { label: "Kling Video API", route: "/omni-video/kling-4.0", family: "Kling" },
 } as const;
 export type InterfaceId = keyof typeof interfaces;
-export type MediaAdapter = "loopback-image" | "loopback-video";
+export type MediaAdapter = "loopback-image" | "loopback-video" | "kling-video-omni";
 export type CatalogModel = {
   id: string; name: string; enabled: boolean; capabilities: Capability[];
   api?: InterfaceId; contextWindow?: number; maxOutput?: number; reasoning?: boolean; adapter?: MediaAdapter;
@@ -37,6 +38,9 @@ export function requestAddress(base: string, api: InterfaceId): string {
   try {
     const url = new URL(raw);
     if (!url.hostname || url.username || url.password) return "";
+    if (api === "kling-video") {
+      return url.origin === "https://api-beijing.klingai.com" && url.pathname === "/" ? `${url.origin}${interfaces[api].route}` : "";
+    }
     if (url.protocol === "http:" && url.hostname !== "127.0.0.1" && url.hostname !== "[::1]" && url.hostname !== "localhost") return "";
     const path = url.pathname.replace(/\/+$/, "");
     if (/\/v1\/v1(?:\/|$)/.test(path)) return "";
@@ -46,11 +50,19 @@ export function requestAddress(base: string, api: InterfaceId): string {
   } catch { return ""; }
 }
 export function newProvider(api: InterfaceId = "openai-completions"): CatalogProvider {
+  if (api === "kling-video") return {
+    id: `eVideo${crypto.randomUUID().replaceAll("-", "")}`, name: "Kling AI", baseUrl: "https://api-beijing.klingai.com",
+    api, enabled: true, models: [], headers: [], timeout: 60, retries: 0, organization: "", anthropicVersion: "2023-06-01", anthropicBeta: "",
+  };
   return { id: `eVideo${crypto.randomUUID().replaceAll("-", "")}`, name: "", baseUrl: "", api, enabled: true, models: [], headers: [], timeout: 60, retries: 0,
     organization: "", anthropicVersion: "2023-06-01", anthropicBeta: "" };
 }
-export function newModel(): CatalogModel { return { id: "", name: "", enabled: true, capabilities: ["chat"] }; }
+export function newModel(api: InterfaceId = "openai-completions"): CatalogModel {
+  if (api === "kling-video") return { id: "kling-video-omni-4.0", name: "Kling Video Omni 4.0", enabled: true, capabilities: ["video"], adapter: "kling-video-omni" };
+  return { id: "", name: "", enabled: true, capabilities: ["chat"] };
+}
 export function simulatedModels(api: InterfaceId, includeMedia = true): CatalogModel[] {
+  if (api === "kling-video") return [{ id: "kling-video-omni-4.0", name: "Kling Video Omni 4.0", enabled: true, capabilities: ["video"], adapter: "kling-video-omni" }];
   const rows: CatalogModel[] = [{ id: `demo-${api}`, name: `模拟 ${interfaces[api].label}`, enabled: true, capabilities: ["chat", "vision"], contextWindow: 32768, maxOutput: 4096 }];
   if (includeMedia) rows.push(
     { id: "demo-image", name: "模拟图片", enabled: true, capabilities: ["image"], adapter: "loopback-image" },
@@ -60,7 +72,8 @@ export function simulatedModels(api: InterfaceId, includeMedia = true): CatalogM
 }
 export function modelOptions(capability: Capability, providers: CatalogProvider[]) {
   return providers.filter(provider => provider.enabled).flatMap(provider => provider.models
-    .filter(model => model.enabled && model.capabilities.includes(capability) && (capability !== "image" && capability !== "video" || model.adapter === `loopback-${capability}`))
+    .filter(model => model.enabled && model.capabilities.includes(capability)
+      && (capability !== "image" && capability !== "video" || model.adapter === `loopback-${capability}` || capability === "video" && model.adapter === "kling-video-omni"))
     .map(model => ({ ref: { providerId: provider.id, modelId: model.id }, key: JSON.stringify([provider.id, model.id]), label: `${provider.name} / ${model.name || model.id}`, id: model.id })));
 }
 export function reconcileDefaults(catalog: Catalog) {
@@ -84,6 +97,7 @@ export function normalizeProvider(value: unknown): CatalogProvider {
     || !isInterface(value.api) || !requestAddress(value.baseUrl, value.api) || typeof value.enabled !== "boolean") validate("请填写供应商名称和匹配协议的有效地址。");
   const { id, name, baseUrl, api, enabled, timeout, retries, organization, anthropicVersion, anthropicBeta } = value;
   if (!int(timeout, 1, 600) || !int(retries, 0, 5) || !text(organization, 128) || !text(anthropicVersion, 32) || !text(anthropicBeta, 200)) validate("请检查超时、重试、组织或协议字段。");
+  if (api === "kling-video" && retries !== 0) validate("Kling 生成任务不能配置自动重试，请通过任务查询核对状态。");
   if (!Array.isArray(value.headers) || value.headers.length > 32) validate("自定义请求头不得超过 32 条。");
   const seenHeaders = new Set<string>();
   const headers = value.headers.map((header: unknown) => {
@@ -102,7 +116,14 @@ export function normalizeProvider(value: unknown): CatalogProvider {
     if (model.api != null && (!isInterface(model.api) || interfaces[model.api].family !== interfaces[api].family || !requestAddress(baseUrl, model.api))) validate("模型协议必须与供应商地址和协议系列匹配。");
     if (contextWindow != null && !int(contextWindow, 1, 100000000) || maxOutput != null && !int(maxOutput, 1, 100000000)
       || typeof contextWindow === "number" && typeof maxOutput === "number" && maxOutput > contextWindow || reasoning != null && typeof reasoning !== "boolean") validate("模型上下文和输出限制无效。");
-    if (adapter != null && (adapter !== "loopback-image" && adapter !== "loopback-video" || !model.capabilities.includes(adapter === "loopback-image" ? "image" : "video"))) validate("媒体适配器必须与所选图片或视频能力匹配。");
+    if (adapter != null && (
+      adapter !== "loopback-image" && adapter !== "loopback-video" && adapter !== "kling-video-omni"
+      || adapter === "kling-video-omni" && (api !== "kling-video" || !model.capabilities.includes("video"))
+      || adapter !== "kling-video-omni" && !model.capabilities.includes(adapter === "loopback-image" ? "image" : "video")
+    )) validate("媒体适配器必须与所选供应商协议、图片或视频能力匹配。");
+    if (api === "kling-video" && (adapter !== "kling-video-omni" || model.capabilities.some(role => role !== "video"))) {
+      validate("Kling Video API 只能配置已绑定的视频模型。");
+    }
     seenModels.add(id);
     return { id, name: name.trim(), enabled, capabilities: [...new Set(model.capabilities)], api: model.api ?? undefined,
       contextWindow: typeof contextWindow === "number" ? contextWindow : undefined, maxOutput: typeof maxOutput === "number" ? maxOutput : undefined,

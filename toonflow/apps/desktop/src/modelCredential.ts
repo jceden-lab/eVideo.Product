@@ -20,7 +20,7 @@ export function openModelCredentialProtection() {
     const size = read.u32(ptr(target), 0);
     const address = read.u64(ptr(target), 8);
     const result = new Uint8Array(toArrayBuffer(address, 0, size));
-    try { return protect ? Buffer.from(result).toString("base64") : true; }
+    try { return protect ? Buffer.from(result).toString("base64") : new TextDecoder().decode(result); }
     finally { if (!protect) result.fill(0); kernel.symbols.LocalFree(address); }
   }
   return {
@@ -29,7 +29,10 @@ export function openModelCredentialProtection() {
       try { return transform(bytes, true) as string; } finally { bytes.fill(0); }
     },
     canOpen(cipher: string) {
-      try { return transform(Buffer.from(cipher, "base64"), false) === true; } catch { return false; }
+      try { return !!transform(Buffer.from(cipher, "base64"), false); } catch { return false; }
+    },
+    unprotect(cipher: string) {
+      return transform(Buffer.from(cipher, "base64"), false) as string;
     },
     close() { crypt.close(); kernel.close(); },
   };
