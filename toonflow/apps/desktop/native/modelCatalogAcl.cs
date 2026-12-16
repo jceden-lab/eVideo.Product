@@ -658,13 +658,15 @@ internal static class modelCatalogAcl
                 var name = Path.GetFileName(child);
                 if (isReparse(child))
                     throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-                // ACT: 本地展示资料与模型目录共用默认数据根；只放行这一个非目录文件。
+                // ACT: 正式用户资料与模型目录共用默认数据根；手动测试资料只由编译期开关启用。
                 if (Directory.Exists(child))
                 {
                     if (!name.Equals("localModelCatalog", StringComparison.OrdinalIgnoreCase))
                         throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
                 }
-                else if (!File.Exists(child) || !name.Equals("manual-test-profile.json", StringComparison.OrdinalIgnoreCase))
+                else if (!File.Exists(child)
+                    || (!name.Equals("user-profile.json", StringComparison.OrdinalIgnoreCase)
+                        && !name.Equals("manual-test-profile.json", StringComparison.OrdinalIgnoreCase)))
                     throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
             }
         }

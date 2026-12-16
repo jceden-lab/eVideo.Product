@@ -13,6 +13,9 @@ const { values, positionals } = parseArgs({
     "require-clean": { type: "boolean", default: false },
   },
 });
+if (process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1") {
+  throw new Error("正式 Windows 安装包禁止启用测试用户资料。");
+}
 const version = positionals[0];
 if (!version || positionals.length !== 1 || !/^\d+\.\d+\.\d+$/.test(version) || version.split(".").some(part => Number(part) > 65534)) {
   throw new Error("用法：bun run package:windows:beta -- <X.Y.Z> [--variant both|online|offline] [--require-clean]");

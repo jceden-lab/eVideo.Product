@@ -14,6 +14,7 @@ export default defineConfig(({ command }) => ({
   css: { postcss: postcssConfig },
   define: {
     "import.meta.env.appVersion": JSON.stringify(desktopConfig.app.version),
+    __EVIDEO_ENABLE_MANUAL_TEST_PROFILE__: JSON.stringify(process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1"),
   },
   server: {
     proxy: {

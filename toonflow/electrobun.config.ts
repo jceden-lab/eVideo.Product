@@ -21,7 +21,11 @@ export default {
     mainProcess: "bun",
     // ACT: Photon、anydoc 与沙盒依赖保留运行时目录，避免 WASM/Worker 引用构建机路径。
     bun: {
-      entrypoint: "apps/desktop/src/bootstrap.ts", minify: true,
+      entrypoint: "apps/desktop/src/bootstrap.ts",
+      minify: true,
+      define: {
+        "__EVIDEO_ENABLE_MANUAL_TEST_PROFILE__": JSON.stringify(process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1"),
+      },
       external: ["@silvia-odwyer/photon-node", "@firecrawl/anydoc", "@firecrawl/anydoc-wasm", "just-bash"],
       ...(process.platform === "darwin" && process.env.TOONFLOW_EXTERNAL_RUNTIME === "1" ? {
         alias: { "electrobun/main": fileURLToPath(new URL("./build/desktop/runtime/electrobunMain.js", import.meta.url)) },
@@ -47,6 +51,7 @@ export default {
       } : {}),
       "build/web": "views/mainview",
       "LICENSE": "licenses/toonflow.txt",
+      "packages/assets/defaultUserProfile.json": "resources/defaultUserProfile.json",
       "build/mcp": "mcp",
       "build/tools": "tools",
       // ACT: 团队暂不打包，恢复时取消注释。

@@ -21,7 +21,7 @@ import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
 import registerWindowCaption from "./windowCaption";
 import { modelCatalogPreload, registerModelCatalog } from "./modelCatalogBridge";
-import { loadManualTestProfile, manualTestProfilePreload } from "./manualTestProfile";
+import { initializeUserProfile, userProfilePreload } from "./userProfileService";
 
 const execFileAsync = promisify(execFile);
 const isWindows = process.platform === "win32";
@@ -182,9 +182,6 @@ async function start() {
     });
     if (isClosing) { await connection.close(); return; }
     console.log(`桌面服务：http://127.0.0.1:${connection.port}`);
-    const localTestProfile = windowsInternalAlpha && isWindows && !connection.remote && !connection.hostMode
-      ? loadManualTestProfile(manualTestProfileDirectory)
-      : undefined;
 
     const { workArea } = Screen.getPrimaryDisplay();
     // ACT: 宽高分别限制在屏幕可用区域内，预留标题栏和边距，不固定比例。
@@ -192,6 +189,19 @@ async function start() {
     const height = Math.min(960, workArea.height - 64);
     const chromeToken = randomBytes(24).toString('hex');
     const localOrigin = `http://127.0.0.1:${connection.port}`;
+    const userProfileState = !connection.remote && !connection.hostMode
+      ? initializeUserProfile({
+          templatePath: resolve(PATHS.RESOURCES_FOLDER, "app/resources/defaultUserProfile.json"),
+          dataDirectory: dataOverride ?? resolve(localAppDataRoot, "eVideo/data"),
+          requireAbsoluteDataDirectory: Boolean(dataOverride),
+        })
+      : undefined;
+    let manualTestProfilePreloadScript = "";
+    if (__EVIDEO_ENABLE_MANUAL_TEST_PROFILE__ && isWindows && !connection.remote && !connection.hostMode) {
+      const { loadManualTestProfile, manualTestProfilePreload } = await import("./manualTestProfile");
+      const localTestProfile = loadManualTestProfile(manualTestProfileDirectory);
+      if (localTestProfile) manualTestProfilePreloadScript = manualTestProfilePreload(localOrigin, localTestProfile);
+    }
     const useLocalCatalog = isWindows && process.arch === 'x64' && windowsInternalAlpha && !connection.remote && !connection.hostMode;
     const catalogToken = randomBytes(32).toString('hex');
     const useCustomCaption = useLocalCatalog && process.env.EVIDEO_USE_SYSTEM_TITLEBAR !== '1';
@@ -204,7 +214,8 @@ async function start() {
       preload: `
         (() => {
           ${useLocalCatalog ? modelCatalogPreload(localOrigin, catalogToken) : ''}
-          ${localTestProfile && !connection.remote && !connection.hostMode ? manualTestProfilePreload(localOrigin, localTestProfile) : ''}
+          ${userProfileState ? userProfilePreload(localOrigin, userProfileState) : ''}
+          ${manualTestProfilePreloadScript}
           ${customCaption ? `
           if (window === window.top && location.origin === ${JSON.stringify(localOrigin)} && !new URLSearchParams(location.search).has('remote')) {
             Object.defineProperty(window, 'evideoWindow', { value: Object.freeze({ action(action) {

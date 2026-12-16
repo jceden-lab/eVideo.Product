@@ -9,11 +9,13 @@ import "element-plus/theme-chalk/dark/css-vars.css";
 
 import { initializeMultiTenant } from "@/bootstrap/multiTenant";
 import { createCreationApp } from "@/bootstrap/creation";
+import { ensureCherryIconFont } from "@/lib/cherryIconFont";
 import { actualPlatform } from "@/lib/platform";
 import { getMissingBrowserFeatures } from "@/lib/browserCapabilities";
 import { publicWeb } from "@/stores/multiTenant";
 import { detectLocale, locale, setLocale, translate } from "@toonflow/i18n/vue";
 
+ensureCherryIconFont();
 setLocale(detectLocale(navigator.languages));
 document.documentElement.classList.toggle("dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
 document.documentElement.lang = locale.value;

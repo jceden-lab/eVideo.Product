@@ -1,0 +1,1 @@
+declare const __EVIDEO_ENABLE_MANUAL_TEST_PROFILE__: boolean;

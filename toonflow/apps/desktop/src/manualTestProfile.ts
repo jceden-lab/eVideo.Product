@@ -27,7 +27,7 @@ function isRecord(value: unknown): value is JsonRecord {
 }
 
 function fallbackLog(reason: string) {
-  console.warn(`本地验收用户资料未加载：${reason}。已使用默认显示资料。`);
+  console.warn(`本地测试用户资料未加载：${reason}。`);
   return undefined;
 }
 
@@ -107,7 +107,7 @@ export function loadManualTestProfile(directory: string): LocalTestProfile | und
   const configPath = manualTestProfilePath(root);
   const directoryInfo = lstatSync(root, { throwIfNoEntry: false });
   if (!directoryInfo?.isDirectory() || directoryInfo.isSymbolicLink()) {
-    console.info("本地验收用户资料未配置，使用默认显示资料。");
+    console.info("本地测试用户资料目录未配置。");
     return undefined;
   }
   const configInfo = lstatSync(configPath, { throwIfNoEntry: false });
@@ -128,7 +128,7 @@ export function loadManualTestProfile(directory: string): LocalTestProfile | und
   if (!isRecord(value)) return fallbackLog("配置根节点必须是对象");
   if (containsSensitiveField(value)) return fallbackLog("配置包含凭据或权限字段");
   if (value.enabled !== true) {
-    console.info("本地验收用户资料已禁用，使用默认显示资料。");
+    console.info("本地测试用户资料已禁用。");
     return undefined;
   }
   if (!isRecord(value.profile)) return fallbackLog("缺少 profile 对象");
@@ -150,7 +150,7 @@ export function loadManualTestProfile(directory: string): LocalTestProfile | und
     ...(jobTitle ? { jobTitle } : {}),
     showIdentityMode: presentation.showIdentityMode !== false,
   });
-  console.info(`本地验收用户资料已启用：${configPath}。身份来源：${profile.source}。`);
+  console.info(`本地测试用户资料已启用：${configPath}。身份来源：${profile.source}。`);
   return profile;
 }
 
@@ -160,8 +160,11 @@ export function manualTestProfilePreload(origin: string, profile: LocalTestProfi
     if (window === window.top && location.origin === ${JSON.stringify(origin)}
       && !new URLSearchParams(location.search).has('remote')
       && !new URLSearchParams(location.search).has('host')) {
+      const testProfile = ${serialized};
+      Object.freeze(testProfile.avatar);
+      Object.freeze(testProfile);
       Object.defineProperty(window, 'evideoManualTestProfile', {
-        value: Object.freeze(${serialized}),
+        value: testProfile,
         configurable: false,
         writable: false,
       });

@@ -11,6 +11,9 @@ import { builds as ffmpegBuilds, downloadSources as ffmpegSources } from "../../
 if (process.platform !== "win32" || !["x64", "arm64"].includes(process.arch)) {
   throw new Error("NSIS 打包需要 Windows x64/arm64 环境。");
 }
+if (process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1") {
+  throw new Error("正式 Windows 安装包禁止启用测试用户资料。");
+}
 
 const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);

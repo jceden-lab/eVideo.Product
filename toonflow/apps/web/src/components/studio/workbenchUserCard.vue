@@ -3,12 +3,18 @@
     <template #reference>
       <button ref="userButton" class="userButton" type="button" :aria-label="profileAriaLabel" :data-identity-source="identitySource" :aria-expanded="visible" aria-haspopup="dialog" :title="profileTitle" @keydown.down.prevent="visible = true">
         <span class="avatar" aria-hidden="true"><img v-if="showAvatarImage" :src="avatarImage" alt="" @error="avatarFailed = true" /><template v-else>{{ avatarInitial }}</template></span>
-        <span v-if="!compact" class="userText"><strong>{{ displayName }} <span v-if="showIdentityMode" class="badge">模拟</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></span>
+        <span v-if="!compact" class="userText">
+          <template v-if="user.status==='ready'"><strong>{{ displayName }} <span v-if="user.simulated" class="badge">模拟</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></template>
+          <template v-else><strong>用户资料不可用</strong><small>{{ user.code }}</small></template>
+        </span>
         <icon-selector v-if="!compact" :size="15" />
       </button>
     </template>
     <section ref="card" class="accountCard" role="dialog" :aria-label="cardAriaLabel" @keydown="onKeys">
-      <div class="cardIdentity"><span class="avatar" aria-hidden="true"><img v-if="showAvatarImage" :src="avatarImage" alt="" @error="avatarFailed = true" /><template v-else>{{ avatarInitial }}</template></span><span class="userText"><strong>{{ displayName }} <span v-if="showIdentityMode" class="badge">模拟用户</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></span></div>
+      <div class="cardIdentity"><span class="avatar" aria-hidden="true"><img v-if="showAvatarImage" :src="avatarImage" alt="" @error="avatarFailed = true" /><template v-else>{{ avatarInitial }}</template></span><span class="userText">
+        <template v-if="user.status==='ready'"><strong>{{ displayName }} <span v-if="user.simulated" class="badge">模拟用户</span></strong><small>{{ email }}</small><span v-if="profileMeta" class="profileMeta">{{ profileMeta }}</span></template>
+        <template v-else><strong>用户资料不可用</strong><small>{{ user.code }}</small></template>
+      </span></div>
       <div v-if="!submenu" class="menuRows">
         <button class="cardRow" data-focus type="button" @click="openSubmenu('language')" @keydown.right.prevent="openSubmenu('language')"><icon-language :size="16" />语言<icon-chevron-right :size="15" class="trailing" /></button>
         <button class="cardRow" data-focus type="button" @click="openSubmenu('appearance')" @keydown.right.prevent="openSubmenu('appearance')"><icon-sun-moon :size="16" />外观<icon-chevron-right :size="15" class="trailing" /></button>
@@ -36,7 +42,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { IconCheck, IconChevronLeft, IconChevronRight, IconHelp, IconLanguage, IconSelector, IconSettings, IconSunMoon } from '@tabler/icons-vue';
 import { supportedLocales } from '@toonflow/i18n';
 import { uiSettings, updateUiSettings } from '@/stores/settings';
-import { localManualTestProfile, localProfileIdentitySource } from '@/stores/multiTenant';
+import { workbenchUserState } from '@/stores/userProfile';
 import guideBook from './guideBook.vue';
 
 const props = defineProps<{ compact?: boolean; shown?: boolean }>();
@@ -49,23 +55,28 @@ const card = ref<HTMLElement>();
 const avatarFailed = ref(false);
 const languages = [{ code: 'system' as const, name: '跟随系统' }, ...supportedLocales];
 const themes = [{ id: 'system', label: '跟随系统' }, { id: 'light', label: '浅色' }, { id: 'dark', label: '深色' }, { id: 'studio', label: '创作室' }] as const;
-const displayName = computed(() => localManualTestProfile.value?.displayName ?? '林知夏');
-const email = computed(() => localManualTestProfile.value?.email ?? 'lin.zhixia@example.test');
-const showIdentityMode = computed(() => localManualTestProfile.value?.showIdentityMode ?? true);
-const identitySource = localProfileIdentitySource;
-const avatarImage = computed(() => localManualTestProfile.value?.avatar.kind === 'image' ? localManualTestProfile.value.avatar.value : '');
+const user = workbenchUserState;
+const displayName = computed(() => user.value.status === 'ready' ? user.value.displayName : '');
+const email = computed(() => user.value.status === 'ready' ? user.value.email : '');
+const identitySource = computed(() => user.value.status === 'ready' ? user.value.source : user.value.code);
+const avatarImage = computed(() => user.value.status === 'ready' && user.value.avatar.kind === 'image' ? user.value.avatar.value : '');
 const showAvatarImage = computed(() => !!avatarImage.value && !avatarFailed.value);
-const avatarInitial = computed(() => localManualTestProfile.value?.avatar.kind === 'initial'
-  ? localManualTestProfile.value.avatar.value
-  : Array.from(displayName.value)[0] ?? '用');
-const profileMeta = computed(() => [
-  localManualTestProfile.value?.organizationName,
-  localManualTestProfile.value?.jobTitle,
-].filter((value): value is string => !!value).join(' · '));
-const identityLabel = computed(() => showIdentityMode.value ? '模拟用户' : '用户');
-const profileAriaLabel = computed(() => `${displayName.value}，${identityLabel.value}`);
-const profileTitle = computed(() => showIdentityMode.value ? `${displayName.value} · 模拟用户` : displayName.value);
-const cardAriaLabel = computed(() => `${identityLabel.value}操作`);
+const avatarInitial = computed(() => {
+  if (user.value.status === 'error') return '?';
+  if (user.value.avatar.kind === 'initial') return user.value.avatar.value;
+  return Array.from(user.value.displayName)[0] ?? '用';
+});
+const profileMeta = computed(() => user.value.status === 'ready'
+  ? [user.value.organization, user.value.jobTitle].filter(Boolean).join(' · ')
+  : '');
+const identityLabel = computed(() => user.value.status === 'error'
+  ? '用户资料不可用'
+  : user.value.simulated ? '模拟用户' : '用户');
+const profileAriaLabel = computed(() => user.value.status === 'error'
+  ? `用户资料不可用，错误码 ${user.value.code}`
+  : `${displayName.value}，${identityLabel.value}`);
+const profileTitle = computed(() => user.value.status === 'error' ? '用户资料不可用' : displayName.value);
+const cardAriaLabel = computed(() => user.value.status === 'error' ? '用户资料不可用' : `${identityLabel.value}操作`);
 watch(avatarImage, () => { avatarFailed.value = false; });
 watch(() => props.shown, shown => { if (!shown) visible.value = false; });
 watch(visible, value => { if (!value) { submenu.value = undefined; helpOpen.value = false; } });
