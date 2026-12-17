@@ -18,6 +18,7 @@
       @edit="input?.editMessage($event)"
       @branch="!locked && !remoteRunning && emit('branch', $event)"
       @delete="deleteMessage"
+      @planApproved="executeApprovedPlan"
       @cancelEdit="input?.cancelEdit()" />
     <div v-if="compacting" class="compactionStatus" role="status">
       <el-icon class="is-loading" aria-hidden="true"><icon-loader-2 :size="14" /></el-icon>
@@ -490,15 +491,19 @@ async function sendCanvasResult(event: Extract<AgentEvent, { type: "canvasCall" 
   }
 }
 
-async function sendMessage(source?: AgentMessage) {
+async function executeApprovedPlan(planId: string) {
+  await sendMessage(undefined, `已确认创作计划 ${planId}。请按计划顺序调用 executeCreativeStep 执行尚未完成的步骤，并在每一步完成后核对真实结果；遇到失败、中断或状态未知立即停止。`);
+}
+
+async function sendMessage(source?: AgentMessage, promptOverride?: string) {
   const instance = input.value;
-  const draft = instance?.getDraft();
+  const draft = promptOverride ? undefined : instance?.getDraft();
   const editing = source && editingId.value === source.id;
-  const prompt = (source && !editing ? source.content : (draft?.prompt ?? "")).trim();
-  const attachments = reactive((source && !editing ? source.attachments ?? [] : draft?.attachments ?? []).map(item => ({ ...item })));
-  const mentionedIds = source && !editing ? (source.mentions ?? []).filter(mention => prompt.includes(`{{mention:${mention.id}}}`)).map(mention => mention.id)
+  const prompt = (promptOverride ?? (source && !editing ? source.content : (draft?.prompt ?? ""))).trim();
+  const attachments = reactive((!promptOverride && source && !editing ? source.attachments ?? [] : promptOverride ? [] : draft?.attachments ?? []).map(item => ({ ...item })));
+  const mentionedIds = !promptOverride && source && !editing ? (source.mentions ?? []).filter(mention => prompt.includes(`{{mention:${mention.id}}}`)).map(mention => mention.id)
     : draft?.mentionedIds ?? [];
-  const references = source && !editing ? source.mentions ?? [] : draft?.mentions ?? [];
+  const references = !promptOverride && source && !editing ? source.mentions ?? [] : promptOverride ? [] : draft?.mentions ?? [];
   const mentions = references.filter(mention => mentionedIds.includes(mention.id)).map(mention => ({ ...mention }));
   if (mentionedIds.some(id => !mentions.some(mention => mention.id === id))) {
     ElMessage.warning("存在无法读取的提及，请删除后重新选择");

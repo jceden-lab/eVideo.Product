@@ -402,6 +402,7 @@ export async function createAgentConversation(cwd: string, child?: Omit<AgentSub
   const { path: directory } = await resolveWorkspacePath(cwd, ".agent/sessions", true);
   const history = SessionManager.create(cwd, directory, child ? { parentSession: child.parentFile } : undefined);
   const path = history.getSessionFile()!;
+  history.appendCustomEntry("toonflowCreativeSession", { version: 1 });
   history.appendCustomEntry("toonflowReasoning", { thinkingLevel: child?.thinkingLevel ?? null });
   if (child) {
     history.appendSessionInfo(child.name);
@@ -412,6 +413,10 @@ export async function createAgentConversation(cwd: string, child?: Omit<AgentSub
   // ACT: SDK 默认等首条回复才落盘；先保存会话头，让空对话也能被历史列表读取。
   await writeWorkspaceFile(path, [history.getHeader(), ...history.getEntries()].map(entry => JSON.stringify(entry)).join("\n") + "\n", true);
   return getAgentSession(cwd, path);
+}
+
+export function isAgentSessionRunning(sessionFile: string) {
+  return [...activeSessions.keys()].some(path => basename(path) === sessionFile);
 }
 
 export async function renameAgentSession(cwd: string, path: string, name: string) {

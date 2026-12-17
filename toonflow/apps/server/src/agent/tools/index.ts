@@ -23,6 +23,9 @@ import { createAssetContext } from "@/agent/assets";
 import { readDocument } from "@/utils/documents";
 import { createMcpAgentTools } from "@/utils/mcp/servers";
 import { createPluginMarketTools } from "./pluginMarket";
+import { createCreativeTools } from "./creative";
+import { allowsAgentToolExecution } from "./creativePolicy";
+import { hasCreativePlan } from "@/utils/creativeRuns";
 import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
@@ -168,7 +171,14 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
   };
 }
 
-export async function createAgentTools(cwd: string, canvas?: CanvasContext, question?: QuestionContext, includeMcp = true): Promise<ToolDefinition[]> {
+export async function createAgentTools(
+  cwd: string,
+  canvas?: CanvasContext,
+  question?: QuestionContext,
+  includeMcp = true,
+  sessionFile?: string,
+  runId?: string,
+): Promise<ToolDefinition[]> {
   const tools = createPluginMarketTools(question);
   const names = new Set(tools.map(tool => tool.name));
   const context = createAgentToolContext(cwd, {}, canvas, question);
@@ -180,6 +190,7 @@ export async function createAgentTools(cwd: string, canvas?: CanvasContext, ques
       tools.push({ ...tool, promptGuidelines: [...(prompt ? [prompt] : []), ...(tool.promptGuidelines ?? [])] });
     }
   }
+  appendTools(createCreativeTools(context, sessionFile, runId), "", "创作");
   const nodeServices = await listNodeServerTools();
   for (const item of nodeServices) {
     const { plugin, metadata, config } = await loadNodeServerTool(item.name);
@@ -196,4 +207,24 @@ export async function createAgentTools(cwd: string, canvas?: CanvasContext, ques
   }
   if (includeMcp) appendTools(await createMcpAgentTools(), "", "MCP");
   return tools;
+}
+
+export function governAgentTools(cwd: string, sessionFile: string, tools: ToolDefinition[], creativeSession: boolean): ToolDefinition[] {
+  return tools.map(tool => ({
+    ...tool,
+    async execute(...args: Parameters<ToolDefinition["execute"]>) {
+      if (allowsAgentToolExecution({
+        creativeSession,
+        hasPlan: await hasCreativePlan(cwd, sessionFile),
+        name: tool.name,
+        params: args[1],
+      })) {
+        return tool.execute(...args);
+      }
+      throw Object.assign(new Error("此对话正在使用创作计划。写入、生成或其他有副作用的操作只能按已批准计划执行；请先提交并确认计划，再调用 executeCreativeStep。"), {
+        code: "CREATIVE_ACTION_REQUIRED",
+        status: 403,
+      });
+    },
+  }));
 }

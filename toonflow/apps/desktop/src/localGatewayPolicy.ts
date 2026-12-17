@@ -124,6 +124,36 @@ const routeGrants = {
     network: "none",
     hostPolicy: "Local AbortSignal",
   },
+  "POST /api/creative/plans/adopt": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Local creative plan artifact adoption",
+  },
+  "POST /api/creative/plans/confirm": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Local creative plan approval",
+  },
+  "GET /api/creative/plans/get": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Local creative plan record",
+  },
+  "GET /api/creative/plans/list": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Local creative plan list",
+  },
+  "PUT /api/creative/plans/save": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Local creative plan metadata edit",
+  },
   "GET /api/connection/connection": {
     disposition: "pass",
     authentication: "localGatewayOrigin",

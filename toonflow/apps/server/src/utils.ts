@@ -39,6 +39,7 @@ import * as network from "@/utils/network";
 import * as channel from "@/utils/channel";
 import * as multiTenant from "@/utils/multiTenant";
 import * as pluginServer from "@/utils/pluginServer";
+import * as creative from "@/utils/creativeRuns";
 
 export default {
   assets,
@@ -84,4 +85,5 @@ export default {
   channel,
   multiTenant,
   pluginServer,
+  creative,
 };
