@@ -27,9 +27,9 @@
           </label>
         </div>
         <label>提示词
-          <textarea v-model="prompt" rows="6" maxlength="26000" :disabled="busy" placeholder="描述画面、事件顺序和声音；图片参考会依次对应 @image_1、@image_2…"></textarea>
+          <textarea v-model="prompt" rows="6" :maxlength="promptMaxLength" :disabled="busy" placeholder="描述画面、事件顺序和声音；图片参考会依次对应 @image_1、@image_2…"></textarea>
         </label>
-        <small>参考图片会写入当前项目的 assets/klingInput；公开视频 URL 只提交给 Kling，不由本机下载。</small>
+        <small v-if="supportsReferenceImages || supportsReferenceVideos">参考图片会写入当前项目的 assets/klingInput；公开视频 URL 只提交给 Kling，不由本机下载。</small>
 
         <div class="referenceGrid">
           <div>
@@ -44,7 +44,7 @@
             <small v-if="lastFrame">{{ lastFrame.name }}</small>
             <el-button v-if="lastFrame" text :icon="IconX" aria-label="移除尾帧" :disabled="busy" @click="lastFrame = undefined" />
           </div>
-          <div>
+          <div v-if="supportsReferenceImages">
             <span>参考图</span>
             <el-button :icon="IconPhotoPlus" :disabled="busy" @click="referenceInput?.click()">添加</el-button>
             <small>{{ imageCount }} / 10</small>
@@ -53,7 +53,7 @@
         </div>
         <input ref="firstFrameInput" type="file" accept="image/png,image/jpeg" hidden @change="pickFirstFrame" />
         <input ref="lastFrameInput" type="file" accept="image/png,image/jpeg" hidden @change="pickLastFrame" />
-        <input ref="referenceInput" type="file" accept="image/png,image/jpeg" multiple hidden @change="pickReferences" />
+        <input v-if="supportsReferenceImages" ref="referenceInput" type="file" accept="image/png,image/jpeg" multiple hidden @change="pickReferences" />
 
         <div class="pair">
           <label>分辨率
@@ -71,12 +71,12 @@
           </label>
         </div>
         <div class="pair">
-          <label>动态范围
+          <label v-if="supportsDynamicRange">动态范围
             <select v-model="dynamicRange" :disabled="busy">
               <option v-for="value in dynamicRangeOptions" :key="value" :value="value">{{ value.toUpperCase() }}</option>
             </select>
           </label>
-          <label>声音
+          <label v-if="supportsAudio">声音
             <select v-model="audioMode" :disabled="busy">
               <option v-for="value in audioModeOptions" :key="value" :value="value">{{ audioModeLabel(value) }}</option>
             </select>
@@ -87,10 +87,10 @@
           <input v-model="billingConfirmed" type="checkbox" :disabled="busy" />
           已在 Kling 控制台核对本次计费信息并接受可能产生的费用
         </label>
-        <label>参考视频 URL（每行一个，最多 5 个）
+        <label v-if="supportsReferenceVideos">参考视频 URL（每行一个，最多 5 个）
           <textarea v-model="featureVideoUrls" rows="3" :disabled="busy" placeholder="https://..."></textarea>
         </label>
-        <label>待编辑视频 URL
+        <label v-if="supportsReferenceVideos">待编辑视频 URL
           <input v-model.trim="baseVideoUrl" :disabled="busy" placeholder="https://..." />
         </label>
 
@@ -214,6 +214,11 @@ const dynamicRangeOptions = computed(() => [...(selectedVideoConstraints.value?.
 const audioModeOptions = computed(() => [...(selectedVideoConstraints.value?.audioModes ?? ["native", "original"])]);
 const durationMin = computed(() => selectedVideoConstraints.value?.durations[0] ?? 3);
 const durationMax = computed(() => selectedVideoConstraints.value?.durations.at(-1) ?? 30);
+const supportsAudio = computed(() => audioModeOptions.value.length > 0);
+const supportsDynamicRange = computed(() => dynamicRangeOptions.value.length > 0);
+const supportsReferenceImages = computed(() => selectedVideoConstraints.value?.supportsReferenceImages !== false);
+const supportsReferenceVideos = computed(() => selectedVideoConstraints.value?.supportsReferenceVideos !== false);
+const promptMaxLength = computed(() => selectedVideoConstraints.value?.promptMaxEnglish ?? 26000);
 const providerName = computed(() => props.models.find(item => item.connectionId === record.value?.providerId)?.connectionName ?? "Kling AI");
 const activeState = computed(() => status.value.state);
 const imageCount = computed(() => (firstFrame.value ? 1 : 0) + (lastFrame.value ? 1 : 0) + references.value.length);
@@ -338,15 +343,18 @@ async function startTest() {
     if (!constraints || !constraints.durations.includes(duration.value)) throw new Error("Kling 时长不在当前模型支持范围内。");
     if (!(constraints.resolutions as readonly string[]).includes(resolution.value)) throw new Error("Kling 分辨率不在当前模型支持范围内。");
     if (!(constraints.aspectRatios as readonly string[]).includes(ratio.value)) throw new Error("Kling 画面比例不在当前模型支持范围内。");
-    if (!(constraints.audioModes as readonly string[]).includes(audioMode.value)) throw new Error("Kling 声音模式不可用。");
-    if (imageCount.value > 10) throw new Error("Kling 首帧、尾帧和参考图片合计不能超过 10 张。");
-    featureUrls = featureVideoUrls.value.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
-    if (featureUrls.length > 5) throw new Error("Kling 参考视频最多 5 段。");
-    if (audioMode.value === "original" && !baseVideoUrl.value.trim() && !featureUrls.length) {
+    if (supportsAudio.value && !(constraints.audioModes as readonly string[]).includes(audioMode.value)) throw new Error("Kling 声音模式不可用。");
+    if (!supportsReferenceImages.value && references.value.length) throw new Error("当前 Kling 模型不支持参考图片。");
+    if (supportsReferenceImages.value && imageCount.value > 10) throw new Error("Kling 首帧、尾帧和参考图片合计不能超过 10 张。");
+    featureUrls = supportsReferenceVideos.value
+      ? featureVideoUrls.value.split(/\r?\n/).map(item => item.trim()).filter(Boolean)
+      : [];
+    if (supportsReferenceVideos.value && featureUrls.length > 5) throw new Error("Kling 参考视频最多 5 段。");
+    if (supportsReferenceVideos.value && audioMode.value === "original" && !baseVideoUrl.value.trim() && !featureUrls.length) {
       throw new Error("保留参考视频原声时，必须提供待编辑视频或至少一段参考视频。");
     }
-    if (!(constraints.dynamicRanges as readonly string[]).includes(dynamicRange.value)) throw new Error("当前 Kling 模型不支持所选动态范围。");
-    if (dynamicRange.value === "hdr" && resolution.value === "720p") throw new Error("Kling HDR 仅支持 1080p 或 4K。");
+    if (supportsDynamicRange.value && !(constraints.dynamicRanges as readonly string[]).includes(dynamicRange.value)) throw new Error("当前 Kling 模型不支持所选动态范围。");
+    if (supportsDynamicRange.value && dynamicRange.value === "hdr" && resolution.value === "720p") throw new Error("Kling HDR 仅支持 1080p 或 4K。");
     if (!billingConfirmed.value) throw new Error("请先在 Kling 控制台核对计费信息并勾选费用确认。");
   } catch (cause) {
     error.value = cause instanceof Error ? cause.message : "请检查测试参数。";
@@ -369,14 +377,23 @@ async function startTest() {
     const images = [];
     for (const [index, file] of references.value.entries()) images.push(await writeReference(files, file, `reference-${index + 1}`));
     const taskId = crypto.randomUUID();
-    const parameters = { resolution: resolution.value, duration: duration.value, ...(ratio.value === "adaptive" ? {} : { ratio: ratio.value }), other: {
-      aspectRatio: ratio.value, dynamicRange: dynamicRange.value, audioMode: audioMode.value,
-      watermark: watermark.value, featureVideoUrls: featureUrls, ...(baseVideoUrl.value ? { baseVideoUrl: baseVideoUrl.value } : {}),
-    } };
+    const other: Record<string, unknown> = { aspectRatio: ratio.value, watermark: watermark.value };
+    if (supportsDynamicRange.value) other.dynamicRange = dynamicRange.value;
+    if (supportsAudio.value) other.audioMode = audioMode.value;
+    if (supportsReferenceVideos.value) {
+      other.featureVideoUrls = featureUrls;
+      if (baseVideoUrl.value) other.baseVideoUrl = baseVideoUrl.value;
+    }
+    const parameters = { resolution: resolution.value, duration: duration.value, ...(ratio.value === "adaptive" ? {} : { ratio: ratio.value }), other };
+    const parameterSummary = [
+      resolution.value, `${duration.value}s`, ratio.value,
+      ...(supportsDynamicRange.value ? [dynamicRange.value] : []),
+      ...(supportsAudio.value ? [audioMode.value] : []),
+    ].join(" · ");
     writeRecord({
       taskId, directory: directory.value, providerId: selected.connectionId, modelId: selected.modelId,
       submittedAt: Date.now(), promptSummary: prompt.value.trim().slice(0, 160),
-      parameterSummary: `${resolution.value} · ${duration.value}s · ${ratio.value} · ${dynamicRange.value} · ${audioMode.value}`,
+      parameterSummary,
     });
     const response = await fetch("/api/ai/media/generate", {
       method: "POST", headers: { "Content-Type": "application/json", "x-toonflow-workspace": "1" },
@@ -431,11 +448,16 @@ watch(() => props.models, models => {
 }, { immediate: true });
 watch(selectedVideoConstraints, constraints => {
   if (!constraints) return;
+  if (constraints.supportsReferenceImages === false) references.value = [];
+  if (constraints.supportsReferenceVideos === false) {
+    featureVideoUrls.value = "";
+    baseVideoUrl.value = "";
+  }
   if (!(constraints.resolutions as readonly string[]).includes(resolution.value)) resolution.value = constraints.defaultResolution;
   if (!constraints.durations.includes(duration.value)) duration.value = constraints.defaultDuration;
   if (!(constraints.aspectRatios as readonly string[]).includes(ratio.value)) ratio.value = constraints.defaultAspectRatio;
-  if (!(constraints.audioModes as readonly string[]).includes(audioMode.value)) audioMode.value = constraints.defaultAudio;
-  if (!(constraints.dynamicRanges as readonly string[]).includes(dynamicRange.value)) dynamicRange.value = "sdr";
+  if (constraints.audioModes.length && !(constraints.audioModes as readonly string[]).includes(audioMode.value)) audioMode.value = constraints.defaultAudio;
+  if (constraints.dynamicRanges.length && !(constraints.dynamicRanges as readonly string[]).includes(dynamicRange.value)) dynamicRange.value = "sdr";
 }, { immediate: true });
 watch(projectOptions, projects => {
   if (!projects.some(item => item.directory === directory.value)) directory.value = workspace.project?.directory ?? projects[0]?.directory ?? "";

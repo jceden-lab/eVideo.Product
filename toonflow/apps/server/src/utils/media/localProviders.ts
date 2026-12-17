@@ -269,6 +269,31 @@ function promptWithinLimit(prompt: string, definition: KlingCatalogModel) {
   return english / constraints.promptMaxEnglish + nonEnglish / constraints.promptMaxNonEnglish <= 1;
 }
 
+async function kling45FrameUrl(value: unknown, label: string) {
+  const url = mediaUrl(value, "image", 30);
+  const media = value as { type?: unknown };
+  if (media.type !== "base64") return url;
+  const encoded = url.slice(url.indexOf(",") + 1);
+  const bytes = Buffer.from(encoded, "base64");
+  if (bytes.byteLength > 30 * 1024 * 1024) invalid(`Kling 4.5 Preview ${label}不能超过 30 MB`);
+  const png = bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (!png && !jpeg) invalid(`Kling 4.5 Preview ${label}仅支持 JPEG、JPG 或 PNG`);
+  let metadata: { width?: number; height?: number };
+  try {
+    metadata = await new Bun.Image(bytes).metadata();
+  } catch {
+    invalid(`Kling 4.5 Preview ${label}无法解析`);
+  }
+  const width = metadata.width ?? 0;
+  const height = metadata.height ?? 0;
+  if (width < 300 || height < 300) invalid(`Kling 4.5 Preview ${label}宽高均不能小于 300px`);
+  if (width * 5 < height * 2 || height * 5 < width * 2) {
+    invalid(`Kling 4.5 Preview ${label}宽高比必须在 2:5 至 5:2 之间`);
+  }
+  return url;
+}
+
 function mediaUrl(value: unknown, kind: "image" | "video", maxImageMB = 30) {
   if (!value || typeof value !== "object") invalid(`参考${kind === "image" ? "图片" : "视频"}格式无效`);
   const media = value as { type?: unknown; data?: unknown; url?: unknown; mimeType?: unknown };
@@ -431,7 +456,70 @@ function buildSettings(request: VideoRequest, definition: KlingCatalogModel) {
   };
 }
 
-function buildVideoRequest(request: VideoRequest, definition: KlingCatalogModel, remoteModelId: string, taskId: string) {
+function buildVideo45Settings(request: VideoRequest, definition: KlingCatalogModel, includeAspectRatio: boolean) {
+  const constraints = definition.video;
+  if (!constraints) invalid("Kling 4.5 Preview 视频约束缺失");
+  const other = request.other && typeof request.other === "object" ? request.other : {};
+  const resolution = String(request.resolution ?? other.resolution ?? constraints.defaultResolution);
+  if (!constraints.resolutions.includes(resolution)) {
+    invalid("Kling 4.5 Preview 分辨率仅支持 480p 或 1080p");
+  }
+  const duration = request.duration ?? (typeof other.duration === "number" ? other.duration : constraints.defaultDuration);
+  if (!Number.isInteger(duration) || !constraints.durations.includes(duration)) {
+    invalid("Kling 4.5 Preview 时长必须是 3 到 45 秒之间的整数");
+  }
+  const aspectRatio = String(request.ratio ?? other.aspectRatio ?? constraints.defaultAspectRatio);
+  if (!constraints.aspectRatios.includes(aspectRatio)) {
+    invalid("Kling 4.5 Preview 画面比例不在当前模型支持范围内");
+  }
+  const promptMode = other.promptMode ?? other.prompt_mode ?? "director";
+  if (promptMode !== "director") {
+    invalid("Kling 4.5 Preview 当前仅支持 director 提示词模式");
+  }
+  return {
+    duration,
+    resolution,
+    prompt_mode: "director",
+    ...(includeAspectRatio ? { aspect_ratio: aspectRatio } : {}),
+  };
+}
+
+async function buildVideo45Request(request: VideoRequest, definition: KlingCatalogModel, taskId: string) {
+  if (request.lastFrame && !request.firstFrame) invalid("Kling 4.5 Preview 图生视频必须提供首帧");
+  if (request.images?.length) invalid("Kling 4.5 Preview 不支持参考图片，图生视频仅接受首帧和可选尾帧");
+  if (request.videos?.length || request.audios?.length) invalid("Kling 4.5 Preview 不支持参考视频或音频");
+  const other = request.other && typeof request.other === "object" ? request.other : {};
+  if (other.audioMode !== undefined || other.dynamicRange !== undefined || other.multiShot !== undefined
+    || other.featureVideoUrls !== undefined || other.baseVideoUrl !== undefined) {
+    invalid("Kling 4.5 Preview 不支持声音、动态范围、多镜头或参考视频参数");
+  }
+  if (Array.isArray(request.mode)) invalid("Kling 4.5 Preview 不支持混合参考模式");
+  if (request.mode === "text" && request.firstFrame) invalid("Kling 4.5 Preview 文本模式不能携带首帧");
+  if (!request.firstFrame && request.mode && request.mode !== "text") invalid("Kling 4.5 Preview 图生视频必须提供首帧");
+
+  const mode = request.firstFrame ? "image" : "text";
+  const path = klingTaskPath(definition, mode);
+  if (!path) invalid("当前 Kling 4.5 Preview 模型没有匹配的任务入口");
+  const settings = buildVideo45Settings(request, definition, mode === "text");
+  const options = {
+    external_task_id: taskId,
+    watermark_info: { enabled: other.watermark === true },
+  };
+  if (mode === "text") {
+    return { path, mode, body: { prompt: request.prompt, settings, options } };
+  }
+  const contents: Record<string, unknown>[] = [{ type: "prompt", text: request.prompt }];
+  contents.push({ type: "first_frame", url: await kling45FrameUrl(request.firstFrame, "首帧"), id: "first_frame" });
+  if (request.lastFrame) {
+    contents.push({ type: "last_frame", url: await kling45FrameUrl(request.lastFrame, "尾帧"), id: "last_frame" });
+  }
+  return { path, mode, body: { contents, settings, options } };
+}
+
+async function buildVideoRequest(request: VideoRequest, definition: KlingCatalogModel, remoteModelId: string, taskId: string) {
+  if (definition.profileId === "klingVideo45Preview") {
+    return buildVideo45Request(request, definition, taskId);
+  }
   const other = request.other && typeof request.other === "object" ? request.other : {};
   const featureVideos = Array.isArray(other.featureVideoUrls)
     ? other.featureVideoUrls.filter((item: unknown): item is string => typeof item === "string" && !!item.trim())
@@ -705,7 +793,7 @@ function createAdapter(connection: Connection, apiKey: string, model: Model, exe
   async function generateVideo(request: VideoRequest): Promise<MediaAsset[]> {
     try {
       if (!promptWithinLimit(request.prompt, definition)) invalid("Kling 提示词长度超过官方限制");
-      const built = buildVideoRequest(request, definition, model.remoteModelId, taskId);
+      const built = await buildVideoRequest(request, definition, model.remoteModelId, taskId);
       return await submitTask("video", built.path, built.body);
     } catch (cause) {
       if (cause && typeof cause === "object" && "code" in cause) throw cause;

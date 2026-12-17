@@ -97,7 +97,7 @@
               <div class="settingRow"><span>画面比例</span><div class="chips">
                 <button v-for="value in videoAspectRatioOptions(capability)" :key="value" type="button" :class="{ active: settingValue(capability, 'aspectRatio') === value }" @click="setSetting(capability, 'aspectRatio', value)">{{ value }}</button>
               </div></div>
-              <div class="settingRow"><span>声音</span><div class="chips">
+              <div v-if="videoAudioOptions(capability).length" class="settingRow"><span>声音</span><div class="chips">
                 <button v-for="value in videoAudioOptions(capability)" :key="value" type="button" :class="{ active: settingValue(capability, 'audioMode') === value }" @click="setSetting(capability, 'audioMode', value)">{{ value === "native" ? "音画同出" : value === "original" ? "保留原声" : "关闭声音" }}</button>
               </div></div>
               <div v-if="videoSupportsDynamicRange(capability)" class="settingRow"><span>动态范围</span><div class="chips">

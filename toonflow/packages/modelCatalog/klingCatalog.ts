@@ -7,6 +7,7 @@ export const klingImageProfileIds = [
 
 export type KlingImageProfileId = typeof klingImageProfileIds[number];
 export const klingVideoProfileIds = [
+  "klingVideo45Preview",
   "klingVideo4",
   "klingVideo4Flash",
   "klingVideo3",
@@ -50,6 +51,8 @@ export type KlingVideoConstraints = {
   defaultAudio: "native" | "off" | "original";
   dynamicRanges: readonly ("sdr" | "hdr")[];
   supportsMultiShot: boolean;
+  supportsReferenceImages?: boolean;
+  supportsReferenceVideos?: boolean;
 };
 
 export type KlingCatalogModel = {
@@ -69,6 +72,7 @@ export type KlingCatalogModel = {
 
 const image4Ratios = ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9", "auto"] as const;
 const image3Ratios = ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9"] as const;
+const video45Ratios = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "adaptive"] as const;
 const video4Ratios = ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4", "adaptive"] as const;
 
 export const klingCatalogModels = [
@@ -155,6 +159,37 @@ export const klingCatalogModels = [
       maxReferenceMB: 10,
     },
     sourceUrl: "https://kling.ai/document-api/api/image/o1/image-generation",
+  },
+  {
+    key: "klingVideo45Preview",
+    localModelId: "kling-video-4.5-preview",
+    modelId: "kling-4.5-preview",
+    displayName: "Kling 4.5 Preview Video",
+    versionLabel: "Video 4.5 Preview",
+    capabilityId: "video",
+    profileId: "klingVideo45Preview",
+    status: "ready",
+    taskEntries: [
+      { mode: "text", method: "POST", path: "/text-to-video/kling-4.5-preview" },
+      { mode: "image", method: "POST", path: "/image-to-video/kling-4.5-preview" },
+    ],
+    video: {
+      durations: Array.from({ length: 43 }, (_value, index) => index + 3),
+      resolutions: ["480p", "1080p"],
+      aspectRatios: video45Ratios,
+      defaultResolution: "1080p",
+      defaultAspectRatio: "adaptive",
+      defaultDuration: 30,
+      promptMaxEnglish: 52000,
+      promptMaxNonEnglish: 22000,
+      audioModes: [],
+      defaultAudio: "off",
+      dynamicRanges: [],
+      supportsMultiShot: false,
+      supportsReferenceImages: false,
+      supportsReferenceVideos: false,
+    },
+    sourceUrl: "https://kling.ai/document-api/api/video/4-5-preview/text-to-video",
   },
   {
     key: "klingVideo4",
@@ -329,7 +364,7 @@ export function klingImageConstraints(profileId: string) {
   return model && "image" in model ? model.image : undefined;
 }
 
-export function klingVideoConstraints(profileId: string) {
+export function klingVideoConstraints(profileId: string): KlingVideoConstraints | undefined {
   const model = klingCatalogModelByProfile(profileId, "video");
   return model && "video" in model ? model.video : undefined;
 }

@@ -17,6 +17,7 @@ const imageSeriesRule = {
 };
 type MediaProfileKey =
   | MediaAdapter
+  | "kling-video-4.5-preview"
   | "kling-image-4.0"
   | "kling-image-3.0"
   | "kling-image-3.0-omni"
@@ -30,6 +31,13 @@ type MediaProfile = Pick<MediaModel, "type" | "mode" | "imageSizes" | "imageRati
 export const localMediaProfiles = {
   "loopback-image": { type: "image", mode: ["text", "singleImage", "multiReference"], imageSizes: ["1K", "2K"], imageRatios: ["1:1", "16:9", "9:16"], rules: [] },
   "loopback-video": { type: "video", mode: videoModes, durationResolutionMap: [{ duration: [4, 6], resolution: ["720p"] }, { duration: [4], resolution: ["1080p"] }], audio: "optional", rules: [motionRule] },
+  "kling-video-4.5-preview": {
+    type: "video",
+    mode: ["text", "endFrameOptional", "startEndRequired"],
+    durationResolutionMap: [{ duration: Array.from({ length: 43 }, (_value, index) => index + 3), resolution: ["480p", "1080p"] }],
+    audio: false,
+    rules: [{ type: "switch", field: "watermark", title: "同时生成水印版本", value: false }],
+  },
   "kling-video-omni": {
     type: "video",
     mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:10", "videoReference:5"]],
@@ -177,6 +185,7 @@ const adapterProfiles = {
 
 const profileMediaProfiles = {
   klingVideoOmni: "kling-video-omni",
+  klingVideo45Preview: "kling-video-4.5-preview",
   klingVideo4: "kling-video-4.0",
   klingVideo4Flash: "kling-video-4.0-flash",
   klingVideo3: "kling-video-3.0",

@@ -45,6 +45,7 @@ const modelSnapshotSchema = z.strictObject({
   profile: z.strictObject({
     id: z.enum([
       "klingVideoOmni",
+      "klingVideo45Preview",
       "klingVideo4",
       "klingVideo4Flash",
       "klingVideo3",

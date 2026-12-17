@@ -58,6 +58,7 @@ export type AdapterRegistration = {
 
 export const supportedProfileVersions = {
   klingVideoOmni: 1,
+  klingVideo45Preview: 1,
   klingImage4: 1,
   klingImage3: 1,
   klingImage3Omni: 1,
