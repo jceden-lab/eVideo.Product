@@ -1,0 +1,16 @@
+{
+  "root": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01",
+  "stopped": [
+    {
+      "id": 14048,
+      "name": "bun",
+      "path": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01\\app\\eVideo\\bin\\bun.exe"
+    },
+    {
+      "id": 35492,
+      "name": "launcher",
+      "path": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01\\app\\eVideo\\bin\\launcher.exe"
+    }
+  ],
+  "remaining": []
+}

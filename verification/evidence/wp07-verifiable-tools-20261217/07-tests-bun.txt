@@ -1,0 +1,56 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\creativePolicy.test.ts:
+(pass) new creative session denies side effects before any plan exists [1.39ms]
+(pass) existing governed plan does not turn unrelated tools into approved steps [0.05ms]
+(pass) read-only inspection and plan operations remain available [0.07ms]
+
+verification\creativeRuns.test.ts:
+(pass) 未批准计划和重复确认均被拒绝 [28.05ms]
+(pass) 同一批准步骤只能启动一次 [22.40ms]
+(pass) 新计划取消同会话旧批准，旧计划不能继续执行 [13.22ms]
+(pass) 批准后篡改执行参数会使摘要校验失效 [6.14ms]
+(pass) 重启后的无任务运行步骤转为 interrupted，不自动重试 [9.90ms]
+(pass) 未知媒体任务只查询原任务并保持 unknown [18.73ms]
+(pass) 图片和视频产物可分别采用并保留各自的来源步骤与哈希 [19.06ms]
+(pass) 采用时重新校验文件存在性和哈希，不改写项目原文件 [13.32ms]
+(pass) 旧 adoptedPath 计划可读取，新增采用不会覆盖历史采用记录 [11.86ms]
+(pass) 现有 Skill 目录按 metadata.models 和 modes 匹配模型提示词规范 [36.83ms]
+(pass) 计划保存优化后的最终 Prompt、原始 Prompt 与规范版本哈希 [11.15ms]
+(pass) 提示词规范与模型或生成类型不匹配、缺少原始 Prompt 时拒绝提交 [29.11ms]
+(pass) 批准后篡改原始 Prompt 或规范哈希会使审批摘要失效 [25.71ms]
+(pass) 未使用规范的生成步骤保持兼容且不伪造追溯字段 [13.12ms]
+(pass) 规范在提交计划时形成快照，之后修改技能文件不改变已批准计划的追溯记录 [19.03ms]
+(pass) 执行已批准步骤时传给媒体模型的请求使用规范优化后的最终提示词 [53.29ms]
+(pass) 保存待确认计划的标题和目标不会改写提示词规范追溯与最终请求 [16.80ms]
+(pass) localWrite 拒绝越界路径和绝对路径 [0.93ms]
+(pass) localWrite 目标已存在时失败且不覆盖原文件 [18.22ms]
+(pass) hasCreativePlan 和 listPlans 与会话中的待确认计划保持一致 [19.08ms]
+(pass) governAgentTools 实际包装入口在计划前后都只放行允许的工具 [41.67ms]
+
+verification\klingVideo45.test.ts:
+(pass) Kling 4.5 Profile、模型投影与参数边界独立于 Video 4.0 [0.66ms]
+(pass) Text to Video 使用 4.5 专用请求结构，480p 不自动转换为最终视频 [34.16ms]
+(pass) Image to Video 将本地首帧映射为 contents，并支持 45 秒 1080p [13.53ms]
+(pass) 4.5 在提交前拒绝 720p、越界时长、不支持比例和非 director 模式 [3.60ms]
+(pass) 首帧校验拒绝过小、异常宽高比、非 JPEG/PNG 和超过 30 MB 的图片 [38.19ms]
+(pass) 查询失败进入 unknown，重启恢复只查询外部任务 ID，不重复 POST [9.70ms]
+(pass) 提交响应丢失保留 external_task_id，重启后按该 ID 查询原任务 [1707.88ms]
+(pass) Kling 结果下载依赖校验域名、公网解析并返回已验证媒体 [2.11ms]
+
+verification\localGatewayPolicy.test.ts:
+(pass) creative plan metadata routes are allowed through the local desktop gateway [0.36ms]
+(pass) unknown creative routes remain denied by the local desktop gateway [0.05ms]
+(pass) creative plan grants do not authorize other HTTP methods [0.07ms]
+(pass) canonical method, case, trailing slash and query/hash resolve to the same allowlist entry [0.07ms]
+(pass) traversal, backslashes, repeated slashes and encoded unknown paths cannot bypass the allowlist [0.24ms]
+
+verification\verificationTools.test.ts:
+(pass) 证据目录 seal 与 verify-manifest 检测缺失、篡改与多余文件 [12.40ms]
+(pass) inspect-plan 校验采用记录与媒体任务一致性，并报告不一致 [7.35ms]
+(pass) desktopSandbox 生成的隔离环境变量全部指向目标根 [0.16ms]
+(pass) doctor CLI 校验 Bun 锁版本并报告隔离边界 [157.30ms]
+
+ 41 pass
+ 0 fail
+Ran 41 tests across 5 files. [4.18s]

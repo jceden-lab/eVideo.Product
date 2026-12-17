@@ -1,0 +1,10 @@
+{
+  "authorizedGetPlan": 200,
+  "authorizedSavePlan": 200,
+  "authorizedConfirmPlan": 200,
+  "authorizedAdoptPlan": 200,
+  "wrongMethodPostGetPlan": 403,
+  "unknownExecuteRoute": 403,
+  "outsideServerWorkspaceWithoutWorkspaceIdentity": 403,
+  "repeatConfirmation": 409
+}

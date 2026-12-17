@@ -1,0 +1,79 @@
+{
+  "taskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+  "mediaType": "video",
+  "state": "succeeded",
+  "createdAt": "2026-12-17T13:17:42.2680000+08:00",
+  "updatedAt": "2026-12-17T13:19:18.0510000+08:00",
+  "request": {
+    "providerId": "eVideo8882e0ccc0f841438885f9af38b7bb4e",
+    "modelId": "kling-video-4.5-preview",
+    "prompt": "保持首帧中的纸船、海岸、石阶与雨夜光线，镜头缓慢前推；纸船在水中轻轻漂到石阶旁停住，雨滴与水纹自然，稳定单镜头。",
+    "ratio": "16:9",
+    "firstFrame": {
+      "path": "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png",
+      "mimeType": "image/png"
+    },
+    "resolution": "1080p",
+    "duration": 3
+  },
+  "modelSnapshot": {
+    "connectionId": "eVideo8882e0ccc0f841438885f9af38b7bb4e",
+    "modelId": "kling-video-4.5-preview",
+    "remoteModelId": "kling-4.5-preview",
+    "displayName": "Kling 4.5 Preview Video",
+    "protocolId": "kling-video",
+    "capabilityId": "video",
+    "profile": {
+      "id": "klingVideo45Preview",
+      "version": 1
+    },
+    "adapterId": "klingVideo",
+    "executionKind": "real",
+    "capabilityDescriptorVersion": 1
+  },
+  "firstFrame": {
+    "path": "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png",
+    "sha256": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+    "width": 2720,
+    "height": 1536
+  },
+  "providerData": {
+    "version": 1,
+    "adapter": "kling-video-omni",
+    "mediaType": "video",
+    "localTaskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+    "externalTaskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+    "phase": "submitting",
+    "submittedAt": 1797484662498
+  },
+  "providerTaskIdPersisted": false,
+  "checkpointPhasePersisted": "submitting",
+  "actualBillingPersisted": false,
+  "artifact": {
+    "path": "assets/generated/videodcf70e79067f48178541fe0725b8ac060.mp4",
+    "mimeType": "video/mp4",
+    "bytes": 6399862,
+    "sha256": "3d0f7995235a6fd3a5015f83f28236624c932a28230e6e86e79627f81e75322e",
+    "width": 1888,
+    "height": 1072,
+    "fps": 24,
+    "frames": 73,
+    "durationSeconds": 3.0416666666666665,
+    "codec": "h264",
+    "ratio": 1.7611940298507462,
+    "ratioBand": "16:9",
+    "firstFrameMeanAbsDiff255": 1.387,
+    "firstVsLastMeanAbsDiff255": 19.347
+  },
+  "costEstimateCnyList": 4.5,
+  "costEstimateCnyPromo": 3.6,
+  "costBasis": "Official Kling API price page, Kling 4.5 Preview 1080p no-input-video: CNY 1.2/s limited-time, CNY 1.5/s list; 3 seconds",
+  "priceUrl": "https://kling.ai/document-api/pricing/base/video",
+  "costActualVerified": false,
+  "notes": [
+    "No signed media URL copied into evidence",
+    "Raw task checkpoint providerData remained at phase=submitting after success; providerTaskId and billing were not persisted; persisted assets/files/result are complete",
+    "Video first frame was compared with the input image (mean absolute pixel difference 1.387/255 after downscale), confirming first-frame linkage",
+    "Output dimensions 1888x1072 and duration 3.042s are the provider-returned 1080p/3s outputs; not exact 1920x1080 pixels"
+  ]
+}

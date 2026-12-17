@@ -1,0 +1,9 @@
+{
+  "platform": "win32-x64",
+  "bun": "1.4.4",
+  "expectedPackageManager": "bun@1.4.4",
+  "git": "## V1.0.0.0_dev...origin/V1.0.0.0_dev\n M AGENTS.md\n M toonflow/AGENTS.md\n M toonflow/apps/desktop/src/localGatewayPolicy.ts\n M toonflow/apps/server/package.json\n M toonflow/apps/server/src/agent/runtime/index.ts\n M toonflow/apps/server/src/agent/runtime/sessions.ts\n M toonflow/apps/server/src/agent/tools/index.ts\n M toonflow/apps/server/src/router.ts\n M toonflow/apps/server/src/utils.ts\n M toonflow/apps/server/src/utils/media/localProviders.ts\n M toonflow/apps/server/src/utils/media/tasks.ts\n M toonflow/apps/web/src/components/agent/conversation.vue\n M toonflow/apps/web/src/components/agent/conversation/messageList.vue\n M toonflow/apps/web/src/components/settings/panels/modelCatalog/klingTestPanel.vue\n M toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue\n M toonflow/packages/modelCatalog/klingCatalog.ts\n M toonflow/packages/modelCatalog/media.ts\n M toonflow/packages/modelCatalog/protocolRegistryA1.ts\n?? docs/eVideoDocumentationGovernanceAudit.md\n?? docs/eVideoRepositoryArchitectureAudit.md\n?? docs/eVideoUIDesignGuidelines.md\n?? docs/eVideoV2ImplementationPlan.md\n?? docs/eVideoV2ProductStrategyAndRoadmap.md\n?? toonflow/apps/server/src/agent/tools/creative.ts\n?? toonflow/apps/server/src/agent/tools/creativePolicy.ts\n?? toonflow/apps/server/src/routes/creative/\n?? toonflow/apps/server/src/types/creative.ts\n?? toonflow/apps/server/src/utils/creativeRuns.ts\n?? toonflow/apps/web/src/components/agent/creativePlanCard.vue\n?? verification/",
+  "dataDirectory": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\data",
+  "isolatedDataDirectory": true,
+  "productVerificationImports": []
+}

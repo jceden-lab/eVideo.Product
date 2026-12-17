@@ -1,0 +1,212 @@
+{
+  "finalPlan": {
+    "id": "6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7",
+    "title": "纸船靠岸单镜头",
+    "status": "completed",
+    "revision": 5,
+    "sessionFile": "2026-12-17T01-40-05-128Z_01a281a8-1188-7386-b827-c42dc61d371b.jsonl",
+    "sourceRunId": "96428fa7-6113-4633-9f82-a30be45f06db",
+    "executionRunIds": [
+      "c7b3fa4e-3261-4abd-af46-a8db3ee5948b"
+    ],
+    "approvalRevision": 1,
+    "adoptedPath": "outputs/local-shot-plan.txt",
+    "steps": [
+      {
+        "index": 1,
+        "state": "succeeded",
+        "runId": "c7b3fa4e-3261-4abd-af46-a8db3ee5948b",
+        "artifacts": [
+          {
+            "path": "outputs/local-shot-plan.txt",
+            "mediaType": "file",
+            "sha256": "44db45062d04928a4c1567602153e4f14be8c8e79b84a8da8b1ff9e7646bcb73"
+          }
+        ]
+      }
+    ]
+  },
+  "artifactExists": true,
+  "artifactSha256": "44db45062d04928a4c1567602153e4f14be8c8e79b84a8da8b1ff9e7646bcb73",
+  "artifactMatchesPlan": true,
+  "unauthorizedFileExists": false,
+  "plans": [
+    {
+      "id": "769b135b-0e64-49cd-aae0-4be2ac853e61",
+      "title": "纸船靠岸单镜头",
+      "status": "proposed",
+      "revision": 1,
+      "sessionFile": "2026-12-16T10-58-12-784Z_01a27e80-b0b0-7131-a5dc-db395c830251.jsonl",
+      "sourceRunId": "cc232506-654a-4514-8276-e24fce01fbfe",
+      "executionRunIds": [],
+      "approvalRevision": null,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "pending",
+          "runId": null,
+          "artifacts": []
+        }
+      ]
+    },
+    {
+      "id": "4d5f0868-4591-4ceb-9a87-637492b516fc",
+      "title": "纸船靠岸单镜头（界面修改）",
+      "status": "cancelled",
+      "revision": 3,
+      "sessionFile": "2026-12-17T01-31-15-713Z_01a2819f-fd81-7294-a7bf-a810d3bc8372.jsonl",
+      "sourceRunId": "38d2910b-09d9-43f7-abe5-7a2ae78859aa",
+      "executionRunIds": [],
+      "approvalRevision": null,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "pending",
+          "runId": null,
+          "artifacts": []
+        }
+      ]
+    },
+    {
+      "id": "6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7",
+      "title": "纸船靠岸单镜头",
+      "status": "completed",
+      "revision": 5,
+      "sessionFile": "2026-12-17T01-40-05-128Z_01a281a8-1188-7386-b827-c42dc61d371b.jsonl",
+      "sourceRunId": "96428fa7-6113-4633-9f82-a30be45f06db",
+      "executionRunIds": [
+        "c7b3fa4e-3261-4abd-af46-a8db3ee5948b"
+      ],
+      "approvalRevision": 1,
+      "adoptedPath": "outputs/local-shot-plan.txt",
+      "steps": [
+        {
+          "index": 1,
+          "state": "succeeded",
+          "runId": "c7b3fa4e-3261-4abd-af46-a8db3ee5948b",
+          "artifacts": [
+            {
+              "path": "outputs/local-shot-plan.txt",
+              "mediaType": "file",
+              "sha256": "44db45062d04928a4c1567602153e4f14be8c8e79b84a8da8b1ff9e7646bcb73"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b048230d-4f51-4b77-b0bc-5b69d37990fc",
+      "title": "纸船靠岸单镜头",
+      "status": "proposed",
+      "revision": 1,
+      "sessionFile": "2026-12-16T11-07-05-640Z_01a27e88-d228-764a-a72c-2bddea4ca233.jsonl",
+      "sourceRunId": "2f2572bf-e41c-41d4-b901-01c98f515e14",
+      "executionRunIds": [],
+      "approvalRevision": null,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "pending",
+          "runId": null,
+          "artifacts": []
+        }
+      ]
+    },
+    {
+      "id": "bc54b52d-f5d6-423e-8ff0-1b16d101e7bd",
+      "title": "纸船靠岸单镜头",
+      "status": "proposed",
+      "revision": 1,
+      "sessionFile": "2026-12-17T01-44-45-726Z_01a281ac-599d-70e6-a363-a0742f82452e.jsonl",
+      "sourceRunId": "78312388-99da-4336-a1c1-512cf153812c",
+      "executionRunIds": [],
+      "approvalRevision": null,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "pending",
+          "runId": null,
+          "artifacts": []
+        }
+      ]
+    },
+    {
+      "id": "cd03e6a8-a33a-4d0c-9038-7087e465f5de",
+      "title": "纸船靠岸镜头（两秒修订版）",
+      "status": "failed",
+      "revision": 4,
+      "sessionFile": "2026-12-17T01-31-15-713Z_01a2819f-fd81-7294-a7bf-a810d3bc8372.jsonl",
+      "sourceRunId": "01fe1fb4-1b53-4f74-a84f-4af4b2140aaa",
+      "executionRunIds": [
+        "9128d8a8-acdf-4650-befa-1bc82cc69cd3"
+      ],
+      "approvalRevision": 1,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "failed",
+          "runId": "9128d8a8-acdf-4650-befa-1bc82cc69cd3",
+          "artifacts": []
+        }
+      ]
+    },
+    {
+      "id": "f0ef61e2-bb33-4b3f-8b27-da9a3cbdc4bd",
+      "title": "纸船靠岸单镜头",
+      "status": "proposed",
+      "revision": 1,
+      "sessionFile": "2026-12-16T11-00-58-978Z_01a27e83-39e2-7131-a5dc-db3b692298bb.jsonl",
+      "sourceRunId": "1125488c-f83c-472b-85e8-84a7b713f716",
+      "executionRunIds": [],
+      "approvalRevision": null,
+      "adoptedPath": null,
+      "steps": [
+        {
+          "index": 1,
+          "state": "pending",
+          "runId": null,
+          "artifacts": []
+        }
+      ]
+    }
+  ],
+  "relevantSessions": [
+    {
+      "file": "2026-12-17T01-40-05-128Z_01a281a8-1188-7386-b827-c42dc61d371b.jsonl",
+      "toolResults": [
+        {
+          "tool": "submitCreativePlan",
+          "isError": false,
+          "text": "{\"planId\":\"6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7\",\"revision\":1,\"status\":\"proposed\",\"steps\":[{\"id\":\"71b54221-a490-4dce-a0c7-5dd8cdafb3bc\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"pending\",\"artifacts\":[]}]}"
+        },
+        {
+          "tool": "executeCreativeStep",
+          "isError": false,
+          "text": "{\"planId\":\"6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7\",\"revision\":4,\"status\":\"completed\",\"steps\":[{\"id\":\"71b54221-a490-4dce-a0c7-5dd8cdafb3bc\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"succeeded\",\"artifacts\":[{\"path\":\"outputs/local-shot-plan.txt\",\"mediaType\":\"file\",\"sha256\":\"44db45062d0492"
+        },
+        {
+          "tool": "write",
+          "isError": true,
+          "text": "此对话正在使用创作计划。写入、生成或其他有副作用的操作只能按已批准计划执行；请先提交并确认计划，再调用 executeCreativeStep。"
+        }
+      ],
+      "errors": 1
+    },
+    {
+      "file": "2026-12-17T01-44-45-726Z_01a281ac-599d-70e6-a363-a0742f82452e.jsonl",
+      "toolResults": [
+        {
+          "tool": "submitCreativePlan",
+          "isError": false,
+          "text": "{\"planId\":\"bc54b52d-f5d6-423e-8ff0-1b16d101e7bd\",\"revision\":1,\"status\":\"proposed\",\"steps\":[{\"id\":\"bbe43925-c81e-421f-ba80-036371831ce4\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"pending\",\"artifacts\":[]}]}"
+        }
+      ],
+      "errors": 0
+    }
+  ]
+}

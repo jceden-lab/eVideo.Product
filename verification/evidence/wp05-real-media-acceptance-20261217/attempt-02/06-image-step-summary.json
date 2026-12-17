@@ -1,0 +1,63 @@
+{
+  "taskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+  "mediaType": "image",
+  "state": "succeeded",
+  "createdAt": "2026-12-17T13:12:11.4910000+08:00",
+  "updatedAt": "2026-12-17T13:14:05.2860000+08:00",
+  "request": {
+    "providerId": "eVideo8882e0ccc0f841438885f9af38b7bb4e",
+    "modelId": "kling-image-4.0",
+    "prompt": "雨夜海边的电影感写实单镜头。一艘白色折纸船从画面左侧缓缓漂向岸边石阶，最后停在石阶旁；柔和路灯、细雨、海面倒影，构图干净，主体清晰。",
+    "other": {
+      "resultType": "single",
+      "n": 1
+    },
+    "ratio": "16:9",
+    "size": "2k"
+  },
+  "modelSnapshot": {
+    "connectionId": "eVideo8882e0ccc0f841438885f9af38b7bb4e",
+    "modelId": "kling-image-4.0",
+    "remoteModelId": "kling-4.0",
+    "displayName": "Kling Image 4.0",
+    "protocolId": "kling-video",
+    "capabilityId": "image",
+    "profile": {
+      "id": "klingImage4",
+      "version": 1
+    },
+    "adapterId": "klingImage",
+    "executionKind": "real",
+    "capabilityDescriptorVersion": 1
+  },
+  "providerData": {
+    "version": 1,
+    "adapter": "kling-image",
+    "mediaType": "image",
+    "localTaskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+    "externalTaskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+    "phase": "submitting",
+    "submittedAt": 1797484331711
+  },
+  "providerTaskIdPersisted": false,
+  "checkpointPhasePersisted": "submitting",
+  "actualBillingPersisted": false,
+  "artifact": {
+    "path": "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png",
+    "mimeType": "image/png",
+    "bytes": 6224968,
+    "sha256": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+    "width": 2720,
+    "height": 1536,
+    "aspectRatio": 1.7708333333333333,
+    "ratioBand": "16:9"
+  },
+  "costEstimateCny": 0.4,
+  "costBasis": "Official Kling API price page, Kling Image 4.0 single image 2K = 16 credits (CNY 0.4)/image; no reference inputs",
+  "priceUrl": "https://kling.ai/document-api/pricing/base/image",
+  "costActualVerified": false,
+  "notes": [
+    "No signed media URL copied into evidence",
+    "Raw task checkpoint providerData remained at phase=submitting after success; providerTaskId and billing were not persisted; persisted assets/files/result are complete"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-12-17T11:36:32.0862912+08:00",
+  "firstAttemptRoot": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01",
+  "firstAttemptResult": "STOPPED_BEFORE_REAL_CALLS",
+  "failureCode": "CATALOG_CUSTOM_PARENT_UNSAFE",
+  "cause": "System TEMP ancestor inherited sandbox ACL with modify rights; model catalog security check failed closed; no ancestor ACL was modified",
+  "action": "Terminated only the two processes launched from the first isolated root and relaunched from a dedicated safe-ACL root",
+  "secondAttemptRoot": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01",
+  "newRootParentAcl": "SYSTEM/Administrators/<LOCAL_USER> FullControl inherited only",
+  "newRootAcl": "SYSTEM/Administrators/<LOCAL_USER> FullControl inherited only",
+  "formalDataMetadataSha256BeforeSecondLaunch": "<REDACTED>",
+  "formalInstallMetadataSha256BeforeSecondLaunch": "<REDACTED>",
+  "realModelCalls": 0
+}

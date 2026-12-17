@@ -1,0 +1,161 @@
+{
+  "status": "WP06_MODEL_PROMPT_SKILL_IMPLEMENTED_AND_VERIFIED_SYNTHETIC_ONLY",
+  "date": "2026-12-17T14:03:34+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "2549730aa5704a565e5834943efbfcd301287cc7",
+  "bun": {
+    "path": "<LOCAL_PATH>\\.bun\\versions\\1.4.4\\bun.exe",
+    "version": "1.4.4"
+  },
+  "build": {
+    "command": "bun run build:desktop",
+    "exitCode": 0,
+    "archiveBytes": 82304685,
+    "archiveSha256": "9cda547fe32622419993e39a8fe335f6e3f99e5f645628d8acc042731455bdd7",
+    "appBuildHash": "gel7ounvjala"
+  },
+  "isolation": {
+    "root": "<LOCAL_PATH>\\eVideoAcceptance\\wp06-prompt-skill-20261217-01",
+    "dataDirectory": "<LOCAL_PATH>\\eVideoAcceptance\\wp06-prompt-skill-20261217-01\\data",
+    "workspace": "<LOCAL_PATH>\\eVideoAcceptance\\wp06-prompt-skill-20261217-01\\workspaces\\wp06-skill-shot",
+    "syntheticChatEndpoint": "http://127.0.0.1:18447/v1",
+    "syntheticChatModel": "wp06-synthetic-chat",
+    "syntheticProviderId": "eVideo60060000000000000000000000000001"
+  },
+  "auto": {
+    "bunTests": "29 passed / 0 failed (creativePolicy, creativeRuns, localGatewayPolicy, klingVideo45)",
+    "nodeTests": "3 passed / 0 failed (creativePolicy)",
+    "serverTypecheck": "passed",
+    "webTypecheck": "passed",
+    "desktopTypecheck": "passed",
+    "desktopBuild": "passed",
+    "newPromptSkillTests": {
+      "metadata.models/modes 匹配模型提示词规范": "passed",
+      "计划保存优化后的最终 Prompt、原始 Prompt 与规范版本哈希": "passed",
+      "不匹配模型/生成类型或缺少原始 Prompt 时拒绝提交": "passed",
+      "批准后篡改 originalPrompt/promptSkill.sha256 使摘要失效": "passed",
+      "未使用规范的步骤不伪造追溯字段": "passed",
+      "规范提交后形成哈希快照": "passed",
+      "执行批准步骤时传给隔离媒体适配器的最终请求使用规范优化后的提示词": "passed"
+    }
+  },
+  "desktop": {
+    "uiFlow": [
+      "自然语言提交单镜头需求（合成聊天模型）",
+      "listModelPromptSkills 按模型返回对应规范",
+      "skillOperator read 读取两个规范正文",
+      "submitCreativePlan 提交含 promptSkill、originalPrompt、最终 prompt 的计划",
+      "计划卡展示规范名/版本/哈希与原始、最终提示词",
+      "在卡片修改标题并保存为第 2 版，追溯字段保留",
+      "确认计划并绑定 approvalRevision 2 / digest",
+      "正常退出应用（退出确认），同数据目录重启",
+      "重新打开项目，计划仍为 approved 且规范追溯保留"
+    ],
+    "planId": "edbbfdd4-b417-422b-a70e-a99279959425",
+    "planRevision": 3,
+    "planStatus": "approved",
+    "approvalRevision": 2,
+    "approvalDigest": "6785f8ca0f41721530762d2dd6a4e7d860c21b8290dd66d8b6a2138ee949b23a",
+    "step1": {
+      "modelId": "kling-image-4.0",
+      "promptSkill": "kling-image-guide",
+      "version": "1.0.0",
+      "sha256": "62e2ce4d9bab436a5bab94bccbe63b9dd894df265f647098fe4963f8c5480921",
+      "hasOriginalPrompt": true,
+      "finalPromptUsesSkillMarker": true
+    },
+    "step2": {
+      "modelId": "kling-video-4.5-preview",
+      "promptSkill": "kling-video-guide",
+      "version": "2.0.0",
+      "sha256": "1f465ec4b92f3accb1a36438e1ae20ab1286ad32431ac159cb9e0ea0fddf56b9",
+      "hasOriginalPrompt": true,
+      "finalPromptUsesSkillMarker": true
+    },
+    "syntheticRequests": 7,
+    "newRequestsAfterRestart": 0,
+    "realModelCalls": 0,
+    "realMediaGeneration": "NOT_RUN (not authorized)",
+    "screenshots": [
+      "02-plan-with-prompt-skill.png",
+      "03-plan-expanded-trace.png",
+      "04-plan-revision-2.png",
+      "05-plan-approved.png",
+      "07-reopened-plan.png",
+      "08-skills-menu.png"
+    ]
+  },
+  "formalDataProtection": {
+    "modelCatalogSqliteSha256": "<REDACTED>",
+    "modelCatalogWalSha256": "<REDACTED>",
+    "unchangedFromBaseline": true
+  },
+  "knownLimitations": [
+    "真实生成效果未验证：未授权调用真实模型，未声称生成质量提升。",
+    "桌面流程在计划批准后停止；最终请求的交付由隔离媒体适配器自动化测试验证，不涉及真实媒体生成。",
+    "合成聊天输入的自动化键入残留了 hello 字样（仅用户消息文本），计划中的原始与最终提示词不受影响。",
+    "WP05-REAL-01（Kling checkpoint.providerData 持久化）未在本工作包处理。"
+  ],
+  "files": [
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/02-plan-with-prompt-skill.png",
+      "bytes": 124330,
+      "sha256": "af490eced34739b0a0cf793299bc72c6cfb6b9327106b91ae782053197a884b6"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/03-plan-expanded-trace.png",
+      "bytes": 131512,
+      "sha256": "e6e9d3d3a6a2c25771a952a0fa89dde70bc969dcc6b006c6bd3055dc92bab0c5"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/04-plan-revision-2.png",
+      "bytes": 122982,
+      "sha256": "919e51bfa10c2e17fb28cc9a9c3ce424d8363ef4a3869e60c8df06f7d509ee79"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/05-plan-approved.png",
+      "bytes": 127785,
+      "sha256": "c847bf0124909c53ac4b7b89ccfd1801b6ae3398ba3144216b7f5f571cc3a218"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/06-plan-approved.json",
+      "bytes": 2343,
+      "sha256": "1fe387b99b4c225541422b4c44c58a210dc75f1b8053faf018620aad343ef1fb"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/07-reopened-plan.png",
+      "bytes": 126831,
+      "sha256": "8f90a809ad8a6c2780654ee64485fde55fc57a41172755476fa4cc71ba26a735"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/08-plan-reopened.json",
+      "bytes": 2343,
+      "sha256": "1fe387b99b4c225541422b4c44c58a210dc75f1b8053faf018620aad343ef1fb"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/08-skills-menu.png",
+      "bytes": 119843,
+      "sha256": "3b864fa11b2be33cafea052a4749e54e810528fda3dfa588c5250afe91c75c6e"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/harness/build-desktop.log",
+      "bytes": 123240,
+      "sha256": "5d5b08986bda2e8babd295bc0cbb7b26c717c006d6ad0af3b904999db014a349"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/harness/seedSyntheticCatalog.ts",
+      "bytes": 2361,
+      "sha256": "3ea1c38c792ff4fe1981af0437c3ba766caf5f28dea016e7a146fde563d8ad03"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/harness/synthetic-agent-requests.ndjson",
+      "bytes": 6195,
+      "sha256": "f90c615c5e11656122351115e88e56b0381c80f33a60993fb2ef9cb130ea636b"
+    },
+    {
+      "path": "verification/evidence/wp06-prompt-skill-20261217/harness/syntheticPromptSkillAgentServer.ts",
+      "bytes": 9881,
+      "sha256": "ae0b6ff08911af720e28650308467cc08331bfd34d297eadfd0bee050dda6f42"
+    }
+  ]
+}

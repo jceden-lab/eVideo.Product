@@ -1,0 +1,97 @@
+{
+  "status": "WP05_REAL_MEDIA_ACCEPTANCE_PASSED",
+  "capturedAt": "2026-12-17T13:26:29.6892028+08:00",
+  "calls": {
+    "imageSubmissions": 1,
+    "videoSubmissions": 1,
+    "automaticRetries": 0,
+    "draftCalls": 0,
+    "p720Requests": 0,
+    "modelFallbacks": 0,
+    "unknownTasks": 0,
+    "duplicateSubmissionsObserved": false
+  },
+  "costs": {
+    "currency": "CNY",
+    "imageActualCny": 0.4,
+    "imageActualConfirmedBy": "负责人（2026-12-17）",
+    "videoOfficialListEstimateCny": 4.5,
+    "videoOfficialPromoEstimateCny": 3.6,
+    "videoActualConfirmed": false,
+    "totalConfirmedCny": 0.4,
+    "totalListEstimateCny": 4.9,
+    "budgetLimitCny": 10,
+    "withinBudget": true,
+    "notes": "视频实际扣费尚未从账户账单核对；按官方原价估算 ¥4.50，8.3 折限时价估算 ¥3.60。"
+  },
+  "flow": {
+    "planId": "1b21f2bc-2c95-4d94-b700-c012b90929c2",
+    "approvalRevision": 2,
+    "approvalDigest": "13c391d92e58288b3a00a2cfc89adb80d75c8b0220a3ba97f6516ec5500c2f9e",
+    "imageTaskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+    "videoTaskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+    "imageRunId": "6c348f45-289e-4f56-8d5e-a92e17e9172c",
+    "videoRunId": "531690f1-c58c-41b7-bfa2-c362ca60a0e7",
+    "planFinalStatus": "completed",
+    "planFinalRevision": 11,
+    "adoptionCount": 2
+  },
+  "checks": {
+    "planGenerated": true,
+    "planRevised": true,
+    "approvalBoundToRevision2": true,
+    "imageSucceeded": true,
+    "videoSucceeded": true,
+    "firstFrameLinked": true,
+    "imagePreview": true,
+    "videoPlayback": true,
+    "separateAdoptions": true,
+    "hashesVerified": true,
+    "restartRecovery": true,
+    "noDuplicateTask": true,
+    "providerTaskIdPersisted": false,
+    "checkpointPhaseConsistent": false
+  },
+  "restoration": {
+    "afterRestartTaskFiles": 2,
+    "afterRestartPlanStatus": "completed",
+    "afterRestartAdoptions": 2,
+    "afterRestartImageHashMatched": true,
+    "afterRestartVideoHashMatched": true,
+    "afterRestartVideoPlayback": true,
+    "newRealRequestsAfterRestart": 0
+  },
+  "formalDataProtection": {
+    "formalModelDbBytes": "<REDACTED>",
+    "formalModelDbMtime": "<REDACTED>",
+    "formalModelDbSha256": "<REDACTED>",
+    "formalModelWalBytes": "<REDACTED>",
+    "formalModelWalMtime": "<REDACTED>",
+    "formalModelWalSha256": "<REDACTED>",
+    "unchangedFromBaseline": true
+  },
+  "defects": [
+    {
+      "id": "WP05-REAL-01",
+      "severity": "P1-nonblocking",
+      "title": "Kling 任务 checkpoint.providerData 在成功后仍停留在 submitting，providerTaskId 与 billing 未持久化",
+      "source": [
+        "toonflow/apps/server/src/utils/media/tasks.ts:172",
+        "toonflow/apps/server/src/utils/media/localProviders.ts:732-764"
+      ],
+      "trigger": "Kling 任务首次保存 providerData 后，适配器在原地继续修改同一 checkpoint 对象；prepareBlobs 以对象身份缓存旧快照，后续 save/persist 重复写入初始 providerData",
+      "impact": "顶层任务状态 succeeded、产物文件和计划记录正确，但持久化 checkpoint 不含后续 phase/providerTaskId/billing，影响账单核验、任务追踪和恢复诊断；不阻断已验证的生成/采用/重开路径",
+      "recommendation": "另开小范围修复任务，验证缓存失效或结构化克隆后在 Mock 和真实任务中更新 providerData；本轮未修改产品源码"
+    }
+  ],
+  "realModelCalls": 2,
+  "screenshotEvidence": [
+    "02-plan-r1.png",
+    "03-plan-r2.png",
+    "04-image-complete.png",
+    "06-video-playing.png",
+    "07-both-adopted.png",
+    "08-reopened.png",
+    "09-reopened-video-playing.png"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17T14:20:00+08:00",
+  "status": "WP07_REUSABLE_VERIFICATION_READY_FOR_OWNER_ACCEPTANCE",
+  "branch": "V1.0.0.0_dev",
+  "head": "2549730aa5704a565e5834943efbfcd301287cc7",
+  "productSourceChanged": false,
+  "realModelCalls": 0,
+  "added": [
+    "verification/verificationTools.ts",
+    "verification/desktopSandbox.ts",
+    "verification/verificationTools.test.ts"
+  ],
+  "updated": [
+    "verification/evideoVerify.ts",
+    "verification/README.md",
+    "verification/creativeRuns.test.ts",
+    "verification/localGatewayPolicy.test.ts"
+  ],
+  "verification": [
+    "Bun: 41 pass / 0 fail (5 files)",
+    "Node: 8 pass / 0 fail (2 files)",
+    "Server/Web/Desktop typecheck: exit 0",
+    "doctor: official bun 1.4.4 exit 0 with bunMatchesLock=true; PATH bun 1.3.13 exit 1 with bunMatchesLock=false",
+    "inspect-plan --tasks: WP-05 real plan ok=true, 2 adoptions match=true, 2 tasks ok=true; hasProviderTaskId=false is diagnostic only (WP05-REAL-01 known)",
+    "prepare-desktop/start-desktop/stop-desktop: isolated root launched real desktop; window title eVideo; stop remaining=[]",
+    "seal/verify-manifest: automated tests cover missing/tampered/extra files"
+  ],
+  "desktopSmoke": {
+    "root": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01",
+    "project": "wp07-skill-smoke",
+    "archive": "toonflow/build/desktop/app/stable-win-x64/eVideo-Setup.tar.zst",
+    "archiveSha256": "9cda547fe32622419993e39a8fe335f6e3f99e5f645628d8acc042731455bdd7",
+    "buildHash": "gel7ounvjala",
+    "firstLauncherPid": 19240,
+    "firstChildPid": 24428,
+    "secondLauncherPid": 35492,
+    "secondChildPid": 14048,
+    "stopRemaining": []
+  },
+  "knownLimitations": [
+    "No real model calls; no real media acceptance",
+    "WP05-REAL-01 untouched; inspect-plan reports hasProviderTaskId but does not fail on it",
+    "seal/verify-manifest only accepts verification/evidence subdirectory or evideo-verify-* temp dir",
+    "Screenshots remain Computer Use manual step; no visual diff platform"
+  ]
+}

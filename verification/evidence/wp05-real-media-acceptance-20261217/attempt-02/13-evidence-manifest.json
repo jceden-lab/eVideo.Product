@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T07:36:16.372Z",
+  "files": [
+    {
+      "path": "01-environment.json",
+      "bytes": 3020,
+      "sha256": "5edcd8fe3d16e0227e7d9a659c7e898b4a5842a3a923f4eee08d440e678753a8"
+    },
+    {
+      "path": "05-plan-after-image.json",
+      "bytes": 2344,
+      "sha256": "54db834d76f68ffd6ac0324223c7a7009d773fff89308f42b20396fedf04c511"
+    },
+    {
+      "path": "06-image-step-summary.json",
+      "bytes": 2345,
+      "sha256": "07f1332b9722bd1acda61f1bc222fa3774505f0bba90c1316643df7f3f0291dc"
+    },
+    {
+      "path": "10-plan-final.json",
+      "bytes": 3168,
+      "sha256": "fe5ad562963a00c27fbf1508dd8bea684708e4bdb7308f039a79f48978ec5c6b"
+    },
+    {
+      "path": "11-video-step-summary.json",
+      "bytes": 3181,
+      "sha256": "16f3bbc053c04f718525d39094c46e58efc6035c8f903cdda8be5406f820f74e"
+    },
+    {
+      "path": "12-acceptance-summary.json",
+      "bytes": 3752,
+      "sha256": "add8ed6b22af2a02bc405af793308d4ff86d660c429ac60dee410834ede6e3f2"
+    },
+    {
+      "path": "harness/kling-provider-id.txt",
+      "bytes": 38,
+      "sha256": "3a7e1e66337587495bce368175da47a1de90d2c735e93415a8b44d22f32cf7e5"
+    },
+    {
+      "path": "harness/synthetic-agent-requests.ndjson",
+      "bytes": 559,
+      "sha256": "4741da7e47f5fd01979d137021e07f2d84c06e85b105bc36ba033b2dd9cc5f25"
+    },
+    {
+      "path": "harness/syntheticMediaAgentServer.ts",
+      "bytes": 9199,
+      "sha256": "db8af6efde24c8d5f8659ff92ade553beec8b58d6ced40f6796ea35c0649a008"
+    }
+  ]
+}

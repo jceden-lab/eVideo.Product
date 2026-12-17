@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T07:36:16.662Z",
+  "files": [
+    {
+      "path": "02-doctor.json",
+      "bytes": 2571,
+      "sha256": "ed377e4cafa62b28b42ceeb9eae9bdb955724ce2f9bed8d97c8efe20d2530fb0"
+    },
+    {
+      "path": "03-inspect-plan-wp05-real.json",
+      "bytes": 3026,
+      "sha256": "e349583d5a5c9011bf921a79e99eeb6af1a8416762aef004eb38984b67da0533"
+    },
+    {
+      "path": "04-start-desktop.json",
+      "bytes": 213,
+      "sha256": "92c9d74258c98252f73afa15183d4cb93d60dd5e5a42c85bd5e23ab0850bb56d"
+    },
+    {
+      "path": "05-stop-desktop.json",
+      "bytes": 442,
+      "sha256": "906c0e11b06da7902ed73181b0951ee289455ae7a7948712e53ff94d372cc2d7"
+    },
+    {
+      "path": "06-smoke-summary.json",
+      "bytes": 852,
+      "sha256": "5dd799b6bec43b206cf359f93be2ff6b5620717ba9aa4f199b9ff3ea325a99d5"
+    },
+    {
+      "path": "07-tests-bun.txt",
+      "bytes": 3949,
+      "sha256": "3aff04075fa339852979329f6bf876c1c120858ffbec7c03c0e8a6a9ddbab711"
+    },
+    {
+      "path": "08-tests-node.txt",
+      "bytes": 828,
+      "sha256": "fc34886c477e9b9ff69f17675e617b59793c59859304a8bd2ef738317207440b"
+    },
+    {
+      "path": "09-acceptance-audit.json",
+      "bytes": 2032,
+      "sha256": "c587bf845bab5f40ebad17842ed3b7b15b703091ae74ab0fc2d6888b13950ca9"
+    }
+  ]
+}

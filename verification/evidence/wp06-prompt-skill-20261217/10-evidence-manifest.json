@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T07:36:16.560Z",
+  "files": [
+    {
+      "path": "06-plan-approved.json",
+      "bytes": 2343,
+      "sha256": "1fe387b99b4c225541422b4c44c58a210dc75f1b8053faf018620aad343ef1fb"
+    },
+    {
+      "path": "08-plan-reopened.json",
+      "bytes": 2343,
+      "sha256": "1fe387b99b4c225541422b4c44c58a210dc75f1b8053faf018620aad343ef1fb"
+    },
+    {
+      "path": "09-acceptance-audit.json",
+      "bytes": 7128,
+      "sha256": "4b47b290f4d701fdc1b0485210b71534e5c3567d7602960b1638d21621d979e1"
+    },
+    {
+      "path": "harness/seedSyntheticCatalog.ts",
+      "bytes": 2361,
+      "sha256": "3ea1c38c792ff4fe1981af0437c3ba766caf5f28dea016e7a146fde563d8ad03"
+    },
+    {
+      "path": "harness/synthetic-agent-requests.ndjson",
+      "bytes": 6195,
+      "sha256": "f90c615c5e11656122351115e88e56b0381c80f33a60993fb2ef9cb130ea636b"
+    },
+    {
+      "path": "harness/syntheticPromptSkillAgentServer.ts",
+      "bytes": 9881,
+      "sha256": "ae0b6ff08911af720e28650308467cc08331bfd34d297eadfd0bee050dda6f42"
+    }
+  ]
+}

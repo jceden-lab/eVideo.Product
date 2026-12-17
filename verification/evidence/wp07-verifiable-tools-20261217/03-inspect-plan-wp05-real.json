@@ -1,0 +1,98 @@
+{
+  "planId": "1b21f2bc-2c95-4d94-b700-c012b90929c2",
+  "revision": 11,
+  "status": "completed",
+  "title": "雨夜纸船单镜头（参数已核对）",
+  "adoptedPath": null,
+  "adoptions": [
+    {
+      "path": "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png",
+      "mediaType": "image",
+      "stepIndex": 1,
+      "stepId": "a682a98b-b37d-425d-bc3e-967c42480610",
+      "expected": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+      "actual": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+      "match": true
+    },
+    {
+      "path": "assets/generated/videodcf70e79067f48178541fe0725b8ac060.mp4",
+      "mediaType": "video",
+      "stepIndex": 2,
+      "stepId": "4a1d8cae-599d-42b2-bf10-04cda6dde95e",
+      "expected": "3d0f7995235a6fd3a5015f83f28236624c932a28230e6e86e79627f81e75322e",
+      "actual": "3d0f7995235a6fd3a5015f83f28236624c932a28230e6e86e79627f81e75322e",
+      "match": true
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "action": "generateImage",
+      "state": "succeeded",
+      "taskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+      "artifacts": [
+        "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png"
+      ]
+    },
+    {
+      "index": 2,
+      "action": "generateVideo",
+      "state": "succeeded",
+      "taskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+      "artifacts": [
+        "assets/generated/videodcf70e79067f48178541fe0725b8ac060.mp4"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "stepIndex": 1,
+      "path": "assets/generated/imageba105f827ab148e192ae4a3efb68b0510.png",
+      "mediaType": "image",
+      "expected": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+      "actual": "19362fc8c0a91ca688f9a5d82a1ccb9746140d2af3093d4f1c4ff40c6afd695a",
+      "match": true
+    },
+    {
+      "stepIndex": 2,
+      "path": "assets/generated/videodcf70e79067f48178541fe0725b8ac060.mp4",
+      "mediaType": "video",
+      "expected": "3d0f7995235a6fd3a5015f83f28236624c932a28230e6e86e79627f81e75322e",
+      "actual": "3d0f7995235a6fd3a5015f83f28236624c932a28230e6e86e79627f81e75322e",
+      "match": true
+    }
+  ],
+  "tasks": [
+    {
+      "stepIndex": 1,
+      "taskId": "ba105f82-7ab1-48e1-92ae-4a3efb68b051",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "image",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 2,
+      "taskId": "dcf70e79-067f-4817-8541-fe0725b8ac06",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "video",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,16 @@
+✔ new creative session denies side effects before any plan exists (0.9958ms)
+✔ existing governed plan does not turn unrelated tools into approved steps (0.2581ms)
+✔ read-only inspection and plan operations remain available (0.2163ms)
+✔ creative plan metadata routes are allowed through the local desktop gateway (1.082ms)
+✔ unknown creative routes remain denied by the local desktop gateway (0.1365ms)
+✔ creative plan grants do not authorize other HTTP methods (0.1593ms)
+✔ canonical method, case, trailing slash and query/hash resolve to the same allowlist entry (0.1339ms)
+✔ traversal, backslashes, repeated slashes and encoded unknown paths cannot bypass the allowlist (0.2308ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.6013

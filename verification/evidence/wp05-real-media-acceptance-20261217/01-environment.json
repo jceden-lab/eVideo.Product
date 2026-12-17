@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-17",
+  "recordedAt": "2026-12-17T11:34:53.3657597+08:00",
+  "repositoryRoot": "<LOCAL_PATH>",
+  "branch": "V1.0.0.0_dev",
+  "head": "2549730aa5704a565e5834943efbfcd301287cc7",
+  "stagedChanges": 0,
+  "trackedModified": 18,
+  "untrackedEntries": 12,
+  "statusLines": 30,
+  "desktopBuild": {
+    "archive": "<LOCAL_PATH>\\toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+    "sha256": "5B046F60141E6FCEA14CC987DD249D14B89A6A6F7186C6AE67A524357D6068D6",
+    "bytes": 82299182,
+    "mtime": "2026-12-17T10:32:28.6953931+08:00",
+    "metadataBuildHash": "28afl4gsqi8tk",
+    "version": "1.0.0"
+  },
+  "bun": {
+    "systemPath": "<LOCAL_PATH>\\.bun\\bin\\bun.exe",
+    "systemVersion": "1.3.13",
+    "expectedPackageManager": "bun@1.4.4",
+    "bundledPath": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\app\\eVideo\\bin\\bun.exe",
+    "bundledVersion": "1.4.4",
+    "bundledSha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244"
+  },
+  "isolation": {
+    "isolatedRoot": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01",
+    "dataDirectory": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\data",
+    "projectDirectory": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\workspaces\\wp05-single-shot",
+    "localAppDataOverride": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\localappdata",
+    "appDataOverride": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\appdata",
+    "tempOverride": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\temp",
+    "webview2Override": "<LOCAL_PATH>\\AppData\\Local\\Temp\\evideo-verify-wp05real-01\\webview2",
+    "formalDataDirectory": "<REDACTED>",
+    "formalInstallDirectory": "<REDACTED>",
+    "formalDataMetadataSha256Before": "<REDACTED>",
+    "formalInstallMetadataSha256Before": "<REDACTED>"
+  },
+  "buildIntegrationChecks": {
+    "klingVideo45PreviewPresent": true,
+    "kling45PreviewRemoteModelPresent": true,
+    "klingImage4Present": true,
+    "submitCreativePlanPresent": true,
+    "executeCreativeStepPresent": true,
+    "bundleVersionMatchesMetadata": true
+  },
+  "realModelCalls": 0
+}

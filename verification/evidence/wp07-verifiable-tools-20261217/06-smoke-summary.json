@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-17T14:16:34+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "2549730aa5704a565e5834943efbfcd301287cc7",
+  "officialBun": "1.4.4",
+  "helperCommands": [
+    "prepare-desktop",
+    "start-desktop",
+    "stop-desktop"
+  ],
+  "smokeRoot": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01",
+  "preparedProject": "wp07-skill-smoke",
+  "archiveSha256": "9cda547fe32622419993e39a8fe335f6e3f99e5f645628d8acc042731455bdd7",
+  "buildHash": "gel7ounvjala",
+  "firstLaunchLauncherPid": 19240,
+  "firstLaunchChildPid": 24428,
+  "secondLaunchLauncherPid": 35492,
+  "secondLaunchChildPid": 14048,
+  "windowTitle": "eVideo",
+  "homeShows": "project wp07-skill-smoke, valid local profile, model WP07 合成 Chat / WP07 合成 Chat",
+  "stopRemaining": [],
+  "realModelCalls": 0,
+  "productSourceChanged": false
+}

@@ -1,0 +1,29 @@
+{
+  "platform": "win32-x64",
+  "bun": "1.4.4",
+  "bunPath": "<LOCAL_PATH>\\.bun\\versions\\1.4.4\\bun.exe",
+  "expectedPackageManager": "bun@1.4.4",
+  "expectedBunVersion": "1.4.4",
+  "bunMatchesLock": true,
+  "git": "## V1.0.0.0_dev...origin/V1.0.0.0_dev\n M AGENTS.md\n M toonflow/AGENTS.md\n M toonflow/apps/desktop/src/localGatewayPolicy.ts\n M toonflow/apps/server/package.json\n M toonflow/apps/server/src/agent/runtime/index.ts\n M toonflow/apps/server/src/agent/runtime/sessions.ts\n M toonflow/apps/server/src/agent/tools/index.ts\n M toonflow/apps/server/src/router.ts\n M toonflow/apps/server/src/utils.ts\n M toonflow/apps/server/src/utils/media/localProviders.ts\n M toonflow/apps/server/src/utils/media/tasks.ts\n M toonflow/apps/web/src/components/agent/conversation.vue\n M toonflow/apps/web/src/components/agent/conversation/messageList.vue\n M toonflow/apps/web/src/components/settings/panels/modelCatalog/klingTestPanel.vue\n M toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue\n M toonflow/packages/modelCatalog/klingCatalog.ts\n M toonflow/packages/modelCatalog/media.ts\n M toonflow/packages/modelCatalog/protocolRegistryA1.ts\n?? docs/eVideoDocumentationGovernanceAudit.md\n?? docs/eVideoRepositoryArchitectureAudit.md\n?? docs/eVideoUIDesignGuidelines.md\n?? docs/eVideoV2ImplementationPlan.md\n?? docs/eVideoV2ProductStrategyAndRoadmap.md\n?? docs/wp05RealMediaAcceptanceReport.md\n?? docs/wp06ModelPromptSkillReport.md\n?? toonflow/apps/server/src/agent/tools/creative.ts\n?? toonflow/apps/server/src/agent/tools/creativePolicy.ts\n?? toonflow/apps/server/src/routes/creative/\n?? toonflow/apps/server/src/types/creative.ts\n?? toonflow/apps/server/src/utils/creativePromptSkills.ts\n?? toonflow/apps/server/src/utils/creativeRuns.ts\n?? toonflow/apps/web/src/components/agent/creativePlanCard.vue\n?? verification/",
+  "dataDirectory": "<LOCAL_PATH>\\eVideoAcceptance\\wp07-verify-tools-20261217-01\\data",
+  "isolatedDataDirectory": true,
+  "productVerificationImports": [],
+  "desktopBuild": {
+    "archivePath": "<LOCAL_PATH>\\toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+    "archiveBytes": 82304685,
+    "archiveSha256": "9cda547fe32622419993e39a8fe335f6e3f99e5f645628d8acc042731455bdd7",
+    "buildHash": "gel7ounvjala"
+  },
+  "formalModelCatalog": {
+    "directory": "<REDACTED>",
+    "modelCatalog.sqlite": {
+      "bytes": "<REDACTED>",
+      "sha256": "<REDACTED>"
+    },
+    "modelCatalog.sqlite-wal": {
+      "bytes": "<REDACTED>",
+      "sha256": "<REDACTED>"
+    }
+  }
+}

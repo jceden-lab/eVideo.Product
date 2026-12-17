@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-17T11:43:49.0109890+08:00",
+  "repositoryRoot": "<LOCAL_PATH>",
+  "branch": "V1.0.0.0_dev",
+  "head": "2549730aa5704a565e5834943efbfcd301287cc7",
+  "statusLines": 30,
+  "trackedModified": 18,
+  "untrackedEntries": 12,
+  "desktopBuild": {
+    "archive": "<LOCAL_PATH>\\toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+    "bytes": 82299182,
+    "sha256": "5B046F60141E6FCEA14CC987DD249D14B89A6A6F7186C6AE67A524357D6068D6",
+    "metadataBuildHash": "28afl4gsqi8tk",
+    "bundledBunVersion": "1.4.4",
+    "klingVideo45PresentInBundle": true
+  },
+  "officialBun": {
+    "path": "<LOCAL_PATH>\\.bun\\versions\\1.4.4\\bun.exe",
+    "version": "1.4.4",
+    "sha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244"
+  },
+  "isolation": {
+    "root": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01",
+    "dataDirectory": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\data",
+    "projectDirectory": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\workspaces\\wp05-single-shot",
+    "appLauncher": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\app\\eVideo\\bin\\launcher.exe",
+    "localAppDataOverridden": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\localappdata",
+    "appDataOverridden": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\appdata",
+    "tempOverridden": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\temp",
+    "webview2Overridden": "<LOCAL_PATH>\\eVideoAcceptance\\wp05-real-20261217-01\\webview2",
+    "formalDataDirectory": "<REDACTED>",
+    "formalModelDbBytes": "<REDACTED>",
+    "formalModelDbMtime": "<REDACTED>",
+    "formalModelDbSha256": "<REDACTED>",
+    "formalModelWalBytes": "<REDACTED>",
+    "formalModelWalMtime": "<REDACTED>",
+    "formalModelWalSha256": "<REDACTED>"
+  },
+  "syntheticChat": {
+    "endpoint": "http://127.0.0.1:18446/v1",
+    "health": "ok",
+    "modelId": "wp05-synthetic-chat",
+    "zeroExternalNetwork": true
+  },
+  "klingConnection": {
+    "id": "eVideo8882e0ccc0f841438885f9af38b7bb4e",
+    "name": "WP05 Real Kling",
+    "protocolId": "kling-video",
+    "endpoint": "https://api-beijing.klingai.com",
+    "timeoutSeconds": 60,
+    "retries": 0
+  },
+  "klingModels": [
+    {
+      "id": "kling-image-4.0",
+      "remoteModelId": "kling-4.0",
+      "profile": "klingImage4"
+    },
+    {
+      "id": "kling-video-4.5-preview",
+      "remoteModelId": "kling-4.5-preview",
+      "profile": "klingVideo45Preview"
+    }
+  ],
+  "authorization": {
+    "imageMax": 1,
+    "videoAfterImageSuccessMax": 1,
+    "imageSize": "2k",
+    "imageRatio": "16:9",
+    "videoResolution": "1080p",
+    "videoDurationSeconds": 3,
+    "videoRatio": "16:9",
+    "budgetCny": 10,
+    "retries": 0,
+    "draft": false,
+    "p720": false,
+    "fallback": false,
+    "unknownQueryOnly": true
+  },
+  "realModelCalls": 0,
+  "imageSubmissions": 0,
+  "videoSubmissions": 0,
+  "costCny": 0
+}

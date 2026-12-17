@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-17",
+  "builder": "official bun@1.4.4",
+  "archive": "toonflow/build/desktop/app/stable-win-x64/eVideo-Setup.tar.zst",
+  "archiveSha256": "5B046F60141E6FCEA14CC987DD249D14B89A6A6F7186C6AE67A524357D6068D6",
+  "appBuildHash": "28afl4gsqi8tk",
+  "isolatedRootName": "evideo-verify-kling45-01",
+  "realUserDataUsed": false,
+  "realModelCalls": 0,
+  "modelCatalog": {
+    "connectionName": "Kling 4.5 隔离验收",
+    "protocolId": "kling-video",
+    "endpoint": "https://api-beijing.klingai.com",
+    "localModelId": "kling-video-4.5-preview",
+    "remoteModelId": "kling-4.5-preview",
+    "profileId": "klingVideo45Preview",
+    "credentialSaved": false
+  },
+  "uiChecks": [
+    "built-in Kling 4.5 Preview option visible",
+    "model editor shows 480p/1080p only and hides audio/dynamic range",
+    "test panel shows first/last frame only and disallows submission without credentials",
+    "synthetic image and WebM video previews render and video plays",
+    "image adopted first while video remains pending",
+    "video adopted second and image remains adopted",
+    "both adoption states and timestamps persist after app restart"
+  ],
+  "fixturePlan": {
+    "planId": "980853ea-e784-4917-8c06-b5077549265a",
+    "revision": 3,
+    "status": "completed",
+    "adoptedPath": null,
+    "adoptions": [
+      {
+        "path": "assets/generated/synthetic-shot.png",
+        "mediaType": "image",
+        "stepId": "c5b360c6-da29-4be4-948d-c66a8d6051c3",
+        "sha256": "d597a2201c4e4fec3b6a095d0cea915c2fd307f01ad36e86c65b450280f2fc07",
+        "adoptedAt": 1797475772092
+      },
+      {
+        "path": "assets/generated/synthetic-shot.webm",
+        "mediaType": "video",
+        "stepId": "110541a7-85f1-4ed4-a9a9-eeb84e2c42eb",
+        "sha256": "d9b42a7fd8436630dc27f5b9e4b8ab9c07f76275b56fc545779e4ab2790dad22",
+        "adoptedAt": 1797475792527
+      }
+    ]
+  },
+  "media": {
+    "imagePath": "assets/generated/synthetic-shot.png",
+    "imageSha256": "d597a2201c4e4fec3b6a095d0cea915c2fd307f01ad36e86c65b450280f2fc07",
+    "videoPath": "assets/generated/synthetic-shot.webm",
+    "videoSha256": "d9b42a7fd8436630dc27f5b9e4b8ab9c07f76275b56fc545779e4ab2790dad22"
+  },
+  "screenshots": [
+    "01-kling45-model-config.png",
+    "02-dual-preview-before-adopt.png",
+    "03-image-adopted-video-pending.png",
+    "04-both-adopted.png",
+    "05-both-adopted-full-card.png",
+    "06-reopened-adoption-persisted.png"
+  ],
+  "automatedValidation": {
+    "bunTests": "22 passed / 0 failed across creativePolicy, creativeRuns, localGatewayPolicy, klingVideo45",
+    "nodeTests": "5 passed / 0 failed",
+    "serverTypecheck": "passed",
+    "webTypecheck": "passed",
+    "desktopTypecheck": "passed",
+    "serverBuild": "passed",
+    "desktopStableBuild": "passed",
+    "buildWarning": "Windows artifacts unsigned; no real model calls"
+  },
+  "desktopAcceptance": {
+    "appOpenedFrom": "eVideo-Setup.tar.zst extracted to isolated temp",
+    "appExitCode": 0,
+    "projectReopened": true,
+    "videoPlayback": "play control changed to pause and returned to play after synthetic WebM ended"
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "file": "2026-12-17T01-40-05-128Z_01a281a8-1188-7386-b827-c42dc61d371b.jsonl",
+    "toolResults": [
+      {
+        "tool": "submitCreativePlan",
+        "isError": false,
+        "text": "{\"planId\":\"6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7\",\"revision\":1,\"status\":\"proposed\",\"steps\":[{\"id\":\"71b54221-a490-4dce-a0c7-5dd8cdafb3bc\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"pending\",\"artifacts\":[]}]}"
+      },
+      {
+        "tool": "executeCreativeStep",
+        "isError": false,
+        "text": "{\"planId\":\"6f0d7f0a-dcb8-45ea-8ad8-93be5b343fd7\",\"revision\":4,\"status\":\"completed\",\"steps\":[{\"id\":\"71b54221-a490-4dce-a0c7-5dd8cdafb3bc\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"succeeded\",\"artifacts\":[{\"path\":\"outputs/local-shot-plan.txt\",\"mediaType\":\"file\",\"sha256\":\"44db45062d0492"
+      },
+      {
+        "tool": "write",
+        "isError": true,
+        "text": "此对话正在使用创作计划。写入、生成或其他有副作用的操作只能按已批准计划执行；请先提交并确认计划，再调用 executeCreativeStep。"
+      }
+    ],
+    "errors": 1
+  },
+  {
+    "file": "2026-12-17T01-44-45-726Z_01a281ac-599d-70e6-a363-a0742f82452e.jsonl",
+    "toolResults": [
+      {
+        "tool": "submitCreativePlan",
+        "isError": false,
+        "text": "{\"planId\":\"bc54b52d-f5d6-423e-8ff0-1b16d101e7bd\",\"revision\":1,\"status\":\"proposed\",\"steps\":[{\"id\":\"bbe43925-c81e-421f-ba80-036371831ce4\",\"index\":1,\"title\":\"写入镜头说明\",\"action\":\"localWrite\",\"state\":\"pending\",\"artifacts\":[]}]}"
+      }
+    ],
+    "errors": 0
+  }
+]
