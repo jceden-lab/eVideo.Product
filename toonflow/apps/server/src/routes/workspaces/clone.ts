@@ -6,6 +6,7 @@ import u from "@/utils";
 import { validateFields } from "@/lib/middleware";
 import { success } from "@/lib/responseFormat";
 import { t, translateError, translateMessage } from "@/lib/i18n";
+import { projectFileName } from "@/utils/project/schema";
 
 const inputSchema = z.strictObject({
   directory: z.string().min(1).max(4096),
@@ -32,6 +33,7 @@ export default Router().post("/", validateFields(inputSchema.shape), async (req,
     const bytes = await u.workspaceDownload.downloadPublicFile(input.url, { signal, maxBytes, label: "项目包", httpsOnly: true });
     signal.throwIfAborted();
     const files = u.pluginInstall.skillZip(bytes, { maxBytes, maxEntries: 20000 });
+    u.project.validateProjectArchive(files);
     const paths = [...files.keys()];
     const hasCanvas = paths.some(path => {
       const content = files.get(path)!;
@@ -58,7 +60,9 @@ export default Router().post("/", validateFields(inputSchema.shape), async (req,
     created = await lstat(directory);
     if (!u.workspaceFile.isWithin(parent, await realpath(directory))) throw new Error("项目下载目录超出所选位置");
     release = u.workspaceFile.lockWorkspaceFiles([directory]);
-    for (const [path, content] of files) {
+    // 先写素材和画布，最后写工程文件，避免新登记的原始素材被通用保护规则阻止。
+    const orderedFiles = [...files].sort(([left], [right]) => Number(left === projectFileName) - Number(right === projectFileName));
+    for (const [path, content] of orderedFiles) {
       signal.throwIfAborted();
       const candidate = await u.workspaceFile.resolveWorkspacePath(directory, path, true);
       await mkdir(dirname(candidate.path), { recursive: true });

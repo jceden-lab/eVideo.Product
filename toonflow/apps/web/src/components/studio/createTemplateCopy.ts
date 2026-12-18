@@ -1,4 +1,5 @@
 import useWorkspaceFiles from "@/lib/workspaceFiles";
+import { initializeProject } from "@/lib/projectModel";
 import { studioCatalog } from "./studioCatalog";
 import { frameUrl } from "./studioArtwork";
 
@@ -26,6 +27,7 @@ export async function createTemplateCopy(parent: string, templateId: string, nam
     for (const [i,node] of texts.entries()) { await files.mkdir(`${stage}/assets/${node.id}`); await files.write(`${stage}/${node.data.textPath}`,new TextEncoder().encode(template.lines[i]!).buffer,true); }
     await files.mkdir(`${stage}/assets/${id}`); await files.write(`${stage}/${url}`,png,true);
     await files.writeJson(`${stage}/画布1.json`,canvas,true);
+    await initializeProject(`${directory.replace(/[\\/]+$/,"")}/${stage}`);
     const root = await files.list(); if(root.entries.some(e=>e.name!==stage)) throw new Error("目录内容已变化，请另选空目录");
     await files.rename(stage,name);
   } catch(error) {

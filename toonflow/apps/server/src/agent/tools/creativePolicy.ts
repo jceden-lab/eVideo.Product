@@ -13,8 +13,21 @@ const readOnlyTools = new Set([
   "node:getConfig",
 ]);
 
+// 受治理会话（创意/剪辑会话或已有创作计划）不得绕开 EditPlan 审批与固定编译器使用通用 FFmpeg 工具；
+// 非创意且无计划的会话保持既有工具策略，避免扩大限制到无关场景。
+const blockedTools = new Set(["ffmpeg", "ffprobe"]);
+
+const editingTools = new Set([
+  "probeEditMedia",
+  "submitEditPlan",
+  "startEditRender",
+  "getEditRenderStatus",
+]);
+
 export function isCreativeToolAllowed(name: string, params: unknown) {
-  if (name === "submitCreativePlan" || name === "executeCreativeStep") return true;
+  if (blockedTools.has(name)) return false;
+  if (editingTools.has(name)) return true;
+  if (name === "submitCreativePlan" || name === "submitCreativePlanV2" || name === "executeCreativeStep" || name === "executeCreativePlan") return true;
   const action = params && typeof params === "object" && !Array.isArray(params)
     ? (params as Record<string, unknown>).action
     : undefined;

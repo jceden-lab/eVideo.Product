@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import axios from "axios";
 import type { AgentAttachment } from "@/components/agent/types";
+import { getProjectState } from "@/lib/projectModel";
 
 export async function checkProjectDirectory(path: string, signal?: AbortSignal) {
   const { data } = await axios.get<{ code: number; data?: { directory: string }; message?: string }>("/api/workspaces/check", {
@@ -71,7 +72,9 @@ export const useWorkspaceStore = defineStore("workspace", () => {
   }
 
   async function openProject(path: string, previousDirectory = path, signal?: AbortSignal) {
-    project.value = await addProject(path, undefined, signal, previousDirectory);
+    const checkedDirectory = await checkProjectDirectory(path, signal);
+    await getProjectState(checkedDirectory, signal);
+    project.value = await addProject(checkedDirectory, undefined, signal, previousDirectory);
     pendingAgentMessage.value = null;
   }
 

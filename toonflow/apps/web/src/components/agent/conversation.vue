@@ -492,7 +492,7 @@ async function sendCanvasResult(event: Extract<AgentEvent, { type: "canvasCall" 
 }
 
 async function executeApprovedPlan(planId: string) {
-  await sendMessage(undefined, `已确认创作计划 ${planId}。请按计划顺序调用 executeCreativeStep 执行尚未完成的步骤，并在每一步完成后核对真实结果；遇到失败、中断或状态未知立即停止。`);
+  await sendMessage(undefined, `已确认创作计划 ${planId}。如果该计划是多镜头计划（Creative Plan v2），请调用 executeCreativePlan 按步骤依赖执行尚未完成的步骤；旧版单镜头计划请按顺序调用 executeCreativeStep。每一步完成后核对真实结果；遇到失败、中断或状态未知立即停止，不要重复提交已成功或状态未知的任务。`);
 }
 
 async function sendMessage(source?: AgentMessage, promptOverride?: string) {

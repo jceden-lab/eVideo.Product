@@ -14,7 +14,7 @@ export default Router().put("/", validateFields({
     id: z.uuid(),
     title: z.string().trim().min(1).max(120),
     description: z.string().trim().min(1).max(4000),
-  })).min(1).max(12),
+  })).min(1).max(64),
 }), async (req, res) => {
   const { directory, planId, ...input } = req.body;
   const cwd = await u.workspace.resolveWorkspace(req, directory);

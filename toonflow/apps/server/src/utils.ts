@@ -25,6 +25,7 @@ import * as workspace from "@/utils/workspace";
 import * as workspaceFile from "@/utils/workspace/files";
 import * as workspaceDownload from "@/utils/workspace/download";
 import * as chatImages from "@/utils/workspace/chatImages";
+import * as project from "@/utils/project";
 import * as skillFile from "@/utils/skills/files";
 import * as mcpControl from "@/utils/mcp/control";
 import * as mcpRuntime from "@/utils/mcp/runtime";
@@ -40,6 +41,7 @@ import * as channel from "@/utils/channel";
 import * as multiTenant from "@/utils/multiTenant";
 import * as pluginServer from "@/utils/pluginServer";
 import * as creative from "@/utils/creativeRuns";
+import * as editing from "@/utils/editing";
 
 export default {
   assets,
@@ -71,6 +73,7 @@ export default {
   workspaceFile,
   workspaceDownload,
   chatImages,
+  project,
   skillFile,
   mcpControl,
   mcpRuntime,
@@ -86,4 +89,5 @@ export default {
   multiTenant,
   pluginServer,
   creative,
+  editing,
 };

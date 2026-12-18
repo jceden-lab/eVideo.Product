@@ -24,11 +24,13 @@ import { readDocument } from "@/utils/documents";
 import { createMcpAgentTools } from "@/utils/mcp/servers";
 import { createPluginMarketTools } from "./pluginMarket";
 import { createCreativeTools } from "./creative";
+import { createEditingTools } from "./editing";
 import { allowsAgentToolExecution } from "./creativePolicy";
 import { hasCreativePlan } from "@/utils/creativeRuns";
 import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
+import { assertProjectPathMutable } from "@/utils/project/protection";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -99,6 +101,7 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
       return withFileAccess([target], "read", () => detectSupportedImageMimeTypeFromFile(target));
     },
     writeFile: (path, content, exclusive = false) => withWritePaths([path], async ([target]) => {
+      await assertProjectPathMutable(cwd, target);
       await writeWorkspaceFile(target, content, exclusive);
     }),
     mkdir: async (path, recursive = false) => {
@@ -115,13 +118,17 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
     rename: (path, target) => withWritePaths([path, target], async ([source, destination]) => {
       protectWorkspaceRoot(cwd, source);
       protectWorkspaceRoot(cwd, destination);
+      await assertProjectPathMutable(cwd, source);
+      await assertProjectPathMutable(cwd, destination);
       await renameWorkspaceFile(source, resolve(dirname(destination), basename(resolve(cwd, target))));
     }),
     remove: (path, recursive = false) => withWritePaths([path], async ([target]) => {
       protectWorkspaceRoot(cwd, target);
+      await assertProjectPathMutable(cwd, target);
       await removeWorkspaceFile(cwd, target, recursive);
     }),
     copyFile: (path, target, exclusive = false) => withWritePaths([path, target], async ([source, destination]) => {
+      await assertProjectPathMutable(cwd, destination);
       await copyFile(source, destination, exclusive ? constants.COPYFILE_EXCL : 0);
     }),
   };
@@ -191,6 +198,7 @@ export async function createAgentTools(
     }
   }
   appendTools(createCreativeTools(context, sessionFile, runId), "", "创作");
+  appendTools(createEditingTools(context), "", "剪辑");
   const nodeServices = await listNodeServerTools();
   for (const item of nodeServices) {
     const { plugin, metadata, config } = await loadNodeServerTool(item.name);

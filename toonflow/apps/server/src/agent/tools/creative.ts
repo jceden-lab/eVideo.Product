@@ -12,7 +12,7 @@ const stepSchema = z.strictObject({
   stepId: z.uuid(),
 });
 
-function result(plan: creative.CreativePlan, extra?: Record<string, unknown>) {
+function result(plan: creative.AnyCreativePlan, extra?: Record<string, unknown>) {
   const details = {
     planId: plan.id,
     revision: plan.revision,
@@ -24,7 +24,8 @@ function result(plan: creative.CreativePlan, extra?: Record<string, unknown>) {
       action: step.action,
       state: step.state,
       taskId: step.taskId,
-      ...(step.promptSkill ? { promptSkill: step.promptSkill } : {}),
+      ...("key" in step ? { key: step.key, dependsOn: step.dependsOn } : {}),
+      ...("promptSkill" in step && step.promptSkill ? { promptSkill: step.promptSkill } : {}),
       artifacts: step.artifacts.map(item => ({ path: item.path, mediaType: item.mediaType, sha256: item.sha256 })),
     })),
     ...extra,
@@ -132,7 +133,14 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
       signal?.throwIfAborted();
       const args = stepSchema.parse(params);
       if (!runId) throw new Error("当前执行缺少 Agent Run 标识");
-      const { plan, step } = await creative.beginStep(context.cwd, args.planId, args.stepId, runId);
+      const existing = await creative.getPlan(context.cwd, args.planId);
+      if (existing.version === 2) {
+        const { plan: next } = await creative.executePlanStepV2(context.cwd, args.planId, args.stepId, runId, signal);
+        return result(next, { stepId: args.stepId });
+      }
+      const started = await creative.beginStep(context.cwd, args.planId, args.stepId, runId);
+      const plan = started.plan;
+      const step = started.step as creative.CreativeStep;
 
       if (step.action === "localWrite") {
         try {
@@ -205,5 +213,46 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
     },
   };
 
-  return [listPromptSkills, submitPlan, executeStep];
+  const submitPlanV2: ToolDefinition = {
+    name: "submitCreativePlanV2",
+    label: "提交多镜头创作计划",
+    description: "把多镜头短片创作需求整理为可审阅、可确认、可按依赖关系执行的 Creative Plan v2。只读取当前统一创作工程（project.json）的 projectId/projectRevision 并写入计划，不写工程、不生成媒体、不调用供应商。",
+    promptSnippet: "用户要求制作包含多个镜头的短片、故事或多镜头视频时，先用 submitCreativePlanV2 提交结构化计划，等待用户确认。",
+    promptGuidelines: [
+      "先读取当前统一创作工程（project.json）状态，再调用 submitCreativePlanV2。步骤用 key 表达稳定的计划内引用：writeStory → writeCharacter/writeScene → writeShot（用 sceneRef/characterRefs 引用前面步骤的 key）→ 每个镜头的 generateImage → generateVideo（用 firstFrameFromStepKey 引用该镜头的图片步骤）→ adoptMedia（sourceStepKey 引用生成步骤，shotRef 引用镜头步骤的 key，把生成结果登记为工程素材并写入镜头的 outputAssetIds）。",
+      "每个步骤都必须用 dependsOn 明确声明所依赖步骤的 key；被引用对象的步骤必须在依赖闭包中。步骤数上限 64，足以表达 4–6 个镜头的完整计划。",
+      "更新已有角色/场景/镜头使用 mode=update 并提供工程中已有的 targetId；新建对象省略 targetId 由系统预分配稳定 ID。图片/视频步骤使用现有模型选择流程可用的 providerId、modelId 与完整参数；需要模型提示词规范时按 listModelPromptSkills 的步骤读取并填写 promptSkill 与 originalPrompt。",
+      "submitCreativePlanV2 只提交计划。只有用户确认后才调用 executeCreativePlan 或 executeCreativeStep；未批准的计划不能执行任何有副作用或计费的步骤。",
+      "状态为 unknown/interrupted 的媒体步骤只查询原任务，不得重新提交。",
+    ],
+    parameters: z.toJSONSchema(creative.creativePlanV2InputSchema, { io: "input", target: "draft-07" }),
+    executionMode: "sequential",
+    async execute(_toolCallId, params, signal) {
+      signal?.throwIfAborted();
+      const plan = await creative.createPlanV2(context.cwd, params, sessionFile, runId);
+      return result(plan);
+    },
+  };
+
+  const executePlan: ToolDefinition = {
+    name: "executeCreativePlan",
+    label: "执行已确认的多镜头计划",
+    description: "按已批准 Creative Plan v2 的步骤依赖执行当前可运行的步骤（工程写入、现有 mediaTasks 媒体生成与素材采用）。已成功的步骤不会重复执行；unknown/interrupted 的媒体任务只查询原任务，不会自动重提。",
+    promptSnippet: "用户确认多镜头计划后，用 executeCreativePlan 按依赖执行尚未完成的步骤。",
+    promptGuidelines: [
+      "仅当计划状态为 approved 或 running 时调用 executeCreativePlan；该工具按 dependsOn 推进所有当前可执行的步骤，并保留失败、未知或中断状态及失败原因。",
+      "部分失败后再次调用只会继续仍为 pending 且依赖已成功的步骤；已完成步骤与已提交的媒体任务不会重复执行。",
+    ],
+    parameters: z.toJSONSchema(z.strictObject({ planId: z.uuid() }), { io: "input", target: "draft-07" }),
+    executionMode: "sequential",
+    async execute(_toolCallId, params, signal) {
+      signal?.throwIfAborted();
+      const args = z.strictObject({ planId: z.uuid() }).parse(params);
+      if (!runId) throw new Error("当前执行缺少 Agent Run 标识");
+      const plan = await creative.runPlanV2(context.cwd, args.planId, runId, { signal });
+      return result(plan);
+    },
+  };
+
+  return [listPromptSkills, submitPlan, submitPlanV2, executeStep, executePlan];
 }

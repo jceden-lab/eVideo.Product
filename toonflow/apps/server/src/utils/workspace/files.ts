@@ -3,8 +3,10 @@ import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { Request } from "express";
 import { resolveWorkspace } from "@/utils/workspace";
 import { t, translateError, translateMessage } from "@/lib/i18n";
+import { assertPathMutable } from "@/utils/project/protection";
 
 export async function writeWorkspaceFile(path: string, content: string | Uint8Array, exclusive = false) {
+  await assertPathMutable(path);
   await writeAtomic(path, content, { exclusive });
 }
 
@@ -35,6 +37,8 @@ export async function copyWorkspaceFile(source: string, target: string) {
 }
 
 export async function renameWorkspaceFile(source: string, target: string) {
+  await assertPathMutable(source);
+  await assertPathMutable(target);
   const info = await lstat(source);
   if (source === target || (process.platform === "win32" && source.toLowerCase() === target.toLowerCase())) {
     if (source !== target) await rename(source, target);
@@ -84,6 +88,7 @@ async function hasCanvasFile(path: string, excludedPath?: string): Promise<boole
 
 const deletingCanvases = new Set<string>();
 export async function removeWorkspaceFile(directory: string, path: string, recursive = false) {
+  await assertPathMutable(path);
   const info = await lstat(path);
   if (info.isDirectory() && !recursive) return rmdir(path);
   directory = await realpath(directory);

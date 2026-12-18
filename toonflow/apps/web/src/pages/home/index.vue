@@ -68,6 +68,7 @@ import { checkProjectDirectory, useWorkspaceStore, type Project } from "@/stores
 import type { AgentAttachment } from "@/components/agent/types";
 import { currentUser } from "@/stores/multiTenant";
 import useWorkspaceFiles from "@/lib/workspaceFiles";
+import { initializeProject } from "@/lib/projectModel";
 import { waitForControlValue } from "@/lib/mcpControl";
 import settings from "@/components/settings/index.vue";
 import workspacePicker from "./workspacePicker.vue";
@@ -287,12 +288,14 @@ async function createProject(
     const checked = windowsInternalAlpha ? await checkProjectDirectory(path, pageLifetime.signal) : path;
     const { directory, empty } = await useWorkspaceFiles(checked).list();
     if (intent === 'new' && !empty) return ElMessage.warning('新建项目需要空文件夹。要打开已有项目，请从「项目」进入。');
-    if (empty)
+    if (empty) {
       await useWorkspaceFiles(directory).writeJson(
         "画布1.json",
         { toonflowCanvas: true, nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
         true,
       );
+      await initializeProject(directory, pageLifetime.signal);
+    }
     await workspaceStore.openProject(directory, directory, pageLifetime.signal);
     if (request && (request.prompt.trim() || request.attachments.length)) {
       workspaceStore.setPendingAgentMessage({ ...request, directory: workspaceStore.project!.directory });

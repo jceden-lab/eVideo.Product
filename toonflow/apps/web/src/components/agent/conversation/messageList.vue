@@ -52,7 +52,8 @@
                     </template>
                     <messageMarkdown v-if="!(part.collapsed ?? true)" :content="part.content" :streaming="!!item.streaming" :directory="directory" />
                   </chat-reasoning>
-                  <creativePlanCard v-else-if="part.type === 'tool' && part.tool.name === 'submitCreativePlan'" :tool="part.tool" :directory="directory" :remoteRunning="remoteRunning" @approved="emit('planApproved', $event)" />
+                  <creativePlanCard v-else-if="part.type === 'tool' && (part.tool.name === 'submitCreativePlan' || part.tool.name === 'submitCreativePlanV2')" :tool="part.tool" :directory="directory" :remoteRunning="remoteRunning" @approved="emit('planApproved', $event)" />
+                  <editPlanCard v-else-if="part.type === 'tool' && part.tool.name === 'submitEditPlan'" :tool="part.tool" :directory="directory" />
                   <toolMessage v-else-if="part.type === 'tool' && !isBrowserTool(part.tool)" v-model:collapsed="part.collapsed" :tool="part.tool" :directory="directory" @copy="emit('copy', $event)" />
                   <messageMarkdown v-else-if="part.type === 'text' && part.content" :content="part.content" :streaming="!!item.streaming" :directory="directory" />
                 </template>
@@ -101,6 +102,7 @@ import mentionContent from "../mentionContent.vue";
 import { mentionPlainText } from "../mentionText";
 import toolMessage from "../toolMessage.vue";
 import creativePlanCard from "../creativePlanCard.vue";
+import editPlanCard from "../editPlanCard.vue";
 import type { AgentMessage } from "../types";
 import "tdesign-vue-next/es/style/index.css";
 import "@tdesign-vue-next/chat/es/style/index.css";

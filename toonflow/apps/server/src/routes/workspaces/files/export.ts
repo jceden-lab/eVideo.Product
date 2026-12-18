@@ -25,6 +25,8 @@ export default router.get("/", validateFields({ directory: z.string().min(1).max
   async function collectFiles(path: string, prefix = "") {
     for (const child of await readdir(path, { withFileTypes: true })) {
       if (res.destroyed) throw new Error("项目导出已取消");
+      // 内部渲染暂存不作为素材导出；完整成片发布后会作为普通 Asset 位于项目内。
+      if (!prefix && child.name === ".evideo-render") continue;
       if (++entries > 10000) throw Object.assign(new Error("项目导出最多包含 10000 个文件和目录"), { status: 413 });
       if (/[\\:]/.test(child.name)) throw Object.assign(new Error("项目包含无法安全导出为 ZIP 的文件名"), { status: 400 });
       const filePath = join(path, child.name);
@@ -62,6 +64,7 @@ export default router.get("/", validateFields({ directory: z.string().min(1).max
 
   await collectFiles(directory);
   if (res.destroyed) return;
+  u.project.validateProjectArchive(files);
   const bytes = await new Promise<Uint8Array>((resolve, reject) => {
     let cancel: (() => void) | undefined;
     function handleClose() {
