@@ -1,0 +1,208 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "eb68002d-2f7d-48d0-b7bb-299219561ed7",
+  "revision": 17,
+  "createdAt": 1797508300436,
+  "updatedAt": 1797508741675,
+  "story": {
+    "title": "风车镇的星灯",
+    "synopsis": "黄昏的风车镇，小女孩小星走进星灯工坊，与灯灵阿洛一起点亮屋顶星灯，让整座小镇重新亮起暖光。",
+    "script": "第一场：黄昏，风车镇广场。小星沿着石板路跑向星灯工坊。\n第二场：星灯工坊内。阿洛从灯罩后探身，发光齿轮依次亮起。\n第三场：夜幕中的屋顶。星灯点亮，暖光沿街道铺开，小星仰头微笑。"
+  },
+  "characters": [
+    {
+      "id": "5cfa79ad-09aa-4bd7-a806-b8503de28915",
+      "name": "小星",
+      "description": "十岁女孩，红色围巾、蓝色背带裙，勇敢又好奇。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "f0a326f1-b925-4897-aa21-2dfce650c8f4",
+      "name": "阿洛",
+      "description": "住在星灯里的暖黄色小精灵，圆滚滚的身形，头顶有一盏小灯。",
+      "referenceAssetIds": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "4a8f8a4b-d7bd-4358-b1bf-64b63d988284",
+      "name": "风车镇广场",
+      "description": "黄昏的木屋、石板路和缓慢转动的木风车，空气里飘着暖色灯光。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "99e46854-718e-40ed-964f-93aa67c401bc",
+      "name": "星灯工坊",
+      "description": "木架、玻璃灯罩与散落的发光齿轮，窗外透进橘色夕阳。",
+      "referenceAssetIds": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "9e99b20c-4a5c-44ca-ae79-08412426a8da",
+      "order": 1,
+      "sceneId": "4a8f8a4b-d7bd-4358-b1bf-64b63d988284",
+      "characterIds": [
+        "5cfa79ad-09aa-4bd7-a806-b8503de28915"
+      ],
+      "description": "夕阳下，风车镇的木风车缓缓转动，小星沿着石板路跑向星灯工坊。",
+      "outputAssetIds": [
+        "2efdf969-514b-4942-abcc-c5c2ed0998e7"
+      ]
+    },
+    {
+      "id": "b0df06c1-c45f-4717-9016-9fc9e394f64f",
+      "order": 2,
+      "sceneId": "99e46854-718e-40ed-964f-93aa67c401bc",
+      "characterIds": [
+        "5cfa79ad-09aa-4bd7-a806-b8503de28915",
+        "f0a326f1-b925-4897-aa21-2dfce650c8f4"
+      ],
+      "description": "星灯工坊内，小星推开门，桌上的发光齿轮逐一亮起，灯灵阿洛从灯罩后探出身。",
+      "outputAssetIds": [
+        "618c4ba3-e215-43bb-aa52-e8b2934d0acd"
+      ]
+    },
+    {
+      "id": "3fa05c94-a429-4ca2-ac4c-6ec334aa2f1f",
+      "order": 3,
+      "sceneId": "4a8f8a4b-d7bd-4358-b1bf-64b63d988284",
+      "characterIds": [
+        "5cfa79ad-09aa-4bd7-a806-b8503de28915",
+        "f0a326f1-b925-4897-aa21-2dfce650c8f4"
+      ],
+      "description": "夜幕降临，阿洛点亮屋顶的星灯，整座风车镇亮起暖光，小星仰头露出笑容。",
+      "outputAssetIds": [
+        "be30757c-7641-42bd-a2d2-35574ebfdc7f"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+      "kind": "video",
+      "path": "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+      "origin": "original"
+    },
+    {
+      "id": "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+      "kind": "video",
+      "path": "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+      "origin": "original"
+    },
+    {
+      "id": "be30757c-7641-42bd-a2d2-35574ebfdc7f",
+      "kind": "video",
+      "path": "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+      "origin": "original"
+    },
+    {
+      "id": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+      "kind": "video",
+      "path": "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+      "origin": "derived",
+      "derivedFrom": [
+        "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+        "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+        "be30757c-7641-42bd-a2d2-35574ebfdc7f"
+      ]
+    }
+  ],
+  "editPlans": [
+    {
+      "version": 1,
+      "id": "72571fb9-82b7-4a44-be7b-2a1328b3e447",
+      "revision": 2,
+      "title": "《风车镇的星灯》三镜头合成成片",
+      "request": "请继续使用当前这个工程，把前面 3 个镜头已经生成并登记的镜头视频按镜头顺序合成一段最终成片。不要让我提供 Asset ID 或文件路径，请直接根据当前工程的创作结果选材；输出 1280×720、30fps。先检查素材，再提交结构化剪辑计划，等待我确认。",
+      "status": "succeeded",
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "74ecbcd4-27cd-48bc-8d15-ed67786f56b3",
+          "assetId": "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 3000,
+          "enabled": true
+        },
+        {
+          "clipId": "f4fa7a3a-8d00-4c96-962e-ec556f4a8f2c",
+          "assetId": "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+          "order": 2,
+          "sourceStartMs": 500,
+          "sourceEndMs": 3000,
+          "enabled": true
+        },
+        {
+          "clipId": "9df6b1cb-7d9d-49ef-b18d-18419dd73ec1",
+          "assetId": "be30757c-7641-42bd-a2d2-35574ebfdc7f",
+          "order": 3,
+          "sourceStartMs": 0,
+          "sourceEndMs": 2500,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 2,
+        "digest": "8f7ce9218613092a6209aef66e362796e1f476709cc52ccd57390097c75e659a",
+        "projectId": "eb68002d-2f7d-48d0-b7bb-299219561ed7",
+        "approvedAt": 1797508734130,
+        "inputs": [
+          {
+            "assetId": "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+            "path": "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4",
+            "size": 60097,
+            "sha256": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+            "durationMs": 3000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          },
+          {
+            "assetId": "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+            "path": "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4",
+            "size": 62073,
+            "sha256": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+            "durationMs": 3000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          },
+          {
+            "assetId": "be30757c-7641-42bd-a2d2-35574ebfdc7f",
+            "path": "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4",
+            "size": 60693,
+            "sha256": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+            "durationMs": 3000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 14,
+      "activeRenderJobId": "b5b01832-9d46-4179-9c47-967a6c7cee74",
+      "outputAssetId": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+      "createdAt": 1797508677872,
+      "updatedAt": 1797508741672
+    }
+  ]
+}

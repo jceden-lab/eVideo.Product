@@ -1,0 +1,153 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "31f13f80-4b56-4078-aedb-a273a621810a",
+  "revision": 18,
+  "createdAt": 1797497769563,
+  "updatedAt": 1797498252957,
+  "story": {
+    "title": "云朵邮局的夏日奇遇",
+    "synopsis": "夏日小镇，九岁女孩林小满在云朵邮局发现了一封寄给未来自己的信，在云朵邮差的陪伴下开启一场温柔的小冒险。",
+    "script": "第一场：夏日午后的小镇。林小满推开云朵邮局的门，一封写着“寄给未来的林小满”的信从云朵信箱里飘落。"
+  },
+  "characters": [
+    {
+      "id": "9b9b3811-dc74-4ab3-88e3-ca6ab54e7395",
+      "name": "林小满",
+      "description": "九岁女孩，黄色连衣裙，背帆布小包，好奇又勇敢。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "1e44cede-0bd5-4de1-97b8-6c845953ae35",
+      "name": "云朵邮差",
+      "description": "由柔软云朵变成的小邮差，戴着邮差帽，说话轻声细语。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "d158b41a-4a01-4e7e-b1ca-cb90a1ee9cc0",
+      "name": "林小满",
+      "description": "九岁女孩，黄色连衣裙，背帆布小包，好奇又勇敢。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "d2d39386-7e6b-44de-b77a-0723a08e9b94",
+      "name": "云朵邮差",
+      "description": "由柔软云朵变成的小邮差，戴着邮差帽，说话轻声细语。",
+      "referenceAssetIds": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "d0bfe5b3-65c2-40fc-ab4f-68e75a3e37a7",
+      "name": "夏日小镇",
+      "description": "阳光下的夏日小镇街道，蝉鸣、风铃与彩色屋檐。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "3d71043c-b775-4ebe-8026-b552d7e9f7c1",
+      "name": "云朵邮局",
+      "description": "漂浮着云朵的信件分拣大厅，窗口透进金色阳光。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "8e7d1353-8f96-4b87-ac0f-9e0d6f90af1e",
+      "name": "夏日小镇",
+      "description": "阳光下的夏日小镇街道，蝉鸣、风铃与彩色屋檐。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "018bcf61-2852-4c75-b5f1-a2afd03d1fd0",
+      "name": "云朵邮局",
+      "description": "漂浮着云朵的信件分拣大厅，窗口透进金色阳光。",
+      "referenceAssetIds": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "844199ed-6754-40b9-ac17-7828e69fca13",
+      "order": 1,
+      "sceneId": "d0bfe5b3-65c2-40fc-ab4f-68e75a3e37a7",
+      "characterIds": [
+        "9b9b3811-dc74-4ab3-88e3-ca6ab54e7395",
+        "1e44cede-0bd5-4de1-97b8-6c845953ae35"
+      ],
+      "description": "夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+      "outputAssetIds": [
+        "d6862b69-56b2-4539-a9ff-a54c46110bd3"
+      ]
+    },
+    {
+      "id": "35297126-3f0d-4f8c-ade7-b7ebc82001c2",
+      "order": 2,
+      "sceneId": "d0bfe5b3-65c2-40fc-ab4f-68e75a3e37a7",
+      "characterIds": [
+        "9b9b3811-dc74-4ab3-88e3-ca6ab54e7395",
+        "1e44cede-0bd5-4de1-97b8-6c845953ae35"
+      ],
+      "description": "云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。",
+      "outputAssetIds": [
+        "161e6bfd-0802-4cc9-8c57-139c55d49ad9"
+      ]
+    },
+    {
+      "id": "f540b592-b28e-4a49-84cc-f493557e6c34",
+      "order": 3,
+      "sceneId": "3d71043c-b775-4ebe-8026-b552d7e9f7c1",
+      "characterIds": [
+        "9b9b3811-dc74-4ab3-88e3-ca6ab54e7395",
+        "1e44cede-0bd5-4de1-97b8-6c845953ae35"
+      ],
+      "description": "云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+      "outputAssetIds": [
+        "5d910adf-049f-4069-a812-b380769e2b01"
+      ]
+    },
+    {
+      "id": "85e60c73-0a23-4d00-ae5e-e110c76c33b3",
+      "order": 4,
+      "sceneId": "3d71043c-b775-4ebe-8026-b552d7e9f7c1",
+      "characterIds": [
+        "9b9b3811-dc74-4ab3-88e3-ca6ab54e7395",
+        "1e44cede-0bd5-4de1-97b8-6c845953ae35"
+      ],
+      "description": "林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+      "outputAssetIds": [
+        "c79a3010-fa24-4a73-857d-642182050045"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "d6862b69-56b2-4539-a9ff-a54c46110bd3",
+      "kind": "video",
+      "path": "assets/generated/videodaf6389989d14a13916b53bd690ae0bc0.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    },
+    {
+      "id": "161e6bfd-0802-4cc9-8c57-139c55d49ad9",
+      "kind": "video",
+      "path": "assets/generated/video2b6ab01971354565b5f0efc97a3f694b0.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    },
+    {
+      "id": "5d910adf-049f-4069-a812-b380769e2b01",
+      "kind": "video",
+      "path": "assets/generated/videoe1883a7d77de4cf29b79d22c347575da0.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    },
+    {
+      "id": "c79a3010-fa24-4a73-857d-642182050045",
+      "kind": "video",
+      "path": "assets/generated/video378e3784251747a78e22fa1d11c1b3b60.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    }
+  ]
+}

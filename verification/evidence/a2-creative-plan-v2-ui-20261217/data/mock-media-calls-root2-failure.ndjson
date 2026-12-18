@@ -1,0 +1,15 @@
+
+{"at":"2026-12-17T09:11:08.311Z","event":"generate-start","mediaType":"image","call":1,"prompt":"温暖治愈的儿童绘本风，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。"}
+{"at":"2026-12-17T09:11:08.562Z","event":"generate-done","mediaType":"image","call":1,"bytes":3456}
+{"at":"2026-12-17T09:11:09.275Z","event":"generate-start","mediaType":"video","call":1,"prompt":"镜头缓慢推进，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。"}
+{"at":"2026-12-17T09:11:09.626Z","event":"generate-done","mediaType":"video","call":1,"bytes":121152}
+{"at":"2026-12-17T09:11:10.385Z","event":"generate-start","mediaType":"image","call":2,"prompt":"温暖治愈的儿童绘本风，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。"}
+{"at":"2026-12-17T09:11:10.636Z","event":"generate-fail","mediaType":"image","call":2,"message":"Mock 适配器故障注入：第 2 张图片生成失败（验收用例 E）"}
+{"at":"2026-12-17T09:11:11.369Z","event":"generate-start","mediaType":"image","call":3,"prompt":"温暖治愈的儿童绘本风，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。"}
+{"at":"2026-12-17T09:11:11.620Z","event":"generate-done","mediaType":"image","call":3,"bytes":3456}
+{"at":"2026-12-17T09:11:12.289Z","event":"generate-start","mediaType":"video","call":2,"prompt":"镜头缓慢推进，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。"}
+{"at":"2026-12-17T09:11:12.642Z","event":"generate-done","mediaType":"video","call":2,"bytes":121152}
+{"at":"2026-12-17T09:11:13.390Z","event":"generate-start","mediaType":"image","call":4,"prompt":"温暖治愈的儿童绘本风，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。"}
+{"at":"2026-12-17T09:11:13.641Z","event":"generate-done","mediaType":"image","call":4,"bytes":3456}
+{"at":"2026-12-17T09:11:14.523Z","event":"generate-start","mediaType":"video","call":3,"prompt":"镜头缓慢推进，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。"}
+{"at":"2026-12-17T09:11:14.876Z","event":"generate-done","mediaType":"video","call":3,"bytes":121152}

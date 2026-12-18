@@ -1,0 +1,119 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "6346a25c-a47c-4a07-ade9-2b052b32d79c",
+  "revision": 13,
+  "createdAt": 1797498310618,
+  "updatedAt": 1797498674928,
+  "story": {
+    "title": "云朵邮局的夏日奇遇",
+    "synopsis": "夏日小镇，九岁女孩林小满在云朵邮局发现了一封寄给未来自己的信，在云朵邮差的陪伴下开启一场温柔的小冒险。",
+    "script": "第一场：夏日午后的小镇。林小满推开云朵邮局的门，一封写着“寄给未来的林小满”的信从云朵信箱里飘落。"
+  },
+  "characters": [
+    {
+      "id": "5c38f818-f108-4630-939b-f9fa5a1ac430",
+      "name": "林小满",
+      "description": "九岁女孩，黄色连衣裙，背帆布小包，好奇又勇敢。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "185fa6f2-2660-4a50-a38d-4ee25536c5d3",
+      "name": "云朵邮差",
+      "description": "由柔软云朵变成的小邮差，戴着邮差帽，说话轻声细语。",
+      "referenceAssetIds": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "3c79cc1f-6036-4fb3-ba58-df276db2e0ee",
+      "name": "夏日小镇",
+      "description": "阳光下的夏日小镇街道，蝉鸣、风铃与彩色屋檐。",
+      "referenceAssetIds": []
+    },
+    {
+      "id": "6a1653d1-0313-42b6-8af4-ec97db90456f",
+      "name": "云朵邮局",
+      "description": "漂浮着云朵的信件分拣大厅，窗口透进金色阳光。",
+      "referenceAssetIds": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "72926073-0dd4-4d2e-91e8-20c647204cbc",
+      "order": 1,
+      "sceneId": "3c79cc1f-6036-4fb3-ba58-df276db2e0ee",
+      "characterIds": [
+        "5c38f818-f108-4630-939b-f9fa5a1ac430",
+        "185fa6f2-2660-4a50-a38d-4ee25536c5d3"
+      ],
+      "description": "夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+      "outputAssetIds": [
+        "836ffed7-2889-429d-b9a9-689524e165a9"
+      ]
+    },
+    {
+      "id": "4f228f5a-8622-465f-b301-aeee311179f8",
+      "order": 2,
+      "sceneId": "3c79cc1f-6036-4fb3-ba58-df276db2e0ee",
+      "characterIds": [
+        "5c38f818-f108-4630-939b-f9fa5a1ac430",
+        "185fa6f2-2660-4a50-a38d-4ee25536c5d3"
+      ],
+      "description": "云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。",
+      "outputAssetIds": []
+    },
+    {
+      "id": "b890d049-cf9b-4d20-a669-5d8aceb57ee4",
+      "order": 3,
+      "sceneId": "6a1653d1-0313-42b6-8af4-ec97db90456f",
+      "characterIds": [
+        "5c38f818-f108-4630-939b-f9fa5a1ac430",
+        "185fa6f2-2660-4a50-a38d-4ee25536c5d3"
+      ],
+      "description": "云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+      "outputAssetIds": [
+        "38a33cdb-92b8-48b4-825e-83d360d032e4"
+      ]
+    },
+    {
+      "id": "b8228273-079b-42a3-be5d-20e8a6b61987",
+      "order": 4,
+      "sceneId": "6a1653d1-0313-42b6-8af4-ec97db90456f",
+      "characterIds": [
+        "5c38f818-f108-4630-939b-f9fa5a1ac430",
+        "185fa6f2-2660-4a50-a38d-4ee25536c5d3"
+      ],
+      "description": "林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+      "outputAssetIds": [
+        "bc6cf49f-6f24-48a2-a332-9dfb13fa7120"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "836ffed7-2889-429d-b9a9-689524e165a9",
+      "kind": "video",
+      "path": "assets/generated/video3c65acffeb3d4769a832887b2a003df00.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    },
+    {
+      "id": "38a33cdb-92b8-48b4-825e-83d360d032e4",
+      "kind": "video",
+      "path": "assets/generated/video876efc02300c450bb51228eee3a8fde00.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    },
+    {
+      "id": "bc6cf49f-6f24-48a2-a332-9dfb13fa7120",
+      "kind": "video",
+      "path": "assets/generated/videod6bff95292f34804972232e2f021e32c0.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "04466a13b6dfff6528b9b6cbe42b354b9e739a5dc5f0f744364cbc13ead7018a",
+      "origin": "original"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+  "revision": 33,
+  "createdAt": 1797503514095,
+  "updatedAt": 1797503996277,
+  "story": {
+    "title": "",
+    "synopsis": "",
+    "script": ""
+  },
+  "characters": [],
+  "scenes": [],
+  "shots": [],
+  "assets": [
+    {
+      "id": "70907778-8b1b-4192-8038-f5a3b62713c4",
+      "kind": "video",
+      "path": "素材 目录/片段 A.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "89e3186d1227a620f54cc74edb592d8daa9d05f9e5caaf590acc6aa04522f89b",
+      "origin": "original"
+    },
+    {
+      "id": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+      "kind": "video",
+      "path": "素材 目录/片段 B.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "dde1859c2ac5fd3cfa9dc63b04cc1b4980fbd61af559abad85790b4a0994b0ed",
+      "origin": "original"
+    },
+    {
+      "id": "8b805fde-b9d4-4432-ab72-addea90f9152",
+      "kind": "video",
+      "path": "素材 目录/长片段 C.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+      "origin": "original"
+    },
+    {
+      "id": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+      "kind": "video",
+      "path": "assets/editing/55b5e1ec-b442-4996-b3d8-c56fc2019784/c2cccebc-a5a4-410a-abe0-f6894d66ed50.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "1a769cfd6392948ed2ce315bfecce454290db4722d97745f2314b3b0aa1e9e29",
+      "origin": "derived",
+      "derivedFrom": [
+        "70907778-8b1b-4192-8038-f5a3b62713c4",
+        "39ce712a-db68-40b1-b3a0-00a8bc883883"
+      ]
+    },
+    {
+      "id": "ea78cef4-f247-4d38-8aa5-111c029c6a1a",
+      "kind": "video",
+      "path": "assets/editing/9ee6150e-8b6f-494d-b990-63460a86b62a/daa1c413-8146-4f14-ba5a-f05b7d5636d9.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "73ff87a0867485ce13456ba5d28a29df2a8afbec9e83e61f34fd67b65c3d9cbb",
+      "origin": "derived",
+      "derivedFrom": [
+        "8b805fde-b9d4-4432-ab72-addea90f9152"
+      ]
+    },
+    {
+      "id": "4e34c531-64da-4012-b47b-8097acdfbbaa",
+      "kind": "video",
+      "path": "assets/editing/c9e4db88-ccd8-40ef-9fe2-d778c6c185a8/dd434c37-95bb-4a7c-93b6-4196c593ff50.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "355d9edc1632034ed92072fd3d0af2d3149537b8044e71cb025d49fbf611ed3b",
+      "origin": "derived",
+      "derivedFrom": [
+        "8b805fde-b9d4-4432-ab72-addea90f9152"
+      ]
+    },
+    {
+      "id": "09b92b6c-6707-4015-9dd9-bc07c5bd0424",
+      "kind": "video",
+      "path": "assets/editing/53f80a87-0579-43ab-a71f-8451319b905e/cd672be3-3014-46c6-bba4-dca9b6f2ab78.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "355d9edc1632034ed92072fd3d0af2d3149537b8044e71cb025d49fbf611ed3b",
+      "origin": "derived",
+      "derivedFrom": [
+        "8b805fde-b9d4-4432-ab72-addea90f9152"
+      ]
+    },
+    {
+      "id": "1d853eb7-2a7c-4fb7-b664-8acf4af87521",
+      "kind": "video",
+      "path": "assets/editing/1557715c-cf31-405c-ae87-ac48aa9d4364/27be3dad-a055-417a-9f37-2d72c2e4505a.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "355d9edc1632034ed92072fd3d0af2d3149537b8044e71cb025d49fbf611ed3b",
+      "origin": "derived",
+      "derivedFrom": [
+        "8b805fde-b9d4-4432-ab72-addea90f9152"
+      ]
+    }
+  ],
+  "editPlans": [
+    {
+      "version": 1,
+      "id": "55b5e1ec-b442-4996-b3d8-c56fc2019784",
+      "revision": 2,
+      "title": "两段素材合成 · 720p 成片",
+      "request": "把两段素材合并并按顺序裁剪，输出 1280×720 / 30fps 成片",
+      "status": "succeeded",
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "872e91a1-6832-48bb-ad22-eed7412096c2",
+          "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 2500,
+          "enabled": true
+        },
+        {
+          "clipId": "d82f38f7-8c14-4dce-9456-7e0badb5d462",
+          "assetId": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+          "order": 2,
+          "sourceStartMs": 200,
+          "sourceEndMs": 1800,
+          "enabled": true
+        },
+        {
+          "clipId": "64078631-673f-4f79-bd41-71f503d826e4",
+          "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+          "order": 3,
+          "sourceStartMs": 3000,
+          "sourceEndMs": 4000,
+          "enabled": false
+        }
+      ],
+      "approval": {
+        "revision": 2,
+        "digest": "b469a69c9611cb76faaf2dd38c91549bb46cff5a0143bc1563d1e017d4ba7b1f",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503584273,
+        "inputs": [
+          {
+            "assetId": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+            "path": "素材 目录/片段 B.mp4",
+            "size": 81749,
+            "sha256": "dde1859c2ac5fd3cfa9dc63b04cc1b4980fbd61af559abad85790b4a0994b0ed",
+            "durationMs": 3000,
+            "width": 360,
+            "height": 640,
+            "hasAudio": false
+          },
+          {
+            "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+            "path": "素材 目录/片段 A.mp4",
+            "size": 156412,
+            "sha256": "89e3186d1227a620f54cc74edb592d8daa9d05f9e5caaf590acc6aa04522f89b",
+            "durationMs": 4000,
+            "width": 640,
+            "height": 360,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 6,
+      "activeRenderJobId": "c2cccebc-a5a4-410a-abe0-f6894d66ed50",
+      "outputAssetId": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+      "createdAt": 1797503553973,
+      "updatedAt": 1797503597484
+    },
+    {
+      "version": 1,
+      "id": "163eaf9a-ba4e-4edf-a2f0-2394f90bb6e7",
+      "revision": 1,
+      "title": "取消测试 · 长片段",
+      "request": "用长片段验证取消正在执行的渲染任务",
+      "status": "cancelled",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "c94825cc-c48e-48c9-b2cb-9fa08961cd40",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 1,
+        "digest": "20a2084981065840750417d7393037df1b0d6f16aaf45f8418f99a0e99548a57",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503734485,
+        "inputs": [
+          {
+            "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+            "path": "素材 目录/长片段 C.mp4",
+            "size": 1765637,
+            "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+            "durationMs": 30000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 10,
+      "activeRenderJobId": "40fc6a1b-6f5d-4d47-a165-12466eab4c5e",
+      "lastError": {
+        "code": "EDIT_RENDER_CANCELLED",
+        "message": "用户已取消渲染",
+        "at": 1797503743968
+      },
+      "createdAt": 1797503723305,
+      "updatedAt": 1797503743968
+    },
+    {
+      "version": 1,
+      "id": "9ee6150e-8b6f-494d-b990-63460a86b62a",
+      "revision": 1,
+      "title": "中断测试 · 长片段",
+      "request": "用长片段验证关闭应用后中断与显式重试",
+      "status": "succeeded",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "c71f66b9-85fc-4981-a813-60dd8a8e2a46",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        },
+        {
+          "clipId": "fe39116b-4b0a-4c84-b2ce-9fd30398437e",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 2,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 1,
+        "digest": "a3bb43a4a2047a5a44c9f09e54122bae4b1d3f80527ad581c6ad98e6999cf15d",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503770251,
+        "inputs": [
+          {
+            "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+            "path": "素材 目录/长片段 C.mp4",
+            "size": 1765637,
+            "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+            "durationMs": 30000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 14,
+      "activeRenderJobId": "daa1c413-8146-4f14-ba5a-f05b7d5636d9",
+      "outputAssetId": "ea78cef4-f247-4d38-8aa5-111c029c6a1a",
+      "createdAt": 1797503759243,
+      "updatedAt": 1797503835085
+    },
+    {
+      "version": 1,
+      "id": "c9e4db88-ccd8-40ef-9fe2-d778c6c185a8",
+      "revision": 1,
+      "title": "失败测试 · 长片段",
+      "request": "用长片段验证渲染失败状态与显式重试",
+      "status": "succeeded",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "8e048799-e725-4d7f-8e27-051e06f81258",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 1,
+        "digest": "48dbab6454b4d5d3e7cff80c59a617dadbffcc22f54b354138646dad706b16a7",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503862857,
+        "inputs": [
+          {
+            "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+            "path": "素材 目录/长片段 C.mp4",
+            "size": 1765637,
+            "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+            "durationMs": 30000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 20,
+      "activeRenderJobId": "dd434c37-95bb-4a7c-93b6-4196c593ff50",
+      "outputAssetId": "4e34c531-64da-4012-b47b-8097acdfbbaa",
+      "createdAt": 1797503851846,
+      "updatedAt": 1797503885308
+    },
+    {
+      "version": 1,
+      "id": "53f80a87-0579-43ab-a71f-8451319b905e",
+      "revision": 1,
+      "title": "登记测试 · 长片段",
+      "request": "用长片段验证登记失败只重做登记",
+      "status": "succeeded",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "31101a6c-f8b6-4942-961c-65c7d7eb716a",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 1,
+        "digest": "e2584761f8a4e51971754f1645907e1aebab994a6bb663bf40faeb283209d571",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503914099,
+        "inputs": [
+          {
+            "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+            "path": "素材 目录/长片段 C.mp4",
+            "size": 1765637,
+            "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+            "durationMs": 30000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 26,
+      "activeRenderJobId": "cd672be3-3014-46c6-bba4-dca9b6f2ab78",
+      "outputAssetId": "09b92b6c-6707-4015-9dd9-bc07c5bd0424",
+      "createdAt": 1797503903288,
+      "updatedAt": 1797503932108
+    },
+    {
+      "version": 1,
+      "id": "1557715c-cf31-405c-ae87-ac48aa9d4364",
+      "revision": 1,
+      "title": "重启登记 · 长片段",
+      "request": "用长片段验证 finalizing 阶段重启恢复",
+      "status": "succeeded",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "970c8cbb-3c56-48f8-96c9-2a49e7c87057",
+          "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 30000,
+          "enabled": true
+        }
+      ],
+      "approval": {
+        "revision": 1,
+        "digest": "41ab36a3be10858bd0f011c4434bd3cd0586e358b9fb3089ea0c7043ed68a4d9",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503951419,
+        "inputs": [
+          {
+            "assetId": "8b805fde-b9d4-4432-ab72-addea90f9152",
+            "path": "素材 目录/长片段 C.mp4",
+            "size": 1765637,
+            "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+            "durationMs": 30000,
+            "width": 1280,
+            "height": 720,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 30,
+      "activeRenderJobId": "27be3dad-a055-417a-9f37-2d72c2e4505a",
+      "outputAssetId": "1d853eb7-2a7c-4fb7-b664-8acf4af87521",
+      "createdAt": 1797503940581,
+      "updatedAt": 1797503996265
+    }
+  ]
+}

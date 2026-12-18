@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-12-18T09:28:49.0566752+08:00",
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218",
+  "workspace": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\workspaces\\m0-migrated-story",
+  "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\data",
+  "projectRevision": 17,
+  "planId": "72571fb9-82b7-4a44-be7b-2a1328b3e447",
+  "planRevision": 2,
+  "planStatus": "succeeded",
+  "activeRenderJobId": "b5b01832-9d46-4179-9c47-967a6c7cee74",
+  "outputAssetId": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+  "outputAsset": {
+    "id": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+    "path": "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+    "origin": "derived",
+    "sha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+    "fileBytes": 217907,
+    "actualSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6"
+  },
+  "savedOutput": {
+    "path": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\exports\\m0-restored-output.mp4",
+    "bytes": 217907,
+    "sha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6"
+  },
+  "projectJsonSha256": "10a12f1a9b7042d035b991cadf0e4d1dc6c6020e70fb6f25bebea25f6692e73d",
+  "directories": {
+    "creativeRuns": false,
+    "renderJobs": false,
+    "mediaTasks": false,
+    "ffmpeg": false,
+    "renderStaging": false
+  },
+  "isolatedProcesses": [
+    {
+      "Id": 36396,
+      "ProcessName": "bun",
+      "Path": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\app\\eVideo\\bin\\bun.exe"
+    },
+    {
+      "Id": 11280,
+      "ProcessName": "launcher",
+      "Path": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\app\\eVideo\\bin\\launcher.exe"
+    }
+  ],
+  "ffmpegProcesses": null
+}

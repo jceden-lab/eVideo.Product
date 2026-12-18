@@ -1,0 +1,167 @@
+[
+  {
+    "label": "root1",
+    "taskId": "0d6487a8-1c8e-4de0-b1f5-7c1c68748d11",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "118a1be8-8ffe-49ed-8685-fc095c493147",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "2b6ab019-7135-4565-b5f0-efc97a3f694b",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "378e3784-2517-47a7-8e22-fa1d11c1b3b6",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "5f073dae-8e9a-48d9-8be6-9c04bd1ba0d7",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "96df80ce-aecb-41eb-9a89-f76d82c97a4b",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "daf63899-89d1-4a13-916b-53bd690ae0bc",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root1",
+    "taskId": "e1883a7d-77de-4cf2-9b79-d22c347575da",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "34e8174f-600f-402b-94e3-604be82cc775",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "3c65acff-eb3d-4769-a832-887b2a003df0",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "4d6021f2-5439-4af4-8ea8-2e680b97cdb4",
+    "mediaType": "image",
+    "state": "failed",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。",
+    "hasFirstFrame": false,
+    "resultCount": 0
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "876efc02-300c-450b-b512-28eee3a8fde0",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "bba3722c-824d-4f1a-9eea-c426b0a81b2a",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "c5d8a762-a570-4d4f-8ada-f5bfb99b13bc",
+    "mediaType": "image",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-image",
+    "prompt": "温暖治愈的儿童绘本风，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+    "hasFirstFrame": false,
+    "resultCount": 1
+  },
+  {
+    "label": "root2-failure",
+    "taskId": "d6bff952-92f3-4804-9722-32e2f021e32c",
+    "mediaType": "video",
+    "state": "succeeded",
+    "providerId": "loopback",
+    "modelId": "mock-video",
+    "prompt": "镜头缓慢推进，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。",
+    "hasFirstFrame": true,
+    "resultCount": 1
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\c3-worker-crash-20261217-final",
+  "workspace": "C:\\Users\\love_\\eVideoAcceptance\\c3-worker-crash-20261217-final\\workspaces\\c3-worker-crash",
+  "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\c3-worker-crash-20261217-final\\data",
+  "ffmpegDir": "C:\\Users\\love_\\eVideoAcceptance\\c3-worker-crash-20261217-final\\data\\ffmpeg\\win32-x64",
+  "projectId": "695d0a3e-cfe2-42c4-a1f6-ed7a63a916c8",
+  "projectRevision": 4,
+  "assets": {
+    "A": {
+      "id": "ba85220d-35e7-4b58-b557-cd884408da23",
+      "path": "素材 目录/片段 A.mp4",
+      "durationMs": 4000,
+      "width": 640,
+      "height": 360,
+      "hasAudio": true
+    },
+    "B": {
+      "id": "d607af41-400a-47a1-a718-8808e920018b",
+      "path": "素材 目录/片段 B.mp4",
+      "durationMs": 3000,
+      "width": 360,
+      "height": 640,
+      "hasAudio": false
+    },
+    "C": {
+      "id": "8006a1e9-b8c9-4754-bcdc-70831088394f",
+      "path": "素材 目录/长片段 C.mp4",
+      "durationMs": 30000,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": true
+    }
+  },
+  "mediaSha256": {
+    "A": "89e3186d1227a620f54cc74edb592d8daa9d05f9e5caaf590acc6aa04522f89b",
+    "B": "dde1859c2ac5fd3cfa9dc63b04cc1b4980fbd61af559abad85790b4a0994b0ed",
+    "C": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "taskId": "EVIDEO-V2-PHASE2-E2E-ACCEPTANCE",
+  "executedAt": "2026-12-17T20:12:05.7327981+08:00",
+  "machine": "Windows x64 开发机（非干净机）",
+  "build": "toonflow/build/desktop/app/stable-win-x64/eVideo-Setup.tar.zst extracted to isolated acceptance root",
+  "buildHash": "70h0q2jiku1e",
+  "archiveSha256": "62691a8db3e02d27de988142c7b8d26eb62575e081a07b46a979e44190169e15",
+  "bun": "1.4.4 (toonflow/.hutch/toolchains/bun/1.4.4/windows-x64/bun.exe)",
+  "node": "v24.19.0",
+  "ffmpegVersion": "ffmpeg version 6.1.1-essentials_build-www.gyan.dev",
+  "ffmpegSource": "copied from %LOCALAPPDATA%\\\\local.evideo.desktop\\\\stable\\\\data\\\\ffmpeg\\\\win32-x64 into isolated root data/ffmpeg/win32-x64",
+  "mainAcceptanceRoot": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main",
+  "mainWorkspace": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\workspaces\\phase2-story",
+  "mainDataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\data",
+  "migratedAcceptanceRoot": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated",
+  "syntheticChat": "127.0.0.1:18668 OpenAI-compatible loopback, model wp07-synthetic-chat, read+submitCreativePlanV2+executeCreativePlan+probeEditMedia+submitEditPlan",
+  "mockMedia": "verification-only bundle injection in isolated acceptance copy; fixtures mock-media/image-01..03.png and video-01..03.mp4; no external requests",
+  "inputPolicy": "synthetic story/prompts and synthetic generated fixtures only; no real credentials/users; no real model calls",
+  "note": "Desktop app stopped after acceptance; synthetic Chat server stopped; no formal user data touched."
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-18",
+  "environment": "Windows x64 开发机（非干净机、非正式 NSIS 安装包）",
+  "data": "合成输入；旧 phase2-e2e 导出 ZIP 仅作为手工解包迁移夹具",
+  "buildHash": "3tz2oo14o4rna",
+  "zipFixtureSha256": "df7517bd8a894d3b49be242d1413216195b63b7200aab2e1bdc4f3ff78e7e28d",
+  "migration": {
+    "method": "手工解包旧 ZIP 到新隔离根空工作区",
+    "originalDataDirArtifacts": {
+      "creativeRuns": true,
+      "renderJobs": true,
+      "mediaTasks": true
+    },
+    "migratedDataDirArtifacts": {
+      "creativeRuns": false,
+      "renderJobs": false,
+      "mediaTasks": false,
+      "ffmpeg": false
+    },
+    "workspaceRenderStaging": false
+  },
+  "actions": [
+    {
+      "action": "打开迁移工程并打开 AI 对话",
+      "expected": "EditPlan 从 outputAssetId 恢复成片播放器",
+      "actual": "卡片显示已登记派生 Asset、路径、8 秒与播放器 00:00/00:08",
+      "pass": true,
+      "screenshot": "01-migrated-player-restored.png"
+    },
+    {
+      "action": "点击播放",
+      "expected": "成片实际播放",
+      "actual": "时间到 00:02/00:08，显示 SHOT 01 - TOWN 与暂停按钮",
+      "pass": true,
+      "screenshot": "02-migrated-player-playing.png"
+    },
+    {
+      "action": "点击保存成片…并在隔离系统另存框选择 exports/m0-restored-output.mp4",
+      "expected": "保存成功且字节哈希与登记 Asset 一致",
+      "actual": "217907 字节，SHA-256 a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6，与 Asset 一致",
+      "pass": true,
+      "screenshot": "03-after-save-success.png"
+    },
+    {
+      "action": "点击在文件夹中定位",
+      "expected": "打开成片所在目录",
+      "actual": "新 Explorer 窗口标题为 72571fb9-82b7-4a44-be7b-2a1328b3e447，路径为工作区 assets/editing/<planId>，目录内为登记成片 MP4",
+      "pass": true,
+      "screenshot": "04-locate-in-folder.png"
+    },
+    {
+      "action": "查看迁移后的旧 Creative Plan 卡片",
+      "expected": "仅显示历史不可用提示，不显示技术性 404",
+      "actual": "显示：该创作计划记录未随项目迁移到当前环境。项目中的创作内容和已生成素材不受影响。",
+      "pass": true,
+      "screenshot": "05-creative-plan-history-unavailable.png"
+    },
+    {
+      "action": "F5 后重新打开对话",
+      "expected": "成片播放器与历史提示恢复",
+      "actual": "播放器恢复为 00:00/00:08；对话顶部仍为历史不可用提示",
+      "pass": true,
+      "screenshot": "06-f5-player-restored.png"
+    },
+    {
+      "action": "停止并重启隔离桌面，打开工程与历史对话",
+      "expected": "播放器与 Creative Plan 提示恢复",
+      "actual": "成片播放器恢复；历史提示仍为友好文案",
+      "pass": true,
+      "screenshots": [
+        "07-restart-player-restored.png",
+        "08-restart-history-unavailable.png"
+      ]
+    },
+    {
+      "action": "临时向 Asset 文件追加字节后点击刷新",
+      "expected": "报告 SHA-256 不一致，阻止播放、保存和定位",
+      "actual": "显示“成片文件完整性校验失败（SHA-256 不一致），已阻止播放、保存和定位。”；无播放器；保存/定位按钮 disabled；恢复原文件后刷新播放器重新可用",
+      "pass": true,
+      "screenshot": "09-hash-mismatch-blocked.png"
+    },
+    {
+      "action": "临时移走 Asset 文件后点击刷新",
+      "expected": "明确提示文件不存在，阻止播放、保存和定位",
+      "actual": "显示“成片文件不存在：…。不会自动重新渲染。”；无播放器；保存/定位按钮 disabled；恢复文件后刷新播放器重新可用",
+      "pass": true,
+      "screenshot": "10-missing-file-explicit-error.png"
+    }
+  ],
+  "runtime": {
+    "projectJsonUnchanged": true,
+    "projectRevision": 17,
+    "planStatus": "succeeded",
+    "outputAssetHashesMatch": true,
+    "noRenderJobDirectory": true,
+    "noCreativeRunsDirectory": true,
+    "noMediaTasksDirectory": true,
+    "noFfmpegDirectory": true,
+    "noRenderStaging": true,
+    "noFfmpegProcess": true,
+    "onlyIsolatedAppProcesses": true
+  },
+  "limitations": [
+    "开发机隔离解包归档，不是干净机或正式 NSIS 验收",
+    "旧 phase2 ZIP 的人工解包是验证夹具，不是产品导入 UI",
+    "自动化不替代真实模型或真实用户项目验证"
+  ]
+}

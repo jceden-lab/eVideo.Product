@@ -34,6 +34,39 @@ test("creative plan grants do not authorize other HTTP methods", () => {
   }
 });
 
+test("editing plan and render routes are allowed through the local desktop gateway", () => {
+  const routes: [string, string][] = [
+    ["POST", "/api/editing/plans/create"],
+    ["PUT", "/api/editing/plans/update"],
+    ["GET", "/api/editing/plans/get"],
+    ["GET", "/api/editing/plans/list"],
+    ["POST", "/api/editing/plans/approve"],
+    ["POST", "/api/editing/render/start"],
+    ["GET", "/api/editing/render/status"],
+    ["POST", "/api/editing/render/cancel"],
+    ["POST", "/api/editing/render/retry"],
+  ];
+  for (const [method, path] of routes) {
+    assert.equal(localAlphaRouteDisposition(method, path), "pass", `${method} ${path}`);
+  }
+});
+
+test("editing routes require the exact method and unknown editing routes stay denied", () => {
+  const wrongMethodRoutes: [string, string][] = [
+    ["GET", "/api/editing/plans/create"],
+    ["POST", "/api/editing/plans/get"],
+    ["DELETE", "/api/editing/plans/update"],
+    ["GET", "/api/editing/render/start"],
+    ["POST", "/api/editing/render/status"],
+    ["HEAD", "/api/editing/plans/list"],
+  ];
+  for (const [method, path] of wrongMethodRoutes) {
+    assert.equal(localAlphaRouteDisposition(method, path), "forbidden", `${method} ${path}`);
+  }
+  assert.equal(localAlphaRouteDisposition("POST", "/api/editing/render/autoRetry"), "forbidden");
+  assert.equal(localAlphaRouteDisposition("POST", "/api/editing/plans/../render/start"), "forbidden");
+});
+
 test("canonical method, case, trailing slash and query/hash resolve to the same allowlist entry", () => {
   const equivalentRoutes: [string, string][] = [
     ["get", "/api/creative/plans/get"],

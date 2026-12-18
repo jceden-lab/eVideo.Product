@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-17 (Asia/Shanghai)",
+  "branch": "V1.0.0.0_dev",
+  "head": "327705043a4769e7a8b1e65765b270045d75c582",
+  "archiveSha256": "6A4FD41E4C52D876593F54253CCF36F9495AB4098EE7FD1C8BB136F5F8384E6F",
+  "buildHash": "2qlp6w0whi33w",
+  "acceptanceRootRoot1": "C:\\Users\\love_\\eVideoAcceptance\\a2-ui-20261217",
+  "acceptanceRootRoot2": "C:\\Users\\love_\\eVideoAcceptance\\a2-ui-failure-20261217",
+  "root1PlanStatus": "completed",
+  "root1Steps": 21,
+  "root1ProjectRevision": 14,
+  "root1MockCountersFinal": "{} (reset for failure prep; calls log contains 8 generate-start/generate-done pairs = 4 image + 4 video)",
+  "root2PlanId": "77cc31f1-0bff-45aa-80e6-08e0e51e22a8",
+  "root2PlanStatus": "failed",
+  "root2States": "succeeded:18, failed:1, blocked:2",
+  "root2ProjectRevision": 13,
+  "root2Assets": 3,
+  "root2MockCounters": "{\"image\":4,\"video\":3}",
+  "syntheticAgentCalls": 12
+}

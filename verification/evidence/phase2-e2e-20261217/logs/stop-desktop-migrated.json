@@ -1,0 +1,16 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated",
+  "stopped": [
+    {
+      "id": 42984,
+      "name": "bun",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated\\app\\eVideo\\bin\\bun.exe"
+    },
+    {
+      "id": 51048,
+      "name": "launcher",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated\\app\\eVideo\\bin\\launcher.exe"
+    }
+  ],
+  "remaining": []
+}

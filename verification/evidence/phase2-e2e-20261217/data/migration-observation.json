@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-17T20:10:48.3337064+08:00",
+  "migrationMethod": "manual copy of exported ZIP contents into a fresh isolated acceptance root (simulation fixture; not a product import feature)",
+  "reasonNoProductImport": "Desktop home/projects UI exposes new/open existing/export ZIP actions only; no local ZIP import action or route was found.",
+  "originalDataDir": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\data",
+  "newDataDir": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated\\data",
+  "newWorkspace": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-migrated\\workspaces\\phase2-migrated",
+  "originalDataDirArtifacts": {
+    "creativeRuns": true,
+    "renderJobs": true,
+    "mediaTasks": true
+  },
+  "newDataDirArtifacts": {
+    "creativeRuns": false,
+    "renderJobs": false,
+    "mediaTasks": false
+  },
+  "workspace": {
+    "projectAssetCount": 4,
+    "derivedOutputFileExists": true,
+    "projectJsonExists": true
+  },
+  "uiObserved": {
+    "finalVideoPlayerPresent": false,
+    "creativePlanCard": "Request failed with status code 404",
+    "conversationHistoryRestored": true,
+    "explanation": "EditPlan is stored in project.json and survives; renderJob is stored in per-dataDir renderJobs and is absent after migration, so output path is unavailable and the player/save flow cannot restore.",
+    "editPlanCard": "第 2 版 · 已完成 · 已批准第 2 版 · 3 个输入快照",
+    "outputMetadataVisible": true
+  }
+}

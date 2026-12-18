@@ -1,0 +1,21 @@
+✔ new creative session denies side effects before any plan exists (1.0018ms)
+✔ existing governed plan does not turn unrelated tools into approved steps (0.2251ms)
+✔ read-only inspection and plan operations remain available (0.2142ms)
+✔ generic ffmpeg/ffprobe tools stay blocked in governed sessions so editing cannot bypass the fixed compiler (0.1554ms)
+✔ non-creative sessions without a plan keep the pre-existing unrestricted tool policy (0.1424ms)
+✔ governed editing tools are allowed but approval is enforced by the backend (0.1939ms)
+✔ creative plan metadata routes are allowed through the local desktop gateway (1.0607ms)
+✔ unknown creative routes remain denied by the local desktop gateway (0.1472ms)
+✔ creative plan grants do not authorize other HTTP methods (0.1845ms)
+✔ editing plan and render routes are allowed through the local desktop gateway (0.1981ms)
+✔ editing routes require the exact method and unknown editing routes stay denied (0.1714ms)
+✔ canonical method, case, trailing slash and query/hash resolve to the same allowlist entry (0.1461ms)
+✔ traversal, backslashes, repeated slashes and encoded unknown paths cannot bypass the allowlist (0.2105ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.0728

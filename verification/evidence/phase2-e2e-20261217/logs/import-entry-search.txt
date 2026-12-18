@@ -1,0 +1,6 @@
+toonflow/apps/server/src/routes/workspaces\files\export.ts:81:  if (bytes.byteLength > maxBytes) throw Object.assign(new Error("项目 ZIP 文件不能超过 1 GB"), { status: 413 });
+toonflow/apps/web/src/components/agent\editPlanCard.vue:135:          <el-button size="small" :loading="exporting" @click="exportProjectZip">导出项目 ZIP</el-button>
+toonflow/apps/web/src/components/agent\editPlanCard.vue:137:        <p class="planMeta">成片以派生素材随项目保存并进入项目 ZIP；内部渲染暂存目录不会导出。</p>
+toonflow/apps/web/src/components/agent\editPlanCard.vue:493:    error.value = actionError(cause, "导出项目 ZIP 失败");
+toonflow/apps/web/src/pages/home\pages\explore\publishWorkDialog.vue:179:  if (!archive.size || archive.size > maxProjectBytes) throw new Error("项目 ZIP 不能为空且不能超过 512 MB");
+toonflow/apps/web/src/pages/home\pages\explore\publishProjectPicker.vue:5:      <el-button :icon="IconFileZip" @click="archiveInput?.click()">选择 ZIP 压缩包</el-button>

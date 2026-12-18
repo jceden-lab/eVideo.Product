@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T09:13:10.398Z",
+  "files": [
+    {
+      "path": "data/git-branch.txt",
+      "bytes": 14,
+      "sha256": "ae27b452de8f8bdb33c3876b96be5a303afc40d2476f4816ae0677e0990fd7a7"
+    },
+    {
+      "path": "data/git-head.txt",
+      "bytes": 42,
+      "sha256": "64ea6cc32d3caf7f798df7e0c8b3045b10498e08d60b5ae44dfa2b7102e4e541"
+    },
+    {
+      "path": "data/git-status-short.txt",
+      "bytes": 1623,
+      "sha256": "5ac9707bdc68b336946fee1130293c7dda2fe8b54cfb1d674c313642bcf160b5"
+    },
+    {
+      "path": "data/media-tasks-summary.json",
+      "bytes": 5808,
+      "sha256": "372afe0b461e249bacd0f9d3f5eafdb5f45fff4926c8a61d98a888268f09b1ac"
+    },
+    {
+      "path": "data/mock-media-calls-root1.ndjson",
+      "bytes": 2486,
+      "sha256": "29bbd74389f4acb4533a775a35972786af10d2b5625ef19d513bb0fef6a6fce5"
+    },
+    {
+      "path": "data/mock-media-calls-root2-failure.ndjson",
+      "bytes": 2255,
+      "sha256": "110b32425702ee4ec3664ff9dd819cf356cfe39c8427e1f42f798f411113bf58"
+    },
+    {
+      "path": "data/mock-media-config-failure.json",
+      "bytes": 152,
+      "sha256": "78870fd72a0e79f3fab194c325a09a0a1d190ae4f8d2054c22ef5d758821b014"
+    },
+    {
+      "path": "data/mock-media-config-success.json",
+      "bytes": 42,
+      "sha256": "6114be759e0f2b39c59a6a70777854e6e08fe94f7371473202e12818adbb0d49"
+    },
+    {
+      "path": "data/plan-completed-7d46ec9c.json",
+      "bytes": 18068,
+      "sha256": "f05b47476f852e8d5724f67bc2453fe9459cab95863b69591f0535ca89484e0d"
+    },
+    {
+      "path": "data/plan-failed-77cc31f1.json",
+      "bytes": 17622,
+      "sha256": "524cb5ef78f59443a6140c635d8a8bf808dbb8c17fbf2ec303524577e54e18bf"
+    },
+    {
+      "path": "data/plan-stuck-running-d6f37163.json",
+      "bytes": 15090,
+      "sha256": "44aa2fdd5e81fb49aae84290e796cbdb4f308cc9750eb41a417382bb78c0a35a"
+    },
+    {
+      "path": "data/project-failure.json",
+      "bytes": 4220,
+      "sha256": "6a3768d728dbc2d446869ba596b158e888f78de28ae7c42ea3ab54647777cb89"
+    },
+    {
+      "path": "data/project-success.json",
+      "bytes": 5454,
+      "sha256": "203a406f9c6696f2dcf15f877f5e5dbed19f59c1412e6e49dfaad0a4cc093bff"
+    },
+    {
+      "path": "data/run-metadata.json",
+      "bytes": 923,
+      "sha256": "6777b3257cb267205fa63f431232e4466ac2b24dff1a4e65dd776a835b02cd42"
+    },
+    {
+      "path": "data/synthetic-agent-calls.ndjson",
+      "bytes": 8410,
+      "sha256": "503cb52c62835dc49e5189cca48a2df1ca350a86ba73741017edbc601391110e"
+    },
+    {
+      "path": "harness/a2SyntheticAgentServer.ts",
+      "bytes": 10266,
+      "sha256": "1424a537580e5098094c34d743304587bf3f114a31cf00b5796f4e278137a7fa"
+    },
+    {
+      "path": "harness/mockMediaBundlePatch.mjs",
+      "bytes": 5160,
+      "sha256": "5962b32a2dce77efe8cd126f2c52561ae7eeaf1e800d3e61f7fda587a7801253"
+    },
+    {
+      "path": "screenshots/01-plan-created-bottom.png",
+      "bytes": 126296,
+      "sha256": "53705154971f21f9ba2711b35fa1348d0380149fcdef799b4e39ba72b14c8cd1"
+    },
+    {
+      "path": "screenshots/02-plan-card-top.png",
+      "bytes": 138690,
+      "sha256": "ffe06ae4b047173f59c34c871700a2651643729a0c3a5461b1feb6f29c5a4404"
+    },
+    {
+      "path": "screenshots/03-plan-card-mid.png",
+      "bytes": 132031,
+      "sha256": "e3cbc411acfc98210dad7fdd7817df536f08cbbddd7903ac93cb3ea40f7aa732"
+    },
+    {
+      "path": "screenshots/04-executing.png",
+      "bytes": 127591,
+      "sha256": "503d121e251f42fef8239cc882c2d9695c984f181f90f264cb48f0aff1cb365a"
+    },
+    {
+      "path": "screenshots/05-completed.png",
+      "bytes": 134042,
+      "sha256": "16674c3811b783a38b79980a548baadc0722b9c7537f862658fd21fb31d5f2b0"
+    },
+    {
+      "path": "screenshots/06-completed-results.png",
+      "bytes": 106576,
+      "sha256": "af9d11eb577768810b8440e1afe9b01056f8f04682fb7fc0ff42855c77e40666"
+    },
+    {
+      "path": "screenshots/07-after-refresh.png",
+      "bytes": 133422,
+      "sha256": "369add5d8a715789cd951ed6790e048394586bad0df9d68fac379cae3ad913b7"
+    },
+    {
+      "path": "screenshots/08-failure-plan-created.png",
+      "bytes": 124213,
+      "sha256": "7c7faf1200591280c573e9932d1d71c56d899251dc62dbbbfcf9946db19518bd"
+    },
+    {
+      "path": "screenshots/09-defect-stuck-running-bottom.png",
+      "bytes": 130162,
+      "sha256": "8f42230979a1cb400c5888379a9231ed12ea609bc5047e179f7a02c04bc0a6fb"
+    },
+    {
+      "path": "screenshots/09b-defect-stuck-running-steps.png",
+      "bytes": 123654,
+      "sha256": "fafc20715632b43ff91e6b35b756bf0b6cd7de740db80b577577672922efb3a1"
+    },
+    {
+      "path": "screenshots/10-failure-after-execution.png",
+      "bytes": 133278,
+      "sha256": "b90e189093a8fba987879a502f58b7ac30dea27aedeaa43fe22741ce574aee6c"
+    },
+    {
+      "path": "screenshots/11-failure-detail.png",
+      "bytes": 119526,
+      "sha256": "0615b06bb4342d8f37d72f97bae7813ce45b5c0e87d53f41229a7389a70a437c"
+    },
+    {
+      "path": "screenshots/12-failure-reason-blocked.png",
+      "bytes": 119113,
+      "sha256": "03f5984037861e44696e39ff68187fcc292852ba53f7a51fd07bdad9e5fef1a8"
+    },
+    {
+      "path": "screenshots/13-failure-after-refresh.png",
+      "bytes": 132695,
+      "sha256": "6cb5d442837ce109536e590ba78aab96ff17db58133d1d1981264a295ac352e4"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "zipBytes": 417536,
+  "zipSha256": "df7517bd8a894d3b49be242d1413216195b63b7200aab2e1bdc4f3ff78e7e28d",
+  "entryCount": 16,
+  "entries": [
+    ".agent",
+    ".agent/sessions",
+    ".agent/sessions/2026-12-17T11-51-50-771Z_01a283d8-26f3-7091-ac1e-b9897953e394.jsonl",
+    "画布1.json",
+    "assets",
+    "assets/editing",
+    "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447",
+    "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+    "assets/generated",
+    "assets/generated/image8245369ab7be49de9d4fdc319566e3560.png",
+    "assets/generated/image9fe09573a9d84e658e96e7fef615b19d0.png",
+    "assets/generated/imageae5aa5ab08da466b8820515bb20c28cb0.png",
+    "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4",
+    "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4",
+    "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4",
+    "project.json"
+  ],
+  "stagingEntryCount": 0,
+  "projectJsonIdentical": true,
+  "projectJsonSha256": "10a12f1a9b7042d035b991cadf0e4d1dc6c6020e70fb6f25bebea25f6692e73d",
+  "assets": [
+    {
+      "id": "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+      "kind": "video",
+      "path": "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4",
+      "origin": "original",
+      "derivedFrom": null,
+      "fileExists": true,
+      "projectSha256": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+      "actualSha256": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+      "match": true
+    },
+    {
+      "id": "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+      "kind": "video",
+      "path": "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4",
+      "origin": "original",
+      "derivedFrom": null,
+      "fileExists": true,
+      "projectSha256": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+      "actualSha256": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+      "match": true
+    },
+    {
+      "id": "be30757c-7641-42bd-a2d2-35574ebfdc7f",
+      "kind": "video",
+      "path": "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4",
+      "origin": "original",
+      "derivedFrom": null,
+      "fileExists": true,
+      "projectSha256": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+      "actualSha256": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+      "match": true
+    },
+    {
+      "id": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+      "kind": "video",
+      "path": "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+      "origin": "derived",
+      "derivedFrom": [
+        "2efdf969-514b-4942-abcc-c5c2ed0998e7",
+        "618c4ba3-e215-43bb-aa52-e8b2934d0acd",
+        "be30757c-7641-42bd-a2d2-35574ebfdc7f"
+      ],
+      "fileExists": true,
+      "projectSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+      "actualSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+      "match": true
+    }
+  ],
+  "editPlans": 1,
+  "shots": 3,
+  "characters": 2,
+  "scenes": 2
+}

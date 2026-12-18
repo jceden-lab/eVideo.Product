@@ -1,0 +1,52 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main",
+  "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\data",
+  "ffmpegDir": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\data\\ffmpeg\\win32-x64",
+  "mockDir": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\mock-media",
+  "ffmpegSha256": "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00",
+  "ffprobeSha256": "3a7e2dc003dc2cd1472827e4c7c4f056ae1ae0ae7c5bbc580c99b49827351ba4",
+  "fixtures": [
+    {
+      "mediaType": "image",
+      "shot": 1,
+      "file": "image-01.png",
+      "bytes": 16042,
+      "sha256": "7104b9e5ef2962d8275e3413d15ad1352678c923d221a7d9c6b136d2730ff7c2"
+    },
+    {
+      "mediaType": "video",
+      "shot": 1,
+      "file": "video-01.mp4",
+      "bytes": 60097,
+      "sha256": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610"
+    },
+    {
+      "mediaType": "image",
+      "shot": 2,
+      "file": "image-02.png",
+      "bytes": 20859,
+      "sha256": "9159138db7fe775d2487854848cee44d1cc9a67dc7221423cf5520b34e2452fa"
+    },
+    {
+      "mediaType": "video",
+      "shot": 2,
+      "file": "video-02.mp4",
+      "bytes": 62073,
+      "sha256": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa"
+    },
+    {
+      "mediaType": "image",
+      "shot": 3,
+      "file": "image-03.png",
+      "bytes": 18134,
+      "sha256": "ef1234ae09c48fa6d518f4d4b418d01c0b0d4381c1f159837b8869f35e2deaf3"
+    },
+    {
+      "mediaType": "video",
+      "shot": 3,
+      "file": "video-03.mp4",
+      "bytes": 60693,
+      "sha256": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843"
+    }
+  ]
+}

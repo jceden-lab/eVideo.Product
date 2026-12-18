@@ -1,0 +1,81 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\m0Migration.test.ts:
+(pass) M0-01 播放器路径：Asset 优先，renderJob 仅保留历史信息，迁移无 job 仍可恢复 [70.31ms]
+(pass) M0-01 安全：路径穿越、绝对路径、保留名与暂存目录均拒绝 [0.23ms]
+(pass) M0-01 完整性：文件不存在与 SHA-256 不一致均有明确错误且不产生已校验输出 [23.68ms]
+117 | }
+118 | 
+119 | export async function resolveWorkspacePath(root: string, path: string, allowMissingParents = false) {
+120 |   if (isAbsolute(path) || path.split(/[\\/]/).some(part => part === ".." || /[<>:"|?*\x00-\x1f]/.test(part)
+121 |     || (process.platform === "win32" && part !== "." && (/[. ]$/.test(part) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))))) {
+122 |     throw Object.assign(new Error("文件路径无效"), { status: 400 });
+                                  ^
+error: 文件路径无效
+ status: 400,
+
+      at resolveWorkspacePath (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\workspace\files.ts:122:29)
+      at resolveWorkspaceFile (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\workspace\files.ts:116:10)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\workspaces\files\read.ts:13:42)
+
+117 | }
+118 | 
+119 | export async function resolveWorkspacePath(root: string, path: string, allowMissingParents = false) {
+120 |   if (isAbsolute(path) || path.split(/[\\/]/).some(part => part === ".." || /[<>:"|?*\x00-\x1f]/.test(part)
+121 |     || (process.platform === "win32" && part !== "." && (/[. ]$/.test(part) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))))) {
+122 |     throw Object.assign(new Error("文件路径无效"), { status: 400 });
+                                  ^
+error: 文件路径无效
+ status: 400,
+
+      at resolveWorkspacePath (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\workspace\files.ts:122:29)
+      at resolveWorkspaceFile (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\workspace\files.ts:116:10)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\workspaces\files\read.ts:13:42)
+
+ 9 | 
+10 | const router = Router();
+11 | 
+12 | export default router.get("/", validateFields({ directory: z.string().min(1).max(4096), path: z.string().max(4096), snapshot: z.enum(["true"]).optional(), maxBytes: z.coerce.number().int().positive().max(20 * 1024 * 1024).optional() }, "query"), async (req, res, next) => {
+13 |   const { path } = await u.workspaceFile.resolveWorkspaceFile(req, req.query.directory as string, req.query.path as string);
+14 |   const file = await lstat(path);
+                          ^
+ENOENT: no such file or directory, lstat 'C:\Users\love_\AppData\Local\Temp\evideo-m0-migration-test-ofuZO2\data\workspaces\http-read-4\assets\editing\output.mp4'
+    path: "C:\\Users\\love_\\AppData\\Local\\Temp\\evideo-m0-migration-test-ofuZO2\\data\\workspaces\\http-read-4\\assets\\editing\\output.mp4",
+ syscall: "lstat",
+   errno: -4058,
+    code: "ENOENT"
+
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\workspaces\files\read.ts:14:22)
+
+(pass) M0-01 HTTP：真实读取端点校验路径边界，文件缺失返回 404 [420.23ms]
+860 |   });
+861 | }
+862 | 
+863 | export async function getPlan(cwd: string, planId: string) {
+864 |   const plan = await readPlan(cwd, planId);
+865 |   if (!plan) throw Object.assign(new Error("创作计划不存在"), { status: 404 });
+                                           ^
+error: 创作计划不存在
+ status: 404,
+
+      at getPlan (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\creativeRuns.ts:865:38)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\creative\plans\get.ts:13:90)
+
+606 | async function readPlan(cwd: string, planId: string) {
+607 |   const file = planPath(cwd, planId);
+608 |   try {
+609 |     const info = await lstat(file);
+610 |     if (!info.isFile() || info.isSymbolicLink()) throw Object.assign(new Error("创作计划记录无效"), { status: 403 });
+611 |     const raw = JSON.parse(await readFile(file, "utf8")) as unknown;
+                           ^
+SyntaxError: JSON Parse error: Expected '}'
+      at readPlan (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\creativeRuns.ts:611:22)
+      at async getPlan (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\creativeRuns.ts:864:22)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\creative\plans\get.ts:13:90)
+
+(pass) M0-02 Creative Plan：仅 404 转为历史不可用；实际 200/500/断网保持区别，v1/v2 正常 [101.97ms]
+(pass) M0 回归：恢复读取不改 project.json、不新建 renderJob、不触发 FFmpeg 或模型任务 [28.02ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [2.99s]

@@ -1,0 +1,19 @@
+{
+  "outputAssetId": "fe5cdb21-7254-42c8-b34f-b0e249dfabf3",
+  "outputAssetPath": "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+  "projectAssetSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+  "workspaceOutputSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+  "savedExportPath": "exports/phase2-final-output.mp4 (in isolated acceptance root)",
+  "savedExportBytes": 217907,
+  "savedExportSha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+  "zipRelativeEntry": "assets/editing/72571fb9-82b7-4a44-be7b-2a1328b3e447/b5b01832-9d46-4179-9c47-967a6c7cee74.mp4",
+  "zipEntrySha256": "a9992470785c3b8ae4be08abee0fb567771c01b201ddd4bdf0bbed746101bce6",
+  "savedMatchesAsset": true,
+  "zipEntryMatchesAsset": true,
+  "allHashMatches": true,
+  "zipPath": "exports/phase2-project-export.zip (in isolated acceptance root)",
+  "zipBytes": 417536,
+  "zipSha256": "df7517bd8a894d3b49be242d1413216195b63b7200aab2e1bdc4f3ff78e7e28d",
+  "ffprobe": "verification/evidence/phase2-e2e-20261217/data/ffprobe-output.json",
+  "audioLevels": "verification/evidence/phase2-e2e-20261217/data/audio-volumedetect.txt"
+}

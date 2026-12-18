@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\verificationTools.test.ts:
+(pass) 证据目录 seal 与 verify-manifest 检测缺失、篡改与多余文件 [16.09ms]
+(pass) inspect-plan 校验采用记录与媒体任务一致性，并报告不一致 [8.60ms]
+(pass) desktopSandbox 生成的隔离环境变量全部指向目标根 [0.22ms]
+(pass) doctor CLI 校验 Bun 锁版本并报告隔离边界 [164.15ms]
+
+ 4 pass
+ 0 fail
+Ran 4 tests across 1 file. [1147.00ms]

@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-18T01:32:49.681Z",
+  "files": [
+    {
+      "path": "data/build-summary.json",
+      "bytes": 727,
+      "sha256": "b0e2e8f7b8405210965d2342386595bc54e35c80eb51a9bb4ea9d0b07ad7033d"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 646,
+      "sha256": "7c32300424f984a99ec1f728afcbdf1192094716cb65b045a04d13a60b2a33a5"
+    },
+    {
+      "path": "data/m0-build.metadata.json",
+      "bytes": 112,
+      "sha256": "88fc77035c111dbc45038daa6e21045036655267003e14ad6a7becc498c3020c"
+    },
+    {
+      "path": "data/runtime-state.json",
+      "bytes": 1900,
+      "sha256": "f379a4ae90726ee3468e2ee8e2de34d26cb0585caaa942eaacf5312117be5b76"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 614,
+      "sha256": "e64b01286d87474f74ae5675dfd05a29680d12b43b55e2e357dfb2bf6df6d48a"
+    },
+    {
+      "path": "data/ui-observations.json",
+      "bytes": 4604,
+      "sha256": "880332f358276d09eda308bcd8d717e24bf41384b21cb02f6f70920faf90f15b"
+    },
+    {
+      "path": "harness/driveNativeSaveDialog.ps1",
+      "bytes": 2667,
+      "sha256": "731ded5003c994ecb2140a9decdfc87c80da6f6f8837c805f32b36c19d7f4a7d"
+    },
+    {
+      "path": "logs/doctor-final.json",
+      "bytes": 3339,
+      "sha256": "db003fe5a14ea9e032472e17e466a28cbdfc9bc41611252ee3864957d68c7e4a"
+    },
+    {
+      "path": "logs/prepare-desktop.json",
+      "bytes": 800,
+      "sha256": "baeb024fc2fed4868b93d4539e950a53d130aecfe71d9468710d2fad97d2fd99"
+    },
+    {
+      "path": "logs/restart-desktop.json",
+      "bytes": 218,
+      "sha256": "080d4d33133adf4570ced8cf5887f61ca18c806e2dab6983d685298e7a00683a"
+    },
+    {
+      "path": "logs/start-desktop.json",
+      "bytes": 218,
+      "sha256": "f72526aa35d660bc709f5e9a87ce8eb4957212214779e8343f27dc35f66d697a"
+    },
+    {
+      "path": "logs/stop-desktop-final.json",
+      "bytes": 458,
+      "sha256": "88c69a950d8707e70128e267a101083ad38e5db8682e9302cb1572751fa934d4"
+    },
+    {
+      "path": "logs/stop-desktop.json",
+      "bytes": 458,
+      "sha256": "3be9b49c7f8f6037e3522f75607e99468e36c27721c6e6367122e9299d1f1410"
+    },
+    {
+      "path": "logs/test-creativePlanV2.txt",
+      "bytes": 2254,
+      "sha256": "bde87c3c17f4039a761cfdc17a20f5def838aa6456e716427be834486357d5ab"
+    },
+    {
+      "path": "logs/test-creativeRuns.txt",
+      "bytes": 1957,
+      "sha256": "72d11616803e90e61f0ff8c062263e9161b882b5b38180caa7ec5ad362c8839a"
+    },
+    {
+      "path": "logs/test-editing.txt",
+      "bytes": 2567,
+      "sha256": "dd66eb5e64470dff6b374ebe4f6d33d9d2cabad9ce313ba963b86dfd1a4b9a81"
+    },
+    {
+      "path": "logs/test-editingC3.txt",
+      "bytes": 596,
+      "sha256": "9a43bd18af1d4739965534baeda954f1e3707568b91d5fbccea7cf1d5f705a68"
+    },
+    {
+      "path": "logs/test-klingVideo45.txt",
+      "bytes": 894,
+      "sha256": "30c5b68e1658d88c1eb82bef7827d867501f46bf45d8d7db633eedddf328fe69"
+    },
+    {
+      "path": "logs/test-m0Migration.txt",
+      "bytes": 5429,
+      "sha256": "afac776d15e5a2f8ecb75c3ca54e98d131acdfc106d24dcd186bd645634bcc67"
+    },
+    {
+      "path": "logs/test-node-policy.txt",
+      "bytes": 1333,
+      "sha256": "238ca19d2286bf82a005e2a2bf25463d2ce25cb469e03e669afe232ce2b4bfaf"
+    },
+    {
+      "path": "logs/test-projectModel.txt",
+      "bytes": 764,
+      "sha256": "8bf072ce44297028c006ed3ac17dfd98835d987be312d01cffbf2accf1cabe13"
+    },
+    {
+      "path": "logs/test-verificationTools.txt",
+      "bytes": 472,
+      "sha256": "b7668c1bf6779da1e6447b89b17bdbedc113c0f663fc6ccbabb610d58f3b0415"
+    },
+    {
+      "path": "logs/typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/typecheck-web.txt",
+      "bytes": 11,
+      "sha256": "f4ec03838879c86c585aed01d70b7736b973449df2408d8094274ac2143e43a5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9508,
+      "sha256": "58a82ffd8467c2756119a78eb33965ec498178dc60a1fcc8f4df0561fa401c7d"
+    },
+    {
+      "path": "screenshots/01-migrated-player-restored.png",
+      "bytes": 119508,
+      "sha256": "e9011d425625b6cdfec78d053ba5f405ad4fa131d4dfbf538b210a1225ba71bb"
+    },
+    {
+      "path": "screenshots/02-migrated-player-playing.png",
+      "bytes": 119121,
+      "sha256": "feb4424a9bc8358424a1099ef32c1cfa185f99203c813b7c40f3b0f30479e51f"
+    },
+    {
+      "path": "screenshots/03-after-save-success.png",
+      "bytes": 118611,
+      "sha256": "0e42e81a7c98c1229216d62a896261b4e7825658757a9f3bf4dbefe5f589c4f8"
+    },
+    {
+      "path": "screenshots/04-locate-in-folder.png",
+      "bytes": 80887,
+      "sha256": "c40c522d2782c80ca706fe773daac5e8938435711215e3bb67f7189cfb646ba9"
+    },
+    {
+      "path": "screenshots/05-creative-plan-history-unavailable.png",
+      "bytes": 128806,
+      "sha256": "fa38b02c0cb791149b4163c79df741065640f187fdfd205f0e0f522afbb0b568"
+    },
+    {
+      "path": "screenshots/06-f5-player-restored.png",
+      "bytes": 119433,
+      "sha256": "314aab5c828f4fbd759fde1d9cdbcaca95a8e1a768ebbb9f6e2e174d51645fe8"
+    },
+    {
+      "path": "screenshots/07-restart-player-restored.png",
+      "bytes": 118900,
+      "sha256": "c5a626e23a9a32bf3858b32b0787db019067e6fabe6d69ebca6e4a3a6839875a"
+    },
+    {
+      "path": "screenshots/08-restart-history-unavailable.png",
+      "bytes": 128525,
+      "sha256": "249a7f51bf9001e4ef5db7e190d94164b98202b4a41654a847df86ab58d7d888"
+    },
+    {
+      "path": "screenshots/09-hash-mismatch-blocked.png",
+      "bytes": 124981,
+      "sha256": "3c467d31d557de4f8d2b68283b292c3ca1b2beea125c86172a041a947868112e"
+    },
+    {
+      "path": "screenshots/10-missing-file-explicit-error.png",
+      "bytes": 124234,
+      "sha256": "105f89f3750cca7593ff6289046a773688e2f274f651517e1da93963a2a66dab"
+    }
+  ]
+}

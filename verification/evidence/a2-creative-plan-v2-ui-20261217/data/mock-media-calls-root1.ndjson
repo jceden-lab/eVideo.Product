@@ -1,0 +1,17 @@
+
+{"at":"2026-12-17T09:02:39.756Z","event":"generate-start","mediaType":"image","call":1,"prompt":"温暖治愈的儿童绘本风，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。"}
+{"at":"2026-12-17T09:02:40.657Z","event":"generate-done","mediaType":"image","call":1,"bytes":3456}
+{"at":"2026-12-17T09:02:41.451Z","event":"generate-start","mediaType":"video","call":1,"prompt":"镜头缓慢推进，夏日小镇远景，林小满沿着石板路跑向街角的云朵邮局。"}
+{"at":"2026-12-17T09:02:42.652Z","event":"generate-done","mediaType":"video","call":1,"bytes":121152}
+{"at":"2026-12-17T09:02:43.350Z","event":"generate-start","mediaType":"image","call":2,"prompt":"温暖治愈的儿童绘本风，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。"}
+{"at":"2026-12-17T09:02:44.252Z","event":"generate-done","mediaType":"image","call":2,"bytes":3456}
+{"at":"2026-12-17T09:02:44.998Z","event":"generate-start","mediaType":"video","call":2,"prompt":"镜头缓慢推进，云朵邮局门口，林小满推开门，一封发光的信从云朵信箱飘落。"}
+{"at":"2026-12-17T09:02:46.200Z","event":"generate-done","mediaType":"video","call":2,"bytes":121152}
+{"at":"2026-12-17T09:02:47.018Z","event":"generate-start","mediaType":"image","call":3,"prompt":"温暖治愈的儿童绘本风，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。"}
+{"at":"2026-12-17T09:02:47.919Z","event":"generate-done","mediaType":"image","call":3,"bytes":3456}
+{"at":"2026-12-17T09:02:48.596Z","event":"generate-start","mediaType":"video","call":3,"prompt":"镜头缓慢推进，云朵邮局大厅内，云朵邮差飞来，把信轻轻递到林小满手中。"}
+{"at":"2026-12-17T09:02:49.797Z","event":"generate-done","mediaType":"video","call":3,"bytes":121152}
+{"at":"2026-12-17T09:02:50.529Z","event":"generate-start","mediaType":"image","call":4,"prompt":"温暖治愈的儿童绘本风，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。"}
+{"at":"2026-12-17T09:02:51.430Z","event":"generate-done","mediaType":"image","call":4,"bytes":3456}
+{"at":"2026-12-17T09:02:52.169Z","event":"generate-start","mediaType":"video","call":4,"prompt":"镜头缓慢推进，林小满和云朵邮差并肩站在窗口，望向洒满阳光的小镇与远处天空。"}
+{"at":"2026-12-17T09:02:53.370Z","event":"generate-done","mediaType":"video","call":4,"bytes":121152}

@@ -1,0 +1,26 @@
+{
+  "A": {
+    "id": "70907778-8b1b-4192-8038-f5a3b62713c4",
+    "path": "素材 目录/片段 A.mp4",
+    "durationMs": 4000,
+    "width": 640,
+    "height": 360,
+    "hasAudio": true
+  },
+  "B": {
+    "id": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+    "path": "素材 目录/片段 B.mp4",
+    "durationMs": 3000,
+    "width": 360,
+    "height": 640,
+    "hasAudio": false
+  },
+  "C": {
+    "id": "8b805fde-b9d4-4432-ab72-addea90f9152",
+    "path": "素材 目录/长片段 C.mp4",
+    "durationMs": 30000,
+    "width": 1280,
+    "height": 720,
+    "hasAudio": true
+  }
+}

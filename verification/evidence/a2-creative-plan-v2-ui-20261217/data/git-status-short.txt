@@ -1,0 +1,31 @@
+ M toonflow/apps/desktop/src/localGatewayPolicy.ts
+ M toonflow/apps/server/src/agent/tools/creative.ts
+ M toonflow/apps/server/src/agent/tools/creativePolicy.ts
+ M toonflow/apps/server/src/agent/tools/index.ts
+ M toonflow/apps/server/src/router.ts
+ M toonflow/apps/server/src/routes/creative/plans/save.ts
+ M toonflow/apps/server/src/routes/workspaces/clone.ts
+ M toonflow/apps/server/src/routes/workspaces/files/export.ts
+ M toonflow/apps/server/src/routes/workspaces/files/remove.ts
+ M toonflow/apps/server/src/routes/workspaces/files/rename.ts
+ M toonflow/apps/server/src/routes/workspaces/files/write.ts
+ M toonflow/apps/server/src/types/creative.ts
+ M toonflow/apps/server/src/utils.ts
+ M toonflow/apps/server/src/utils/creativeRuns.ts
+ M toonflow/apps/server/src/utils/mcp/tools.ts
+ M toonflow/apps/server/src/utils/workspace/files.ts
+ M toonflow/apps/web/src/components/agent/conversation.vue
+ M toonflow/apps/web/src/components/agent/conversation/messageList.vue
+ M toonflow/apps/web/src/components/agent/creativePlanCard.vue
+ M toonflow/apps/web/src/components/studio/createTemplateCopy.ts
+ M toonflow/apps/web/src/pages/home/index.vue
+ M toonflow/apps/web/src/stores/workspace.ts
+?? docs/eVideoDocumentationGovernanceAudit.md
+?? docs/eVideoRepositoryArchitectureAudit.md
+?? docs/eVideoV2ProductStrategyAndRoadmap.md
+?? toonflow/apps/server/src/routes/project/
+?? toonflow/apps/server/src/utils/project/
+?? toonflow/apps/web/src/lib/projectModel.ts
+?? verification/creativePlanV2.test.ts
+?? verification/evidence/a2-creative-plan-v2-ui-20261217/
+?? verification/projectModel.test.ts

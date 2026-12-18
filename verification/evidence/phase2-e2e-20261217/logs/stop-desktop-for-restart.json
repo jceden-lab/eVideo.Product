@@ -1,0 +1,16 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main",
+  "stopped": [
+    {
+      "id": 50268,
+      "name": "bun",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\app\\eVideo\\bin\\bun.exe"
+    },
+    {
+      "id": 18800,
+      "name": "launcher",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\app\\eVideo\\bin\\launcher.exe"
+    }
+  ],
+  "remaining": []
+}

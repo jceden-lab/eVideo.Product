@@ -1,0 +1,350 @@
+{
+  "planId": "d80c16f0-4dee-4bc5-b819-cef5d8da71d6",
+  "revision": 36,
+  "status": "completed",
+  "title": "《风车镇的星灯》· 3 镜头短片",
+  "adoptedPath": null,
+  "adoptions": [],
+  "steps": [
+    {
+      "index": 1,
+      "action": "writeStory",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 2,
+      "action": "writeCharacter",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 3,
+      "action": "writeCharacter",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 4,
+      "action": "writeScene",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 5,
+      "action": "writeScene",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 6,
+      "action": "writeShot",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 7,
+      "action": "generateImage",
+      "state": "succeeded",
+      "taskId": "9fe09573-a9d8-4e65-8e96-e7fef615b19d",
+      "artifacts": [
+        "assets/generated/image9fe09573a9d84e658e96e7fef615b19d0.png"
+      ]
+    },
+    {
+      "index": 8,
+      "action": "generateVideo",
+      "state": "succeeded",
+      "taskId": "787f754e-5a4f-4671-8f93-88fcfbc7c352",
+      "artifacts": [
+        "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4"
+      ]
+    },
+    {
+      "index": 9,
+      "action": "adoptMedia",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 10,
+      "action": "writeShot",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 11,
+      "action": "generateImage",
+      "state": "succeeded",
+      "taskId": "8245369a-b7be-49de-9d4f-dc319566e356",
+      "artifacts": [
+        "assets/generated/image8245369ab7be49de9d4fdc319566e3560.png"
+      ]
+    },
+    {
+      "index": 12,
+      "action": "generateVideo",
+      "state": "succeeded",
+      "taskId": "eb6933fc-8c4a-4e65-a5ed-0c27623cc005",
+      "artifacts": [
+        "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4"
+      ]
+    },
+    {
+      "index": 13,
+      "action": "adoptMedia",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 14,
+      "action": "writeShot",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    },
+    {
+      "index": 15,
+      "action": "generateImage",
+      "state": "succeeded",
+      "taskId": "ae5aa5ab-08da-466b-8820-515bb20c28cb",
+      "artifacts": [
+        "assets/generated/imageae5aa5ab08da466b8820515bb20c28cb0.png"
+      ]
+    },
+    {
+      "index": 16,
+      "action": "generateVideo",
+      "state": "succeeded",
+      "taskId": "f4fccfde-0a10-4702-bb6a-32924170ce4b",
+      "artifacts": [
+        "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4"
+      ]
+    },
+    {
+      "index": 17,
+      "action": "adoptMedia",
+      "state": "succeeded",
+      "taskId": null,
+      "artifacts": []
+    }
+  ],
+  "artifacts": [
+    {
+      "stepIndex": 7,
+      "path": "assets/generated/image9fe09573a9d84e658e96e7fef615b19d0.png",
+      "mediaType": "image",
+      "expected": "7104b9e5ef2962d8275e3413d15ad1352678c923d221a7d9c6b136d2730ff7c2",
+      "actual": "7104b9e5ef2962d8275e3413d15ad1352678c923d221a7d9c6b136d2730ff7c2",
+      "match": true
+    },
+    {
+      "stepIndex": 8,
+      "path": "assets/generated/video787f754e5a4f46718f9388fcfbc7c3520.mp4",
+      "mediaType": "video",
+      "expected": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+      "actual": "1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610",
+      "match": true
+    },
+    {
+      "stepIndex": 11,
+      "path": "assets/generated/image8245369ab7be49de9d4fdc319566e3560.png",
+      "mediaType": "image",
+      "expected": "9159138db7fe775d2487854848cee44d1cc9a67dc7221423cf5520b34e2452fa",
+      "actual": "9159138db7fe775d2487854848cee44d1cc9a67dc7221423cf5520b34e2452fa",
+      "match": true
+    },
+    {
+      "stepIndex": 12,
+      "path": "assets/generated/videoeb6933fc8c4a4e65a5ed0c27623cc0050.mp4",
+      "mediaType": "video",
+      "expected": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+      "actual": "3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa",
+      "match": true
+    },
+    {
+      "stepIndex": 15,
+      "path": "assets/generated/imageae5aa5ab08da466b8820515bb20c28cb0.png",
+      "mediaType": "image",
+      "expected": "ef1234ae09c48fa6d518f4d4b418d01c0b0d4381c1f159837b8869f35e2deaf3",
+      "actual": "ef1234ae09c48fa6d518f4d4b418d01c0b0d4381c1f159837b8869f35e2deaf3",
+      "match": true
+    },
+    {
+      "stepIndex": 16,
+      "path": "assets/generated/videof4fccfde0a104702bb6a32924170ce4b0.mp4",
+      "mediaType": "video",
+      "expected": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+      "actual": "d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843",
+      "match": true
+    }
+  ],
+  "tasks": [
+    {
+      "stepIndex": 1,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 2,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 3,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 4,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 5,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 6,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 7,
+      "taskId": "9fe09573-a9d8-4e65-8e96-e7fef615b19d",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "image",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 8,
+      "taskId": "787f754e-5a4f-4671-8f93-88fcfbc7c352",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "video",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 9,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 10,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 11,
+      "taskId": "8245369a-b7be-49de-9d4f-dc319566e356",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "image",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 12,
+      "taskId": "eb6933fc-8c4a-4e65-a5ed-0c27623cc005",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "video",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 13,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 14,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    },
+    {
+      "stepIndex": 15,
+      "taskId": "ae5aa5ab-08da-466b-8820-515bb20c28cb",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "image",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 16,
+      "taskId": "f4fccfde-0a10-4702-bb6a-32924170ce4b",
+      "ok": true,
+      "state": "succeeded",
+      "expectedStepState": "succeeded",
+      "stateMatch": true,
+      "mediaType": "video",
+      "mediaTypeMatch": true,
+      "promptMatch": true,
+      "artifactsMatch": true,
+      "checkpointHashMatch": true,
+      "hasProviderTaskId": false,
+      "providerTaskId": null
+    },
+    {
+      "stepIndex": 17,
+      "taskId": null,
+      "ok": false,
+      "error": "步骤缺少媒体任务 ID"
+    }
+  ],
+  "ok": false
+}

@@ -1,0 +1,30 @@
+{
+  "planId": "55b5e1ec-b442-4996-b3d8-c56fc2019784",
+  "planRevision": 2,
+  "planStatus": "succeeded",
+  "outputAssetId": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+  "outputAssetPath": "assets/editing/55b5e1ec-b442-4996-b3d8-c56fc2019784/c2cccebc-a5a4-410a-abe0-f6894d66ed50.mp4",
+  "origin": "derived",
+  "derivedFrom": [
+    "70907778-8b1b-4192-8038-f5a3b62713c4",
+    "39ce712a-db68-40b1-b3a0-00a8bc883883"
+  ],
+  "sha256": "1a769cfd6392948ed2ce315bfecce454290db4722d97745f2314b3b0aa1e9e29",
+  "size": 157106,
+  "ffprobe": {
+    "video": {
+      "width": 1280,
+      "codec": "h264",
+      "height": 720,
+      "sar": "1:1",
+      "pix_fmt": "yuv420p",
+      "fps": "30/1"
+    },
+    "audio": {
+      "channels": 2,
+      "codec": "aac",
+      "sample_rate": "48000"
+    },
+    "duration": "4.100000"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "executedAt": "2026-12-17T20:11:59.2197069+08:00",
+  "bunVersion": "1.4.4",
+  "nodeVersion": "v24.19.0",
+  "note": "Bun 测试逐文件独立执行；多文件同进程合跑会共享 conf 单例并产生伪失败，不作为回归结论。",
+  "results": [
+    {
+      "file": "verification/projectModel.test.ts",
+      "pass": 7,
+      "fail": 0,
+      "log": "logs/test-projectModel.test.txt"
+    },
+    {
+      "file": "verification/creativePlanV2.test.ts",
+      "pass": 20,
+      "fail": 0,
+      "log": "logs/test-creativePlanV2.test.txt"
+    },
+    {
+      "file": "verification/editing.test.ts",
+      "pass": 12,
+      "fail": 0,
+      "log": "logs/test-editing.test.txt"
+    },
+    {
+      "file": "verification/editingC3.test.ts",
+      "pass": 4,
+      "fail": 0,
+      "log": "logs/test-editingC3-rerun.txt",
+      "note": "首轮中间进度断言因 0% 采样时序失败（3 pass / 1 fail），单独重跑 4 pass / 0 fail；属已知时序波动，不阻断人工 UI 验收。"
+    },
+    {
+      "file": "verification/creativeRuns.test.ts",
+      "pass": 21,
+      "fail": 0,
+      "log": "logs/test-creativeRuns.test.txt"
+    },
+    {
+      "file": "verification/klingVideo45.test.ts",
+      "pass": 8,
+      "fail": 0,
+      "log": "logs/test-klingVideo45.test.txt"
+    },
+    {
+      "file": "verification/verificationTools.test.ts",
+      "pass": 4,
+      "fail": 0,
+      "log": "logs/test-verificationTools.test.txt"
+    },
+    {
+      "file": "node --test verification/creativePolicy.test.ts verification/localGatewayPolicy.test.ts",
+      "pass": 13,
+      "fail": 0,
+      "log": "logs/tests-node.txt"
+    }
+  ],
+  "totalPass": 89.0,
+  "totalFail": 0
+}

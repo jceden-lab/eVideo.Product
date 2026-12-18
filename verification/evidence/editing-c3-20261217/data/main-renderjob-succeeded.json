@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "renderJobId": "c2cccebc-a5a4-410a-abe0-f6894d66ed50",
+  "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+  "editPlanId": "55b5e1ec-b442-4996-b3d8-c56fc2019784",
+  "planRevision": 2,
+  "planDigest": "b469a69c9611cb76faaf2dd38c91549bb46cff5a0143bc1563d1e017d4ba7b1f",
+  "inputProjectRevision": 6,
+  "status": "succeeded",
+  "plannedDurationMs": 4100,
+  "progress": {
+    "percent": 100,
+    "updatedAt": 1797503597490
+  },
+  "output": {
+    "path": "assets/editing/55b5e1ec-b442-4996-b3d8-c56fc2019784/c2cccebc-a5a4-410a-abe0-f6894d66ed50.mp4",
+    "stagingPath": ".evideo-render/c2cccebc-a5a4-410a-abe0-f6894d66ed50/output.partial.mp4",
+    "outputAssetId": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+    "sha256": "1a769cfd6392948ed2ce315bfecce454290db4722d97745f2314b3b0aa1e9e29",
+    "size": 157106,
+    "durationMs": 4100,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "hasAudio": true
+  },
+  "createdAt": 1797503596632,
+  "updatedAt": 1797503597490,
+  "startedAt": 1797503596641,
+  "finishedAt": 1797503597490
+}

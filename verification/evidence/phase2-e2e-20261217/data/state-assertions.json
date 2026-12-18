@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "passCount": 16,
+  "total": 16,
+  "checks": [
+    {
+      "name": "proposed plan is not approved before user confirmation",
+      "pass": true
+    },
+    {
+      "name": "creative plan v2 completed all 17 steps",
+      "pass": true
+    },
+    {
+      "name": "three image and three video steps exist",
+      "pass": true
+    },
+    {
+      "name": "each video first-frame step references its same-shot image step",
+      "pass": true
+    },
+    {
+      "name": "project has story, 2 characters, 2 scenes, 3 ordered shots",
+      "pass": true
+    },
+    {
+      "name": "each shot has exactly one registered original video output",
+      "pass": true
+    },
+    {
+      "name": "project has 3 original assets and 1 derived output asset",
+      "pass": true
+    },
+    {
+      "name": "EditPlan revision 2 is approved and succeeded",
+      "pass": true
+    },
+    {
+      "name": "EditPlan clips follow shot order and point to the three original shot videos",
+      "pass": true
+    },
+    {
+      "name": "UI-edited trim intervals are persisted",
+      "pass": true
+    },
+    {
+      "name": "renderJob succeeded with 1280x720 30fps and AAC",
+      "pass": true
+    },
+    {
+      "name": "derived Asset references the three original shot videos",
+      "pass": true
+    },
+    {
+      "name": "six media tasks succeeded with loopback mock models",
+      "pass": true
+    },
+    {
+      "name": "ZIP roundtrip project equals final snapshot and all Asset hashes match",
+      "pass": true
+    },
+    {
+      "name": "ZIP excludes .evideo-render staging entries",
+      "pass": true
+    },
+    {
+      "name": "saved MP4, ZIP entry and derived Asset SHA-256 are identical",
+      "pass": true
+    }
+  ]
+}

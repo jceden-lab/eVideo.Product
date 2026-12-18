@@ -1,0 +1,134 @@
+[
+  {
+    "title": "两段素材合成 · 720p 成片",
+    "id": "55b5e1ec-b442-4996-b3d8-c56fc2019784",
+    "status": "succeeded",
+    "revision": 2,
+    "outputAssetId": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+    "lastError": null,
+    "jobs": [
+      {
+        "id": "c2cccebc-a5a4-410a-abe0-f6894d66ed50",
+        "status": "succeeded",
+        "progress": 100,
+        "startedAt": 1797503596641,
+        "finishedAt": 1797503597490,
+        "error": null,
+        "path": "assets/editing/55b5e1ec-b442-4996-b3d8-c56fc2019784/c2cccebc-a5a4-410a-abe0-f6894d66ed50.mp4"
+      }
+    ]
+  },
+  {
+    "title": "取消测试 · 长片段",
+    "id": "163eaf9a-ba4e-4edf-a2f0-2394f90bb6e7",
+    "status": "cancelled",
+    "revision": 1,
+    "outputAssetId": null,
+    "lastError": "EDIT_RENDER_CANCELLED",
+    "jobs": [
+      {
+        "id": "40fc6a1b-6f5d-4d47-a165-12466eab4c5e",
+        "status": "cancelled",
+        "progress": 29.766666666666662,
+        "startedAt": 1797503741811,
+        "finishedAt": 1797503743964,
+        "error": "EDIT_RENDER_CANCELLED",
+        "path": "assets/editing/163eaf9a-ba4e-4edf-a2f0-2394f90bb6e7/40fc6a1b-6f5d-4d47-a165-12466eab4c5e.mp4"
+      }
+    ]
+  },
+  {
+    "title": "中断测试 · 长片段",
+    "id": "9ee6150e-8b6f-494d-b990-63460a86b62a",
+    "status": "succeeded",
+    "revision": 1,
+    "outputAssetId": "ea78cef4-f247-4d38-8aa5-111c029c6a1a",
+    "lastError": null,
+    "jobs": [
+      {
+        "id": "e31d6657-85a8-4958-bbe2-50e57032b31e",
+        "status": "interrupted",
+        "progress": 86.53333333333335,
+        "startedAt": 1797503779155,
+        "finishedAt": null,
+        "error": "EDIT_RENDER_INTERRUPTED",
+        "path": "assets/editing/9ee6150e-8b6f-494d-b990-63460a86b62a/e31d6657-85a8-4958-bbe2-50e57032b31e.mp4"
+      },
+      {
+        "id": "daa1c413-8146-4f14-ba5a-f05b7d5636d9",
+        "status": "succeeded",
+        "progress": 100,
+        "startedAt": 1797503824854,
+        "finishedAt": 1797503835098,
+        "error": null,
+        "path": "assets/editing/9ee6150e-8b6f-494d-b990-63460a86b62a/daa1c413-8146-4f14-ba5a-f05b7d5636d9.mp4"
+      }
+    ]
+  },
+  {
+    "title": "失败测试 · 长片段",
+    "id": "c9e4db88-ccd8-40ef-9fe2-d778c6c185a8",
+    "status": "succeeded",
+    "revision": 1,
+    "outputAssetId": "4e34c531-64da-4012-b47b-8097acdfbbaa",
+    "lastError": null,
+    "jobs": [
+      {
+        "id": "d8f76fd6-a225-4c1c-9074-b9b3bc219c27",
+        "status": "failed",
+        "progress": 25.366666666666664,
+        "startedAt": 1797503870614,
+        "finishedAt": 1797503872614,
+        "error": "EDIT_RENDER_FAILED",
+        "path": "assets/editing/c9e4db88-ccd8-40ef-9fe2-d778c6c185a8/d8f76fd6-a225-4c1c-9074-b9b3bc219c27.mp4"
+      },
+      {
+        "id": "dd434c37-95bb-4a7c-93b6-4196c593ff50",
+        "status": "succeeded",
+        "progress": 100,
+        "startedAt": 1797503879457,
+        "finishedAt": 1797503885316,
+        "error": null,
+        "path": "assets/editing/c9e4db88-ccd8-40ef-9fe2-d778c6c185a8/dd434c37-95bb-4a7c-93b6-4196c593ff50.mp4"
+      }
+    ]
+  },
+  {
+    "title": "登记测试 · 长片段",
+    "id": "53f80a87-0579-43ab-a71f-8451319b905e",
+    "status": "succeeded",
+    "revision": 1,
+    "outputAssetId": "09b92b6c-6707-4015-9dd9-bc07c5bd0424",
+    "lastError": null,
+    "jobs": [
+      {
+        "id": "cd672be3-3014-46c6-bba4-dca9b6f2ab78",
+        "status": "succeeded",
+        "progress": 100,
+        "startedAt": 1797503925640,
+        "finishedAt": 1797503932115,
+        "error": null,
+        "path": "assets/editing/53f80a87-0579-43ab-a71f-8451319b905e/cd672be3-3014-46c6-bba4-dca9b6f2ab78.mp4"
+      }
+    ]
+  },
+  {
+    "title": "重启登记 · 长片段",
+    "id": "1557715c-cf31-405c-ae87-ac48aa9d4364",
+    "status": "succeeded",
+    "revision": 1,
+    "outputAssetId": "1d853eb7-2a7c-4fb7-b664-8acf4af87521",
+    "lastError": null,
+    "jobs": [
+      {
+        "id": "27be3dad-a055-417a-9f37-2d72c2e4505a",
+        "status": "succeeded",
+        "progress": 100,
+        "startedAt": 1797503960222,
+        "finishedAt": 1797503996280,
+        "error": null,
+        "path": "assets/editing/1557715c-cf31-405c-ae87-ac48aa9d4364/27be3dad-a055-417a-9f37-2d72c2e4505a.mp4"
+      }
+    ]
+  }
+]

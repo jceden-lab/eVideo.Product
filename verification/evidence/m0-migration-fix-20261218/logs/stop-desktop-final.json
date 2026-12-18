@@ -1,0 +1,16 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218",
+  "stopped": [
+    {
+      "id": 36396,
+      "name": "bun",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\app\\eVideo\\bin\\bun.exe"
+    },
+    {
+      "id": 11280,
+      "name": "launcher",
+      "path": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\app\\eVideo\\bin\\launcher.exe"
+    }
+  ],
+  "remaining": []
+}

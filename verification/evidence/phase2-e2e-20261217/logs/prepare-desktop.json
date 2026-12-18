@@ -1,0 +1,17 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main",
+  "archive": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+  "archiveBytes": 82332622,
+  "archiveSha256": "62691a8db3e02d27de988142c7b8d26eb62575e081a07b46a979e44190169e15",
+  "buildHash": "70h0q2jiku1e",
+  "project": "phase2-story",
+  "workspace": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\workspaces\\phase2-story",
+  "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\data",
+  "launcher": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\app\\eVideo\\bin\\launcher.exe",
+  "launchEnvPath": "C:\\Users\\love_\\eVideoAcceptance\\phase2-e2e-20261217-main\\logs\\launch-env.json",
+  "syntheticChat": {
+    "connectionId": "eVideoea99ee5af60244ea19abb76abb50402e",
+    "modelId": "wp07-synthetic-chat",
+    "endpoint": "http://127.0.0.1:18668/v1"
+  }
+}

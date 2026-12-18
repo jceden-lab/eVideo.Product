@@ -1,0 +1,13 @@
+{
+  "command": "bun run build:desktop",
+  "workdir": "toonflow",
+  "toolchain": "bun 1.4.4 (toonflow/.hutch/toolchains/bun/1.4.4/windows-x64/bun.exe)",
+  "firstAttempt": "失败：脚手架子进程解析到全局 bun 1.3.13 并自身 panic；将锁定 1.4.4 置于 PATH 首位后重试成功",
+  "successful": true,
+  "archive": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218-artifacts\\eVideo-Setup.tar.zst",
+  "archiveBytes": 82336354,
+  "archiveSha256": "5977f0b502306c23e657672edb9ee682e2a4135e6f7132250e252c4b6a24200f",
+  "buildHash": "3tz2oo14o4rna",
+  "priorBuildPreservedAndRestored": true,
+  "priorBuildArchiveSha256": "62691a8db3e02d27de988142c7b8d26eb62575e081a07b46a979e44190169e15"
+}

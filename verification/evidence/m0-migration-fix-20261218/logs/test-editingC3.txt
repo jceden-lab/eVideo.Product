@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\editingC3.test.ts:
+(pass) C3 真实进度与并发重复启动：只创建一个任务、running 期间进度可见、旧暂存不被覆盖 [3470.29ms]
+(pass) C3 排队不误判中断：并发额度占满时 queued 任务保持 queued，取消后不会被复活 [3734.73ms]
+(pass) C3 项目导出 ZIP 排除 .evideo-render 内部暂存并保留已登记成片 Asset [862.12ms]
+(pass) C3 渲染失败状态：隔离 ffmpeg 进程被终止后计划转 failed，显式重试成功 [9544.61ms]
+
+ 4 pass
+ 0 fail
+Ran 4 tests across 1 file. [18.87s]

@@ -1,0 +1,12 @@
+{
+  "root": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218",
+  "archive": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218-artifacts\\eVideo-Setup.tar.zst",
+  "archiveBytes": 82336354,
+  "archiveSha256": "5977f0b502306c23e657672edb9ee682e2a4135e6f7132250e252c4b6a24200f",
+  "buildHash": "3tz2oo14o4rna",
+  "project": "m0-migrated-story",
+  "workspace": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\workspaces\\m0-migrated-story",
+  "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\data",
+  "launcher": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\app\\eVideo\\bin\\launcher.exe",
+  "launchEnvPath": "C:\\Users\\love_\\eVideoAcceptance\\m0-migration-fix-20261218\\logs\\launch-env.json"
+}

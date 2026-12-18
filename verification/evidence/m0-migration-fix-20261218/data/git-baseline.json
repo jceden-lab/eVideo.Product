@@ -1,0 +1,14 @@
+{
+  "branch": "V1.0.0.0_dev",
+  "head": "327705043a4769e7a8b1e65765b270045d75c582",
+  "remote": "https://github.com/jceden-lab/eVideo.Product.git",
+  "upstream": "origin/V1.0.0.0_dev",
+  "aheadAtStart": 5,
+  "behindAtStart": 0,
+  "trackedModifiedAtStart": 25,
+  "untrackedTopLevelItemsAtStart": 21,
+  "indexLockAtStart": false,
+  "priorEvidenceReference": "verification/evidence/phase2-e2e-20261217/",
+  "priorArchiveSha256": "62691a8db3e02d27de988142c7b8d26eb62575e081a07b46a979e44190169e15",
+  "protection": "未执行 fetch、reset、clean、restore、checkout、rebase、merge、commit 或 push；既有未提交工作保留"
+}

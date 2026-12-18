@@ -1,0 +1,12 @@
+{"at":"2026-12-17T11:57:34.608Z","event":"generate-start","mediaType":"image","call":1,"fixture":"image-01.png","prompt":"暖色儿童绘本风，16:9，电影感构图，夕阳下，风车镇的木风车缓缓转动，小星沿着石板路跑向星灯工坊。","hasFirstFrame":false}
+{"at":"2026-12-17T11:57:35.060Z","event":"generate-done","mediaType":"image","call":1,"fixture":"image-01.png","bytes":16042,"sha256":"7104b9e5ef2962d8275e3413d15ad1352678c923d221a7d9c6b136d2730ff7c2"}
+{"at":"2026-12-17T11:57:35.755Z","event":"generate-start","mediaType":"video","call":1,"fixture":"video-01.mp4","prompt":"镜头平稳推进，暖色灯光，夕阳下，风车镇的木风车缓缓转动，小星沿着石板路跑向星灯工坊。","hasFirstFrame":true}
+{"at":"2026-12-17T11:57:36.406Z","event":"generate-done","mediaType":"video","call":1,"fixture":"video-01.mp4","bytes":60097,"sha256":"1463c00b05a245c39a0337d962fd936933ea797a6ae99b160fc84711c38ca610"}
+{"at":"2026-12-17T11:57:37.221Z","event":"generate-start","mediaType":"image","call":2,"fixture":"image-02.png","prompt":"暖色儿童绘本风，16:9，电影感构图，星灯工坊内，小星推开门，桌上的发光齿轮逐一亮起，灯灵阿洛从灯罩后探出身。","hasFirstFrame":false}
+{"at":"2026-12-17T11:57:37.673Z","event":"generate-done","mediaType":"image","call":2,"fixture":"image-02.png","bytes":20859,"sha256":"9159138db7fe775d2487854848cee44d1cc9a67dc7221423cf5520b34e2452fa"}
+{"at":"2026-12-17T11:57:38.453Z","event":"generate-start","mediaType":"video","call":2,"fixture":"video-02.mp4","prompt":"镜头平稳推进，暖色灯光，星灯工坊内，小星推开门，桌上的发光齿轮逐一亮起，灯灵阿洛从灯罩后探出身。","hasFirstFrame":true}
+{"at":"2026-12-17T11:57:39.104Z","event":"generate-done","mediaType":"video","call":2,"fixture":"video-02.mp4","bytes":62073,"sha256":"3fd273697f80e3f650eb30e05d2406d1cd694051914406479240c544d291f7aa"}
+{"at":"2026-12-17T11:57:39.809Z","event":"generate-start","mediaType":"image","call":3,"fixture":"image-03.png","prompt":"暖色儿童绘本风，16:9，电影感构图，夜幕降临，阿洛点亮屋顶的星灯，整座风车镇亮起暖光，小星仰头露出笑容。","hasFirstFrame":false}
+{"at":"2026-12-17T11:57:40.259Z","event":"generate-done","mediaType":"image","call":3,"fixture":"image-03.png","bytes":18134,"sha256":"ef1234ae09c48fa6d518f4d4b418d01c0b0d4381c1f159837b8869f35e2deaf3"}
+{"at":"2026-12-17T11:57:40.886Z","event":"generate-start","mediaType":"video","call":3,"fixture":"video-03.mp4","prompt":"镜头平稳推进，暖色灯光，夜幕降临，阿洛点亮屋顶的星灯，整座风车镇亮起暖光，小星仰头露出笑容。","hasFirstFrame":true}
+{"at":"2026-12-17T11:57:41.537Z","event":"generate-done","mediaType":"video","call":3,"fixture":"video-03.mp4","bytes":60693,"sha256":"d90ad5a3723636ff35dfc1c61d8db07c9b4421e6ff1a7071b133bf4161052843"}

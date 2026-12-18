@@ -1,0 +1,132 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+  "revision": 9,
+  "createdAt": 1797503514095,
+  "updatedAt": 1797503597488,
+  "story": {
+    "title": "",
+    "synopsis": "",
+    "script": ""
+  },
+  "characters": [],
+  "scenes": [],
+  "shots": [],
+  "assets": [
+    {
+      "id": "70907778-8b1b-4192-8038-f5a3b62713c4",
+      "kind": "video",
+      "path": "素材 目录/片段 A.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "89e3186d1227a620f54cc74edb592d8daa9d05f9e5caaf590acc6aa04522f89b",
+      "origin": "original"
+    },
+    {
+      "id": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+      "kind": "video",
+      "path": "素材 目录/片段 B.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "dde1859c2ac5fd3cfa9dc63b04cc1b4980fbd61af559abad85790b4a0994b0ed",
+      "origin": "original"
+    },
+    {
+      "id": "8b805fde-b9d4-4432-ab72-addea90f9152",
+      "kind": "video",
+      "path": "素材 目录/长片段 C.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "39ce549522edf74cbcb95488ba00fb256f250b0c4b4e2113633d548419aaf3b0",
+      "origin": "original"
+    },
+    {
+      "id": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+      "kind": "video",
+      "path": "assets/editing/55b5e1ec-b442-4996-b3d8-c56fc2019784/c2cccebc-a5a4-410a-abe0-f6894d66ed50.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "1a769cfd6392948ed2ce315bfecce454290db4722d97745f2314b3b0aa1e9e29",
+      "origin": "derived",
+      "derivedFrom": [
+        "70907778-8b1b-4192-8038-f5a3b62713c4",
+        "39ce712a-db68-40b1-b3a0-00a8bc883883"
+      ]
+    }
+  ],
+  "editPlans": [
+    {
+      "version": 1,
+      "id": "55b5e1ec-b442-4996-b3d8-c56fc2019784",
+      "revision": 2,
+      "title": "两段素材合成 · 720p 成片",
+      "request": "把两段素材合并并按顺序裁剪，输出 1280×720 / 30fps 成片",
+      "status": "succeeded",
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "format": "mp4",
+        "videoCodec": "libx264",
+        "audioCodec": "aac",
+        "fit": "contain"
+      },
+      "clips": [
+        {
+          "clipId": "872e91a1-6832-48bb-ad22-eed7412096c2",
+          "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+          "order": 1,
+          "sourceStartMs": 0,
+          "sourceEndMs": 2500,
+          "enabled": true
+        },
+        {
+          "clipId": "d82f38f7-8c14-4dce-9456-7e0badb5d462",
+          "assetId": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+          "order": 2,
+          "sourceStartMs": 200,
+          "sourceEndMs": 1800,
+          "enabled": true
+        },
+        {
+          "clipId": "64078631-673f-4f79-bd41-71f503d826e4",
+          "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+          "order": 3,
+          "sourceStartMs": 3000,
+          "sourceEndMs": 4000,
+          "enabled": false
+        }
+      ],
+      "approval": {
+        "revision": 2,
+        "digest": "b469a69c9611cb76faaf2dd38c91549bb46cff5a0143bc1563d1e017d4ba7b1f",
+        "projectId": "5ade71e7-0285-4b3e-aa8e-310a366f401e",
+        "approvedAt": 1797503584273,
+        "inputs": [
+          {
+            "assetId": "39ce712a-db68-40b1-b3a0-00a8bc883883",
+            "path": "素材 目录/片段 B.mp4",
+            "size": 81749,
+            "sha256": "dde1859c2ac5fd3cfa9dc63b04cc1b4980fbd61af559abad85790b4a0994b0ed",
+            "durationMs": 3000,
+            "width": 360,
+            "height": 640,
+            "hasAudio": false
+          },
+          {
+            "assetId": "70907778-8b1b-4192-8038-f5a3b62713c4",
+            "path": "素材 目录/片段 A.mp4",
+            "size": 156412,
+            "sha256": "89e3186d1227a620f54cc74edb592d8daa9d05f9e5caaf590acc6aa04522f89b",
+            "durationMs": 4000,
+            "width": 640,
+            "height": 360,
+            "hasAudio": true
+          }
+        ]
+      },
+      "inputProjectRevision": 6,
+      "activeRenderJobId": "c2cccebc-a5a4-410a-abe0-f6894d66ed50",
+      "outputAssetId": "dadbf119-08ca-4906-a2ab-f5d2ac31859d",
+      "createdAt": 1797503553973,
+      "updatedAt": 1797503597484
+    }
+  ]
+}

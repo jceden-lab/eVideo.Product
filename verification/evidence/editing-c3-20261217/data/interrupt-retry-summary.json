@@ -1,0 +1,23 @@
+{
+  "planId": "9ee6150e-8b6f-494d-b990-63460a86b62a",
+  "planStatus": "succeeded",
+  "outputAssetId": "ea78cef4-f247-4d38-8aa5-111c029c6a1a",
+  "jobs": [
+    {
+      "id": "daa1c413-8146-4f14-ba5a-f05b7d5636d9",
+      "status": "succeeded",
+      "path": "assets/editing/9ee6150e-8b6f-494d-b990-63460a86b62a/daa1c413-8146-4f14-ba5a-f05b7d5636d9.mp4",
+      "staging": ".evideo-render/daa1c413-8146-4f14-ba5a-f05b7d5636d9/output.partial.mp4",
+      "progress": 100
+    },
+    {
+      "id": "e31d6657-85a8-4958-bbe2-50e57032b31e",
+      "status": "interrupted",
+      "path": "assets/editing/9ee6150e-8b6f-494d-b990-63460a86b62a/e31d6657-85a8-4958-bbe2-50e57032b31e.mp4",
+      "staging": ".evideo-render/e31d6657-85a8-4958-bbe2-50e57032b31e/output.partial.mp4",
+      "progress": 86.53333333333335
+    }
+  ],
+  "oldStagingExists": true,
+  "oldStagingSize": 1310768
+}

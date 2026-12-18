@@ -27,3 +27,23 @@ test("read-only inspection and plan operations remain available", () => {
   assert.equal(allowed("memory", { action: "save" }), false);
 });
 
+test("generic ffmpeg/ffprobe tools stay blocked in governed sessions so editing cannot bypass the fixed compiler", () => {
+  for (const name of ["ffmpeg", "ffprobe"]) {
+    assert.equal(allowed(name, {}, true, false), false, name);
+    assert.equal(allowed(name, {}, true, true), false, name);
+    assert.equal(allowsAgentToolExecution({ creativeSession: false, hasPlan: true, name, params: {} }), false, name);
+  }
+});
+
+test("non-creative sessions without a plan keep the pre-existing unrestricted tool policy", () => {
+  for (const name of ["ffmpeg", "ffprobe"]) {
+    assert.equal(allowsAgentToolExecution({ creativeSession: false, hasPlan: false, name, params: {} }), true, name);
+  }
+});
+
+test("governed editing tools are allowed but approval is enforced by the backend", () => {
+  for (const name of ["probeEditMedia", "submitEditPlan", "startEditRender", "getEditRenderStatus"]) {
+    assert.equal(allowed(name, {}, true, false), true, name);
+  }
+});
+

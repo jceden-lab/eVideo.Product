@@ -1,0 +1,21 @@
+{
+  "planId": "d3d9faca-de48-493e-a208-88db8e38e709",
+  "jobId": "9886099f-c185-4a5e-b2b9-5378c4ad5bb6",
+  "jobStatus": "interrupted",
+  "jobError": {
+    "code": "EDIT_RENDER_INTERRUPTED",
+    "message": "渲染工作线程异常退出，需用户确认后重试",
+    "details": "FFmpeg 工作线程已退出（1）",
+    "at": 1797504079542
+  },
+  "planStatus": "failed",
+  "planLastError": {
+    "code": "EDIT_RENDER_INTERRUPTED",
+    "message": "渲染工作线程异常退出，需用户确认后重试",
+    "at": 1797504079542
+  },
+  "stagingExists": true,
+  "retryJobId": "22afe290-9df0-4ba9-baab-63115b6858ab",
+  "retryJobStatus": "succeeded",
+  "retriedOutputAssetId": "5e7fbefd-0ab1-479c-a8f3-a8e56074f76d"
+}

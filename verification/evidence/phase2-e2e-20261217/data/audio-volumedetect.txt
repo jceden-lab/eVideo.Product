@@ -1,0 +1,42 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\love_\eVideoAcceptance\phase2-e2e-20261217-main\workspaces\phase2-story\assets\editing\72571fb9-82b7-4a44-be7b-2a1328b3e447\b5b01832-9d46-4179-9c47-967a6c7cee74.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Duration: 00:00:08.00, start: 0.000000, bitrate: 217 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 29 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 177 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+[Parsed_volumedetect_0 @ 000000000115d900] n_samples: 0
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 pcm_s16le
+[out#0/null @ 0000000002d08300] video:0kB audio:1500kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:00:07.97 bitrate=N/A speed= 487x    
+[Parsed_volumedetect_0 @ 00000000011650c0] n_samples: 768000
+[Parsed_volumedetect_0 @ 00000000011650c0] mean_volume: -24.1 dB
+[Parsed_volumedetect_0 @ 00000000011650c0] max_volume: -15.9 dB
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_15db: 8
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_16db: 38
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_17db: 40
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_18db: 54
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_19db: 118
+[Parsed_volumedetect_0 @ 00000000011650c0] histogram_20db: 2711

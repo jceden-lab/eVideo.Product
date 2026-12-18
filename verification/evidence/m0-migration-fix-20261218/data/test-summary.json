@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-18T09:32:13.7180075+08:00",
+  "bunVersion": "1.4.4",
+  "bunSuites": {
+    "m0Migration": 6,
+    "projectModel": 7,
+    "creativePlanV2": 20,
+    "editing": 12,
+    "editingC3": 4,
+    "creativeRuns": 21,
+    "klingVideo45": 8,
+    "verificationTools": 4
+  },
+  "bunPass": 82,
+  "bunFail": 0,
+  "nodeVersion": "v24.19.0",
+  "nodePass": 13,
+  "nodeFail": 0,
+  "webTypecheck": "pass",
+  "serverTypecheck": "pass",
+  "note": "按既有约定逐文件运行；多个验证文件合并运行会因各自设置 TOONFLOW_DATA_DIR 而相互干扰，单文件结果为准"
+}

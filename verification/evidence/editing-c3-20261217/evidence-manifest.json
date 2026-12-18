@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17T10:44:52.750Z",
+  "files": [
+    {
+      "path": "data/baseline.json",
+      "bytes": 6916,
+      "sha256": "22a51500481764363afb786a54f593b57a3a2e411fb5df799090f5d228fd6361"
+    },
+    {
+      "path": "data/c3-assets.json",
+      "bytes": 573,
+      "sha256": "53aac8483273130219a0d5b638872b21fc334d9591878c8468f9cdf34c12bbc0"
+    },
+    {
+      "path": "data/c3-prep-summary.json",
+      "bytes": 1336,
+      "sha256": "3ee19d8fcdee0f887bf7bd8306ee6dc5e0f4942a422bef31e7c2c01838ee5701"
+    },
+    {
+      "path": "data/desktop-build-final.log",
+      "bytes": 123108,
+      "sha256": "8e6d4766789542deb96a9f03d96de044a9287a1c0fc41055fd8cdf764c71bf11"
+    },
+    {
+      "path": "data/final-plans-and-jobs.json",
+      "bytes": 4392,
+      "sha256": "48673b5dc5eb55c86ed0a1308cc83f2635a138992a04549e0789da8e3b686375"
+    },
+    {
+      "path": "data/interrupt-job-running.json",
+      "bytes": 831,
+      "sha256": "3dac9b379980d8b01ea0c44e21b8c7a918737b4d200e6a123aba93bfdc45718e"
+    },
+    {
+      "path": "data/interrupt-retry-summary.json",
+      "bytes": 889,
+      "sha256": "90e117e1e3c491e0d825cdcd69ee4c2bbacc98a11515693dfaf983494034f0a3"
+    },
+    {
+      "path": "data/main-renderjob-succeeded.json",
+      "bytes": 1080,
+      "sha256": "4bbcdde26d84c69eedaf7fad01ea11d4e10ce17b559d38b37e80e803064a9fbe"
+    },
+    {
+      "path": "data/main-success-summary.json",
+      "bytes": 839,
+      "sha256": "088ded0318e6c093a2f794e5de68f3782bf43c492f874b709a02467a896c49e4"
+    },
+    {
+      "path": "data/project-after-main-success.json",
+      "bytes": 4136,
+      "sha256": "6f2d7b5f9766394466d346674f133c831471c0c6abf053a12d28a1503bd85348"
+    },
+    {
+      "path": "data/project-final.json",
+      "bytes": 14160,
+      "sha256": "43396535a86fbcf4f6317a4e268fcebe54aacd42089d0260f44720eff9624062"
+    },
+    {
+      "path": "data/project-roundtrip-from-export.json",
+      "bytes": 4136,
+      "sha256": "6f2d7b5f9766394466d346674f133c831471c0c6abf053a12d28a1503bd85348"
+    },
+    {
+      "path": "data/synthetic-agent-calls.ndjson",
+      "bytes": 5939,
+      "sha256": "98327ad5aabcdcc099894666ce5d43db269f67881441436308d9e6ba9d42e67e"
+    },
+    {
+      "path": "data/tests-bun.txt",
+      "bytes": 9852,
+      "sha256": "c0d58867aa1084d0217479093cc5aacfc25461f3917e0b7005a452c1890eb34b"
+    },
+    {
+      "path": "data/tests-node.txt",
+      "bytes": 1338,
+      "sha256": "d3ac7ac296cb70892f62ca0465dc3e821bb19059a40d31c07941b5d8c6f26ec2"
+    },
+    {
+      "path": "data/typecheck-build-tests.txt",
+      "bytes": 116694,
+      "sha256": "15400b542b9f6e08f1607d9fd394e423224a0f5d77900584c4063945ac034c43"
+    },
+    {
+      "path": "data/worker-crash-prep-summary.json",
+      "bytes": 1371,
+      "sha256": "4acfc59853dc548c60e67d8865d551584f5603db7ade83059aa0b5c701a1e247"
+    },
+    {
+      "path": "data/worker-crash-result.json",
+      "bytes": 742,
+      "sha256": "5f51d0f7e29b1e7790598c0835345a01441844551139e0faadd23654102fcc6f"
+    },
+    {
+      "path": "harness/c3PrepareRoot.ts",
+      "bytes": 5508,
+      "sha256": "b8f1b3715c849cf860a5f6021291c8b766cf4556657d2753fd7ae6e07d61ed76"
+    },
+    {
+      "path": "harness/c3SyntheticEditingServer.ts",
+      "bytes": 9193,
+      "sha256": "11ff2847b65a53055d22d65879d0e581007cf60d357dacecbcf53cf384da9c0a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13753,
+      "sha256": "4fd95fdc0c89dfeed27e70e5148ebaa4f487e92ad14240a418e73b8fc4451060"
+    },
+    {
+      "path": "screenshots/01-plan-draft-v1.png",
+      "bytes": 120596,
+      "sha256": "bbfdf268625b2503f40f904549ad510f9c5dc84ee3697d4a4a87af5d13ca78d4"
+    },
+    {
+      "path": "screenshots/02-plan-edit-form.png",
+      "bytes": 110308,
+      "sha256": "f7c632964cd9ba9b44772e405e4c728041db1358d5744591e15ef8ab077f4b13"
+    },
+    {
+      "path": "screenshots/03-plan-rev2-after-edit.png",
+      "bytes": 119664,
+      "sha256": "74ee9788cf605248160191e88ae66288de37f9920733094df0e7379d319e1895"
+    },
+    {
+      "path": "screenshots/04-plan-approved.png",
+      "bytes": 116437,
+      "sha256": "2f0ebdf7d4ae52709d765bbad5da606c905a2014180ce9162429905b520c82cd"
+    },
+    {
+      "path": "screenshots/05-plan-rendering.png",
+      "bytes": 112394,
+      "sha256": "805d00ac4d377374dea38bac1a3add7db6fd7f79c753a245e651478775cc9c71"
+    },
+    {
+      "path": "screenshots/05b-render-progress.png",
+      "bytes": 115581,
+      "sha256": "fde2516f8f6dca997940374d75a3285fd719c502005124fe01ebab137cea5b6c"
+    },
+    {
+      "path": "screenshots/06-plan-succeeded.png",
+      "bytes": 119276,
+      "sha256": "5ca5687a9a65e5c2874259104b7e68fa7cac039927e9d2470aab0ab72513bedb"
+    },
+    {
+      "path": "screenshots/07-final-playing.png",
+      "bytes": 118643,
+      "sha256": "38812c11f6584f53f8111ce5eff29fad427f2366f6e2c655fbcce4c6d44aca57"
+    },
+    {
+      "path": "screenshots/08-after-f5-refresh.png",
+      "bytes": 116352,
+      "sha256": "3fc5e51b4200170bce7455467baec7b3454f2ac4dd2c90adb6652f5cc8c9cc72"
+    },
+    {
+      "path": "screenshots/09-after-app-restart.png",
+      "bytes": 118850,
+      "sha256": "a57ce33830bfdfcbfc2428dd439488ebaa4f8447edf3ff32b77de9653268bbcd"
+    },
+    {
+      "path": "screenshots/10-plan-cancelled.png",
+      "bytes": 114208,
+      "sha256": "fa5f3e2a1bb8437c60bd6bbed57ff6b40f9420e5588e0164320cde4db76ccae1"
+    },
+    {
+      "path": "screenshots/11-plan-interrupted.png",
+      "bytes": 119499,
+      "sha256": "6e54dc3d5583985187ca8588f0e5a123abf949bc6ca5353fb2189533623797eb"
+    },
+    {
+      "path": "screenshots/12-plan-retry-succeeded.png",
+      "bytes": 117431,
+      "sha256": "7117f960bd1813939ca6dad3d085320e96ac60d867eee97e7179f5bed3248b8a"
+    },
+    {
+      "path": "screenshots/13-render-failed.png",
+      "bytes": 115370,
+      "sha256": "34fa398a05d0d10b98f75efede16ab436fee91ba30d05360922a45241e347010"
+    },
+    {
+      "path": "screenshots/15-restart-finalize-recovered.png",
+      "bytes": 118435,
+      "sha256": "1ee250d67d31e8610b02a5fe787cbaf994040cfd2d0a53d525ee30cc7a4c8fcb"
+    }
+  ]
+}
