@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-18T15:07:51.3911101+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "327705043a4769e7a8b1e65765b270045d75c582",
+  "upstream": "origin/V1.0.0.0_dev (+5 ahead)",
+  "initial": {
+    "trackedModified": 25,
+    "staged": 0,
+    "untrackedEntries": 156
+  },
+  "final": {
+    "trackedModified": 31,
+    "staged": 0,
+    "untrackedEntries": 186
+  },
+  "note": "未执行 reset/clean/restore/checkout/rebase/merge/commit/push；既有未提交修改全部保留。"
+}

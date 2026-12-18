@@ -1,0 +1,19 @@
+{
+  "platform": "win32-x64",
+  "bun": "1.4.4",
+  "bunPath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\.hutch\\toolchains\\bun\\1.4.4\\windows-x64\\bun.exe",
+  "expectedPackageManager": "bun@1.4.4",
+  "expectedBunVersion": "1.4.4",
+  "bunMatchesLock": true,
+  "git": "## V1.0.0.0_dev...origin/V1.0.0.0_dev [ahead 5]\n M docs/eVideoV2ImplementationPlan.md\n M toonflow/apps/desktop/src/localGatewayPolicy.ts\n M toonflow/apps/desktop/src/modelCatalogBridge.ts\n M toonflow/apps/server/src/agent/tools/creative.ts\n M toonflow/apps/server/src/agent/tools/creativePolicy.ts\n M toonflow/apps/server/src/agent/tools/index.ts\n M toonflow/apps/server/src/router.ts\n M toonflow/apps/server/src/routes/creative/plans/save.ts\n M toonflow/apps/server/src/routes/workspaces/clone.ts\n M toonflow/apps/server/src/routes/workspaces/files/export.ts\n M toonflow/apps/server/src/routes/workspaces/files/remove.ts\n M toonflow/apps/server/src/routes/workspaces/files/rename.ts\n M toonflow/apps/server/src/routes/workspaces/files/write.ts\n M toonflow/apps/server/src/types/creative.ts\n M toonflow/apps/server/src/utils.ts\n M toonflow/apps/server/src/utils/ai/chatV2.ts\n M toonflow/apps/server/src/utils/creativeRuns.ts\n M toonflow/apps/server/src/utils/mcp/tools.ts\n M toonflow/apps/server/src/utils/media/generation.ts\n M toonflow/apps/server/src/utils/media/localProviders.ts\n M toonflow/apps/server/src/utils/media/tasks.ts\n M toonflow/apps/server/src/utils/workspace/files.ts\n M toonflow/apps/web/src/components/agent/conversation.vue\n M toonflow/apps/web/src/components/agent/conversation/messageList.vue\n M toonflow/apps/web/src/components/agent/creativePlanCard.vue\n M toonflow/apps/web/src/components/studio/createTemplateCopy.ts\n M toonflow/apps/web/src/pages/home/index.vue\n M toonflow/apps/web/src/stores/workspace.ts\n M toonflow/packages/modelCatalog/protocolRegistryA1.ts\n M verification/creativePolicy.test.ts\n M verification/localGatewayPolicy.test.ts\n?? docs/a2CreativePlanV2UiSmokeAcceptance.md\n?? docs/eVideoDocumentationGovernanceAudit.md\n?? docs/eVideoRepositoryArchitectureAudit.md\n?? docs/eVideoV2EditingArchitecture.md\n?? docs/eVideoV2ProductStrategyAndRoadmap.md\n?? toonflow/apps/desktop/src/syntheticLoopback.ts\n?? toonflow/apps/server/src/agent/tools/editing.ts\n?? toonflow/apps/server/src/routes/editing/\n?? toonflow/apps/server/src/routes/project/\n?? toonflow/apps/server/src/utils/editing/\n?? toonflow/apps/server/src/utils/media/syntheticMedia.ts\n?? toonflow/apps/server/src/utils/project/\n?? toonflow/apps/web/src/components/agent/editPlanCard.vue\n?? toonflow/apps/web/src/lib/creativePlanError.ts\n?? toonflow/apps/web/src/lib/editModel.ts\n?? toonflow/apps/web/src/lib/editOutput.ts\n?? toonflow/apps/web/src/lib/projectModel.ts\n?? toonflow/packages/modelCatalog/controlledExecution.ts\n?? verification/controlledModelSafety.test.ts\n?? verification/creativePlanV2.test.ts\n?? verification/editing.test.ts\n?? verification/editingC3.test.ts\n?? verification/evidence/a2-creative-plan-v2-ui-20261217/\n?? verification/evidence/editing-c2-20261217/\n?? verification/evidence/editing-c3-20261217/\n?? verification/evidence/m0-migration-fix-20261218/\n?? verification/evidence/phase2-e2e-20261217/\n?? verification/evidence/v2-r2-controlled-model-safety-20261218/\n?? verification/m0Migration.test.ts\n?? verification/projectModel.test.ts",
+  "dataDirectory": "C:\\Users\\love_\\AppData\\Local\\Temp\\evideo-verify-r2-20261218",
+  "isolatedDataDirectory": true,
+  "productVerificationImports": [],
+  "desktopBuild": {
+    "archivePath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+    "archiveBytes": 82332622,
+    "archiveSha256": "62691a8db3e02d27de988142c7b8d26eb62575e081a07b46a979e44190169e15",
+    "buildHash": "70h0q2jiku1e"
+  }
+}
+

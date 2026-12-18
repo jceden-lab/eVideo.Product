@@ -13,7 +13,7 @@ import { generateMedia, isMediaNotSubmitted, type MediaGenerationCheckpoint } fr
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { readPriceReference } from "@/utils/media/priceReference";
-import { isLocalMediaProvider, resolveLocalMediaExecutionSnapshot } from "@/utils/media/localProviders";
+import { assertLocalMediaExecutionAllowed, isLocalMediaProvider, resolveLocalMediaExecutionSnapshot } from "@/utils/media/localProviders";
 
 const maxRecordSize = 16 * 1024 * 1024;
 const maxBlobSize = 140 * 1024 * 1024;
@@ -459,6 +459,9 @@ async function execute(task: MediaTask, resume: boolean) {
 
 async function launch(task: MediaTask, resume: boolean, exclusive = false) {
   if (task.active) return;
+  if (task.record.request && task.record.mediaType) {
+    assertLocalMediaExecutionAllowed(task.record.request, task.record.mediaType);
+  }
   if (task.record.ownerUserId && (!task.record.modelRouteCipher || !task.record.chargeId)) invalid("媒体任务扣费记录无效", 409);
   if (!resume && task.record.ownerUserId) {
     const chargeId = task.record.chargeId;
@@ -508,6 +511,7 @@ export async function start(cwd: string, taskId: string, mediaType: "image" | "v
   cwd = await realpath(cwd);
   const key = taskPath(cwd, taskId);
   const parsed = requestSchemas[mediaType].parse(request);
+  assertLocalMediaExecutionAllowed(parsed, mediaType);
   if (attachment.nodeId !== undefined) z.string().min(1).max(512).parse(attachment.nodeId);
   if (attachment.canvasPath !== undefined) {
     relativePathSchema.parse(attachment.canvasPath);

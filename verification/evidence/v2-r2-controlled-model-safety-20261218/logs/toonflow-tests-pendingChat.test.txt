@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+tests\realModelAcceptance04\pendingChat.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 pending chat request > allows one queued claim and only clears after the matching server acceptance [3.69ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 pending chat request > retains the prompt after failure so the user can retry manually [1.04ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 pending chat request > persists current session and model by project directory without cross-project leakage [0.65ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 pending chat request > opens project chat only for a matching project request [0.12ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 pending chat request > restores the remembered session and falls back to the most recent listed session [0.17ms]
+
+ 5 pass
+ 0 fail
+ 23 expect() calls
+Ran 5 tests across 1 file. [172.00ms]
+

@@ -9,6 +9,7 @@ import { currentIdentity } from "@/utils/multiTenant/context";
 import { resolveWorkspacePath } from "@/utils/workspace/files";
 import { resolveCreativePromptSkill } from "@/utils/creativePromptSkills";
 import { getProjectState, patchProject, type ProjectPatch, type ProjectPatchResult } from "@/utils/project";
+import { modelExecutionBlockedCode } from "../../../../packages/modelCatalog/controlledExecution";
 import type { GeneratedMedia } from "@toonflow/tools-scaffold/runtime";
 import type { CreativePlanView } from "@/types/creative";
 
@@ -1554,13 +1555,16 @@ export async function executePlanStepV2(cwd: string, planId: string, stepId: str
       return { plan: next as CreativePlanV2, step: (next as CreativePlanV2).steps.find(item => item.id === stepId)! };
     } catch (error) {
       if (isStepResultPersistenceError(error)) throw error;
+      const blocked = !!error && typeof error === "object" && "code" in error && error.code === modelExecutionBlockedCode;
       const task = await mediaTasks.status(cwd, [taskId], false, actor).then(items => items[0]).catch(() => undefined);
-      const state = task ? taskState(task.state) : "interrupted";
+      const state = blocked ? "failed" : task ? taskState(task.state) : "interrupted";
       let artifacts: CreativeArtifact[] = [];
       if (task?.state === "succeeded" && task.result?.data?.length) {
         artifacts = await artifactsFromMedia(cwd, task.result.data);
       }
-      const message = task?.result?.message || (error instanceof Error ? error.message : "媒体任务状态无法确认");
+      const message = blocked && error instanceof Error
+        ? error.message
+        : task?.result?.message || (error instanceof Error ? error.message : "媒体任务状态无法确认");
       const next = await persistV2AfterEffect(cwd, planId, stepId, {
         state,
         ...(artifacts.length ? { artifacts } : {}),

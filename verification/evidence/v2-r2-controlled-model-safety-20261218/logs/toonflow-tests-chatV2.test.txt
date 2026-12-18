@@ -1,0 +1,15 @@
+bun test v1.4.4 (38afee6c8)
+
+tests\realModelAcceptance04\chatV2.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat projection > keeps chat references complete, supports duplicate model IDs across connections, and excludes Kling [3.34ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat projection > reports invalid defaults without selecting the first model [0.28ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat projection > distinguishes missing credentials and keeps models non-selectable [0.17ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat resolver > uses the local stable reference while sending remoteModelId and protocol-specific endpoint/auth [1.16ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat resolver > fails explicitly when credentials are missing and never falls back to legacy providers [0.23ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 V2 Chat resolver > the Windows model entrypoint fails closed when the V2 Host is unavailable [0.42ms]
+
+ 6 pass
+ 0 fail
+ 25 expect() calls
+Ran 6 tests across 1 file. [587.00ms]
+

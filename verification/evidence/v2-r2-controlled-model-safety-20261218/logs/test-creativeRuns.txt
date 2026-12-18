@@ -1,0 +1,29 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\creativeRuns.test.ts:
+(pass) 未批准计划和重复确认均被拒绝 [18.56ms]
+(pass) 同一批准步骤只能启动一次 [11.81ms]
+(pass) 新计划取消同会话旧批准，旧计划不能继续执行 [13.47ms]
+(pass) 批准后篡改执行参数会使摘要校验失效 [6.46ms]
+(pass) 重启后的无任务运行步骤转为 interrupted，不自动重试 [9.68ms]
+(pass) 未知媒体任务只查询原任务并保持 unknown [14.07ms]
+(pass) 图片和视频产物可分别采用并保留各自的来源步骤与哈希 [15.81ms]
+(pass) 采用时重新校验文件存在性和哈希，不改写项目原文件 [11.62ms]
+(pass) 旧 adoptedPath 计划可读取，新增采用不会覆盖历史采用记录 [10.01ms]
+(pass) 现有 Skill 目录按 metadata.models 和 modes 匹配模型提示词规范 [25.26ms]
+(pass) 计划保存优化后的最终 Prompt、原始 Prompt 与规范版本哈希 [10.05ms]
+(pass) 提示词规范与模型或生成类型不匹配、缺少原始 Prompt 时拒绝提交 [22.93ms]
+(pass) 批准后篡改原始 Prompt 或规范哈希会使审批摘要失效 [18.74ms]
+(pass) 未使用规范的生成步骤保持兼容且不伪造追溯字段 [8.38ms]
+(pass) 规范在提交计划时形成快照，之后修改技能文件不改变已批准计划的追溯记录 [24.77ms]
+(pass) 执行已批准步骤时传给媒体模型的请求使用规范优化后的最终提示词 [46.24ms]
+(pass) 保存待确认计划的标题和目标不会改写提示词规范追溯与最终请求 [15.07ms]
+(pass) localWrite 拒绝越界路径和绝对路径 [0.83ms]
+(pass) localWrite 目标已存在时失败且不覆盖原文件 [17.24ms]
+(pass) hasCreativePlan 和 listPlans 与会话中的待确认计划保持一致 [17.19ms]
+(pass) governAgentTools 实际包装入口在计划前后都只放行允许的工具 [26.04ms]
+
+ 21 pass
+ 0 fail
+Ran 21 tests across 1 file. [1.88s]
+

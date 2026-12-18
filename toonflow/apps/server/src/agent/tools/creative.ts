@@ -6,6 +6,7 @@ import * as creative from "@/utils/creativeRuns";
 import * as promptSkills from "@/utils/creativePromptSkills";
 import * as mediaTasks from "@/utils/media/tasks";
 import { currentIdentity } from "@/utils/multiTenant/context";
+import { modelExecutionBlockedCode } from "../../../../../packages/modelCatalog/controlledExecution";
 
 const stepSchema = z.strictObject({
   planId: z.uuid(),
@@ -193,15 +194,18 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
         }), { stepId: step.id, taskId, artifacts });
       } catch (error) {
         if ((error as { cause?: unknown })?.cause !== undefined) throw error;
+        const blocked = !!error && typeof error === "object" && "code" in error && error.code === modelExecutionBlockedCode;
         const task = await mediaTasks.status(context.cwd, [taskId], false, actor)
           .then(items => items[0])
           .catch(() => undefined);
-        const state = task ? taskResultState(task.state) : "interrupted";
+        const state = blocked ? "failed" : task ? taskResultState(task.state) : "interrupted";
         let artifacts: creative.CreativeArtifact[] = [];
         if (task?.state === "succeeded" && task.result?.data?.length) {
           artifacts = await creative.artifactsFromMedia(context.cwd, task.result.data);
         }
-        const message = task?.result?.message || (error instanceof Error ? error.message : "媒体任务状态无法确认");
+        const message = blocked && error instanceof Error
+          ? error.message
+          : task?.result?.message || (error instanceof Error ? error.message : "媒体任务状态无法确认");
         const next = await persistAfterEffect(context.cwd, plan.id, step.id, {
           state,
           ...(artifacts.length ? { artifacts } : {}),

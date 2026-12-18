@@ -4,6 +4,7 @@ import {
   type KlingImageProfileId,
   type KlingVideoProfileId,
 } from "./klingCatalog";
+import { isControlledBetaExecution } from "./controlledExecution";
 
 export const capabilityIds = ["chat", "vision", "image", "video", "transcription"] as const;
 export type CapabilityId = typeof capabilityIds[number];
@@ -301,7 +302,9 @@ export function resolveAdapter(input: {
   }
   const matches = registrations.filter(registration => {
     if (registration.protocolId !== input.protocolId || registration.capabilityId !== input.capabilityId) return false;
-    if (!registration.buildScopes.includes(input.buildScope)) return false;
+    // ACT: 受控内测构建显式开放本机合成适配器（仅 executionKind==="synthetic"），不改变标准 production 保护。
+    if (!registration.buildScopes.includes(input.buildScope)
+      && !(isControlledBetaExecution() && registration.executionKind === "synthetic")) return false;
     return !registration.profileIds
       || !!input.profile && input.profile.version === supportedProfileVersions[input.profile.id]
       && registration.profileIds.includes(input.profile.id);

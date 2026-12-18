@@ -6,6 +6,7 @@ import {
 } from "../../../../../packages/modelCatalog/chat";
 import { createExecutionSnapshot, type CatalogSnapshotV2 } from "../../../../../packages/modelCatalog/catalogV2";
 import { getProtocolDescriptor } from "../../../../../packages/modelCatalog/protocolRegistryA1";
+import { assertModelExecutionAllowed } from "../../../../../packages/modelCatalog/controlledExecution";
 import { getProviderBaseUrl } from "@/utils/ai/provider";
 import type { ThinkingLevel } from "@/lib/modelReasoning";
 
@@ -91,6 +92,12 @@ export function resolveLocalChatModel(
     modelId,
     capabilityId: "chat",
     buildScope: snapshot.buildScope,
+  });
+  assertModelExecutionAllowed({
+    executionKind: execution.executionKind,
+    connectionId: connection.id,
+    protocolId: connection.protocolId,
+    endpoint: connection.endpoint,
   });
   const timeoutSeconds = typeof connection.config.timeout === "number" ? connection.config.timeout : 60;
   const headers = connectionHeaders(snapshot, providerId);

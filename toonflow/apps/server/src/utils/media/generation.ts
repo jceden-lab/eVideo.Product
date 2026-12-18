@@ -17,6 +17,7 @@ import { detectMimeType, readPriceReference } from "@/utils/media/priceReference
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { isolatedMediaCatalog } from "@/utils/isolatedMediaCatalog";
 import { getLocalModelCatalogHost } from "../../../../../packages/modelCatalog/host";
+import { assertModelExecutionAllowed } from "../../../../../packages/modelCatalog/controlledExecution";
 import { isLocalMediaProvider, listLocalMediaModels, resolveLocalMediaProvider } from "@/utils/media/localProviders";
 
 const maxMediaSize = 100 * 1024 * 1024;
@@ -314,12 +315,14 @@ async function prepareRequest<T>(directory: string | undefined, mediaType: "imag
 async function configuredProvider(request: MediaGenerationRequest, mediaType: "image" | "video" | "audio", signal?: AbortSignal, directory?: string,
   saveTaskData?: (data: ProviderTaskData) => Promise<void>, resume = false, modelRouteCipher?: string, taskId?: string) {
   if (modelGateway.enabled() || modelRouteCipher) {
+    // 受控内测只允许本机合成/回环执行；多租户路由与模型路由密文一律拒绝。
+    assertModelExecutionAllowed({ executionKind: "real" });
     const { upstream } = await modelGateway.resolve(mediaType, request.providerId, request.modelId, modelRouteCipher, request);
     const provider = await loadMediaProviderSource(upstream.source, upstream.config, signal, undefined, directory, saveTaskData, upstream.cloud);
     return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId }, isolated: false as const, kling: false as const };
   }
   const local = resolveLocalMediaProvider(request, mediaType, { taskId, signal, save: saveTaskData, resume });
-  if (local) return { provider: { ...local.adapter, id: local.providerId, config: {} }, request, isolated: true as const, kling: true as const };
+  if (local) return { provider: { ...local.adapter, id: local.providerId, config: {} }, request, isolated: true as const, kling: !local.synthetic };
   if (getLocalModelCatalogHost()) invalid("本机内测只允许执行已注册的静态媒体适配器");
   const isolated = isolatedMediaCatalog.getStore();
   if (isolated) {

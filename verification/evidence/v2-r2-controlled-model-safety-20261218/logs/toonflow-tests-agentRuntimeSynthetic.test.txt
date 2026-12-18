@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+tests\realModelAcceptance04\agentRuntimeSynthetic.test.ts:
+(pass) Agent Runtime streams, persists, and continues the same V2 project session over loopback [1374.71ms]
+(pass) Agent Runtime cancellation reaches the provider and leaves a restorable interrupted session [33.66ms]
+
+ 2 pass
+ 0 fail
+ 11 expect() calls
+Ran 2 tests across 1 file. [1422.00ms]
+

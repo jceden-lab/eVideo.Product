@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-18T15:07:51.4303365+08:00",
+  "tool": {
+    "bun": "1.4.4",
+    "bunPath": "toonflow/.hutch/toolchains/bun/1.4.4/windows-x64/bun.exe",
+    "node": "v24.19.0"
+  },
+  "verificationBun": {
+    "controlledModelSafety": 11,
+    "m0Migration": 6,
+    "projectModel": 7,
+    "creativePlanV2": 20,
+    "editing": 12,
+    "editingC3": 4,
+    "creativeRuns": 21,
+    "klingVideo45": 8,
+    "verificationTools": 4
+  },
+  "toonflowBun": {
+    "modelCatalogA1": 19,
+    "modelCatalogV2": 10,
+    "agentRuntimeSynthetic": 2,
+    "chatV2": 6,
+    "gatewayPolicy": 3,
+    "pendingChat": 5,
+    "sessionPersistence": 2,
+    "syntheticProtocols": 5
+  },
+  "nodePolicy": 13,
+  "totalBunPass": 145,
+  "bunFail": 0,
+  "typecheck": {
+    "server": "pass",
+    "web": "pass",
+    "desktop": "pass"
+  },
+  "build": {
+    "server": "pass"
+  },
+  "doctor": {
+    "bunMatchesLock": true,
+    "productVerificationImports": 0
+  },
+  "note": "editingC3 的进度断言对时序敏感：同一代码连续运行中曾 2 次未观察到 0<percent<100，第 3 次通过；本轮未修改 editing 路径。失败与通过日志均保留。"
+}

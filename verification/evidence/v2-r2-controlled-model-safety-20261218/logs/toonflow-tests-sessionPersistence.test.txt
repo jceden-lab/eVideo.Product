@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+tests\realModelAcceptance04\sessionPersistence.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 JSONL chat persistence > creates a new project conversation immediately and lists it [24.56ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 JSONL chat persistence > stores two turns in one JSONL and restores the stable V2 ModelReference [3.76ms]
+
+ 2 pass
+ 0 fail
+ 7 expect() calls
+Ran 2 tests across 1 file. [942.00ms]
+

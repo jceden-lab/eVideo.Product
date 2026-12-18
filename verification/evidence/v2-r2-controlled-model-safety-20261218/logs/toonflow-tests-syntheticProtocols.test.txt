@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+tests\realModelAcceptance04\syntheticProtocols.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 synthetic protocol execution > constructs and streams OpenAI Chat Completions over loopback [58.25ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 synthetic protocol execution > constructs and streams OpenAI Responses over loopback [11.29ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 synthetic protocol execution > constructs and streams Anthropic Messages over loopback [33.45ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 synthetic protocol execution > does not retry an unknown or retryable-looking failure and surfaces a terminal error [7.08ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 synthetic protocol execution > propagates user cancellation to the loopback stream [7.65ms]
+
+ 5 pass
+ 0 fail
+ 19 expect() calls
+Ran 5 tests across 1 file. [669.00ms]
+

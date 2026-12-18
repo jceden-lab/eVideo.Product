@@ -9,6 +9,8 @@ import { openModelCredentialProtection } from "./modelCredential";
 import { ModelCatalogSecurityError, type ModelCatalogAclScope } from "./modelCatalogAcl";
 import { inspectLoopbackModels } from "./modelCatalogLoopback";
 import { testLocalMediaProvider } from "@toonflow/server/localModelProvider";
+import { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } from "./syntheticLoopback";
+import { modelExecutionBlockedCode, setModelExecutionMode } from "../../../packages/modelCatalog/controlledExecution";
 
 export type LocalModelCatalogRegistration = {
   modelCatalogDataRoot: string;
@@ -71,10 +73,13 @@ export function registerModelCatalog(
   replyTo: (script: string) => void,
 ) {
   let store: ReturnType<typeof openModelCatalog> | undefined;
+  const syntheticLoopback = startSyntheticLoopbackServer();
   const active = new Map<string, AbortController>();
   let closed = false;
   function localStore() {
     if (!store) {
+      // 受控内测宿主：只允许本机合成适配器与内置回环合成连接执行。
+      setModelExecutionMode("controlledBeta");
       store = openModelCatalog(
         join(options.modelCatalogDataRoot, localModelCatalogDirectory),
         () => openModelCredentialProtection(),
@@ -89,6 +94,13 @@ export function registerModelCatalog(
           },
         },
       );
+      try {
+        seedSyntheticLoopbackCatalog(store, syntheticLoopback.origin);
+      } catch (error) {
+        store.close();
+        store = undefined;
+        throw error;
+      }
     }
     return store;
   }
@@ -148,10 +160,11 @@ export function registerModelCatalog(
       // Do not echo arbitrary exception messages (including their filesystem paths or input values).
       const known = error instanceof CatalogV2Error;
       const security = error instanceof ModelCatalogSecurityError;
+      const blocked = !!error && typeof error === "object" && "code" in error && error.code === modelExecutionBlockedCode;
       const message = known ? catalogErrorMessage(error.code)
         : security ? "模型配置目录安全检查失败，模型配置中心暂不可用。"
           : error instanceof Error && /^[\u3400-\u9fff]/.test(error.message) ? error.message : "本机模型配置操作失败。";
-      reply({ error: message, ...(known || security ? { code: error.code } : {}) });
+      reply({ error: message, ...(known || security ? { code: error.code } : blocked ? { code: modelExecutionBlockedCode } : {}) });
     } finally { active.delete(id); }
   }
   return { handle, close() {
@@ -159,6 +172,7 @@ export function registerModelCatalog(
     active.forEach(controller => controller.abort());
     setLocalModelCatalogHost();
     store?.close();
+    syntheticLoopback.stop();
   } };
 }
 

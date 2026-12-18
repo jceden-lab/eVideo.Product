@@ -16,6 +16,7 @@ import { parseInstallUrl } from "./protocol";
 import saveFile, { selectSaveFile } from "./saveFile";
 import createLinuxDebUpdater from "./update/linuxDebUpdater";
 import { productName, windowsInternalAlpha } from "../../../packages/assets/productBrand";
+import { setModelExecutionMode } from "../../../packages/modelCatalog/controlledExecution";
 import type createWindowsUpdater from "./update/windowsUpdater";
 import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
@@ -75,6 +76,8 @@ async function restoreInstallRegistration(installDirectory: string) {
 }
 
 async function start() {
+  // 受控内测桌面构建：无论本机直连还是远程/宿主模式，都只允许本机合成/回环模型执行。
+  if (isWindows && process.arch === "x64" && windowsInternalAlpha) setModelExecutionMode("controlledBeta");
   let splash: Awaited<ReturnType<typeof showNativeSplash>> | undefined;
   let desktopConnection: Awaited<ReturnType<typeof import("./connection").default>> | undefined;
   let creationWindow: BrowserWindow | undefined;

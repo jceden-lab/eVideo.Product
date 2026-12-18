@@ -4,6 +4,8 @@ import { getLocalModelCatalogHost } from "../../../../../packages/modelCatalog/h
 import { endpointFetch } from "@/utils/network/transport";
 import { projectLocalMediaV2 } from "../../../../../packages/modelCatalog/media";
 import { createExecutionSnapshot, type Connection, type ExecutionSnapshotV2, type Model } from "../../../../../packages/modelCatalog/catalogV2";
+import { assertModelExecutionAllowed } from "../../../../../packages/modelCatalog/controlledExecution";
+import { createSyntheticMediaAdapter } from "@/utils/media/syntheticMedia";
 import {
   klingCatalogModelByProfile,
   klingTaskPath,
@@ -16,6 +18,7 @@ const klingImageAdapter = "kling-image";
 const klingExecutionAdapter = "klingVideoOmni";
 const klingVideoExecutionAdapter = "klingVideo";
 const klingImageExecutionAdapter = "klingImage";
+const syntheticMediaAdapters = new Set(["loopbackImage", "loopbackVideo"]);
 const klingHosts = ["klingai.com", "kechuangai.com"];
 const activeKlingTasks = new Set<string>();
 
@@ -117,10 +120,11 @@ function connectionFailureMessage(error: KlingError, apiKey: string) {
 function localModels() {
   const snapshot = getLocalModelCatalogHost()?.read();
   if (!snapshot) return [];
-  return projectLocalMediaV2(snapshot, snapshot.buildScope, new Set(["real"]))
+  return projectLocalMediaV2(snapshot, snapshot.buildScope, new Set(["real", "synthetic"]))
     .filter(item => item.adapterId === klingExecutionAdapter
       || item.adapterId === klingVideoExecutionAdapter
-      || item.adapterId === klingImageExecutionAdapter);
+      || item.adapterId === klingImageExecutionAdapter
+      || syntheticMediaAdapters.has(item.adapterId));
 }
 
 function localProvider(request: { providerId: string; modelId: string }, mediaType: "image" | "video" | "audio") {
@@ -140,7 +144,8 @@ function localProvider(request: { providerId: string; modelId: string }, mediaTy
     });
     if (execution.adapterId !== klingExecutionAdapter
       && execution.adapterId !== klingVideoExecutionAdapter
-      && execution.adapterId !== klingImageExecutionAdapter) {
+      && execution.adapterId !== klingImageExecutionAdapter
+      && !syntheticMediaAdapters.has(execution.adapterId)) {
       return undefined;
     }
     return { host, snapshot, connection, model, execution };
@@ -830,8 +835,23 @@ function createAdapter(connection: Connection, apiKey: string, model: Model, exe
 export function resolveLocalMediaProvider(request: { providerId: string; modelId: string }, mediaType: "image" | "video" | "audio", context: {
   taskId?: string; signal?: AbortSignal; save?: (data: ProviderTaskData) => Promise<void>; resume: boolean;
 }) {
+  if (mediaType === "audio") return undefined;
   const selected = localProvider(request, mediaType);
   if (!selected) return undefined;
+  assertModelExecutionAllowed({
+    executionKind: selected.execution.executionKind,
+    connectionId: selected.connection.id,
+    protocolId: selected.connection.protocolId,
+    endpoint: selected.connection.endpoint,
+  });
+  if (selected.execution.executionKind === "synthetic") {
+    return {
+      adapter: createSyntheticMediaAdapter(mediaType),
+      modelId: selected.model.id,
+      providerId: selected.connection.id,
+      synthetic: true as const,
+    };
+  }
   if (!selected.connection.endpoint || selected.connection.protocolId !== "kling-video") invalid("Kling 供应商配置无效");
   const apiKey = selected.host.readSecret(selected.connection.id);
   if (!apiKey?.trim()) invalid("请先在模型设置中保存 Kling API Key");
@@ -839,7 +859,20 @@ export function resolveLocalMediaProvider(request: { providerId: string; modelId
     adapter: createAdapter(selected.connection, apiKey, selected.model, selected.execution, context),
     modelId: selected.model.id,
     providerId: selected.connection.id,
+    synthetic: false as const,
   };
+}
+
+export function assertLocalMediaExecutionAllowed(request: { providerId: string; modelId: string }, mediaType: "image" | "video" | "audio") {
+  if (mediaType === "audio") return;
+  const selected = localProvider(request, mediaType);
+  if (!selected) return;
+  assertModelExecutionAllowed({
+    executionKind: selected.execution.executionKind,
+    connectionId: selected.connection.id,
+    protocolId: selected.connection.protocolId,
+    endpoint: selected.connection.endpoint,
+  });
 }
 
 export function listLocalMediaModels() {
@@ -871,6 +904,7 @@ export function resolveLocalMediaExecutionSnapshot(
     return execution.adapterId === klingExecutionAdapter
       || execution.adapterId === klingVideoExecutionAdapter
       || execution.adapterId === klingImageExecutionAdapter
+      || syntheticMediaAdapters.has(execution.adapterId)
       ? execution
       : undefined;
   } catch {
@@ -879,6 +913,12 @@ export function resolveLocalMediaExecutionSnapshot(
 }
 
 export async function testLocalMediaProvider(adapter: string, provider: LocalProviderInput, apiKey: string, signal: AbortSignal) {
+  assertModelExecutionAllowed({
+    executionKind: "real",
+    connectionId: provider.id,
+    protocolId: provider.protocolId,
+    endpoint: provider.endpoint,
+  });
   if (adapter !== klingAdapter || provider.protocolId !== "kling-video") invalid("此供应商没有可用的真实连接测试");
   const base = new URL(provider.endpoint);
   if (base.origin !== "https://api-beijing.klingai.com" || base.pathname !== "/") invalid("Kling Endpoint 必须使用官方固定域名");
