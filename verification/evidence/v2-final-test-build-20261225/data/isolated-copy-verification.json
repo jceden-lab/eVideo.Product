@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-12-25T02:25:20.525Z",
+  "runDir": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\finalTestBuild\\run-20261225-102419",
+  "copyRoot": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\finalTestBuild\\run-20261225-102419\\workspace\\toonflow",
+  "realCopyRoot": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\finalTestBuild\\run-20261225-102419\\workspace\\toonflow",
+  "symlinks": 3382,
+  "symlinksEscapingCopyRoot": 0,
+  "escapingSample": [],
+  "files": 143675,
+  "dirs": 12249,
+  "totalBytes": 2584335266,
+  "keyFileHashes": {
+    "apps/desktop/src/license/licenseClient.ts": "7cce1ce7cce21ab21e04ec5b0a871582f722e6b595b25db19899c2914fd07fc5",
+    "apps/desktop/src/license/licenseController.ts": "57bd9d80d0034637d82fec144e5b18433615457c83ca2dc7455d5b5e6f9b1d72",
+    "apps/web/src/stores/license.ts": "095f66725bdfab1df8c093c6467b99e3483f62543f85067d0e937e1982787713",
+    "apps/web/src/components/settings/panels/about/index.vue": "c908ae0ba9222e7d7831bc60d956f1809d031c3df7a0320e7842cd81dc81f9cb",
+    "apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue": "e8c840c84044003f3f863eafba6805c3beb8aeca2be0ab00590fd21c95376ec9",
+    "apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts": "3c34f24877374b29cbc1ab7259582a4b78daa2577046db22e75d1a4a415eaf79",
+    "apps/web/src/pages/hello/index.vue": "9f20dbf9f71c8c9e96eda472aaabc2233f68e22ab391d04cd41b2d535eb13608",
+    "apps/web/src/pages/home/index.vue": "5544a72e00f981cab209d0dd80394aeb15dcd83ce3d9af8dd36b315cb3c62d76",
+    "apps/web/src/pages/home/pages/home/index.vue": "c162c3c4da9db5f615b5638652d25fb86e42eee855c7be07c84366430405c290",
+    "apps/web/src/components/agent/creativePlanCard.vue": "986ade82235b64421ebfaab1f936d54a083662f597554e211e80fff93c7a0d2d",
+    "apps/web/src/lib/projectContentModel.ts": "8059e7f2d6338a7f251c44dce82538e869d46c756290054c3d6cece7b2530d8b",
+    "apps/desktop/src/index.ts": "e7b9fb6083efb995662d28e3abe4ac792cca03c195c6fd611d1ead0ab60d5eac",
+    "apps/desktop/src/connection.ts": "ad293143b1cf77c0fb5fafb2314baff16984c2f2cf261a8a8460b8ba0a77c383",
+    "apps/desktop/installer/installer.nsi": "60aec373ff9118417922ab2a724f220f3483b33ed6d7cee750f5db56cc2ba778",
+    "apps/server/src/utils/media/generation.ts": "88ff1dc2c7a1d9b1da238c9520223c788f3378acf5ceea3662b055f1cd2a8e06",
+    "packages/i18n/src/locales/zhCn.json": "0dc1e9ec9e8b60c0ea345824e5d0387c747dbf4cc883aa56ed3d456ebeaeeaf3",
+    "packages/i18n/src/locales/en.json": "42b5daf66e0179b87908019c019fdff90fa5ce4de9e53fb4d6b3631bd734c712",
+    "packages/i18n/src/messageSources.json": "5a7b7fbb0cb7c8277cbe55904ce9f0516a8799d278df5871723d65eac8b85d37"
+  },
+  "keyFileMismatches": [],
+  "exclusionsStillPresent": [],
+  "requiredInputsPresent": [
+    "build/desktop/nsis/prerequisites",
+    "build/desktop/nsis/webViewSdk1.0.4191.47",
+    "build/desktop/runtime-cache",
+    ".hutch/releases",
+    "node_modules/.bun"
+  ],
+  "sourceToonflowUnchanged": true
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T05:19:16.588Z",
+  "files": [
+    {
+      "path": "data/capability-assessment.json",
+      "bytes": 2713,
+      "sha256": "b7c9d30e72aa593512539cce57d0226ca133ceb5f8aea8ca2f83546a2a735402"
+    },
+    {
+      "path": "data/host-protection-after.json",
+      "bytes": 2722,
+      "sha256": "5472f99e3962a9d73412b82d5ebbe8deeffe40d30791095eddcf4f77f7ccdaa2"
+    },
+    {
+      "path": "data/host-protection-before.json",
+      "bytes": 2684,
+      "sha256": "ce87faba824083878dabe04a480cf19c768fa1dcb24352798f7fc551483c0ca0"
+    },
+    {
+      "path": "data/host-protection-compare.json",
+      "bytes": 872,
+      "sha256": "c29e6b77e9eade74cd96cb4a99cb0f4417a50bda9031c570513f2090300e0ff0"
+    },
+    {
+      "path": "data/preflight-installers.json",
+      "bytes": 1303,
+      "sha256": "71fadec444d2f32ee424db2fe08890a9b728e5083dc8121bd1fcb6ae3ffe7912"
+    },
+    {
+      "path": "data/preflight-sandbox-environment.json",
+      "bytes": 2798,
+      "sha256": "18d185429f85f6cece5a36c6d1a27a3be7a2e2258cdec1b99a7f591e765431a4"
+    },
+    {
+      "path": "logs/01-sandbox-feature-state.txt",
+      "bytes": 420,
+      "sha256": "95bf89505d3fa35549e82032480c908195cc1935991ef3cf8586890c20ea390a"
+    },
+    {
+      "path": "logs/02-related-virtualization-features.txt",
+      "bytes": 1097,
+      "sha256": "4f5a01a964f380c74195234a80983c1398ecbb9c3bd968ecac71390d46c0427e"
+    },
+    {
+      "path": "logs/03-windows-sandbox-presence.txt",
+      "bytes": 849,
+      "sha256": "59dbf5b7b23bfbce38bba7b853c1cd4eb8e972bc630228e01af5004dbd4a8f76"
+    },
+    {
+      "path": "logs/04-cua-inventory-summary.txt",
+      "bytes": 407,
+      "sha256": "86091c1b19716e2ded394ef07bfc1507e428b6fa76aec728d0e26b16c88247ee"
+    },
+    {
+      "path": "report.md",
+      "bytes": 11940,
+      "sha256": "92acd3bb34ab3aff74dca59af3248087120a9b62ae9b47d4b76144d132d5786a"
+    },
+    {
+      "path": "sandbox-out/README.txt",
+      "bytes": 226,
+      "sha256": "7e8a77fd6b97ef5e9ce88e4b7c0e75bd042e9cbb566472c8e465a6335d2930f6"
+    },
+    {
+      "path": "sandbox-prep/eVideo-R3-Sandbox.wsb",
+      "bytes": 1943,
+      "sha256": "880f1a991162ab022ceb027c5ec197dd3f1fa075557363eb70bdaae3a7d77aef"
+    }
+  ]
+}

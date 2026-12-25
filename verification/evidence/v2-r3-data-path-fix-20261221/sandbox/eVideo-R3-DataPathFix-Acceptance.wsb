@@ -1,0 +1,38 @@
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <Networking>Disable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MemoryInMB>8192</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\out\r3DataPathFixArtifacts\20261221-154000\v1</HostFolder>
+      <SandboxFolder>C:\EVInput\v1</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\out\r3DataPathFixArtifacts\20261221-154000\v2</HostFolder>
+      <SandboxFolder>C:\EVInput\v2</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-r3-data-path-fix-20261221\sandbox\input\scripts</HostFolder>
+      <SandboxFolder>C:\EVInput\scripts</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-r3-data-path-fix-20261221\sandbox\out</HostFolder>
+      <SandboxFolder>C:\EVOutput</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-r3-data-path-fix-20261221\sandbox\control</HostFolder>
+      <SandboxFolder>C:\EVControl</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\EVInput\scripts\agent-loop.ps1</Command>
+  </LogonCommand>
+</Configuration>

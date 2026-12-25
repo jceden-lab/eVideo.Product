@@ -1,0 +1,23 @@
+$ test --tsconfig toonflow/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
+EXIT=0
+bun test v1.4.4 (38afee6c8)
+
+verification\controlledModelSafety.test.ts:
+(pass) 受控内测全新隔离环境保留本机合成测试模型，但对话默认不再指向合成模型 [59.06ms]
+(pass) 受控内测旧版本遗留的合成对话默认值会被清除，用户真实对话默认值保留 [5.43ms]
+(pass) 受控内测全新隔离环境默认可执行图片合成 [14.06ms]
+(pass) 受控内测全新隔离环境默认可执行视频合成 [35.04ms]
+(pass) 受控内测按能力放行：真实 Chat 可用，真实 Image/Video/Vision/Transcription 仍被拒绝 [0.41ms]
+(pass) 用户添加真实 Provider、填写凭据并设为默认后，受控内测允许真实 Chat 模型解析且解析不发出请求 [5.29ms]
+(pass) Creative Plan 批准后的真实 Provider 媒体步骤被拒绝且未发出请求 [24.30ms]
+(pass) 图片与视频真实 Provider 请求被拒绝且未发出请求 [4.29ms]
+(pass) 模型设置中的连接测试与任务测试不能触发真实 Provider [2.77ms]
+(pass) Agent 可触达的模型与媒体生成入口无法绕过执行模式限制 [4.65ms]
+(pass) V1 迁移的真实模型配置不能绕过限制且原连接与凭据保留 [6.22ms]
+(pass) UNKNOWN 媒体任务恢复不会自动重新提交任何生成请求 [4.05ms]
+(pass) 非受控开发环境保持既有回环 Chat 能力且 production 保护不变 [5.41ms]
+
+ 13 pass
+ 0 fail
+Ran 13 tests across 1 file. [1.72s]
+

@@ -1,0 +1,4 @@
+$ bun run --cwd toonflow/apps/server typecheck
+$ tsc
+
+exit=0

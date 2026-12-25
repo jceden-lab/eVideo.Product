@@ -1,0 +1,20 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\r3MinimalIsolation.test.ts:
+(pass) V1/V2 Windows 路径按 Profile 隔离，V1 保持原路径 [0.42ms]
+(pass) Desktop 入口相关模块预加载不会提前初始化 conf 或回写 TOONFLOW_DATA_DIR [109.87ms]
+(pass) 数据目录确定后再加载 FFmpeg/conf，V1/V2 Server 均绑定各自目录 [313.66ms]
+(pass) V1 的 TOONFLOW_DATA_DIR 隔离行为保持兼容；V2 受保护根不可被覆盖，且不因覆盖读取 V1 根 [0.79ms]
+(pass) ACL helper：V1/V2 默认数据根按 userDataDirectoryName 隔离并拒绝错配与重解析点 [623.89ms]
+(pass) Profile 单实例保护：同一 Profile 第二进程被拒绝，V1 与 V2 互不阻塞 [922.36ms]
+(pass) 同一项目目录跨版本并发保护：不同进程互斥，释放后重试成功 [976.97ms]
+(pass) checkInstallPath 拒绝重解析点、非目录目标、缺失目录并接受普通路径 [443.05ms]
+(pass) NSIS 安装身份、卸载身份与 V2 删除边界只使用 Profile 宏与自有目录 [1.19ms]
+(pass) V2 安装包名、独立构建输出目录与构建后身份校验路径 [70.94ms]
+(pass) runtimeDownloader 缓存命名空间来自快照/安装信息，不硬编码 V1 命名空间 [0.57ms]
+(pass) packageWindows 记录最小构建信息：commit、dirty 状态、工具版本与安装包 SHA-256 [0.28ms]
+
+ 12 pass
+ 0 fail
+Ran 12 tests across 1 file. [4.58s]
+

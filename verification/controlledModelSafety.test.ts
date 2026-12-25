@@ -16,6 +16,7 @@ process.env.TOONFLOW_DATA_DIR = dataDirectory;
 const {
   setModelExecutionMode,
   modelExecutionBlockedCode,
+  assertModelExecutionAllowed,
   syntheticLoopbackConnectionId,
   syntheticLoopbackChatModelId,
   syntheticLoopbackImageModelId,
@@ -53,16 +54,18 @@ const counterServers: ReturnType<typeof Bun.serve>[] = [];
 
 function counterServer() {
   let requests = 0;
+  const methods: string[] = [];
   const server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
-    fetch() {
+    fetch(request) {
       requests++;
+      methods.push(`${request.method} ${new URL(request.url).pathname}`);
       return Response.json({ error: { message: "must not be called" } }, { status: 500 });
     },
   });
   counterServers.push(server);
-  return { origin: `http://127.0.0.1:${server.port}`, requests: () => requests };
+  return { origin: `http://127.0.0.1:${server.port}`, requests: () => requests, methods: () => methods };
 }
 
 function memoryStore(initial?: CatalogSnapshotV2) {
@@ -196,13 +199,20 @@ afterAll(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-test("受控内测全新隔离环境默认提供本机合成聊天模型", async () => {
+test("受控内测全新隔离环境保留本机合成测试模型，但对话默认不再指向合成模型", async () => {
   const { store, loopback } = freshStore();
   try {
     const snapshot = store.read();
-    assert.deepEqual(snapshot.catalog.defaults.chat, {
+    // M1（R2_CONTROLLED_MODEL_SAFETY_POLICY_REVISED）：正式创作入口使用用户配置的真实对话模型，
+    // 合成对话只保留为工程测试能力，不再作为默认模型；图片、视频仍默认使用本机合成。
+    assert.equal(snapshot.catalog.defaults.chat, undefined);
+    assert.deepEqual(snapshot.catalog.defaults.image, {
       connectionId: syntheticLoopbackConnectionId,
-      modelId: syntheticLoopbackChatModelId,
+      modelId: syntheticLoopbackImageModelId,
+    });
+    assert.deepEqual(snapshot.catalog.defaults.video, {
+      connectionId: syntheticLoopbackConnectionId,
+      modelId: syntheticLoopbackVideoModelId,
     });
     assert.equal(snapshot.catalog.connections[0]?.endpoint, `${loopback.origin}/v1`);
     assert.equal(snapshot.credentialStatus[syntheticLoopbackConnectionId], "stored");
@@ -219,6 +229,37 @@ test("受控内测全新隔离环境默认提供本机合成聊天模型", async
     assert.equal(result.stopReason, "stop");
     assert.match(text, /本机合成模型/);
     assert.ok(loopback.requestCount() > 0);
+  } finally {
+    loopback.stop();
+  }
+});
+
+test("受控内测旧版本遗留的合成对话默认值会被清除，用户真实对话默认值保留", async () => {
+  const store = memoryStore();
+  const loopback = startSyntheticLoopbackServer();
+  try {
+    seedSyntheticLoopbackCatalog(store, loopback.origin);
+    // 模拟 R2 时期遗留：默认对话指向合成对话。
+    store.save({
+      kind: "default",
+      revision: store.read().revision,
+      capabilityId: "chat",
+      model: { connectionId: syntheticLoopbackConnectionId, modelId: syntheticLoopbackChatModelId },
+    });
+    assert.equal(store.read().catalog.defaults.chat?.modelId, syntheticLoopbackChatModelId);
+    seedSyntheticLoopbackCatalog(store, loopback.origin);
+    assert.equal(store.read().catalog.defaults.chat, undefined);
+
+    // 用户配置的真实对话模型默认值不会被种子逻辑覆盖。
+    userChatConnection(store, "https://chat.example.com/v1");
+    store.save({
+      kind: "default",
+      revision: store.read().revision,
+      capabilityId: "chat",
+      model: { connectionId: "eVideoUserReal", modelId: "user-real-chat" },
+    });
+    seedSyntheticLoopbackCatalog(store, loopback.origin);
+    assert.deepEqual(store.read().catalog.defaults.chat, { connectionId: "eVideoUserReal", modelId: "user-real-chat" });
   } finally {
     loopback.stop();
   }
@@ -282,7 +323,21 @@ test("受控内测全新隔离环境默认可执行视频合成", async () => {
   }
 });
 
-test("用户添加真实 Provider、填写凭据并设为默认后 Chat 请求被拒绝且未发出请求", async () => {
+test("受控内测按能力放行：真实 Chat/Vision/Image/Video 允许，Transcription 与未知能力仍被拒绝", async () => {
+  setModelExecutionMode("controlledBeta");
+  for (const capabilityId of ["chat", "vision", "image", "video"] as const) {
+    assert.doesNotThrow(() => assertModelExecutionAllowed({ executionKind: "real", capabilityId }), String(capabilityId));
+  }
+  for (const capabilityId of ["transcription", undefined] as const) {
+    assert.throws(() => assertModelExecutionAllowed({ executionKind: "real", capabilityId }),
+      (error: any) => error.code === modelExecutionBlockedCode && error.status === 403, String(capabilityId));
+  }
+  assert.doesNotThrow(() => assertModelExecutionAllowed({ executionKind: "synthetic", capabilityId: "video" }));
+  setModelExecutionMode("standard");
+  assert.doesNotThrow(() => assertModelExecutionAllowed({ executionKind: "real", capabilityId: "transcription" }));
+});
+
+test("用户添加真实 Provider、填写凭据并设为默认后，受控内测允许真实 Chat 模型解析且解析不发出请求", async () => {
   const { store, loopback } = freshStore();
   const counter = counterServer();
   try {
@@ -295,12 +350,13 @@ test("用户添加真实 Provider、填写凭据并设为默认后 Chat 请求�
     });
     assert.deepEqual(store.read().catalog.defaults.chat, { connectionId: "eVideoUserReal", modelId: "user-real-chat" });
     useHost(store);
-    assert.throws(() => resolveLocalChatModel("eVideoUserReal", "user-real-chat", store), (error: any) =>
-      error.code === modelExecutionBlockedCode && error.status === 403 && /受控内测/.test(error.message));
-    await assert.rejects(() => getConfiguredModel("eVideoUserReal", "user-real-chat"), (error: any) =>
-      error.code === modelExecutionBlockedCode);
+    const configured = resolveLocalChatModel("eVideoUserReal", "user-real-chat", store);
+    assert.equal(configured.baseUrl, `${counter.origin}/v1`);
+    assert.equal(configured.model.id, "gpt-real-model");
+    const agentModel = await getConfiguredModel("eVideoUserReal", "user-real-chat");
+    assert.equal(agentModel.provider.id, "eVideoUserReal");
     assert.equal(counter.requests(), 0);
-    // 默认模型已切换为内置合成模型，真实模型仅保留在配置中且不可执行。
+    // 内置合成对话仍保留为工程测试能力，可被直接解析。
     assert.equal(resolveLocalChatModel(syntheticLoopbackConnectionId, syntheticLoopbackChatModelId, store).model.id,
       syntheticLoopbackChatModelId);
   } finally {
@@ -308,7 +364,7 @@ test("用户添加真实 Provider、填写凭据并设为默认后 Chat 请求�
   }
 });
 
-test("Creative Plan 批准后的真实 Provider 媒体步骤被拒绝且未发出请求", async () => {
+test("Creative Plan 批准后的真实 Provider 媒体步骤按已配置端点执行，不再被能力策略拦截", async () => {
   const counter = counterServer();
   const snapshot = klingSnapshot(counter.origin, "image");
   const connectionId = snapshot.catalog.connections[0]!.id;
@@ -318,7 +374,7 @@ test("Creative Plan 批准后的真实 Provider 媒体步骤被拒绝且未发�
   await project.initializeProject(directory);
   const plan = await creative.createPlanV2(directory, {
     title: "真实供应商计划",
-    goal: "验证已批准步骤在受控内测中被拒绝",
+    goal: "验证已批准步骤在受控内测中真实执行到已配置端点",
     steps: [{
       key: "img",
       action: "generateImage",
@@ -329,16 +385,26 @@ test("Creative Plan 批准后的真实 Provider 媒体步骤被拒绝且未发�
   }, "controlled-plan.jsonl", crypto.randomUUID());
   const approved = await creative.confirmPlan(directory, plan.id, { revision: plan.revision, decision: "approve" });
   const step = approved.steps.find((item: any) => item.action === "generateImage")!;
+  // 受控内测已开放真实图片能力：步骤不再以 MODEL_EXECUTION_BLOCKED 被阻止，而是发往用户配置的端点；
+  // 测试端点固定返回 500，因此结果是供应商失败（MEDIA_TASK_UNKNOWN），不是策略阻止。
   await assert.rejects(() => creative.executePlanStepV2(directory, plan.id, step.id, crypto.randomUUID()), (error: any) =>
-    error.code === modelExecutionBlockedCode);
-  assert.equal(counter.requests(), 0);
-  const after = await creative.getPlan(directory, plan.id);
+    error.code !== modelExecutionBlockedCode && /must not be called/.test(error.message));
+  assert.equal(counter.requests(), 1);
+  assert.deepEqual(counter.methods(), ["POST /image-generation/kling-4.0"]);
+  // 步骤状态由任务收尾异步回写：等待计划步骤离开 running。
+  let after = await creative.getPlan(directory, plan.id);
+  for (let attempt = 0; attempt < 100 && after.steps.find((item: any) => item.id === step.id)?.state === "running"; attempt++) {
+    await Bun.sleep(20);
+    after = await creative.getPlan(directory, plan.id);
+  }
   const afterStep = after.steps.find((item: any) => item.id === step.id);
-  assert.equal(afterStep?.state, "failed");
-  assert.match(afterStep?.error ?? "", /受控内测/);
+  // 供应商 5xx 属于“结果不确定”，计划步骤标记为 failed 或 unknown，但都不是策略阻止。
+  assert.ok(["failed", "unknown"].includes(afterStep?.state), String(afterStep?.state));
+  assert.match(afterStep?.error ?? "", /must not be called/);
+  assert.notEqual(afterStep?.blockedByPolicy, true);
 });
 
-test("图片与视频真实 Provider 请求被拒绝且未发出请求", async () => {
+test("图片与视频真实 Provider 请求发往已配置端点；音频/转写没有真实适配器仍在请求前被拒绝", async () => {
   const counter = counterServer();
   const directory = await workspaceDir("real-media");
   const imageSnapshot = klingSnapshot(counter.origin, "image");
@@ -347,7 +413,9 @@ test("图片与视频真实 Provider 请求被拒绝且未发出请求", async (
     providerId: imageSnapshot.catalog.connections[0]!.id,
     modelId: imageSnapshot.catalog.models[0]!.id,
     prompt: "真实图片请求",
-  }, AbortSignal.timeout(10000)), (error: any) => error.code === modelExecutionBlockedCode);
+  }, AbortSignal.timeout(10000)), (error: any) => error.code === "MEDIA_TASK_UNKNOWN" && error.code !== modelExecutionBlockedCode);
+  assert.equal(counter.requests(), 1);
+  assert.deepEqual(counter.methods(), ["POST /image-generation/kling-4.0"]);
   const videoSnapshot = klingSnapshot(counter.origin, "video");
   setLocalModelCatalogHost({ read: () => videoSnapshot, readSecret: () => "kling-test-key" });
   await assert.rejects(() => generateMedia(directory, "video", {
@@ -357,40 +425,44 @@ test("图片与视频真实 Provider 请求被拒绝且未发出请求", async (
     duration: 3,
     resolution: "480p",
     ratio: "16:9",
-  }, AbortSignal.timeout(10000)), (error: any) => error.code === modelExecutionBlockedCode);
-  assert.equal(counter.requests(), 0);
+  }, AbortSignal.timeout(10000)), (error: any) => error.code === "MEDIA_TASK_UNKNOWN" && error.code !== modelExecutionBlockedCode);
+  assert.equal(counter.requests(), 2);
+  assert.equal(counter.methods()[1], "POST /text-to-video/kling-4.5-preview");
+  // 音频/转写没有真实适配器，仍在本机目录路径被拒绝且不发出任何请求。
+  await assert.rejects(() => generateMedia(directory, "audio", {
+    providerId: videoSnapshot.catalog.connections[0]!.id,
+    modelId: videoSnapshot.catalog.models[0]!.id,
+    prompt: "音频转写请求",
+  }, AbortSignal.timeout(10000)), /只允许执行已注册的静态媒体适配器/);
+  assert.equal(counter.requests(), 2);
 });
 
-test("模型设置中的连接测试与任务测试不能触发真实 Provider", async () => {
+test("模型设置中的连接测试已按能力放行，但仍受端点校验与凭据约束", async () => {
   const counter = counterServer();
   const snapshot = klingSnapshot(counter.origin, "video");
   setLocalModelCatalogHost({ read: () => snapshot, readSecret: () => "kling-test-key" });
   const provider = snapshot.catalog.connections[0]!;
+  // 不再以 MODEL_EXECUTION_BLOCKED 拒绝；回环地址不是 Kling 官方固定域名，被端点策略拒绝且不发请求。
   await assert.rejects(() => testLocalMediaProvider("kling-video-omni", {
     id: provider.id,
     name: provider.name,
     protocolId: "kling-video",
     endpoint: provider.endpoint,
     config: provider.config,
-  }, "kling-test-key", AbortSignal.timeout(2000)), (error: any) => error.code === modelExecutionBlockedCode);
-  const directory = await workspaceDir("settings-task-test");
-  const taskId = crypto.randomUUID();
-  await assert.rejects(() => mediaTasks.start(directory, taskId, "video", {
-    providerId: snapshot.catalog.connections[0]!.id,
-    modelId: snapshot.catalog.models[0]!.id,
-    prompt: "设置内任务测试",
-    duration: 3,
-    resolution: "480p",
-    ratio: "16:9",
-  }, {}, undefined), (error: any) => error.code === modelExecutionBlockedCode);
+  }, "kling-test-key", AbortSignal.timeout(2000)), (error: any) =>
+    error.code !== modelExecutionBlockedCode && /官方固定域名/.test(error.message));
+  // 非真实连接测试入口的适配器名仍然被拒绝。
+  await assert.rejects(() => testLocalMediaProvider("kling-video", {
+    id: provider.id,
+    name: provider.name,
+    protocolId: "kling-video",
+    endpoint: "https://api-beijing.klingai.com",
+    config: provider.config,
+  }, "kling-test-key", AbortSignal.timeout(2000)), /没有可用的真实连接测试/);
   assert.equal(counter.requests(), 0);
-  const key = process.platform === "win32" ? resolve(directory).toLowerCase() : resolve(directory);
-  const taskFile = join(dataDirectory, "mediaTasks", `workspace${createHash("sha256").update(key).digest("hex")}`,
-    `task${taskId.replaceAll("-", "")}.json`);
-  await assert.rejects(() => readFile(taskFile, "utf8"), /ENOENT/);
 });
 
-test("Agent 可触达的模型与媒体生成入口无法绕过执行模式限制", async () => {
+test("Agent 可触达的媒体入口与直接调用走同一能力策略与同一端点", async () => {
   const counter = counterServer();
   const imageSnapshot = klingSnapshot(counter.origin, "image");
   setLocalModelCatalogHost({ read: () => imageSnapshot, readSecret: () => "kling-test-key" });
@@ -400,15 +472,19 @@ test("Agent 可触达的模型与媒体生成入口无法绕过执行模式限�
     providerId: imageSnapshot.catalog.connections[0]!.id,
     modelId: imageSnapshot.catalog.models[0]!.id,
     prompt: "agent 调用真实图片模型",
-  }, AbortSignal.timeout(2000)), (error: any) => error.code === modelExecutionBlockedCode);
+  }, AbortSignal.timeout(2000)), (error: any) => error.code === "MEDIA_TASK_UNKNOWN" && error.code !== modelExecutionBlockedCode);
+  assert.equal(counter.requests(), 1);
+  const requestsAfterMedia = counter.requests();
   const { store, loopback } = freshStore();
   try {
     const userSnapshot = userChatConnection(store, `${counter.origin}/v1`);
     assert.ok(userSnapshot.catalog.models.some(model => model.id === "user-real-chat"));
     useHost(store);
-    await assert.rejects(() => getAgentModelConfiguration("eVideoUserReal", "user-real-chat"), (error: any) =>
-      error.code === modelExecutionBlockedCode);
-    assert.equal(counter.requests(), 0);
+    // 同一真实连接的对话能力被允许；媒体入口仍被拒绝（见上方 generateImage 断言）。
+    const agentModel = await getAgentModelConfiguration("eVideoUserReal", "user-real-chat");
+    assert.equal(agentModel.model.id, "gpt-real-model");
+    // 解析对话模型本身不发出任何请求（计数保持媒体调用后的值）。
+    assert.equal(counter.requests(), requestsAfterMedia);
   } finally {
     loopback.stop();
   }
@@ -452,13 +528,16 @@ test("V1 迁移的真实模型配置不能绕过限制且原连接与凭据保�
       const seeded = store.read();
       assert.ok(seeded.catalog.connections.some(item => item.id === "eVideoV1Real"));
       assert.equal(seeded.credentialStatus.eVideoV1Real, "stored");
-      assert.deepEqual(seeded.catalog.defaults.chat, {
+      // 迁移得到的真实对话默认值保留，不被合成种子覆盖。
+      assert.deepEqual(seeded.catalog.defaults.chat, { connectionId: "eVideoV1Real", modelId: "v1-real-chat" });
+      assert.deepEqual(seeded.catalog.defaults.image, {
         connectionId: syntheticLoopbackConnectionId,
-        modelId: syntheticLoopbackChatModelId,
+        modelId: syntheticLoopbackImageModelId,
       });
       useHost(store);
-      assert.throws(() => resolveLocalChatModel("eVideoV1Real", "v1-real-chat", store), (error: any) =>
-        error.code === modelExecutionBlockedCode);
+      // V1 迁移过来的真实对话模型在受控内测可用（对话能力）；凭据与连接原样保留。
+      const migratedChat = resolveLocalChatModel("eVideoV1Real", "v1-real-chat", store);
+      assert.equal(migratedChat.baseUrl, `${counter.origin}/v1`);
       assert.equal(counter.requests(), 0);
       assert.ok(resolveLocalChatModel(syntheticLoopbackConnectionId, syntheticLoopbackChatModelId, store));
     } finally {
@@ -507,9 +586,12 @@ test("UNKNOWN 媒体任务恢复不会自动重新提交任何生成请求", asy
     },
     result: { code: 409, data: null, message: "原任务状态不确定" },
   }));
-  await assert.rejects(() => mediaTasks.status(directory, [taskId], true, undefined), (error: any) =>
-    error.code === modelExecutionBlockedCode);
-  assert.equal(counter.requests(), 0);
+  // 受控内测已开放真实视频能力：恢复只按已保存的 external_task_id 查询原任务（GET /tasks），不重新提交 POST。
+  await mediaTasks.status(directory, [taskId], true, undefined);
+  for (let attempt = 0; attempt < 100 && counter.requests() === 0; attempt++) await Bun.sleep(20);
+  await Bun.sleep(200);
+  assert.equal(counter.requests(), 1);
+  assert.deepEqual(counter.methods(), ["GET /tasks"]);
   const after = JSON.parse(await readFile(taskFile, "utf8"));
   assert.equal(after.state, "unknown");
   assert.equal(after.checkpoint.providerData.externalTaskId, taskId);

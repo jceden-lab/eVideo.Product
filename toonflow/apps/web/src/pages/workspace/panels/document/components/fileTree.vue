@@ -705,6 +705,12 @@ function readNodeIndex(currentDirectory: string, signal: AbortSignal) {
   return pending;
 }
 
+// ACT: 工程数据与渲染暂存属于产品内部结构，不在普通用户的文档树或文件搜索中展示。
+function isInternalProjectEntry(path: string) {
+  const normalized = path.replaceAll("\\", "/").replace(/^\/+|\/+$/g, "").toLowerCase();
+  return normalized === "project.json" || normalized === ".evideo-render" || normalized.startsWith(".evideo-render/");
+}
+
 async function readDirectory(currentDirectory: string, path: string, signal: AbortSignal) {
   const version = treeVersion.value;
   const files = useWorkspaceFiles(currentDirectory);
@@ -747,7 +753,7 @@ async function readDirectory(currentDirectory: string, path: string, signal: Abo
       }
     }
   }));
-  return items.sort((left, right) => Number(left.type !== "directory") - Number(right.type !== "directory")
+  return items.filter(item => !isInternalProjectEntry(item.path)).sort((left, right) => Number(left.type !== "directory") - Number(right.type !== "directory")
     || fileExtension(left).localeCompare(fileExtension(right), "zh-CN") || (left.displayLabel || left.name).localeCompare(right.displayLabel || right.name, "zh-CN", { numeric: true }));
 }
 

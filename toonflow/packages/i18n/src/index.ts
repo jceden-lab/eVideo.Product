@@ -88,11 +88,22 @@ export function msg(strings: TemplateStringsArray, ...values: unknown[]): Messag
   };
 }
 
-export function translate(message: string | MessageDescriptor, values?: Record<string, unknown>, language: Locale = activeLocale): string {
+export function translate(message: string | MessageDescriptor, values?: Record<string, unknown> | readonly unknown[], language: Locale = activeLocale): string {
   const id = typeof message === "string" ? message : message.id;
-  const parameters = values ?? (typeof message === "string" ? undefined : message.values);
+  const rawParameters = values ?? (typeof message === "string" ? undefined : message.values);
+  // ACT: 调用方可用数组按位置传参（对应 {0}、{1}）；内部统一成 ICU 命名字段。
+  const parameters: Record<string, unknown> | undefined = Array.isArray(rawParameters)
+    ? Object.fromEntries((rawParameters as readonly unknown[]).map((value, index) => [String(index), value]))
+    : rawParameters as Record<string, unknown> | undefined;
   const catalog = Object.hasOwn(catalogs, language) ? catalogs[language] : undefined;
-  const translated = catalog && Object.hasOwn(catalog, id) && typeof catalog[id] === "string" ? catalog[id] : id;
+  // ACT: 新增界面优先补齐英文；其他语言尚未人工翻译的键回退英文，避免中英混杂。
+  // 简体中文以中文原文为键，不回退英文；英文自身缺失时保留原文，便于抽取检查发现缺口。
+  const fallback = language !== "zh-CN" && language !== "en" ? catalogs.en : undefined;
+  const translated = catalog && Object.hasOwn(catalog, id) && typeof catalog[id] === "string"
+    ? catalog[id]
+    : fallback && Object.hasOwn(fallback, id) && typeof fallback[id] === "string"
+      ? fallback[id]
+      : id;
   if (!parameters || !Object.keys(parameters).length) return translated;
   const format = (text: string) => {
     const cacheKey = `${language}\0${text}`;

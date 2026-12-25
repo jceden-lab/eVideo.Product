@@ -1,0 +1,27 @@
+﻿{
+    "capturedAt":  "2026-12-24T23:17:32.9002391+08:00",
+    "localCopy":  {
+                      "path":  "C:\\EVWork\\eVideo-V2-Setup-2.0.0-Offline.exe",
+                      "sha256":  "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+                      "bytes":  445668301
+                  },
+    "prereq":  {
+                   "currentUserRootHasOwnerCa":  true,
+                   "userEnvNodeUseSystemCa":  "1"
+               },
+    "launchedAt":  "2026-12-24T23:17:37.9529398+08:00",
+    "newProcessesAfterShellLaunch":  [
+                                         {
+                                             "title":  "",
+                                             "path":  "C:\\Windows\\explorer.exe",
+                                             "name":  "explorer",
+                                             "id":  7448
+                                         },
+                                         {
+                                             "title":  "",
+                                             "path":  "C:\\Windows\\explorer.exe",
+                                             "name":  "explorer",
+                                             "id":  7676
+                                         }
+                                     ]
+}

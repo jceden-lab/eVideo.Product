@@ -1,0 +1,7 @@
+OK   Add-InternalTestFirewallRule.ps1
+OK   Get-InternalTestFirewallRule.ps1
+OK   InternalTestFirewallCommon.ps1
+OK   Manage-InternalTestLicenseServer.ps1
+OK   Remove-InternalTestFirewallRule.ps1
+OK   Test-InternalTestCertificate.ps1
+OK   Test-InternalTestTlsEndpoint.ps1

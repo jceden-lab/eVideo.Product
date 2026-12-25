@@ -1,0 +1,18 @@
+capturedAt: 2026-12-24T15:59:08.7198071+08:00
+caSha1Thumbprint: 63654FF4724475C91A783B2D64F110CB42090552
+leafSha1Thumbprint(T0 loopback leaf): E4261477514F9FB2E612E647060044A6E8C0B826
+store CurrentUser\Root total=62 matches=1 63654FF4724475C91A783B2D64F110CB42090552
+store LocalMachine\Root total=55 matches=0 
+store CurrentUser\CA total=41 matches=0 
+store LocalMachine\CA total=19 matches=0 
+store CurrentUser\My total=42 matches=0 
+store LocalMachine\My total=1 matches=0 
+--- CurrentUser\Root entry ---
+Subject: CN=eVideo U5-L3 T0 Temporary Root CA
+Issuer: CN=eVideo U5-L3 T0 Temporary Root CA
+SerialNumber: 7A0D57706E13E3859383C66001FA59B1C2DB69F9
+NotBefore: 2026-12-24T14:29:36.0000000+08:00
+NotAfter: 2027-01-23T14:29:36.0000000+08:00
+HasPrivateKey: False
+KeyUsage: CrlSign, KeyCertSign
+EnhancedKeyUsage: 

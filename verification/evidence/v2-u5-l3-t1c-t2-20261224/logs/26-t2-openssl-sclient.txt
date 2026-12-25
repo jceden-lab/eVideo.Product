@@ -1,0 +1,12 @@
+=== openssl s_client: good CA ===
+subject=CN=eVideo U5-L3 T2 Internal Test LAN Leaf
+issuer=CN=eVideo U5-L3 T0 Temporary Root CA
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+=== openssl s_client: untrusted control CA ===
+verify error:num=20:unable to get local issuer certificate
+verify error:num=21:unable to verify the first certificate
+Verification error: unable to verify the first certificate
+Verify return code: 21 (unable to verify the first certificate)

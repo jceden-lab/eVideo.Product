@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-12-23T13:39:04.4839341+08:00",
+  "task": "EVIDEO-V2-U5-L1-INTERNAL-LICENSE-TEST-READINESS",
+  "bun": "1.4.4",
+  "allExitCodesZero": true,
+  "results": [
+    {
+      "name": "01-licenseInternalTestReadiness",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseInternalTestReadiness.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "02-licenseReverseProxyBoundary",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseReverseProxyBoundary.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "03-licenseBuildConfig",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseBuildConfig.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "name": "04-u2-licenseService",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseService.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "05-u2-licenseMigrationSafety",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseMigrationSafety.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "06-u2-licenseWindowsAcl",
+      "kind": "bunTest",
+      "files": [
+        "verification/licenseWindowsAcl.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "07-u3-desktopLicense",
+      "kind": "bunTest",
+      "files": [
+        "verification/desktopLicense.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "name": "08-u4-serverLicensePolicy",
+      "kind": "bunTest",
+      "files": [
+        "verification/serverLicensePolicy.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "09-u2-licenseServiceSmoke",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "09-u2-smoke-json",
+      "kind": "observation",
+      "exitCode": 0,
+      "ok": true,
+      "steps": 17
+    },
+    {
+      "name": "10-typecheck-licenseServer",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "11-typecheck-desktop",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "12-typecheck-server",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "13-typecheck-web",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "14-powershell-syntax",
+      "kind": "staticParser",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "15-doctor",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "15-doctor-json",
+      "kind": "observation",
+      "exitCode": 0,
+      "bunMatchesLock": true,
+      "isolatedDataDirectory": true,
+      "productVerificationImports": 0
+    }
+  ],
+  "doctor": {
+    "bunMatchesLock": true,
+    "isolatedDataDirectory": true,
+    "productVerificationImports": 0
+  }
+}

@@ -4,7 +4,7 @@ import { readFile, readdir } from "@toonflow/file";
 import { calculateContextTokens, estimateTokens, getLastAssistantUsage, parseSessionEntries, SessionManager } from "@earendil-works/pi-coding-agent";
 import type { AgentSession, FileEntry, SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { UserMessage } from "@earendil-works/pi-ai";
-import type { AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
+import type { AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall, AgentUserMessageOrigin } from "@/agent/runtime/types";
 import { agentMentionsSchema } from "@/agent/runtime/mentions";
 import conf from "@/utils/conf";
 import { providerSchema, getModelLimits, getConfiguredProviders } from "@/utils/ai";
@@ -29,6 +29,7 @@ export const agentUserMessageSchema = z.object({
   messageId: z.string(), content: z.string(), attachments: agentAttachmentsSchema, mentions: agentMentionsSchema.optional(),
   queueId: z.uuid().optional(),
   delivery: z.object({ mode: z.enum(["steer", "followUp"]), taskMessageId: z.string().min(1) }).optional(),
+  origin: z.enum(["planConfirmation"]).optional(),
 });
 
 export function getAgentUserMessage(history: SessionManager, messageId: string) {
@@ -63,6 +64,7 @@ type SessionMessage = {
   id: string; entryId: string; role: "user" | "assistant"; content: string; replyTo?: string; error?: string;
   streaming?: boolean;
   queueId?: string;
+  origin?: AgentUserMessageOrigin;
   attachments?: z.infer<typeof agentAttachmentsSchema>; report?: { file: string; name: string };
   agentMessage?: Omit<AgentPeerMessage, "id" | "content">;
   mentions?: AgentMention[];
@@ -567,6 +569,7 @@ export async function getAgentSession(cwd: string, path: string) {
         attachments,
         mentions: attachmentMessage?.mentions,
         queueId: attachmentMessage?.queueId,
+        origin: attachmentMessage?.origin,
         delivery,
         report: undefined,
       },
@@ -590,7 +593,8 @@ export async function getAgentSession(cwd: string, path: string) {
   if (activeReply) activeReply.streaming = true;
   const messages = groupedMessages.filter((message) => (message.role === "assistant" ? message.content.trim() : message.content)
     || message.parts.some(part => part.type === "tool" || part.content.trim()) || message.error || message.attachments?.length || message.mentions?.length);
-  const firstUserMessage = messages.find((item) => item.role === "user");
+  // 计划确认触发的内部执行指令不算用户的发言：不参与会话命名。
+  const firstUserMessage = messages.find((item) => item.role === "user" && item.origin !== "planConfirmation");
   const context = history.buildSessionContext();
   const lastReply = history.getBranch().findLast((entry) => entry.type === "message" && entry.message.role === "assistant");
   const chatModelReference = history.getBranch().findLast(entry =>

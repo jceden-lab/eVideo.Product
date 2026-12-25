@@ -1,0 +1,49 @@
+{
+  "task": "EVIDEO-V2-R3-A-IMPLEMENTATION",
+  "capturedAt": "2026-12-18T17:40:00+08:00",
+  "environment": "开发机 (Windows x64, 原生 PowerShell 7 调用锁定 Bun 1.4.4，Node v24.19.0)",
+  "tool": {
+    "bun": "1.4.4",
+    "bunPath": "toonflow/.hutch/toolchains/bun/1.4.4/windows-x64/bun.exe",
+    "node": "v24.19.0"
+  },
+  "verificationBun": {
+    "r3aProductIdentity": 15,
+    "controlledModelSafety": 11,
+    "creativePlanV2": 20,
+    "creativeRuns": 21,
+    "klingVideo45AndVerificationTools": 12,
+    "m0Migration": 6,
+    "projectModel": 7,
+    "editing": 12,
+    "editingC3": 4
+  },
+  "toonflowBun": {
+    "gatewayPolicy": 9
+  },
+  "nodePolicy": 13,
+  "typecheck": {
+    "server": "pass",
+    "web": "pass",
+    "desktop": "pass"
+  },
+  "build": {
+    "server": "pass",
+    "web": "pass",
+    "desktop": "pass",
+    "desktopBuildChannel": "stable",
+    "desktopBuildMetadataHash": "38pdryr25y1is",
+    "desktopBuildArtifact": "toonflow/build/desktop/app/stable-win-x64 (V1 开发机构建；未打包 NSIS，未安装)"
+  },
+  "protectedFiles": {
+    "count": 16,
+    "sha256Unchanged": 16,
+    "beforeFile": "data/protected-files-sha256-before.json",
+    "afterFile": "data/protected-files-sha256-after.json"
+  },
+  "notes": [
+    "editingC3 的隔离 ffmpeg 进程终止用例存在既有时间窗不稳定：并发运行首次未观察到隔离 ffmpeg 进程，单独重跑 4 pass / 0 fail；本轮未修改渲染路径。",
+    "m0Migration 与 projectModel 同进程并发运行时共用 TOONFLOW_DATA_DIR 会互相干扰；单独运行分别 6 pass 与 7 pass。",
+    "仅执行开发/构建验证；未执行 NSIS 安装器、未安装/卸载应用、未启动真实模型调用、未构建 V2 正式安装包。"
+  ]
+}

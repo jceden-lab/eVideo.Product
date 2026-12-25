@@ -12,10 +12,14 @@ import {
   type KlingCatalogModel,
 } from "../../../../../packages/modelCatalog/klingCatalog";
 import type { IsolatedMediaAdapter } from "@/utils/isolatedMediaCatalog";
+import {
+  createHappywanAdapter,
+  happywanExecutionAdapter,
+  testHappywanProvider,
+} from "@/utils/media/happywanProvider";
 
 const klingAdapter = "kling-video-omni";
 const klingImageAdapter = "kling-image";
-const klingExecutionAdapter = "klingVideoOmni";
 const klingVideoExecutionAdapter = "klingVideo";
 const klingImageExecutionAdapter = "klingImage";
 const syntheticMediaAdapters = new Set(["loopbackImage", "loopbackVideo"]);
@@ -121,7 +125,7 @@ function localModels() {
   const snapshot = getLocalModelCatalogHost()?.read();
   if (!snapshot) return [];
   return projectLocalMediaV2(snapshot, snapshot.buildScope, new Set(["real", "synthetic"]))
-    .filter(item => item.adapterId === klingExecutionAdapter
+    .filter(item => item.adapterId === happywanExecutionAdapter
       || item.adapterId === klingVideoExecutionAdapter
       || item.adapterId === klingImageExecutionAdapter
       || syntheticMediaAdapters.has(item.adapterId));
@@ -142,7 +146,7 @@ function localProvider(request: { providerId: string; modelId: string }, mediaTy
       capabilityId: mediaType,
       buildScope: snapshot.buildScope,
     });
-    if (execution.adapterId !== klingExecutionAdapter
+    if (execution.adapterId !== happywanExecutionAdapter
       && execution.adapterId !== klingVideoExecutionAdapter
       && execution.adapterId !== klingImageExecutionAdapter
       && !syntheticMediaAdapters.has(execution.adapterId)) {
@@ -601,7 +605,9 @@ async function queryTask(apiKey: string, checkpoint: KlingCheckpoint, timeout: n
 
 async function saveCheckpoint(save: ((data: ProviderTaskData) => Promise<void>) | undefined, checkpoint: KlingCheckpoint) {
   if (!save) return;
-  await save(checkpoint as ProviderTaskData);
+  // ACT: 每次保存都传递独立副本。持久层按对象身份复用已准备的快照；原地修改同一对象会让首次
+  // （submitting）快照一直生效，导致 providerTaskId、remoteStatus、billing 与最终 phase 不落盘（WP05-REAL-01）。
+  await save(JSON.parse(JSON.stringify(checkpoint)) as ProviderTaskData);
 }
 
 function outputAssets(task: KlingTask, mediaType: "image" | "video"): MediaAsset[] {
@@ -840,6 +846,7 @@ export function resolveLocalMediaProvider(request: { providerId: string; modelId
   if (!selected) return undefined;
   assertModelExecutionAllowed({
     executionKind: selected.execution.executionKind,
+    capabilityId: selected.execution.capabilityId,
     connectionId: selected.connection.id,
     protocolId: selected.connection.protocolId,
     endpoint: selected.connection.endpoint,
@@ -850,6 +857,19 @@ export function resolveLocalMediaProvider(request: { providerId: string; modelId
       modelId: selected.model.id,
       providerId: selected.connection.id,
       synthetic: true as const,
+      downloadPolicy: undefined as "kling" | "happywan" | undefined,
+    };
+  }
+  if (selected.execution.adapterId === happywanExecutionAdapter) {
+    if (!selected.connection.endpoint || selected.connection.protocolId !== "happywan-video") invalid("HappyWan 供应商配置无效");
+    const apiKey = selected.host.readSecret(selected.connection.id);
+    if (!apiKey?.trim()) invalid("请先在模型设置中保存 HappyWan API Key");
+    return {
+      adapter: createHappywanAdapter(selected.connection, apiKey, selected.model, selected.execution, context, connectionTimeout(selected.connection)),
+      modelId: selected.model.id,
+      providerId: selected.connection.id,
+      synthetic: false as const,
+      downloadPolicy: "happywan" as const,
     };
   }
   if (!selected.connection.endpoint || selected.connection.protocolId !== "kling-video") invalid("Kling 供应商配置无效");
@@ -860,6 +880,7 @@ export function resolveLocalMediaProvider(request: { providerId: string; modelId
     modelId: selected.model.id,
     providerId: selected.connection.id,
     synthetic: false as const,
+    downloadPolicy: "kling" as const,
   };
 }
 
@@ -869,6 +890,7 @@ export function assertLocalMediaExecutionAllowed(request: { providerId: string; 
   if (!selected) return;
   assertModelExecutionAllowed({
     executionKind: selected.execution.executionKind,
+    capabilityId: selected.execution.capabilityId,
     connectionId: selected.connection.id,
     protocolId: selected.connection.protocolId,
     endpoint: selected.connection.endpoint,
@@ -876,16 +898,28 @@ export function assertLocalMediaExecutionAllowed(request: { providerId: string; 
 }
 
 export function listLocalMediaModels() {
-  return localModels().map(item => item.mediaModel);
+  // 同时返回 executionKind，让 Agent 与调用方能够区分真实媒体适配器与仅用于工程测试的本机合成适配器。
+  return localModels().map(item => ({ ...item.mediaModel, executionKind: item.executionKind }));
 }
 
 export function isLocalMediaProvider(providerId: string) {
   const snapshot = getLocalModelCatalogHost()?.read();
   return !!snapshot && projectLocalMediaV2(snapshot, snapshot.buildScope, new Set(["real"]))
     .some(item => item.connection.id === providerId
-      && (item.adapterId === klingExecutionAdapter
+      && (item.adapterId === happywanExecutionAdapter
         || item.adapterId === klingVideoExecutionAdapter
         || item.adapterId === klingImageExecutionAdapter));
+}
+
+// 结果下载策略：真实媒体适配器各自限定允许的结果域名（Kling / HappyWan），合成适配器不走严格下载。
+export function localMediaDownloadPolicy(providerId: string): "kling" | "happywan" | undefined {
+  const snapshot = getLocalModelCatalogHost()?.read();
+  if (!snapshot) return undefined;
+  const items = projectLocalMediaV2(snapshot, snapshot.buildScope, new Set(["real"]))
+    .filter(item => item.connection.id === providerId);
+  if (items.some(item => item.adapterId === happywanExecutionAdapter)) return "happywan";
+  if (items.some(item => item.adapterId === klingVideoExecutionAdapter || item.adapterId === klingImageExecutionAdapter)) return "kling";
+  return undefined;
 }
 
 export function resolveLocalMediaExecutionSnapshot(
@@ -901,7 +935,7 @@ export function resolveLocalMediaExecutionSnapshot(
       capabilityId: mediaType,
       buildScope: snapshot.buildScope,
     });
-    return execution.adapterId === klingExecutionAdapter
+    return execution.adapterId === happywanExecutionAdapter
       || execution.adapterId === klingVideoExecutionAdapter
       || execution.adapterId === klingImageExecutionAdapter
       || syntheticMediaAdapters.has(execution.adapterId)
@@ -915,10 +949,12 @@ export function resolveLocalMediaExecutionSnapshot(
 export async function testLocalMediaProvider(adapter: string, provider: LocalProviderInput, apiKey: string, signal: AbortSignal) {
   assertModelExecutionAllowed({
     executionKind: "real",
+    capabilityId: "video",
     connectionId: provider.id,
     protocolId: provider.protocolId,
     endpoint: provider.endpoint,
   });
+  if (adapter === happywanExecutionAdapter) return testHappywanProvider(provider, apiKey, signal);
   if (adapter !== klingAdapter || provider.protocolId !== "kling-video") invalid("此供应商没有可用的真实连接测试");
   const base = new URL(provider.endpoint);
   if (base.origin !== "https://api-beijing.klingai.com" || base.pathname !== "/") invalid("Kling Endpoint 必须使用官方固定域名");

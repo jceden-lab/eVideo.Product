@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-12-24T16:13:29.6604097+08:00",
+  "launcherPath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\Resources\\app\\startupLauncher.exe",
+  "licenseServiceUrlOverride": "https://192.168.2.90:8443",
+  "stripSystemCaVariable": false,
+  "freshLogonEnvironment": {
+    "NODE_USE_SYSTEM_CA": "1",
+    "variableCount": 57
+  },
+  "launcherPid": 30416,
+  "launcherExitedEarly": false,
+  "bunChildFound": true,
+  "processTree": [
+    {
+      "pid": 30416,
+      "parentPid": 27204,
+      "name": "startupLauncher.exe",
+      "commandLine": "\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\Resources\\app\\startupLauncher.exe\""
+    },
+    {
+      "pid": 30104,
+      "parentPid": 30416,
+      "name": "launcher.exe",
+      "commandLine": "\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe\""
+    },
+    {
+      "pid": 46624,
+      "parentPid": 30104,
+      "name": "bun.exe",
+      "commandLine": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\..\\Resources\\main.js"
+    },
+    {
+      "pid": 15492,
+      "parentPid": 46624,
+      "name": "conhost.exe",
+      "commandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    }
+  ],
+  "launcherEnvironment": {
+    "capturedAt": "2026-12-24T16:13:30.4030514+08:00",
+    "pid": 30416,
+    "totalVariableCount": 57,
+    "selected": {
+      "NODE_USE_SYSTEM_CA": "1",
+      "NODE_EXTRA_CA_CERTS": null,
+      "NODE_TLS_REJECT_UNAUTHORIZED": null,
+      "SSL_CERT_FILE": null,
+      "EV_LICENSE_SERVICE_URL": "https://192.168.2.90:8443",
+      "TOONFLOW_STARTUP_PID": null,
+      "TOONFLOW_DATA_DIR": null,
+      "APPDATA": null,
+      "LOCALAPPDATA": null,
+      "TEMP": "C:\\Users\\love_\\AppData\\Local\\Temp"
+    }
+  },
+  "bunChildEnvironment": {
+    "capturedAt": "2026-12-24T16:13:30.4479749+08:00",
+    "pid": 46624,
+    "totalVariableCount": 62,
+    "selected": {
+      "NODE_USE_SYSTEM_CA": "1",
+      "NODE_EXTRA_CA_CERTS": null,
+      "NODE_TLS_REJECT_UNAUTHORIZED": null,
+      "SSL_CERT_FILE": null,
+      "EV_LICENSE_SERVICE_URL": "https://192.168.2.90:8443",
+      "TOONFLOW_STARTUP_PID": "30416",
+      "TOONFLOW_DATA_DIR": null,
+      "APPDATA": null,
+      "LOCALAPPDATA": null,
+      "TEMP": "C:\\Users\\love_\\AppData\\Local\\Temp"
+    }
+  },
+  "cleanup": {
+    "stoppedPids": [
+      46624,
+      30104,
+      15492,
+      30416
+    ],
+    "remainingPids": []
+  }
+}

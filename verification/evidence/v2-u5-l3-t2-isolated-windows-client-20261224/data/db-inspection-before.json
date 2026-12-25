@@ -1,0 +1,26 @@
+{
+  "copyDir": "C:\\Users\\love_\\AppData\\Local\\Temp\\evideo-t2-isolated-20261224\\dbcopy-before",
+  "tables": [
+    "licenseAccessToken",
+    "licenseAuditLog",
+    "licenseDevice",
+    "licenseEntitlement",
+    "licenseSchemaMigration",
+    "licenseSession",
+    "licenseTenant",
+    "licenseUser"
+  ],
+  "rowCounts": {
+    "licenseAccessToken": 0,
+    "licenseAuditLog": 0,
+    "licenseDevice": 0,
+    "licenseEntitlement": 0,
+    "licenseSchemaMigration": 1,
+    "licenseSession": 0,
+    "licenseTenant": 0,
+    "licenseUser": 0
+  },
+  "pragmaUserVersion": {
+    "user_version": 0
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "capturedAt": "2026-12-24T15:58:28.6544967+08:00",
+  "powershell": {
+    "version": "7.7.0",
+    "edition": "Core",
+    "is64BitProcess": true,
+    "is64BitOS": true
+  },
+  "user": {
+    "name": "love_",
+    "domain": "CCTVNULL"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "porcelainCount": 249,
+    "modified": 124,
+    "deleted": 0,
+    "untracked": 125,
+    "staged": 0,
+    "porcelainSha256": "E3705B107C633A2E23E864C6467E97A4D6AE7468F0654C6130ED91F65FA14155"
+  },
+  "protectedInstance": {
+    "pid": 9544,
+    "alive": true,
+    "name": "bun.exe",
+    "creationDate": "2026-12-23T15:34:14.4412330+08:00",
+    "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+    "healthHttpStatus": 200
+  },
+  "bunProcesses": [
+    {
+      "pid": 9544,
+      "parentPid": 42892,
+      "creationDate": "2026-12-23T15:34:14.4412330+08:00",
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" "
+    }
+  ],
+  "listeners": [
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 8092,
+      "owningProcess": 9544
+    }
+  ],
+  "certificateStores": [
+    {
+      "store": "Cert:\\CurrentUser\\Root",
+      "total": 61,
+      "matches": []
+    },
+    {
+      "store": "Cert:\\CurrentUser\\CA",
+      "total": 41,
+      "matches": []
+    },
+    {
+      "store": "Cert:\\CurrentUser\\My",
+      "total": 42,
+      "matches": []
+    },
+    {
+      "store": "Cert:\\LocalMachine\\Root",
+      "total": 55,
+      "matches": []
+    },
+    {
+      "store": "Cert:\\LocalMachine\\CA",
+      "total": 19,
+      "matches": []
+    },
+    {
+      "store": "Cert:\\LocalMachine\\My",
+      "total": 1,
+      "matches": []
+    }
+  ],
+  "environment": {
+    "NODE_USE_SYSTEM_CA": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "NODE_EXTRA_CA_CERTS": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "NODE_TLS_REJECT_UNAUTHORIZED": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "SSL_CERT_FILE": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "EV_LICENSE_SERVICE_URL": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "EV_LICENSE_ENVIRONMENT": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "EV_LICENSE_DATA_DIR": {
+      "user": null,
+      "machine": null,
+      "process": null
+    },
+    "EV_LICENSE_ADMIN_TOKEN": {
+      "user": null,
+      "machine": null,
+      "process": null
+    }
+  },
+  "tlsDirectory": {
+    "path": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+    "files": [
+      {
+        "name": "ca.key",
+        "bytes": 1736,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.7682519Z",
+        "sha256": "9648856684E7114C54C453FD75F822EF528F33B96A5EDC4576BA89C063495219"
+      },
+      {
+        "name": "ca.pem",
+        "bytes": 1224,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.7712473Z",
+        "sha256": "F87B8962C79331967E0E85D34EC3B3815AA43B9D521D77BE0905CDC9C8AE2B91"
+      },
+      {
+        "name": "ca.srl",
+        "bytes": 42,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.9538701Z",
+        "sha256": "C0E79DA62F7B5197664A56557D8438EAC296B42886A51CEA3EDD0733FD4E761F"
+      },
+      {
+        "name": "leaf-ext.cnf",
+        "bytes": 203,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.8542432Z",
+        "sha256": "DCB0239C0B5ABFEF66319B888AC0C9DC0712380ED7D24AE6EAAED595E566BBFD"
+      },
+      {
+        "name": "leaf.csr",
+        "bytes": 936,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.9306763Z",
+        "sha256": "26B6BF5EF06CA88AADFF7A995E836D48C6537D618A5E5AD43314A2A77A4EB4D1"
+      },
+      {
+        "name": "leaf.key",
+        "bytes": 1732,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.9286822Z",
+        "sha256": "E90583F26B27683B4A9A3C9B817FA90803AEF56050B72741751278FF5C43DB99"
+      },
+      {
+        "name": "leaf.pem",
+        "bytes": 1266,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.9558775Z",
+        "sha256": "95E5DD4495324F6C617C6CBB5E8721D089E8F75D6838721D7D21D598BDC917D4"
+      },
+      {
+        "name": "untrusted-ca.key",
+        "bytes": 1732,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.8412518Z",
+        "sha256": "D2014130DEA4E1F3E7EA333C751201892611145BE952C1F61454F8534AF12D38"
+      },
+      {
+        "name": "untrusted-ca.pem",
+        "bytes": 1232,
+        "lastWriteTimeUtc": "2026-12-24T06:29:36.8447876Z",
+        "sha256": "CD513AB9ADEF89BC9AA2B06A0F3F89B0608E6A3ED4EF4C2C57CDADFD92FEDBBE"
+      }
+    ]
+  },
+  "dataDirectory": {
+    "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "files": [
+      {
+        "name": "license.sqlite",
+        "bytes": 110592,
+        "lastWriteTimeUtc": "2026-12-24T06:34:26.9007045Z",
+        "sha256": "0548F4D548DC86693A5142BFBF1D66D967C0A5C9D7C33CFA18AABA219BACC549"
+      },
+      {
+        "name": "license.sqlite-shm",
+        "bytes": 32768,
+        "lastWriteTimeUtc": "2026-12-24T06:35:00.8877704Z",
+        "sha256": "FD4C9FDA9CD3F9AE7C962B0DDF37232294D55580E1AA165AA06129B8549389EB"
+      },
+      {
+        "name": "license.sqlite-wal",
+        "bytes": 0,
+        "lastWriteTimeUtc": "2026-12-24T06:34:27.2076613Z",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "name": "server-20261224-143426.stderr.log",
+        "bytes": 0,
+        "lastWriteTimeUtc": "2026-12-24T06:34:26.9237124Z",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "name": "server-20261224-143426.stdout.log",
+        "bytes": 201,
+        "lastWriteTimeUtc": "2026-12-24T06:34:27.2253956Z",
+        "sha256": "61BC1B886C0CBE62A239619C32FB2E85562966FA6B4CE4DC22A4062051B2D9C9"
+      }
+    ]
+  },
+  "ipv4": [
+    {
+      "interfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "ipAddress": "172.17.224.1",
+      "prefixLength": 20,
+      "addressState": "Preferred",
+      "prefixOrigin": "Manual"
+    },
+    {
+      "interfaceAlias": "以太网 2",
+      "ipAddress": "169.254.249.199",
+      "prefixLength": 16,
+      "addressState": "Tentative",
+      "prefixOrigin": "WellKnown"
+    },
+    {
+      "interfaceAlias": "vEthernet (Default Switch)",
+      "ipAddress": "172.23.32.1",
+      "prefixLength": 20,
+      "addressState": "Preferred",
+      "prefixOrigin": "Manual"
+    },
+    {
+      "interfaceAlias": "本地连接* 2",
+      "ipAddress": "169.254.218.146",
+      "prefixLength": 16,
+      "addressState": "Tentative",
+      "prefixOrigin": "WellKnown"
+    },
+    {
+      "interfaceAlias": "蓝牙网络连接",
+      "ipAddress": "169.254.8.115",
+      "prefixLength": 16,
+      "addressState": "Tentative",
+      "prefixOrigin": "WellKnown"
+    },
+    {
+      "interfaceAlias": "本地连接* 1",
+      "ipAddress": "169.254.171.118",
+      "prefixLength": 16,
+      "addressState": "Tentative",
+      "prefixOrigin": "WellKnown"
+    },
+    {
+      "interfaceAlias": "以太网",
+      "ipAddress": "192.168.2.90",
+      "prefixLength": 24,
+      "addressState": "Preferred",
+      "prefixOrigin": "Dhcp"
+    },
+    {
+      "interfaceAlias": "WLAN",
+      "ipAddress": "169.254.233.2",
+      "prefixLength": 16,
+      "addressState": "Tentative",
+      "prefixOrigin": "WellKnown"
+    }
+  ],
+  "networkProfiles": [
+    {
+      "name": "网络",
+      "interfaceAlias": "以太网",
+      "networkCategory": "Private",
+      "ipv4Connectivity": "Internet"
+    }
+  ],
+  "firewallState": "\r\nDomain Profile Settings: \r\n----------------------------------------------------------------------\r\nState                                 OFF\r\n\r\nPrivate Profile Settings: \r\n----------------------------------------------------------------------\r\nState                                 OFF\r\n\r\nPublic Profile Settings: \r\n----------------------------------------------------------------------\r\nState                                 OFF\r\nOk.\r\n\r\n"
+}

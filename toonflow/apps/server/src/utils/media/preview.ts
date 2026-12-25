@@ -2,6 +2,7 @@ import { mkdtemp, readFile, realpath, rm, stat, writeFile } from "@toonflow/file
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { prepareWorkspaceFfmpeg } from "@/utils/ffmpeg";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 export type PreviewKind = "video" | "image" | "audio";
 
@@ -40,6 +41,8 @@ function acquirePreview(signal: AbortSignal) {
 }
 
 export async function createPreview(content: Buffer, kind: PreviewKind, signal: AbortSignal) {
+  // U4：兼容预览会启动 FFmpeg 并写临时文件，属于受保护的媒体处理入口。
+  await requireServerProtectedOperation("media.preview");
   const release = await acquirePreview(signal);
   const timeout = AbortSignal.timeout(120000);
   const active = AbortSignal.any([signal, timeout]);

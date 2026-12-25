@@ -14,6 +14,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/file
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { readPriceReference } from "@/utils/media/priceReference";
 import { assertLocalMediaExecutionAllowed, isLocalMediaProvider, resolveLocalMediaExecutionSnapshot } from "@/utils/media/localProviders";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 const maxRecordSize = 16 * 1024 * 1024;
 const maxBlobSize = 140 * 1024 * 1024;
@@ -40,7 +41,7 @@ const modelSnapshotSchema = z.strictObject({
   modelId: z.string().min(1).max(160),
   remoteModelId: z.string().min(1).max(256),
   displayName: z.string().min(1).max(160),
-  protocolId: z.enum(["openai-completions", "openai-responses", "anthropic-messages", "kling-video"]),
+  protocolId: z.enum(["openai-completions", "openai-responses", "anthropic-messages", "kling-video", "happywan-video"]),
   capabilityId: z.enum(["chat", "vision", "image", "video", "transcription"]),
   profile: z.strictObject({
     id: z.enum([
@@ -55,6 +56,8 @@ const modelSnapshotSchema = z.strictObject({
       "klingImage3",
       "klingImage3Omni",
       "klingImageO1",
+      "happywan",
+      "happywan-prime",
       "loopbackImage",
       "loopbackVideo",
     ]),
@@ -169,7 +172,9 @@ async function prepareBlobs(task: MediaTask) {
   const data = task.record.checkpoint.providerData;
   if (!data) { task.prepared = undefined; task.blobs = []; return { data, blobs: [] as BlobReference[] }; }
   if (task.blobs.length) return { data, blobs: task.blobs };
-  if (task.prepared?.source === data) return task.prepared;
+  // ACT: 只有确实存在需要外置的大素材时才按对象身份复用缓存；没有大素材时每次都重新深拷贝，
+  // 避免调用方原地修改 providerData 后仍持久化首次快照（WP05-REAL-01 的持久化缺陷）。
+  if (task.prepared?.source === data && task.prepared.blobs.length) return task.prepared;
   const blobs: BlobReference[] = [];
   async function copy(value: ProviderTaskData[string], path: BlobReference["path"]): Promise<ProviderTaskData[string]> {
     if (typeof value === "string" && value.length > 4096 && /^data:(?:image|audio|video)\/[^,]*;base64,/i.test(value)) {
@@ -459,6 +464,9 @@ async function execute(task: MediaTask, resume: boolean) {
 
 async function launch(task: MediaTask, resume: boolean, exclusive = false) {
   if (task.active) return;
+  // U4：媒体任务实际开始/恢复执行前重新检查授权（新建任务、任务恢复、状态查询触发的续跑都经过这里）。
+  // 未授权时任务不会提交、不会轮询供应商，也不会写入任何产物。
+  await requireServerProtectedOperation(resume ? "mediaTask.resume" : "mediaTask.start");
   if (task.record.request && task.record.mediaType) {
     assertLocalMediaExecutionAllowed(task.record.request, task.record.mediaType);
   }
@@ -534,7 +542,7 @@ export async function start(cwd: string, taskId: string, mediaType: "image" | "v
     if (isLocalMediaProvider(parsed.providerId) && [...tasks.values()].some(task => task.key !== key
       && task.record.request?.providerId === parsed.providerId
       && (activeStates.has(task.record.state) || task.record.state === "unknown"))) {
-      invalid("该 Kling 供应商还有未结束的任务，请先查询或结束当前任务", 409);
+      invalid("该媒体供应商还有未结束的任务，请先查询或结束当前任务", 409);
     }
     if (activeCount >= 1000) invalid("生成任务过多，请稍后重试", 429);
     const modelRouteCipher = modelGateway.enabled()

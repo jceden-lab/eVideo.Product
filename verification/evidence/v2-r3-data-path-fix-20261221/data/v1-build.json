@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "builtAt": "2026-12-21T07:44:51.106Z",
+  "profileId": "v1",
+  "productName": "eVideo",
+  "installIdentifier": "local.evideo.desktop",
+  "channel": "stable",
+  "version": "1.0.0",
+  "identityHash": "83f2820127b9122ea30011a97380020a40e4486cebe30f45975058a155a05cee",
+  "git": {
+    "commit": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "dirty": true,
+    "dirtyCount": 66
+  },
+  "tools": {
+    "bun": "1.4.4",
+    "bunRuntime": "1.4.4",
+    "electrobun": "2.0.5",
+    "nsis": "v3.13"
+  },
+  "artifacts": [
+    {
+      "file": "eVideo-Setup-1.0.0-Offline.exe",
+      "bytes": 445588629,
+      "sha256": "73ad915a94e7579bde574c3e26a2118085a927573b9a15b899c02e9f4f2cabbf"
+    }
+  ]
+}

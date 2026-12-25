@@ -1,5 +1,5 @@
 import express from "express";
-import { productName, windowsInternalAlpha } from "../../../packages/assets/productBrand";
+import { windowsInternalAlpha } from "../../../packages/assets/productBrand";
 import { once } from "node:events";
 import { hostname } from "node:os";
 import { posix } from "node:path";
@@ -11,9 +11,13 @@ import { initializeMcpRuntime, stopMcpRuntime } from "@toonflow/server/mcp";
 import { languageRequest, translateError, translateMessage } from "@toonflow/server/i18n";
 import { isEnabled, startMultiTenantRuntime, stopMultiTenantRuntime } from "@toonflow/server/multiTenant";
 import { localAlphaRouteDisposition } from "./localGatewayPolicy";
+import { licenseGateRejection, type LicenseGate } from "./license/licenseGate";
+import { licenseOperationClass } from "./license/licenseOperationPolicy";
+import { markLicenseConfirmedForRequest } from "@toonflow/server/license";
 
 export default async function createDesktopConnection(app: express.Express, directory: string, mcpEntry: string,
-  onNavigate: (port: number, remote: boolean, hostMode: boolean) => void, onError: (error: unknown) => void) {
+  onNavigate: (port: number, remote: boolean, hostMode: boolean) => void, onError: (error: unknown) => void,
+  options?: { licenseGate?: LicenseGate }) {
   let current: { connection: Awaited<ReturnType<typeof createRemoteConnection>>; server: Server; sockets: Set<Socket>; port: number };
   let switching = false;
   let closed = false;
@@ -32,7 +36,7 @@ export default async function createDesktopConnection(app: express.Express, dire
 
   async function start() {
     const connection = await createRemoteConnection(directory, {
-      deviceName: `${localAlpha ? productName : "Toonflow"} ${hostname()}`,
+      deviceName: `${localAlpha ? app.locals.productIdentity.productName : "Toonflow"} ${hostname()}`,
       appVersion: app.locals.appVersion,
       localOnly,
       validateTarget(source) {
@@ -115,10 +119,25 @@ export default async function createDesktopConnection(app: express.Express, dire
       // ACT: 只按路径开放本机媒体、V2 Chat 目录和 Agent 会话控制，其余文本供应商入口继续阻断。
       gateway.use((req, res, next) => {
         const disposition = localAlphaRouteDisposition(req.method, req.path);
-        if (disposition === "app") return void app(req, res, next);
         if (disposition === "forbidden") {
-          return void res.status(403).json({ code: 403, message: translateMessage("eVideo 内测版只提供本地创作，未开放此功能") });
+          return void res.status(403).json({ code: 403, message: translateMessage("eVideo 仅提供本地创作，未开放此功能") });
         }
+        // U3：受限/未登录状态拒绝受保护的写入、生成、渲染与 Agent 操作（读操作仍允许只读浏览）。
+        // 放在路径分流之前，确保 disposition 为 app 与 pass 的入口都经过授权判断。
+        // U3 验收收口：受保护入口先向中央授权服务在线确认当前授权状态（licenseGateRejection 内部完成），
+        // 断网/服务不可达/无法确认授权状态一律拒绝；只读入口不做在线确认。
+        const licenseGate = options?.licenseGate;
+        if (licenseGate) {
+          return void licenseGateRejection(licenseGate, req.method, req.path).then(rejection => {
+            if (rejection) return void res.status(rejection.code).json(rejection);
+            // U4：受保护入口已由本机网关完成一次在线确认；把这一事实以进程内对象标记交给同进程的
+            // Local Server 授权边界，避免同一请求重复向中央授权服务确认。该标记不经过 HTTP，不可伪造。
+            if (licenseOperationClass(req.method, req.path) === "protected") markLicenseConfirmedForRequest(res);
+            if (disposition === "app") return void app(req, res, next);
+            next();
+          }, next);
+        }
+        if (disposition === "app") return void app(req, res, next);
         next();
       });
     }

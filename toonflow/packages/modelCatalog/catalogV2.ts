@@ -21,6 +21,7 @@ import {
   klingVideoProfileIds,
   klingVideoConstraints,
 } from "./klingCatalog";
+import { happywanProfileIds, happywanVideoConstraints } from "./happywanCatalog";
 
 export const modelCatalogSchemaVersion = 2;
 export const initialCatalogWriteEpoch = 1;
@@ -237,6 +238,9 @@ function assertConnectionConfig(protocolId: ProtocolId, config: Record<string, u
   if (protocolId === "kling-video" && typeof config.retries === "number" && config.retries !== 0) {
     catalogError("INVALID_CATALOG", "Kling connections cannot enable automatic retries.");
   }
+  if (protocolId === "happywan-video" && typeof config.retries === "number" && config.retries !== 0) {
+    catalogError("INVALID_CATALOG", "HappyWan connections cannot enable automatic retries.");
+  }
   if (config.organization != null && !isText(config.organization, 128)) {
     catalogError("INVALID_CATALOG", "OpenAI organization is invalid.");
   }
@@ -289,7 +293,7 @@ function assertCapabilityProfile(capabilityId: CapabilityId, profile: ProfileRef
   if (!profile) return;
   const allowedProfiles: Partial<Record<CapabilityId, readonly ProfileId[]>> = {
     image: ["loopbackImage", ...klingImageProfileIds],
-    video: ["klingVideoOmni", ...klingVideoProfileIds, "loopbackVideo"],
+    video: [...klingVideoProfileIds, ...happywanProfileIds, "loopbackVideo"],
   };
   if (!allowedProfiles[capabilityId]?.includes(profile.id)) {
     catalogError("INVALID_CATALOG", "Model capability profile is incompatible with the capability.");
@@ -338,8 +342,11 @@ function assertCapabilitySettings(
   }
   if (capabilityId === "video") {
     const klingFields = ["durationSeconds", "resolution", "aspectRatio", "audioMode", "dynamicRange", "watermark", "multiShot"];
+    const happywanFields = ["durationSeconds", "resolution", "aspectRatio", "watermark", "negativePrompt", "seed", "promptExtend", "audio"];
     const loopbackFields = ["durationSeconds", "resolution", "motion"];
-    const allowed = profile?.id === "loopbackVideo" ? loopbackFields : klingFields;
+    const allowed = profile?.id === "loopbackVideo" ? loopbackFields
+      : profile && happywanProfileIds.includes(profile.id as typeof happywanProfileIds[number]) ? happywanFields
+        : klingFields;
     if (Object.keys(values).some(key => !allowed.includes(key))) {
       catalogError("INVALID_CATALOG", "Video capability settings contain unknown fields.");
     }
@@ -353,6 +360,31 @@ function assertCapabilitySettings(
         catalogError("INVALID_CATALOG", "Loopback video resolution and duration conflict.");
       }
       if (values.motion != null) assertEnumString(values.motion, ["gentle", "normal"]);
+    } else if (profile && happywanProfileIds.includes(profile.id as typeof happywanProfileIds[number])) {
+      const constraints = happywanVideoConstraints(profile.id);
+      if (!constraints) catalogError("INVALID_CATALOG", "HappyWan video profile constraints are missing.");
+      if (values.durationSeconds != null
+        && (!isSafeInteger(values.durationSeconds) || values.durationSeconds < constraints.minSeconds
+          || values.durationSeconds > constraints.maxSeconds)) {
+        catalogError("INVALID_CATALOG", "HappyWan video duration is outside the static profile range.");
+      }
+      if (values.resolution != null) assertEnumString(values.resolution, constraints.resolutions);
+      if (values.aspectRatio != null) assertEnumString(values.aspectRatio, constraints.editAspectRatios);
+      if (values.watermark != null && typeof values.watermark !== "boolean") {
+        catalogError("INVALID_CATALOG", "HappyWan watermark setting must be boolean.");
+      }
+      if (values.promptExtend != null && typeof values.promptExtend !== "boolean") {
+        catalogError("INVALID_CATALOG", "HappyWan prompt-extend setting must be boolean.");
+      }
+      if (values.audio != null && typeof values.audio !== "boolean") {
+        catalogError("INVALID_CATALOG", "HappyWan audio setting must be boolean.");
+      }
+      if (values.seed != null && !isSafeInteger(values.seed)) {
+        catalogError("INVALID_CATALOG", "HappyWan seed setting must be a non-negative integer.");
+      }
+      if (values.negativePrompt != null && !isText(values.negativePrompt, 4000)) {
+        catalogError("INVALID_CATALOG", "HappyWan negative prompt is invalid.");
+      }
     } else {
       const constraints = profile ? klingVideoConstraints(profile.id) : undefined;
       const durations = constraints?.durations ?? Array.from({ length: 28 }, (_item, index) => index + 3);
@@ -532,6 +564,31 @@ export function validateCatalogV2(value: unknown, keysValue: unknown, buildScope
     if (!isText(cipher, 1024 * 1024) || !cipher) catalogError("INVALID_CATALOG", "Credential ciphertext index is invalid.");
   }
   return value as ModelCatalogV2;
+}
+
+/**
+ * 旧版本目录可能仍引用已移除适配器注册的 `klingVideoOmni` Profile（V1 迁移与旧版模型编辑器都会写入）。
+ * 读取时把该 Profile 归一到真实可执行的 Kling 4.0 视频 Profile，避免升级后整份目录无法读取；
+ * 远端模型 ID 保持不变（`kling-video-omni-4.0` 仍由适配器映射到 omni 入口）。
+ */
+const legacyProfileReplacements: Record<string, ProfileId> = { klingVideoOmni: "klingVideo4" };
+
+export function repairLegacyCatalogProfiles(value: unknown): unknown {
+  if (!isRecord(value) || !Array.isArray(value.models)) return value;
+  let changed = false;
+  const models = value.models.map(model => {
+    if (!isRecord(model) || !Array.isArray(model.capabilities)) return model;
+    const capabilities = model.capabilities.map(capability => {
+      if (!isRecord(capability) || !isRecord(capability.profile)) return capability;
+      const replacement = typeof capability.profile.id === "string"
+        ? legacyProfileReplacements[capability.profile.id] : undefined;
+      if (!replacement) return capability;
+      changed = true;
+      return { ...capability, profile: { ...capability.profile, id: replacement, version: 1 } };
+    });
+    return changed ? { ...model, capabilities } : model;
+  });
+  return changed ? { ...value, models } : value;
 }
 
 export function inspectCapabilityCompatibility(catalog: ModelCatalogV2): CapabilityCompatibility {

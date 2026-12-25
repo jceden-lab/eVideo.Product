@@ -77,6 +77,15 @@ export async function getEditPlan(directory: string, planId: string, signal?: Ab
   return unwrap(response, "读取剪辑计划失败").plan;
 }
 
+/**
+ * M5-WP3：项目内容视图读取剪辑计划列表（服务端已先做 renderJob 对账，不重复实现恢复逻辑）。
+ * 返回的是 describeEditPlan 视图：含状态、成片素材 id 与最近错误，但不含 renderJob。
+ */
+export async function listEditPlans(directory: string, signal?: AbortSignal) {
+  const response = await client.get<Envelope<{ projectRevision: number; plans: EditPlanView[] }>>("/plans/list", { params: { directory }, signal });
+  return unwrap(response, "读取剪辑计划失败").plans;
+}
+
 export type EditClipUpdate = {
   clipId?: string;
   assetId: string;

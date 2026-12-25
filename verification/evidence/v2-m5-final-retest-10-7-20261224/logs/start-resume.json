@@ -1,0 +1,17 @@
+{
+  "phase": "resume",
+  "startedAt": "2026-12-24T09:04:02.1415466+08:00",
+  "launcherPid": 8260,
+  "launcherPath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe",
+  "launcherSha256": "F1FF292A332662277B81113AFEBDAF032916D19023D016FD795190B95C532CFE",
+  "appLogOffset": 5374,
+  "environment": {
+    "LOCALAPPDATA": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\localappdata",
+    "APPDATA": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\appdata",
+    "TEMP": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\temp",
+    "TMP": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\temp",
+    "WEBVIEW2_USER_DATA_FOLDER": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\webview2",
+    "TOONFLOW_DATA_DIR": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\serverdata",
+    "EV_LICENSE_SERVICE_URL": "http://127.0.0.1:8092"
+  }
+}

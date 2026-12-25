@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-12-25T02:53:29.463Z",
+  "runDir": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\finalTestBuild\\run-20261225-105215",
+  "copyRoot": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\finalTestBuild\\run-20261225-105215\\workspace\\toonflow",
+  "symlinks": 3382,
+  "symlinksEscapingCopyRoot": 0,
+  "files": 143675,
+  "totalBytes": 2584335253,
+  "keyFileMismatches": [],
+  "profileInCopy": {
+    "schemaVersion": 1,
+    "userId": "6255f731-653d-447b-9b1e-0bf22cec64fa",
+    "name": "本地用户",
+    "email": "local-user@evideo.local",
+    "organization": "eVideo",
+    "jobTitle": "本地创作者",
+    "userType": "LOCAL"
+  }
+}

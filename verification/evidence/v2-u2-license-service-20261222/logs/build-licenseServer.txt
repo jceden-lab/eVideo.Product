@@ -1,0 +1,6 @@
+$ bun build src/index.ts --target=bun --minify --outdir build
+Bundled 376 modules in 107ms
+
+  index.js  1.38 MB  (entry point)
+
+

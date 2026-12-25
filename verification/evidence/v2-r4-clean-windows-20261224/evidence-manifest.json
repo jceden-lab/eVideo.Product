@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T16:35:44.861Z",
+  "files": [
+    {
+      "path": "data/host-baseline-after.json",
+      "bytes": 15456,
+      "sha256": "ef9d31c0b143faf897b21dfb41cf1ea04954c7fe629cacb22c640fe4a7a1b544"
+    },
+    {
+      "path": "data/host-baseline-before.json",
+      "bytes": 15169,
+      "sha256": "3b66e461f44d2f058b44442ac7fdcc99f1d6a673d281684570025b6056e4733d"
+    },
+    {
+      "path": "data/host-baseline-compare.json",
+      "bytes": 2476,
+      "sha256": "11903513057d91041e897db24a76b8867b2ed5597ad3fa34444ca634cad2c020"
+    },
+    {
+      "path": "data/license-db-after-failed-login.json",
+      "bytes": 2284,
+      "sha256": "599c374ab4ca14de363ee3ef648bf99f29c8f7425bb4788ad2ad2eb974bcb96c"
+    },
+    {
+      "path": "data/license-db-after-login.json",
+      "bytes": 3176,
+      "sha256": "1e36498b01d65c78ff23d3e8916d62df85cfea08f754342c92998c0fbfa5acdf"
+    },
+    {
+      "path": "data/license-db-after-offline-attempt.json",
+      "bytes": 3188,
+      "sha256": "8a0b9b26c70b3b221e671c7b76b0cceade27068f58cf2e447263965c967f34f3"
+    },
+    {
+      "path": "data/license-db-before.json",
+      "bytes": 2284,
+      "sha256": "b3cb554f866549f8c53f58866e61095171e80445d327bc50f16335783f1f0fcc"
+    },
+    {
+      "path": "data/redaction-scan.json",
+      "bytes": 310,
+      "sha256": "7c0dc067aa43942418882e2441779d02a3c12c689abae467b8a7dcfc3631dad1"
+    },
+    {
+      "path": "data/webview2-official-installer.json",
+      "bytes": 1099,
+      "sha256": "31301961193adef14f9c2a79d74290deac50c49f8a0577319f9069b495119ab7"
+    },
+    {
+      "path": "harness/agent-loop-v2.ps1",
+      "bytes": 2825,
+      "sha256": "3bacdc6699d4f221aeec7f561374988349ef02cf2343eea642f19f6aef766af5"
+    },
+    {
+      "path": "harness/agent-loop.ps1",
+      "bytes": 2086,
+      "sha256": "b992a9845c1609479ee4632b61c7c60fb8cc59a08d2bf6cfc0a17af6d9e6a286"
+    },
+    {
+      "path": "harness/agent-loop2.ps1",
+      "bytes": 1740,
+      "sha256": "3a2caf75d2ece17986a564b47b441431c422ce09f4e6073955eed02874746588"
+    },
+    {
+      "path": "harness/captureHostBaseline.ps1",
+      "bytes": 7874,
+      "sha256": "b634298055a4e6908d9f5773a172bf3cf7d3447eae22012e935a08df5765753f"
+    },
+    {
+      "path": "harness/guest-lib.ps1",
+      "bytes": 8555,
+      "sha256": "960166b3ae34cc692bd1524354c9be1a219af4ea1fc502a7f72740a4d15d9d51"
+    },
+    {
+      "path": "harness/guest-readProcessEnv.ps1",
+      "bytes": 4399,
+      "sha256": "c3460cfc0b6c89f818a93b3bd01e69760578f15a6eeab5565e8f82890ad6ec49"
+    },
+    {
+      "path": "harness/inspectLicenseDbCopy.ts",
+      "bytes": 2959,
+      "sha256": "30583f879d95cfe036f9be1f1d662c5e73ffe65024c70546018a5e0b51443758"
+    },
+    {
+      "path": "harness/jobs/job-probe-state.ps1",
+      "bytes": 1508,
+      "sha256": "9b8a32fe1efafaf84190678893237282915704f1687707de87662fc1bbf73027"
+    },
+    {
+      "path": "harness/jobs/job00-guest-environment.ps1",
+      "bytes": 7721,
+      "sha256": "0e2fc245a0c00a77cb32dbd0fa46faf0dfbd5c36bd1d4b0643edd53674b574dd"
+    },
+    {
+      "path": "harness/jobs/job01-ca-and-user-env.ps1",
+      "bytes": 4468,
+      "sha256": "d8b1a638d2a1ad726d7b947b26eff8ab561f848830bb3b067502ac4c0e0cafe8"
+    },
+    {
+      "path": "harness/jobs/job02-launch-installer.ps1",
+      "bytes": 1841,
+      "sha256": "a62586c0107d13d3cfdc1cd3dd644fae47f72729d2f920dace7126fa329d458f"
+    },
+    {
+      "path": "harness/jobs/job03-monitor-install.ps1",
+      "bytes": 1602,
+      "sha256": "bb4d9b3cacf32c39868e450c09efd3fbcf7228e4f0cfd170ae2be56a102e121e"
+    },
+    {
+      "path": "harness/jobs/job10-install-webview2-official.ps1",
+      "bytes": 3408,
+      "sha256": "b72b8feed353437137a9c3d2c9f4a06da4f78c6e0a574911be11c9c0848dca5b"
+    },
+    {
+      "path": "harness/jobs/job11-runtime-probe.ps1",
+      "bytes": 1356,
+      "sha256": "bcc41455a764d38a747e89117bdd06e47631d8e73865cf51bb80870696ca5ff7"
+    },
+    {
+      "path": "harness/jobs/job12-copy-install-logs.ps1",
+      "bytes": 1054,
+      "sha256": "f448dd1acc83ccff8a39de4a8aece5cee6157afc5b598efbe47cbae2ee740edf"
+    },
+    {
+      "path": "harness/jobs/job13-shot.ps1",
+      "bytes": 609,
+      "sha256": "c9c065ca47dbcafaab48300883fc9b905b5391b2ace62bf31452d693b739646a"
+    },
+    {
+      "path": "harness/jobs/job14-edgeupdate-diagnostics.ps1",
+      "bytes": 1540,
+      "sha256": "839fa339a8570d8c2d8ca5426715b5ca1eaa9473f32a70c2a77c1487e6f65f2a"
+    },
+    {
+      "path": "harness/jobs/job15-probe-system-temp.ps1",
+      "bytes": 1567,
+      "sha256": "442bce2d7f3cc45ca4e33c50d8901879c418e637eab4a5c40fa33946ac84546d"
+    },
+    {
+      "path": "harness/jobs/job16-create-system-temp-dirs.ps1",
+      "bytes": 1327,
+      "sha256": "a45a59d6176071b86439681e5def71545f45202cd8780f1b019931d498349ae1"
+    },
+    {
+      "path": "harness/jobs/job17-installer-temp-diagnosis.ps1",
+      "bytes": 1665,
+      "sha256": "06333075b41919beb2dc887e483cc71ca722d219b0e8d9fc38513ea88bd4100b"
+    },
+    {
+      "path": "harness/jobs/job18-run-cached-webview2-installer.ps1",
+      "bytes": 2219,
+      "sha256": "5af1b52bd9036b089cfc9a9d098405714daef4b065f546ed128cc33d7acb652a"
+    },
+    {
+      "path": "harness/jobs/job19-temp-override-and-registry-repair.ps1",
+      "bytes": 3054,
+      "sha256": "cfb8c4e4a74c9bfa9633dd925048394ed64b94adf25dd5a4f5f5dad101a1ed69"
+    },
+    {
+      "path": "harness/jobs/job20-inspect-webview2-files.ps1",
+      "bytes": 2012,
+      "sha256": "3ee82886cdfb503756b2a626bc5b6418a20ac9bf537fd6178703313e85d0a18d"
+    },
+    {
+      "path": "harness/jobs/job21-align-clientstate-ebwebview.ps1",
+      "bytes": 1673,
+      "sha256": "d9cbebed518d2a55912544a06f0e7d78ccea64f59f786c877745a698c454dc7f"
+    },
+    {
+      "path": "harness/jobs/job22-run-checkprobe.ps1",
+      "bytes": 747,
+      "sha256": "7a48ce05dee3e6cdf7c07017a1888d47578f739bc56e187d8e95c4400764cbc8"
+    },
+    {
+      "path": "harness/jobs/job30-uia-dump.ps1",
+      "bytes": 681,
+      "sha256": "5f69c1f65f1e42a5016432b4c263d70b3c04c3365b9c7e7028311b23f7005421"
+    },
+    {
+      "path": "harness/jobs/job31-set-username-via-uia.ps1",
+      "bytes": 1624,
+      "sha256": "f88284ba2e28570f6c075be582091aa35e8a1437f9d4b73e53dd298caaea8694"
+    },
+    {
+      "path": "harness/jobs/job40-close-app.ps1",
+      "bytes": 1183,
+      "sha256": "ad407c55d84b08dbe6936f1a8e8c905a227509c72af9ec23a570d79492153390"
+    },
+    {
+      "path": "harness/jobs/job41-relaunch-app.ps1",
+      "bytes": 1086,
+      "sha256": "4475e26d7e76d3db46bbecd5ec3c9c71041a7e6690f3e55b3f2a60451e265a1e"
+    },
+    {
+      "path": "harness/jobs/job42-post-restart-evidence.ps1",
+      "bytes": 2446,
+      "sha256": "315cc32b27aaad88f01fb2e4ee6208756f53c8aac0ba4ddd7c7e2104c7ddf5ce"
+    },
+    {
+      "path": "harness/jobs/job50-click-and-dump.ps1",
+      "bytes": 1516,
+      "sha256": "f4f029d3034da2b24c125fcc487586f2f0145e7e251b2ca8b622c761ba674afc"
+    },
+    {
+      "path": "harness/jobs/job51-invoke-buttons.ps1",
+      "bytes": 1350,
+      "sha256": "d05a2fab871d7f1493823b6ba9a46e81db5ac2947113f611ab0830cb8aaf4f87"
+    },
+    {
+      "path": "harness/jobs/job52-mkdir-project.ps1",
+      "bytes": 255,
+      "sha256": "310f43decbc48abe33031610c3e7797d089837e1f36b4161938c8f9478d169fc"
+    },
+    {
+      "path": "harness/jobs/job53-folder-picker.ps1",
+      "bytes": 1967,
+      "sha256": "eade6864a872277a1bfdc3f4ec5858e2fdb27f45a65cb342815b1532d983b3b4"
+    },
+    {
+      "path": "harness/jobs/job54-picker-keyboard.ps1",
+      "bytes": 919,
+      "sha256": "c754592c0414880a721debf4c8317dc8226bfda434abb7daacb90df160f48de2"
+    },
+    {
+      "path": "harness/jobs/job55-bring-picker-front.ps1",
+      "bytes": 516,
+      "sha256": "b675c07b2b6883a9d1d0cfeee411aef0e65612da3f47095d50bf24ac5c3578fc"
+    },
+    {
+      "path": "harness/jobs/job57-minimize-app-show-picker.ps1",
+      "bytes": 650,
+      "sha256": "a0ce1970e0f2b5a08d16fecfa3903f49959bf36b5128be52a40394f75d625398"
+    },
+    {
+      "path": "harness/jobs/job58-picker-raw-dump.ps1",
+      "bytes": 1246,
+      "sha256": "2c639cdab6a4fae3162a122569b05593eff8e3f520d14833b516f134685a6568"
+    },
+    {
+      "path": "harness/jobs/job59-picker-fill-and-confirm.ps1",
+      "bytes": 950,
+      "sha256": "3b960a8c8ad8c3c781942c30cbd56bdb6b3f34fed003106c65b9463a76127ea8"
+    },
+    {
+      "path": "harness/jobs/job60-guest-network-off.ps1",
+      "bytes": 597,
+      "sha256": "2a7658ff5d5a70dbba6b10a20a82bd2260ff7bf3847c9434871ce38d65f5a598"
+    },
+    {
+      "path": "harness/jobs/job61-ui-texts.ps1",
+      "bytes": 1114,
+      "sha256": "81275a6054a7bc4c71a31ca697e0b1b9bc6f5b2ad6717490c8d9605af1f75914"
+    },
+    {
+      "path": "harness/jobs/job62-guest-network-on.ps1",
+      "bytes": 455,
+      "sha256": "25ff361b4013af6097a64a35acd562ae2c8a151854aa8455e84d07a28d7c93f0"
+    },
+    {
+      "path": "harness/jobs/job63-dismiss-picker.ps1",
+      "bytes": 372,
+      "sha256": "4e6bf5265ccac6b8ecff359d6ea7c352cc6eda4db844cb5e27a3f842017eec26"
+    },
+    {
+      "path": "harness/jobs/job64-applog-tail.ps1",
+      "bytes": 252,
+      "sha256": "15063dd0d1295d3f530c2d58316a933f046636022688982cdececcc991a5c90f"
+    },
+    {
+      "path": "harness/jobs/job65-click-retry-verify-mouse.ps1",
+      "bytes": 497,
+      "sha256": "3300faf4489cbbd69a9f890fb7e26219ee64ec31637de3dc4ea39149580ba2f6"
+    },
+    {
+      "path": "harness/jobs/job66-license-state.ps1",
+      "bytes": 802,
+      "sha256": "444c202b2d4d2ae89e1ca9fb8c0a77df61f437b8aa8569873cb493f50740fff5"
+    },
+    {
+      "path": "harness/jobs/job67-guest-https-check.ps1",
+      "bytes": 651,
+      "sha256": "bd4d2f55ae0663ff28921e377975ff7c38d6dee13b1d61d4a57b003599dd40f8"
+    },
+    {
+      "path": "harness/jobs/job68-native-dialog-dump.ps1",
+      "bytes": 684,
+      "sha256": "754e5468087e264717e6685946a75f8254e2c55539615ddb6ed300855a793b93"
+    },
+    {
+      "path": "harness/jobs/job69-exit-app.ps1",
+      "bytes": 2351,
+      "sha256": "cb9d3a9676a5534cef7553d12529f8bb039ecb5b9426521b47e5d85c7f49869f"
+    },
+    {
+      "path": "harness/jobs/job70-uninstall-and-retention.ps1",
+      "bytes": 3475,
+      "sha256": "cf0dff5051b25849fb514f7fbe4376e4507f0cae19d5da10272a24528e5fd243"
+    },
+    {
+      "path": "harness/jobs/next-button.txt",
+      "bytes": 12,
+      "sha256": "0f7828e9dbb0ef028737c399516e0bf12046195ae8d27fd99aa231eb9d99581d"
+    },
+    {
+      "path": "harness/jobs/next-buttons.txt",
+      "bytes": 19,
+      "sha256": "190268546574a9d902107f69dff7d011ab990f698b51924d30e64305a5ef2818"
+    },
+    {
+      "path": "harness/runGuestJob.ps1",
+      "bytes": 1874,
+      "sha256": "5414361246fc570a006db3c90bbc412e96c1628d03d608fda421354b81c274dc"
+    },
+    {
+      "path": "harness/wv2probe/checkWebView2.exe",
+      "bytes": 20992,
+      "sha256": "bdd4bb6d1db3cd8d9fd20652479b6e2621b017cf47948089221c2405787714fe"
+    },
+    {
+      "path": "harness/wv2probe/Microsoft.Web.WebView2.Core.dll",
+      "bytes": 698208,
+      "sha256": "e6f54c8ce208e3797c427d01ad671b47cb25abc85604753d6ec2546d0ffef550"
+    },
+    {
+      "path": "harness/wv2probe/MicrosoftEdgeWebview2Setup.exe",
+      "bytes": 1846536,
+      "sha256": "10fd2720374297d03886c70bb3ef26dcdf985d55b30ef885da05233037fa0375"
+    },
+    {
+      "path": "harness/wv2probe/WebView2Loader.dll",
+      "bytes": 194912,
+      "sha256": "d3fce90bdeecb08596e377dea6a316354dd8949e32ff09b89d51be00c14e21b6"
+    },
+    {
+      "path": "harness/wv2probe/webView2SdkLicense.txt",
+      "bytes": 1487,
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "path": "harness/wv2probe/webView2SdkNotice.txt",
+      "bytes": 3894,
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+    },
+    {
+      "path": "report.md",
+      "bytes": 11441,
+      "sha256": "4ab77a15bafe64ea5ac300f38d96bb64b46450c0043d3576ae190337be671bec"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/00-guest-environment.json",
+      "bytes": 1060690,
+      "sha256": "46730e3239bb7a481240ff4ab6777dee063911ce4cf8b0e7d1609e8c7503411a"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/01-ca-and-user-env.json",
+      "bytes": 6961,
+      "sha256": "7da2a12b6b3116bae29d8c21591da6695b64ed390c718d083e1714e79fd9247c"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/02-installer-launch.json",
+      "bytes": 1331,
+      "sha256": "5d4f4d2d899ec50c87744a98bc7dccfe0a5afe02672806a1454372262da2ee06"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/agent-status.txt",
+      "bytes": 1810,
+      "sha256": "ebf1a6b0123dc92d5a6d489a5044ceae981e6978e51804fe76adf91db1775397"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/control",
+      "bytes": 1603,
+      "sha256": "71225d83e3dc6d3610ded0d63a522a463734631c32655b5548e1228418f190c6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/job.out",
+      "bytes": 2178,
+      "sha256": "d936e927be201cdf3480fda6270e8e6e45ca713f7456ab675d4825dba2f30e86"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/progress.log",
+      "bytes": 2775,
+      "sha256": "2e715f6c4d908bf695ed4238beaa1a1f646e296ef1c017eeb3b1ee26f285172b"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/cua-probe.png",
+      "bytes": 214264,
+      "sha256": "aebc3b1f7964daf2fcf515fd91440dad729b8f8b51833617949814391192d582"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-01.png",
+      "bytes": 2114601,
+      "sha256": "3e459c55d85bc1ca52781507184137aff74a02501435840db5e04c8b78bed601"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-02.png",
+      "bytes": 2117276,
+      "sha256": "bb06c34a5db53bd51a26084da307b0d23132eaedca8f190c8e13f1e0ba718a5d"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-03.png",
+      "bytes": 2117292,
+      "sha256": "33dbe811b310e54f96677521754933ab66a332ed2fdf665b11c7f3047e308433"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-04.png",
+      "bytes": 2117292,
+      "sha256": "33dbe811b310e54f96677521754933ab66a332ed2fdf665b11c7f3047e308433"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-05.png",
+      "bytes": 2116131,
+      "sha256": "083b14c979d7da898aed023ca04fdb6fb38ad001dbd3abb5c578897d421ca8b6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-06.png",
+      "bytes": 2116131,
+      "sha256": "083b14c979d7da898aed023ca04fdb6fb38ad001dbd3abb5c578897d421ca8b6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-07.png",
+      "bytes": 2116131,
+      "sha256": "083b14c979d7da898aed023ca04fdb6fb38ad001dbd3abb5c578897d421ca8b6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-08.png",
+      "bytes": 2116131,
+      "sha256": "083b14c979d7da898aed023ca04fdb6fb38ad001dbd3abb5c578897d421ca8b6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-09.png",
+      "bytes": 2116131,
+      "sha256": "083b14c979d7da898aed023ca04fdb6fb38ad001dbd3abb5c578897d421ca8b6"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-10.png",
+      "bytes": 2116133,
+      "sha256": "47780d5e481be4c27137f7291fb081edd74bd9e66efa5cd0d49f7d1231f2cd35"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-11.png",
+      "bytes": 2116133,
+      "sha256": "47780d5e481be4c27137f7291fb081edd74bd9e66efa5cd0d49f7d1231f2cd35"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-12.png",
+      "bytes": 2144609,
+      "sha256": "d8161c36d95794017aaae08daeb58805a64045adceda71cfc24a0ccd2cf808c4"
+    },
+    {
+      "path": "sandbox/attempt1-webview2-abort/screenshots/install-13.png",
+      "bytes": 2144609,
+      "sha256": "d8161c36d95794017aaae08daeb58805a64045adceda71cfc24a0ccd2cf808c4"
+    },
+    {
+      "path": "sandbox/control/job.ps1",
+      "bytes": 3509,
+      "sha256": "21d6de5ad95e00a71299484ace530de8c3be00b6fa5f6ccefe3fa6a5ec8216d7"
+    },
+    {
+      "path": "sandbox/control/job.stderr.tmp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sandbox/control/job.stdout.tmp",
+      "bytes": 2673,
+      "sha256": "4e0e6785a082b581c2ae3ad12aa1eda8ada0803fbce2953571a6e2c124509ec3"
+    },
+    {
+      "path": "sandbox/control/job.timeout",
+      "bytes": 3,
+      "sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+    },
+    {
+      "path": "sandbox/control/shutdown.flag",
+      "bytes": 40,
+      "sha256": "5341dc78e088535970ffbde6fc9e6279ebec1792f915942f9a055c56cc7ce14d"
+    },
+    {
+      "path": "sandbox/eVideo-R4-CleanSandbox-v2.wsb",
+      "bytes": 2670,
+      "sha256": "a7be8eb92bcea94ab198000f06e94a958f1f9ac681c031aef038f2dc32678dc7"
+    },
+    {
+      "path": "sandbox/eVideo-R4-CleanSandbox.wsb",
+      "bytes": 2455,
+      "sha256": "3f9aca213f19d23c32788abbb40e294ea300353f3471195c4e1a2ff31b213c5d"
+    },
+    {
+      "path": "sandbox/input/ca/ca.pem",
+      "bytes": 1224,
+      "sha256": "f87b8962c79331967e0e85d34ec3b3815aa43b9d521d77be0905cdc9c8ae2b91"
+    },
+    {
+      "path": "sandbox/output/00-guest-environment.json",
+      "bytes": 1060773,
+      "sha256": "efcbce4dc068922690137bcfb70d3498c32063b276af0d1ad22945b8f723a030"
+    },
+    {
+      "path": "sandbox/output/01-ca-and-user-env.json",
+      "bytes": 6905,
+      "sha256": "c411a3ea82ff9e9b853c1c6ff1eadaa057dea0a9f303793be09f1815390cd130"
+    },
+    {
+      "path": "sandbox/output/02-installer-launch.json",
+      "bytes": 1382,
+      "sha256": "84a4080429f3dc0a0dfd2b195f9fb3da380ac3330bd33e990beeed0c7e814df1"
+    },
+    {
+      "path": "sandbox/output/10-webview2-official-install.json",
+      "bytes": 8301,
+      "sha256": "a44232313b34cde94e7a8a8d97ed5023ce3ae67949b59c198edcf3a54cd901ef"
+    },
+    {
+      "path": "sandbox/output/11-runtime-probe.json",
+      "bytes": 1987,
+      "sha256": "b8a68bcfcc3f3b0c149f61ca78d9d8fa2838e08ac72d19f0b2a9f2d8be39d134"
+    },
+    {
+      "path": "sandbox/output/16-system-temp-dirs.json",
+      "bytes": 1301,
+      "sha256": "8012e580cb1e5deddc8c635757ab324c603de25347995226ca10f53e47c63537"
+    },
+    {
+      "path": "sandbox/output/18-cached-webview2-installer.json",
+      "bytes": 970,
+      "sha256": "3e0cf5e6774b9948e482f367a2a4ca36caa35788c0922f3acb238431832a0751"
+    },
+    {
+      "path": "sandbox/output/19-webview2-remediation.json",
+      "bytes": 1274,
+      "sha256": "25bcbb200f9b76fcc14fdafb2f1de6ac94915466e6aeb7b80a4b9585bd4efc0a"
+    },
+    {
+      "path": "sandbox/output/21-webview2-clientstate-alignment.json",
+      "bytes": 1140,
+      "sha256": "621b131157865c7335c497147d368fc8fc7f7bea73a66c0f91fe741aa6e7bd98"
+    },
+    {
+      "path": "sandbox/output/42-bun-process-env.json",
+      "bytes": 784,
+      "sha256": "04b96e19170804cdd523037055f72ef8ee4636bcfe0d857478bb2bc9284c66dc"
+    },
+    {
+      "path": "sandbox/output/70-uninstall-retention.json",
+      "bytes": 2676,
+      "sha256": "d4fbb2cf11f6d1b76b072ad462d8f23d833a8a3669770e64a70ba488f9f75481"
+    },
+    {
+      "path": "sandbox/output/agent-status.txt",
+      "bytes": 27452,
+      "sha256": "7fb97f804d250087ddeeb6b1d4617529c33976962fca8fc4636ca0ba397cd2ea"
+    },
+    {
+      "path": "sandbox/output/job.out",
+      "bytes": 2673,
+      "sha256": "4e0e6785a082b581c2ae3ad12aa1eda8ada0803fbce2953571a6e2c124509ec3"
+    },
+    {
+      "path": "sandbox/output/logs/edgeupdate-eVideoWebView2Check.log",
+      "bytes": 428,
+      "sha256": "1e96729f485524d2a9c0a76e484f2aa1a78b43c7db3468c0aa0813db95e202f4"
+    },
+    {
+      "path": "sandbox/output/logs/edgeupdate-MicrosoftEdgeUpdate.log",
+      "bytes": 684066,
+      "sha256": "05837c57a6d9dfe5f74b63f4c8ab9ea54ad37362ad5e53d85b5dac02516b23c3"
+    },
+    {
+      "path": "sandbox/output/logs/eVideoWebView2Check.log.txt",
+      "bytes": 214,
+      "sha256": "e8c4803a9d64b53c723d535da6597ac08d0f0cdfb0a4cc6dad6951905c3f8e42"
+    },
+    {
+      "path": "sandbox/output/progress.log",
+      "bytes": 2262,
+      "sha256": "67f47b0d6883cc1f3711cdef3746cc859f7e732004198884343f078bb88a1ac6"
+    },
+    {
+      "path": "sandbox/output/screenshots/state-001928.png",
+      "bytes": 2191193,
+      "sha256": "1a7a7f90c0786096e560e23e0d94dbb84344d5d9fdc3ba6553da64594147d6ed"
+    },
+    {
+      "path": "sandbox/output/screenshots/state-002256.png",
+      "bytes": 780311,
+      "sha256": "b8931602d7c045f444b2512a8c031de2b19fa94c58d9566d2e3e4a46b07d8892"
+    },
+    {
+      "path": "screenshots/01-ca-trust-prompt.png",
+      "bytes": 217324,
+      "sha256": "cff2ba0552d235482614c16e1379d1f5e9d7a4913660a39abda13b97d2c71f7c"
+    },
+    {
+      "path": "screenshots/02-attempt2-install-webview2-check-failed.png",
+      "bytes": 203054,
+      "sha256": "ca853d50ac1ccb7d9f6849bd8e0bdb9473f1186c9768da977aabd7c9dad4f1c1"
+    },
+    {
+      "path": "screenshots/03-attempt2-install-aborted.png",
+      "bytes": 183575,
+      "sha256": "c2b4837346875d027a0977df1cacee60bbf840d228dc6d45f5281ffa276dc64f"
+    },
+    {
+      "path": "screenshots/04-attempt2-remediated-installer-launch.png",
+      "bytes": 221960,
+      "sha256": "e4291602937952380ffb9163319b222c08dcd82bcef934b8311eb94cb7e8eecb"
+    },
+    {
+      "path": "screenshots/05-installer-running-after-remediation.png",
+      "bytes": 221960,
+      "sha256": "e4291602937952380ffb9163319b222c08dcd82bcef934b8311eb94cb7e8eecb"
+    },
+    {
+      "path": "screenshots/06-attempt2-after-remediation2-abort-dialog.png",
+      "bytes": 203223,
+      "sha256": "360a45b76590f6fabe7e48c0e411d52a6be2cac9a38005806e28d17f6bfe531f"
+    },
+    {
+      "path": "screenshots/07-desktop-clean-before-retry.png",
+      "bytes": 221973,
+      "sha256": "f091634c875c33456334fb840fbbfc71de48dbbba1a9bb107d6fab4a52e0c8ae"
+    },
+    {
+      "path": "screenshots/08-attempt3-after-registry-pv-only-still-fails.png",
+      "bytes": 202837,
+      "sha256": "96a9b694ebcf54ec24f95afecf6417a3927a8200eafe52c5991b7c99976c2069"
+    },
+    {
+      "path": "screenshots/09-desktop-before-attempt4.png",
+      "bytes": 221974,
+      "sha256": "644ffc9de28e28cb74450d90dd7b707f7bbedce450ff8134e5ea21c46f6557db"
+    },
+    {
+      "path": "screenshots/10-installer-progress-after-registry-alignment.png",
+      "bytes": 187750,
+      "sha256": "6c13aa39ea398a428ca721dca27c78623ee4a306a22ae4435fa55b23ec4bfd0e"
+    },
+    {
+      "path": "screenshots/11-installer-finish-page.png",
+      "bytes": 185282,
+      "sha256": "c4cdf5a570acc9615cb108be5fd39c41c566ecaa1955380b5793c6a8360883cb"
+    },
+    {
+      "path": "screenshots/12-first-launch-after-install.png",
+      "bytes": 126510,
+      "sha256": "10b61389752a3c129e316d5de330357f21c44dec6ef092eefe1acfa4c2793d44"
+    },
+    {
+      "path": "screenshots/13-login-username-typed.png",
+      "bytes": 127353,
+      "sha256": "de55776f709cbc8c4871b4a07809d0a9fae1351ea22b267b94eaa33ca55ed773"
+    },
+    {
+      "path": "screenshots/14-ime-menu.png",
+      "bytes": 126849,
+      "sha256": "df541022edc93c9771bdd08e875a3589a93f2f74e14e96bd3c736910f752b5e0"
+    },
+    {
+      "path": "screenshots/15-login-username-typed-english.png",
+      "bytes": 127352,
+      "sha256": "aa593a0e495503a6ed2309ef99adf3b84fca6afcc3082757ab7e386b064c2e9d"
+    },
+    {
+      "path": "screenshots/16-presskey-test.png",
+      "bytes": 130677,
+      "sha256": "3280e2cc68b3a956c5e44ec5d86bcad5048764eb98c9afa70fea1df9a9b5a769"
+    },
+    {
+      "path": "screenshots/17-after-shift-toggle.png",
+      "bytes": 127479,
+      "sha256": "c08e7693652918c8881c8594b4d3079802d80350a28b1837fa519958324707d5"
+    },
+    {
+      "path": "screenshots/20-rebind-check.png",
+      "bytes": 127766,
+      "sha256": "5f4549df211ae0b125527db97cfe47130793c16a38dd5cd94637a867867cb903"
+    },
+    {
+      "path": "screenshots/21-login-username-entered.png",
+      "bytes": 128121,
+      "sha256": "36e1d513d55bafbafc9c06f7e83571ab872ee9f18bb40d734caa44c491a86865"
+    },
+    {
+      "path": "screenshots/22-login-password-typing-progress-masked.png",
+      "bytes": 129094,
+      "sha256": "de39f77e6a90b377d8e9c99b4bce750975f6ef3c4336832d2af2850c98ac9086"
+    },
+    {
+      "path": "screenshots/23-login-password-typing-progress-masked.png",
+      "bytes": 129217,
+      "sha256": "07d2b55cd356e7971e8aa04c40334503e55d3b76824363eadcdcdb913e1ab86b"
+    },
+    {
+      "path": "screenshots/25-login-password-typing-progress-masked.png",
+      "bytes": 128904,
+      "sha256": "d7defd355d9980ba91800300a6cc9b7f112a175a599264dcf63c0783979c0f93"
+    },
+    {
+      "path": "screenshots/26-login-credentials-filled-masked.png",
+      "bytes": 129460,
+      "sha256": "35dcf3ac474d12d0e65c4c117325f58a443bc1af87359fc3c74bfdd9a4e1f10d"
+    },
+    {
+      "path": "screenshots/27-after-login-click.png",
+      "bytes": 131100,
+      "sha256": "f32152c23ceba2eab1569a33b3b28cb2a2333f45c341263e5b74063d5aded8d3"
+    },
+    {
+      "path": "screenshots/28-keymap-probe-in-username-field.png",
+      "bytes": 133181,
+      "sha256": "dd5c1787eb2df6b2b2d384b09abc5e6f1410cdd2e75252fb87c4c8524c728cde"
+    },
+    {
+      "path": "screenshots/31-login-username-set-by-uia.png",
+      "bytes": 134087,
+      "sha256": "d9406b7afae6b4cb42bb7cac6d9203b862f443aa0608468ba27b8737468aa0d8"
+    },
+    {
+      "path": "screenshots/32-password-chunk1-masked.png",
+      "bytes": 132379,
+      "sha256": "d7b632c1c0006cd060fdc5c7c0725dd51df6376667c032edf5b16b3b975a97ef"
+    },
+    {
+      "path": "screenshots/33-password-chunk2-masked.png",
+      "bytes": 132534,
+      "sha256": "965d525c18ba399e54a06b2b9daf4c9f08eacbf919090b965d11be836a978d96"
+    },
+    {
+      "path": "screenshots/34-password-chunk3-masked.png",
+      "bytes": 132637,
+      "sha256": "8c01cd7bbe79c1b25f67d4e96a91664ec51b275f52d76018b3a68e0853f81703"
+    },
+    {
+      "path": "screenshots/35-password-complete-masked.png",
+      "bytes": 132729,
+      "sha256": "72a30222ac1c0131b1be59f012172f4cad3dd566f7a5087583b73e49d9f4fafe"
+    },
+    {
+      "path": "screenshots/36-after-login-submit.png",
+      "bytes": 127942,
+      "sha256": "db4131ce3495a55e1a765d5eb5ea9296043c58467bfa4fc06b33358690d93c36"
+    },
+    {
+      "path": "screenshots/37-after-close-attempt.png",
+      "bytes": 121499,
+      "sha256": "2180e4f638d0c520560a36264f7b6d43b1fa124c405da5098f78f2717dbf7e2c"
+    },
+    {
+      "path": "screenshots/38-after-confirm-exit.png",
+      "bytes": 222720,
+      "sha256": "b6a9dc7c101743059d25ef9ce6fde89300f1194d43f774dfacc1104a6d6fa41c"
+    },
+    {
+      "path": "screenshots/39-after-restart-authorized.png",
+      "bytes": 127795,
+      "sha256": "13d33913a5f3c2a58ed3e4c82da9732b5a27e06579d7bff97a217d60cc50227f"
+    },
+    {
+      "path": "screenshots/40-model-config-new-connection-drawer.png",
+      "bytes": 135318,
+      "sha256": "91553d364e70359d0d0cd822d5e404a578c5fa4bdf9263791926455e7d52b3ce"
+    },
+    {
+      "path": "screenshots/41-folder-picker-dialog.png",
+      "bytes": 133177,
+      "sha256": "383546412d6101413f2efa3d7c963c424c52575ac0e9e6aa074e87ba99eaeb85"
+    },
+    {
+      "path": "screenshots/42-folder-picker-after-navigation.png",
+      "bytes": 133177,
+      "sha256": "383546412d6101413f2efa3d7c963c424c52575ac0e9e6aa074e87ba99eaeb85"
+    },
+    {
+      "path": "screenshots/43-folder-picker-front.png",
+      "bytes": 133177,
+      "sha256": "383546412d6101413f2efa3d7c963c424c52575ac0e9e6aa074e87ba99eaeb85"
+    },
+    {
+      "path": "screenshots/44-folder-picker-visible.png",
+      "bytes": 133117,
+      "sha256": "fede39a96b58628d472dc9fe4a35089616650aac67356187a065e296a740e5a3"
+    },
+    {
+      "path": "screenshots/50-restricted-state-guest.png",
+      "bytes": 780311,
+      "sha256": "b8931602d7c045f444b2512a8c031de2b19fa94c58d9566d2e3e4a46b07d8892"
+    },
+    {
+      "path": "screenshots/51-native-folder-picker.png",
+      "bytes": 2191193,
+      "sha256": "1a7a7f90c0786096e560e23e0d94dbb84344d5d9fdc3ba6553da64594147d6ed"
+    },
+    {
+      "path": "screenshots/52-restricted-state-guest.png",
+      "bytes": 780311,
+      "sha256": "b8931602d7c045f444b2512a8c031de2b19fa94c58d9566d2e3e4a46b07d8892"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3607,
+      "sha256": "238378e94c977355ecf87dcf1e83c8901d75fda7d5d1b5a03d9adc5789723383"
+    }
+  ]
+}

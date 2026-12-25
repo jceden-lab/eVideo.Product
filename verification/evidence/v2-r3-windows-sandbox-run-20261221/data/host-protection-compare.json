@@ -1,0 +1,68 @@
+{
+  "comparedAt": "2026-12-21T14:49:02.3189727+08:00",
+  "baseline": "verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/host-protection-before.json",
+  "note": "normalized comparison: DateTime formatting and the baseline V2 probe key-name typo (.v2 vs .v2.stable) excluded; values compared semantically",
+  "fields": [
+    {
+      "field": "hostV1InstallKeyFiles (path|bytes|sha256|mtime)",
+      "identical": true,
+      "before": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\eVideo.ini|123|0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87|2026-12-10T18:52:19 ;; C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\UninstallNSIS.exe|59953|a86078b13895e898fca8dc164388224ee895e26d6c9f1df2e4ca837cd442cbc2|2026-12-10T18:52:26 ;; C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe|15872|3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093|2026-12-10T18:38:59",
+      "after": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\eVideo.ini|123|0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87|2026-12-10T18:52:19 ;; C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\UninstallNSIS.exe|59953|a86078b13895e898fca8dc164388224ee895e26d6c9f1df2e4ca837cd442cbc2|2026-12-10T18:52:26 ;; C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe|15872|3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093|2026-12-10T18:38:59"
+    },
+    {
+      "field": "hostV1InstallDirExists",
+      "identical": true,
+      "before": "True",
+      "after": "True"
+    },
+    {
+      "field": "hostV1UserDataDirExists",
+      "identical": true,
+      "before": "True",
+      "after": "True"
+    },
+    {
+      "field": "hostV2PathsExist",
+      "identical": true,
+      "before": "@{localAppData_eVideoV2_data=False; installDir_local_evideo_desktop_v2=False}",
+      "after": "@{localAppData_eVideoV2_data=False; installDir_local_evideo_desktop_v2=False}"
+    },
+    {
+      "field": "gitHead",
+      "identical": true,
+      "before": "aeab5405adaf485846fe57a980b515734db00d8e",
+      "after": "aeab5405adaf485846fe57a980b515734db00d8e"
+    },
+    {
+      "field": "gitBranch",
+      "identical": true,
+      "before": "V1.0.0.0_dev",
+      "after": "V1.0.0.0_dev"
+    },
+    {
+      "field": "hostV1UserDataFiles (rel|bytes|mtime)",
+      "identical": true,
+      "before": "manual-test-profile.json|321|12/09/2026 20:10:41 ;; localModelCatalog\\modelCatalog.sqlite|8192|12/10/2026 11:48:18 ;; localModelCatalog\\modelCatalog.sqlite-shm|32768|12/17/2026 11:05:27 ;; localModelCatalog\\modelCatalog.sqlite-wal|16512|12/10/2026 15:46:50",
+      "after": "manual-test-profile.json|321|12/09/2026 20:10:41 ;; localModelCatalog\\modelCatalog.sqlite|8192|12/10/2026 11:48:18 ;; localModelCatalog\\modelCatalog.sqlite-shm|32768|12/17/2026 11:05:27 ;; localModelCatalog\\modelCatalog.sqlite-wal|16512|12/10/2026 15:46:50"
+    },
+    {
+      "field": "uninstallKeys v1+toonflow (key|exists|name|version|location)",
+      "identical": true,
+      "before": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.stable|True|eVideo|1.0.0|C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable ;; HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.toonflow.desktop.stable|True|Toonflow|2.0.12|E:\\SoftWare\\stable",
+      "after": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.stable|True|eVideo|1.0.0|C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable ;; HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.toonflow.desktop.stable|True|Toonflow|2.0.12|E:\\SoftWare\\stable"
+    },
+    {
+      "field": "uninstallKeys v2 absent (baseline key name differed: .v2 vs .v2.stable; both exists=false)",
+      "identical": true,
+      "before": "baselineKey=HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.v2 exists=False",
+      "after": "probeKey=HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.v2.stable exists=False"
+    },
+    {
+      "field": "relatedProcesses (host)",
+      "identical": true,
+      "before": "count=0",
+      "after": "count=0"
+    }
+  ],
+  "allIdentical": true
+}

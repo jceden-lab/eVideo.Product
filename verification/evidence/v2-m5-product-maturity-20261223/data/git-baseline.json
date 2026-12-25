@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-12-23T20:06:40+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "aheadOfUpstreamCommits": 9,
+  "worktreeStatusEntriesAtStart": 691,
+  "modifiedTrackedFilesAtStart": 107,
+  "untrackedFilesAtStart": 584,
+  "stagedEntriesAtStart": 0,
+  "stashEntries": 0,
+  "worktrees": 1,
+  "latestWorkspaceWriteBeforeStart": "2026-12-23 19:28:34 (docs/eVideoV2ProductMaturityM4Report.md)",
+  "concurrentSessionsDetected": false,
+  "note": "开工前重新核实分支、HEAD 与工作区：691 项（107 已修改未暂存 + 584 未跟踪），暂存 0、stash 0，与 M4 报告结束状态一致。最近 90 分钟窗口内无其他会话写入 toonflow/apps、toonflow/packages、docs、verification。既有 U2–U5-L2、M1–M4 的未提交/未跟踪成果全部保留。本轮未执行 reset / clean / restore / checkout / stash / rebase / merge / commit / push。"
+}

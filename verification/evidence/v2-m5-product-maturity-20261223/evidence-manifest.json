@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T12:23:10.424Z",
+  "files": [
+    {
+      "path": "data/git-baseline-after.json",
+      "bytes": 337,
+      "sha256": "8343091da6a29d04e1b8d1a786887551aad182fe05abe5c8ffd63468c2ba9875"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 959,
+      "sha256": "51bfdeffa3843e30caa1866fab26fd377e08c756ad488e1bccdf3f5644b13ce3"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 1640,
+      "sha256": "40d4881ffee24d99dfe30bcd806c905792188430be2583ef5e605fef028334fd"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 385,
+      "sha256": "0e9f79ab7bcaee2019f26953c25388a5a4c491c267fe3272f807b2a416f22978"
+    },
+    {
+      "path": "logs/01-m5ProductMaturity.txt",
+      "bytes": 1464,
+      "sha256": "228695d265a5065304ffdf2483acbd8543fdf1cae499b4c14f591660bf22e802"
+    },
+    {
+      "path": "logs/02-m4BrandCopyI18n.txt",
+      "bytes": 591,
+      "sha256": "c1c6c663016777bda22272fb4176c6a0280c20b12e12fb851fb9f90a91265e9d"
+    },
+    {
+      "path": "logs/03-m3ProjectContentWorkspace.txt",
+      "bytes": 3860,
+      "sha256": "9f399bb2ba08c770b06e02519bfe4bb3c44c055b8f02c263dc754824cb46db8a"
+    },
+    {
+      "path": "logs/04-m2PlanCardProductization.txt",
+      "bytes": 696,
+      "sha256": "fe03171498744f4ca033f7c04e458190756539175620ea595048c412b246c6c8"
+    },
+    {
+      "path": "logs/05-m1RealChatAgent.txt",
+      "bytes": 857,
+      "sha256": "e7bf27cd0bd7786c155d8d445c92c442ff965d1eedf98c26ccc3c250af157ac2"
+    },
+    {
+      "path": "logs/06-projectModel.txt",
+      "bytes": 766,
+      "sha256": "c355581ad820d2670279931282fab4431d9fe13131c3d0ba7d48941cfe38e4af"
+    },
+    {
+      "path": "logs/07-m0Migration.txt",
+      "bytes": 4696,
+      "sha256": "cabf09916dfd111d755c870d8d5e226df8d1e493eb40762f0e01750330573b0b"
+    },
+    {
+      "path": "logs/08-editing.txt",
+      "bytes": 2331,
+      "sha256": "8b4b247606d25058ee3051855a41a5c67dba7d900de36d794171f6e6ab47fbb8"
+    },
+    {
+      "path": "logs/09-editingC3.txt",
+      "bytes": 598,
+      "sha256": "ae3b3aa2c7a7a6955bbbf4469d3a670bc234a3e70b933d55a1b0dc84b4a416f1"
+    },
+    {
+      "path": "logs/10-creativePlanV2.txt",
+      "bytes": 2254,
+      "sha256": "e9133ca57404a5a8531eec680159ae33383d95e9f2a715f56d239fa1d6b9c993"
+    },
+    {
+      "path": "logs/11-creativeRuns.txt",
+      "bytes": 1959,
+      "sha256": "cc1668a097cb51961bfcd8b22b977a0f2ce32752a9f170beaadfa8132401f6cd"
+    },
+    {
+      "path": "logs/12-typecheck-i18n.txt",
+      "bytes": 74,
+      "sha256": "51ca17da6ea3447c14f4a35a2ce6f70fde1191bd51e982407541d9aee1f8e3b7"
+    },
+    {
+      "path": "logs/13-typecheck-web.txt",
+      "bytes": 64,
+      "sha256": "a18c0f9718a8349dc45818bbdce94d0ec4f8bc68c9d2a6dcc5b93c165591f3ba"
+    },
+    {
+      "path": "logs/14-typecheck-server.txt",
+      "bytes": 63,
+      "sha256": "ea54f19267398c745c2aba75e4f18fb583f115e1230d07a3a19473b74c2ff4c4"
+    },
+    {
+      "path": "logs/15-typecheck-desktop.txt",
+      "bytes": 91,
+      "sha256": "d5fba20cb66f07acdea33ede2a347191dc476ccb2f08d94802b68ce7d4e8cc06"
+    },
+    {
+      "path": "logs/16-web-build-isolated.txt",
+      "bytes": 172357,
+      "sha256": "4613cb35b009d00931169def0f57354747e9b6a0c7c3d2c122393140bee0c6e8"
+    },
+    {
+      "path": "logs/17-i18n-extract.txt",
+      "bytes": 56,
+      "sha256": "e87a2b57364495546c268fe6df7bd564f11fbf217cf6765bcbc29756720254d8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5007,
+      "sha256": "69b1b91866c6cc7a11bf940f46101c898deed6039c904561435d8b0c5b649aad"
+    }
+  ]
+}

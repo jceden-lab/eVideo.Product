@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-24T23:27:26.2025016+08:00",
+  "purpose": "Guest-only environment remediation for the disposable Windows Sandbox: official Microsoft Edge WebView2 Evergreen Standalone Installer (x64)",
+  "sourceUrl": "https://go.microsoft.com/fwlink/?linkid=2124701",
+  "downloadedOnHost": true,
+  "hostPath": "C:\\Users\\love_\\AppData\\Local\\Temp\\evideo-r4-tools\\MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+  "bytes": 295200992,
+  "sha256": "3676000d661ef2532b384d985c4e508862f3f7c0426a9e7c66895c28d9f0c8ac",
+  "signatureStatus": "Valid",
+  "signerSubject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+  "signerThumbprint": "1C74821BF8D0EC04326C05EAED18ADB3841B44F9",
+  "versionInfo": {
+    "company": "Microsoft Corporation",
+    "productName": "Microsoft Edge Update",
+    "fileVersion": "1.3.329.19",
+    "productVersion": "1.3.329.19",
+    "description": "Microsoft Edge Update Setup"
+  },
+  "note": "Downloaded to the host temp folder and mapped READ-ONLY into the disposable sandbox; never executed on the host."
+}

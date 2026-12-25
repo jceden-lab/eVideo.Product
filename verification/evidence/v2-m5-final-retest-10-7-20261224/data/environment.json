@@ -1,0 +1,38 @@
+{
+  "task": "EVIDEO-V2-M5-FINAL-RETEST-10-7",
+  "date": "2026-12-24 (Asia/Shanghai)",
+  "machine": "开发机 — Windows 11 专业版 10.0.26300 x64",
+  "repo": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "build": {
+    "source": "第二轮 2026-12-23 23:38:14 的既有 dev 构建，本轮未重建",
+    "launcher": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe",
+    "launcherLastWriteTimeUtc": "2026-12-23T15:38:14.6225318Z",
+    "launcherSha256": "F1FF292A332662277B81113AFEBDAF032916D19023D016FD795190B95C532CFE"
+  },
+  "isolation": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224",
+    "serverData": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\serverdata",
+    "webview2": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\webview2",
+    "localAppData": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\localappdata",
+    "temp": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\temp",
+    "freshTourState": "启动前 settings.json 不存在（device-store-before.json: settingsExists=false）",
+    "license": "只读复用既有 U5-L2 合成设备凭据到全新 localappdata；原文件未改（license-credential-reuse.json identical=true）；既有回环 internal-test 服务 127.0.0.1:8092（PID 9544，原本就在运行）",
+    "syntheticInputsOnly": true,
+    "realUserProjectOpened": false
+  },
+  "ports": {
+    "firstLaunch": 59900,
+    "restart": 51488
+  },
+  "processes": {
+    "firstLauncherPid": 45596,
+    "resumeLauncherPid": 8260
+  },
+  "priorEvidence": {
+    "retestManifestVerified": true,
+    "closureManifestVerified": true,
+    "modifiedByThisRound": false
+  }
+}

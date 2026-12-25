@@ -1,0 +1,46 @@
+{
+  "directory": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+  "databaseFile": "C:\\ProgramData\\eVideo\\LicenseInternalTest\\license.sqlite",
+  "pragmaUserVersion": {
+    "user_version": 0
+  },
+  "tables": [
+    "licenseAccessToken",
+    "licenseAuditLog",
+    "licenseDevice",
+    "licenseEntitlement",
+    "licenseSchemaMigration",
+    "licenseSession",
+    "licenseTenant",
+    "licenseUser"
+  ],
+  "rowCounts": {
+    "licenseAccessToken": 0,
+    "licenseAuditLog": 0,
+    "licenseDevice": 0,
+    "licenseEntitlement": 0,
+    "licenseSchemaMigration": 1,
+    "licenseSession": 0,
+    "licenseTenant": 0,
+    "licenseUser": 0
+  },
+  "allBusinessTablesEmpty": false,
+  "sha256BeforeRead": "0548f4d548dc86693a5142bfbf1d66d967c0a5c9d7c33cfa18aaba219bacc549",
+  "sha256AfterRead": "0548f4d548dc86693a5142bfbf1d66d967c0a5c9d7c33cfa18aaba219bacc549",
+  "readDidNotModifyDatabase": true,
+  "files": [
+    {
+      "name": "license.sqlite",
+      "bytes": 110592
+    },
+    {
+      "name": "license.sqlite-wal",
+      "bytes": 0
+    },
+    {
+      "name": "license.sqlite-shm",
+      "bytes": 32768
+    }
+  ]
+}
+

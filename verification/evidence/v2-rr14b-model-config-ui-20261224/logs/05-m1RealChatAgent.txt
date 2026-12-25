@@ -1,0 +1,16 @@
+$ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test v1.4.4 (38afee6c8)
+
+verification\m1RealChatAgent.test.ts:
+(pass) 真实对话模型经 Model Catalog 完成多轮工具调用、用户确认与项目持久化（确定性回环服务） [1050.67ms]
+[ "字段 origin 无效输入：期望 \"planConfirmation\"" ]
+(pass) 计划确认触发的内部指令以 planConfirmation 来源记录，不当作普通用户发言 [92.57ms]
+(pass) 模型生成的工具参数不符合 Schema 时被拒绝且不产生计划或项目副作用 [55.21ms]
+(pass) 真实对话模型返回错误时给出失败原因且不产生项目副作用 [46.13ms]
+(pass) 受控内测按能力放行：真实对话与真实媒体走同一执行策略，转写仍被拒绝且不发请求 [32.45ms]
+(pass) 未授权时 Agent 入口被拒绝且不调用模型 [19.38ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [2.94s]
+

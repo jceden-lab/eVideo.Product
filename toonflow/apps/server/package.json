@@ -13,6 +13,7 @@
     "./nodeMenu": "./src/lib/nodeMenu.ts",
     "./modelReasoning": "./src/lib/modelReasoning.ts",
     "./localModelProvider": "./src/utils/media/localProviders.ts",
+    "./localModelInspect": "./src/utils/ai/modelCatalogInspect.ts",
     "./channel": "./src/utils/channel/types.ts",
     "./mcp": "./src/utils/mcp/runtime.ts",
     "./mobileLink": "./src/utils/mobileLink/index.ts",
@@ -21,6 +22,7 @@
     "./creative": "./src/types/creative.ts",
     "./singleAgent/types": "./src/utils/singleAgent/types.ts",
     "./agent/mentionSources": "./src/agent/mentionSources.ts",
+    "./license": "./src/utils/license/index.ts",
     "./i18n": "./src/lib/i18n.ts"
   },
   "scripts": {

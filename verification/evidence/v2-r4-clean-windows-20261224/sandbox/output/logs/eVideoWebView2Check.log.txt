@@ -1,0 +1,4 @@
+stage=offline-recheck; result=1
+WebView2 Runtime unavailable; required>=120.0.0.0; stage=version; HRESULT=0x80070002; version=<none>; account=ADEE8CE1-758C-4\WDAGUtilityAccount; elevated=True; profile=<none>
+
+

@@ -1,0 +1,6 @@
+观察记录（EVIDEO-V2-M5-REAL-DESKTOP-ACCEPTANCE，2026-12-23 20:58，开发机隔离环境）
+- 首页输入「做一个纸船靠岸的短镜头」并点击发送后：出现「已创建新项目：m5-empty」并进入工作区，随后 workspace 导览自动出现（1/5）。
+- 工作区右侧面板未展开；完成导览后手动点开右侧「AI 创作」：显示「新对话 / 从一个想法开始」欢迎页，无用户消息、无计划卡。
+- 此时 evidence/logs/synthetic-chat-requests.jsonl 不存在（合成对话夹具未收到任何请求）；m5-empty 目录下没有 .agent 目录；serverdata/settings.json 的 lastChatSessionByDirectory 为空。
+- 在工作区 AI 创作输入框重新输入同一需求并发送后，才产生会话（.agent/sessions/2026-12-23T13-00-28-147Z_…jsonl）、模型请求与创作计划卡。
+- 结论：首页提交的需求没有进入工作区会话（缺陷 D-07）。创建工程与 project.json 写入正常。

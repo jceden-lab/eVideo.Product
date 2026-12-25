@@ -6,6 +6,7 @@ import { mentionAssetType } from "@/agent/mentionSources";
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
 import { assertEditPlanTransition } from "@/utils/editing/schema";
 import { invalidateProtectionCache } from "./protection";
+import { acquireProjectProcessLock } from "./processLock";
 import {
   editPlanSchema,
   editRenderStagingDirectory,
@@ -36,7 +37,17 @@ function normalizedKey(directory: string) {
 async function withProjectLock<T>(directory: string, action: () => Promise<T>): Promise<T> {
   const key = normalizedKey(directory);
   const previous = projectLocks.get(key) ?? Promise.resolve();
-  const next = previous.then(action);
+  const next = previous.then(async () => {
+    const processLock = acquireProjectProcessLock(directory);
+    if (!processLock) {
+      throw projectError("项目正在被另一个 eVideo 窗口或版本修改，请稍后重试", 409, "PROJECT_BUSY");
+    }
+    try {
+      return await action();
+    } finally {
+      processLock.release();
+    }
+  });
   const tail = next.then(() => {}, () => {});
   projectLocks.set(key, tail);
   try {

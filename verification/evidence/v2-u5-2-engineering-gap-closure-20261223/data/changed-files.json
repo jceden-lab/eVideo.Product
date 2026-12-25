@@ -1,0 +1,36 @@
+{
+  "modified": [
+    "docs/eVideoV2ImplementationPlan.md",
+    "docs/eVideoV2ProductStrategyAndRoadmap.md",
+    "docs/eVideoV2U5DeploymentReadinessReport.md",
+    "toonflow/electrobun.config.ts",
+    "toonflow/apps/desktop/scripts/build.ts",
+    "toonflow/apps/desktop/scripts/packageWindows.ts",
+    "toonflow/apps/desktop/src/globals.d.ts",
+    "toonflow/apps/desktop/src/index.ts",
+    "toonflow/apps/desktop/src/license/licenseConfig.ts",
+    "toonflow/apps/licenseServer/readme.md",
+    "toonflow/apps/licenseServer/src/db/client.ts",
+    "toonflow/apps/licenseServer/src/db/migrate.ts",
+    "toonflow/apps/licenseServer/src/index.ts",
+    "toonflow/apps/licenseServer/src/migrate.ts",
+    "verification/README.md",
+    "verification/desktopLicense.test.ts"
+  ],
+  "new": [
+    "toonflow/packages/assets/licenseServiceConfig.ts",
+    "toonflow/apps/desktop/resources/licenseService.template.json",
+    "toonflow/apps/desktop/scripts/licenseServiceBuild.ts",
+    "toonflow/apps/desktop/scripts/licenseServicePackageAssertion.ts",
+    "toonflow/apps/licenseServer/deploy/nginxRateLimit.txt",
+    "toonflow/apps/licenseServer/src/lib/windowsAcl.ts",
+    "verification/licenseBuildConfig.test.ts",
+    "verification/licenseMigrationSafety.test.ts",
+    "verification/licenseReverseProxyBoundary.test.ts",
+    "verification/licenseWindowsAcl.test.ts",
+    "verification/licenseRestrictedWhitelist.test.ts",
+    "verification/licenseDataAclInspection.ts",
+    "verification/checkLicenseDataAcl.ts",
+    "verification/evidence/v2-u5-2-engineering-gap-closure-20261223/"
+  ]
+}

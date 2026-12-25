@@ -1,0 +1,214 @@
+ M docs/eVideoV2ImplementationPlan.md
+ M docs/eVideoV2ProductStrategyAndRoadmap.md
+ M docs/modelCatalogWindowsAclRemediationPlan.md
+ M toonflow/apps/desktop/installer/initializeInstall.ts
+ M toonflow/apps/desktop/installer/installer.nsi
+ M toonflow/apps/desktop/installer/prepareWindowsEnvironment.ps1
+ M toonflow/apps/desktop/native/modelCatalogAcl.cs
+ M toonflow/apps/desktop/native/runtimeDownloader.cs
+ M toonflow/apps/desktop/scripts/build.ts
+ M toonflow/apps/desktop/scripts/packageWindows.ts
+ M toonflow/apps/desktop/src/connection.ts
+ M toonflow/apps/desktop/src/globals.d.ts
+ M toonflow/apps/desktop/src/index.ts
+ M toonflow/apps/desktop/src/localGatewayPolicy.ts
+ M toonflow/apps/desktop/src/modelCatalogAcl.ts
+ M toonflow/apps/desktop/src/modelCatalogBridge.ts
+ M toonflow/apps/desktop/src/modelCatalogDataMigration.ts
+ M toonflow/apps/desktop/src/modelCatalogStore.ts
+ M toonflow/apps/desktop/src/syntheticLoopback.ts
+ M toonflow/apps/desktop/src/windowsNotification.ts
+ M toonflow/apps/mobile/src/server.ts
+ M toonflow/apps/server/package.json
+ M toonflow/apps/server/src/agent/a2a/index.ts
+ M toonflow/apps/server/src/agent/runtime/index.ts
+ M toonflow/apps/server/src/agent/runtime/prompt.ts
+ M toonflow/apps/server/src/agent/runtime/sessions.ts
+ M toonflow/apps/server/src/agent/runtime/types.ts
+ M toonflow/apps/server/src/agent/tools/creative.ts
+ M toonflow/apps/server/src/agent/tools/creativePolicy.ts
+ M toonflow/apps/server/src/agent/tools/index.ts
+ M toonflow/apps/server/src/app.ts
+ M toonflow/apps/server/src/index.ts
+ M toonflow/apps/server/src/router.ts
+ M toonflow/apps/server/src/routes/agent.ts
+ M toonflow/apps/server/src/routes/workspaces/files/write.ts
+ M toonflow/apps/server/src/types/creative.ts
+ M toonflow/apps/server/src/utils/ai/chatV2.ts
+ M toonflow/apps/server/src/utils/creativeRuns.ts
+ M toonflow/apps/server/src/utils/editing/renderJobs.ts
+ M toonflow/apps/server/src/utils/ffmpeg/index.ts
+ M toonflow/apps/server/src/utils/mcp/tools.ts
+ M toonflow/apps/server/src/utils/media/generation.ts
+ M toonflow/apps/server/src/utils/media/localProviders.ts
+ M toonflow/apps/server/src/utils/media/preview.ts
+ M toonflow/apps/server/src/utils/media/syntheticMedia.ts
+ M toonflow/apps/server/src/utils/media/tasks.ts
+ M toonflow/apps/server/src/utils/project/index.ts
+ M toonflow/apps/server/src/utils/project/protection.ts
+ M toonflow/apps/server/src/utils/singleAgent/index.ts
+ M toonflow/apps/server/src/utils/workspace/files.ts
+ M toonflow/apps/web/src/App.vue
+ M toonflow/apps/web/src/bootstrap/creation.ts
+ M toonflow/apps/web/src/components/agent/conversation.vue
+ M toonflow/apps/web/src/components/agent/conversation/messageList.vue
+ M toonflow/apps/web/src/components/agent/creativePlanCard.vue
+ M toonflow/apps/web/src/components/agent/editPlanCard.vue
+ M toonflow/apps/web/src/components/agent/index.vue
+ M toonflow/apps/web/src/components/agent/replyStream.ts
+ M toonflow/apps/web/src/components/agent/types.ts
+ M toonflow/apps/web/src/components/desktopQuit.vue
+ M toonflow/apps/web/src/components/modelPopover.vue
+ M toonflow/apps/web/src/components/settings/index.vue
+ M toonflow/apps/web/src/components/settings/panels/about/index.vue
+ M toonflow/apps/web/src/components/settings/panels/general/ui.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue
+ M toonflow/apps/web/src/components/singleAgentDialog.vue
+ M toonflow/apps/web/src/components/studio/draftComposer.vue
+ M toonflow/apps/web/src/components/studio/draftSession.ts
+ M toonflow/apps/web/src/components/studio/guideBook.vue
+ M toonflow/apps/web/src/components/studio/homeComposer.vue
+ M toonflow/apps/web/src/components/studio/paperBoatStudy.ts
+ M toonflow/apps/web/src/components/studio/projectChat.vue
+ M toonflow/apps/web/src/components/studio/storyPreview.vue
+ M toonflow/apps/web/src/components/studio/studioNav.vue
+ M toonflow/apps/web/src/components/studio/workbenchNav.vue
+ M toonflow/apps/web/src/components/studio/workbenchUserCard.vue
+ M toonflow/apps/web/src/globals.d.ts
+ M toonflow/apps/web/src/lib/creativePlanError.ts
+ M toonflow/apps/web/src/lib/editModel.ts
+ M toonflow/apps/web/src/lib/projectModel.ts
+ M toonflow/apps/web/src/main.ts
+ M toonflow/apps/web/src/pages/hello/index.vue
+ M toonflow/apps/web/src/pages/home/index.vue
+ M toonflow/apps/web/src/pages/workspace/components/floatingAgent.vue
+ M toonflow/apps/web/src/pages/workspace/index.vue
+ M toonflow/apps/web/src/pages/workspace/panels/canvas/components/canvasEmpty.vue
+ M toonflow/apps/web/src/pages/workspace/panels/document/components/fileTree.vue
+ M toonflow/apps/web/src/stores/settings.ts
+ M toonflow/apps/web/vite.config.ts
+ M toonflow/bun.lock
+ M toonflow/electrobun.config.ts
+ M toonflow/packages/assets/package.json
+ M toonflow/packages/assets/productBrand.ts
+ M toonflow/packages/i18n/readme.md
+ M toonflow/packages/i18n/src/index.ts
+ M toonflow/packages/i18n/src/locales/en.json
+ M toonflow/packages/i18n/src/locales/zhCn.json
+ M toonflow/packages/i18n/src/messageSources.json
+ M toonflow/packages/i18n/src/vue.ts
+ M toonflow/packages/modelCatalog/chat.ts
+ M toonflow/packages/modelCatalog/controlledExecution.ts
+ M verification/README.md
+ M verification/controlledModelSafety.test.ts
+ M verification/creativePolicy.test.ts
+ M verification/desktopSandbox.ts
+ M verification/editing.test.ts
+ M verification/editingC3.test.ts
+ M verification/m0Migration.test.ts
+ M verification/projectModel.test.ts
+?? docs/eVideoV2M1RealLlmCreativeAgentReport.md
+?? docs/eVideoV2M2PlanCardProductizationReport.md
+?? docs/eVideoV2M3ProjectContentWorkspaceReport.md
+?? docs/eVideoV2M5AcceptanceDefectClosureReport.md
+?? docs/eVideoV2M5DesktopAcceptanceChecklist.md
+?? docs/eVideoV2ProductMaturityBaseline.md
+?? docs/eVideoV2ProductMaturityM4Report.md
+?? docs/eVideoV2ProductMaturityM5Plan.md
+?? docs/eVideoV2U2LicenseServiceImplementationReport.md
+?? docs/eVideoV2U3DesktopLicenseIntegrationReport.md
+?? docs/eVideoV2U4LocalServerLicenseEnforcementReport.md
+?? docs/eVideoV2U5DeploymentReadinessReport.md
+?? docs/eVideoV2U5L1InternalTestLicenseOperations.md
+?? docs/eVideoV2U5L2LocalDesktopAcceptanceReport.md
+?? docs/modelCatalogAclDefaultRootFixReport.md
+?? docs/r3DataPathRootCauseInvestigation.md
+?? toonflow/apps/desktop/installer/checkInstallPath.cs
+?? toonflow/apps/desktop/resources/
+?? toonflow/apps/desktop/scripts/licenseServiceBuild.ts
+?? toonflow/apps/desktop/scripts/licenseServicePackageAssertion.ts
+?? toonflow/apps/desktop/scripts/releaseIdentity.ts
+?? toonflow/apps/desktop/src/license/
+?? toonflow/apps/desktop/src/productIdentity.ts
+?? toonflow/apps/desktop/src/productPaths.ts
+?? toonflow/apps/desktop/src/singleInstance.ts
+?? toonflow/apps/licenseServer/
+?? toonflow/apps/server/src/routes/product/
+?? toonflow/apps/server/src/utils/license/
+?? toonflow/apps/server/src/utils/project/processLock.ts
+?? toonflow/apps/web/src/components/license/
+?? toonflow/apps/web/src/components/settings/panels/license/
+?? toonflow/apps/web/src/components/tour/
+?? toonflow/apps/web/src/lib/creativePlanSync.ts
+?? toonflow/apps/web/src/lib/devicePreferenceStorage.ts
+?? toonflow/apps/web/src/lib/homeDirectoryPreference.ts
+?? toonflow/apps/web/src/lib/license.ts
+?? toonflow/apps/web/src/lib/localVideoRegistration.ts
+?? toonflow/apps/web/src/lib/productIdentity.ts
+?? toonflow/apps/web/src/lib/projectContentModel.ts
+?? toonflow/apps/web/src/lib/projectContentState.ts
+?? toonflow/apps/web/src/lib/projectEditOutputs.ts
+?? toonflow/apps/web/src/lib/tour/
+?? toonflow/apps/web/src/lib/useProjectEditOutputs.ts
+?? toonflow/apps/web/src/lib/userFacingError.ts
+?? toonflow/apps/web/src/pages/workspace/panels/content/
+?? toonflow/apps/web/src/stores/license.ts
+?? toonflow/packages/assets/licenseServiceConfig.ts
+?? toonflow/packages/assets/productProfile.ts
+?? toonflow/packages/assets/releaseIdentityCore.ts
+?? verification/checkLicenseDataAcl.ts
+?? verification/desktopLicense.test.ts
+?? verification/desktopLicenseAcceptance.test.ts
+?? verification/desktopLicenseGateway.test.ts
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/
+?? verification/evidence/v2-m2-plan-card-productization-20261223/
+?? verification/evidence/v2-m3-project-content-workspace-20261223/
+?? verification/evidence/v2-m5-defect-closure-20261223/
+?? verification/evidence/v2-m5-product-maturity-20261223/
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/
+?? verification/evidence/v2-m5-tour-resume-20261223/
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/
+?? verification/evidence/v2-r3-data-path-fix-20261221/
+?? verification/evidence/v2-r3-minimal-isolation-20261221/
+?? verification/evidence/v2-r3-windows-installation-20261221/
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/
+?? verification/evidence/v2-r3a-product-identity-20261218/
+?? verification/evidence/v2-u2-license-service-20261222/
+?? verification/evidence/v2-u3-desktop-license-20261222/
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/
+?? verification/evidence/v2-u4-local-server-license-20261222/
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/
+?? verification/licenseBuildConfig.test.ts
+?? verification/licenseDataAclInspection.ts
+?? verification/licenseInternalTestReadiness.test.ts
+?? verification/licenseMigrationSafety.test.ts
+?? verification/licenseRestrictedWhitelist.test.ts
+?? verification/licenseReverseProxyBoundary.test.ts
+?? verification/licenseService.test.ts
+?? verification/licenseServiceSmoke.ts
+?? verification/licenseWindowsAcl.test.ts
+?? verification/m1RealChatAcceptance.ts
+?? verification/m1RealChatAgent.test.ts
+?? verification/m2PlanCardProductization.test.ts
+?? verification/m3ProjectContentWorkspace.test.ts
+?? verification/m4BrandCopyI18n.test.ts
+?? verification/m5DefectClosure.test.ts
+?? verification/m5ProductMaturity.test.ts
+?? verification/modelCatalogAclDefaultRoot.test.ts
+?? verification/r3MinimalIsolation.test.ts
+?? verification/r3aProductIdentity.test.ts
+?? verification/serverLicenseGatewayHandoff.test.ts
+?? verification/serverLicenseHttpBypass.test.ts
+?? verification/serverLicenseIntegration.test.ts
+?? verification/serverLicenseInternalBypass.test.ts
+?? verification/serverLicensePluginServerGateway.test.ts
+?? verification/serverLicensePolicy.test.ts
+?? verification/serverLicenseTestKit.ts

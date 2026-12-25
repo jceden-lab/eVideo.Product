@@ -1,0 +1,79 @@
+[
+  {
+    "log": "01-m5ProductMaturity.txt",
+    "file": "verification/m5ProductMaturity.test.ts",
+    "exit": 0,
+    "pass": 11,
+    "fail": 0
+  },
+  {
+    "log": "02-m4BrandCopyI18n.txt",
+    "file": "verification/m4BrandCopyI18n.test.ts",
+    "exit": 0,
+    "pass": 4,
+    "fail": 0
+  },
+  {
+    "log": "03-m3ProjectContentWorkspace.txt",
+    "file": "verification/m3ProjectContentWorkspace.test.ts",
+    "exit": 0,
+    "pass": 9,
+    "fail": 0
+  },
+  {
+    "log": "04-m2PlanCardProductization.txt",
+    "file": "verification/m2PlanCardProductization.test.ts",
+    "exit": 0,
+    "pass": 5,
+    "fail": 0
+  },
+  {
+    "log": "05-m1RealChatAgent.txt",
+    "file": "verification/m1RealChatAgent.test.ts",
+    "exit": 0,
+    "pass": 6,
+    "fail": 0
+  },
+  {
+    "log": "06-projectModel.txt",
+    "file": "verification/projectModel.test.ts",
+    "exit": 0,
+    "pass": 7,
+    "fail": 0
+  },
+  {
+    "log": "07-m0Migration.txt",
+    "file": "verification/m0Migration.test.ts",
+    "exit": 0,
+    "pass": 6,
+    "fail": 0
+  },
+  {
+    "log": "08-editing.txt",
+    "file": "verification/editing.test.ts",
+    "exit": 0,
+    "pass": 12,
+    "fail": 0
+  },
+  {
+    "log": "09-editingC3.txt",
+    "file": "verification/editingC3.test.ts",
+    "exit": 0,
+    "pass": 4,
+    "fail": 0
+  },
+  {
+    "log": "10-creativePlanV2.txt",
+    "file": "verification/creativePlanV2.test.ts",
+    "exit": 0,
+    "pass": 20,
+    "fail": 0
+  },
+  {
+    "log": "11-creativeRuns.txt",
+    "file": "verification/creativeRuns.test.ts",
+    "exit": 0,
+    "pass": 21,
+    "fail": 0
+  }
+]

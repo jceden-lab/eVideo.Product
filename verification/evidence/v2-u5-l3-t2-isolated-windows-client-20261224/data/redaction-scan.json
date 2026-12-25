@@ -1,0 +1,49 @@
+{
+  "capturedAtUtc": "2026-12-24T08:40:24.4518381Z",
+  "evidenceDir": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-u5-l3-t2-isolated-windows-client-20261224",
+  "filesScanned": 46,
+  "skippedFiles": [
+    "evidence-manifest.json",
+    "redaction-scan.json",
+    "redactionScan.ps1"
+  ],
+  "note": "Counts and file names only; matched text is never emitted. Synthetic probe identifiers (e.g. ev-t2-probe-*) are intentionally present in harness probes and are not credentials.",
+  "totalMatches": 0,
+  "findings": [
+    {
+      "pattern": "pem-private-key",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "pem-certificate-body",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "admin-token-env-name",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "long-bearer-token",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "refresh-token-literal",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "api-key-assignment",
+      "matches": 0,
+      "files": []
+    },
+    {
+      "pattern": "base64-private-key-block",
+      "matches": 0,
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "capturedAt": "2026-12-25T02:21:13.677Z",
+  "task": "EVIDEO-V2-FINAL-DELIVERY",
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "porcelainLines": 254,
+    "trackedModified": 124,
+    "untracked": 130,
+    "staged": 0,
+    "note": "工作区开工前已脏（R4 及此前各轮未提交成果）；本轮未 reset/clean/restore/checkout/commit/push"
+  },
+  "licenseServices": [
+    {
+      "pid": 9544,
+      "alive": true,
+      "startTime": "2026-12-23T15:34:14.4412330+08:00",
+      "executable": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "listener": "127.0.0.1:8092",
+      "health": 200
+    },
+    {
+      "pid": 46032,
+      "alive": true,
+      "startTime": "2026-12-24T16:12:17.8992590+08:00",
+      "executable": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "listener": "192.168.2.90:8443",
+      "health": 200
+    }
+  ],
+  "originalInstaller": {
+    "path": "out/u5l4FinalBuild/run-20261224-165922/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "lastWriteTime": "2026-12-24T17:39:26.4538835+08:00",
+    "expectedSha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "matchesExpected": true
+  },
+  "inheritedEvidence": {
+    "r4Fix": {
+      "directory": "verification/evidence/v2-r4-fix-20261225",
+      "ok": true,
+      "checked": 40,
+      "missing": 0,
+      "mismatched": 0,
+      "extra": 0
+    },
+    "r4CleanWindows": {
+      "directory": "verification/evidence/v2-r4-clean-windows-20261224",
+      "ok": true,
+      "checked": 160,
+      "missing": 0,
+      "mismatched": 0,
+      "extra": 0
+    }
+  },
+  "r4FixFiles": {
+    "toonflow/apps/desktop/src/license/licenseClient.ts": {
+      "bytes": 10123,
+      "mtime": "2026-12-25T09:22:31"
+    },
+    "toonflow/apps/desktop/src/license/licenseController.ts": {
+      "bytes": 20036,
+      "mtime": "2026-12-25T09:22:31"
+    },
+    "toonflow/apps/web/src/stores/license.ts": {
+      "bytes": 5409,
+      "mtime": "2026-12-25T09:22:31"
+    },
+    "verification/desktopLicenseAcceptance.test.ts": {
+      "bytes": 36666,
+      "mtime": "2026-12-25T09:23:38"
+    }
+  },
+  "concurrentWriters": {
+    "gitLocks": 0,
+    "recentSourceWrites": "none after 2026-12-25T09:24:48 (R4-fix round)",
+    "otherDeveloperActivityDetected": false
+  },
+  "sandbox": {
+    "featureState": "Enabled",
+    "exeExists": true,
+    "runningInstances": 0
+  },
+  "hypervVms": [
+    {
+      "name": "eVideoA2Offline-20261208",
+      "state": "Off"
+    }
+  ],
+  "baselineFile": "data/host-baseline-before.json"
+}

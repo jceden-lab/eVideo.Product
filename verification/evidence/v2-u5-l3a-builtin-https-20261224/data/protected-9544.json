@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-24T14:18:20.2204857+08:00",
+  "pid": 9544,
+  "present": true,
+  "processName": "bun",
+  "startTimeUtc": "2026-12-23T07:34:14.4412333Z",
+  "listeners": [
+    {
+      "address": "127.0.0.1",
+      "port": 8092
+    }
+  ],
+  "healthHttpStatus200": true,
+  "note": "仅只读观察（进程/监听/健康 GET）；本轮未停止、未重启、未修改、未复用该实例与 U5-L2 数据目录。"
+}

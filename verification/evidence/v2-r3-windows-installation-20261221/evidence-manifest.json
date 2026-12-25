@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:18:06.510Z",
+  "files": [
+    {
+      "path": "data/conflict-analysis.json",
+      "bytes": 6537,
+      "sha256": "8bb2f9dadf414ec7b05b40ef9fb02c3cacb74f01758cce04a945d6c6409c2463"
+    },
+    {
+      "path": "data/git-state.json",
+      "bytes": 8207,
+      "sha256": "b5f533171f8d270b2be119888f7c14f1e67d80d7375c5ba7dba2c739f795a9a6"
+    },
+    {
+      "path": "data/post-check-readonly.json",
+      "bytes": 2712,
+      "sha256": "c3f14178d28541da0131cc1c3e2d6c0b9f30a1cd17892c2b1ea41ff4b1ea97bd"
+    },
+    {
+      "path": "data/preflight-environment.json",
+      "bytes": 3045,
+      "sha256": "1da644a648ccd26ffc42fdd03efc930cffeab2abf798dd2ab1117d98a18964af"
+    },
+    {
+      "path": "data/preflight-existing-state.json",
+      "bytes": 10837,
+      "sha256": "adc88ff60e56ed20f98ebcc53d298c27d049e1d317b4d4e113df861ee8dae463"
+    },
+    {
+      "path": "data/preflight-installers.json",
+      "bytes": 3957,
+      "sha256": "a46ddb421aaafecfc4669bbe50192e54d83f20c62e7325d0aec442ff1fddd8ad"
+    },
+    {
+      "path": "logs/r3-evidence-independent-check.txt",
+      "bytes": 3527,
+      "sha256": "2a4de9aab13aed443281a6f807f2d7cdd1df70ef222d28e03ad071632b78d079"
+    },
+    {
+      "path": "logs/r3-evidence-verify-manifest.txt",
+      "bytes": 547,
+      "sha256": "ee7ed4a4ad8b20d1022953914597628c65df3a44d65b02d43a7fc294be724a95"
+    },
+    {
+      "path": "report.md",
+      "bytes": 9976,
+      "sha256": "a8dd290d0c18a309cd1f415ad4732ac15a99c4b22ba525716c9834e4fb197e25"
+    }
+  ]
+}

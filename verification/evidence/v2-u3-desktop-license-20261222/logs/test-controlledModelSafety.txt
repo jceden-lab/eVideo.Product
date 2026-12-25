@@ -1,0 +1,24 @@
+bun test v1.3.13 (bf2e2cec)
+
+verification\controlledModelSafety.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+15 |   constructor () {
+16 |     if (arguments[0] !== kConstruct) {
+17 |       webidl.illegalConstructor()
+18 |     }
+19 | 
+20 |     webidl.util.markAsUncloneable(this)
+                     ^
+TypeError: webidl.util.markAsUncloneable is not a function. (In 'webidl.util.markAsUncloneable(this)', 'webidl.util.markAsUncloneable' is undefined)
+      at new CacheStorage (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\node_modules\.bun\undici@8.9.0\node_modules\undici\lib\web\cache\cachestorage.js:20:17)
+      at <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\node_modules\.bun\undici@8.9.0\node_modules\undici\index.js:179:25)
+-------------------------------
+
+
+ 0 pass
+ 1 fail
+ 1 error
+Ran 1 test across 1 file. [1.70s]
+

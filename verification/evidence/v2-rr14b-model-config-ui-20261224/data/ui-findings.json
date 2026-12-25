@@ -1,0 +1,140 @@
+{
+  "task": "EVIDENCE-V2-RR14-B-MODEL-CONFIG-UI",
+  "buildUnderTest": "dev build round-1 (RR14-A tree, 11:31:36)",
+  "findings": [
+    {
+      "id": "RR14B-UI-01",
+      "severity": "P1",
+      "area": "模型连接表",
+      "observation": "状态列宽 70px，徽标被裁成“未测试 …”（ellipsis）；测试失败/凭据异常同样被裁。",
+      "evidence": "01-model-connections-default.png, 12-connection-saved.png",
+      "fix": "状态列 70 → 86/96，单元格内徽标不再被裁。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-02",
+      "severity": "P1",
+      "area": "模型连接表",
+      "observation": "“模型数量”列宽 64px，表头折成“模型数 / 量”两行。",
+      "evidence": "01-model-connections-default.png",
+      "fix": "取消独立列，改为连接名称下的“N 个模型”副行（同时去掉面向普通用户的内部连接 ID）。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-03",
+      "severity": "P2",
+      "area": "模型连接表",
+      "observation": "协议类型列 105px，把“OpenAI / OpenAI Chat / Completions”折成 3 行，行高被撑高且 family 与 displayName 重复。",
+      "evidence": "01-model-connections-default.png",
+      "fix": "列内只显示协议显示名（OpenAI Chat Completions 等），两行内可读。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-04",
+      "severity": "P1",
+      "area": "模型目录表",
+      "observation": "状态列 90px，开关 + “启用”标签折行成“启 / 用”。",
+      "evidence": "02-model-catalog-default.png, 15-model-catalog-with-real-models.png",
+      "fix": "状态列 90 → 92，单元格改 nowrap flex。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-05",
+      "severity": "P1",
+      "area": "模型目录表",
+      "observation": "能力列 130px，“生图 · 本机合成（仅测试）”被裁掉右括号。",
+      "evidence": "02-model-catalog-default.png",
+      "fix": "能力列 130 → 168，徽标完整显示。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-06",
+      "severity": "P1",
+      "area": "两张表",
+      "observation": "固定列宽合计小于容器宽度，右侧留出约 80–100px 空白，同时名称/协议列被挤压截断（如“HappyWan Vi…”）。",
+      "evidence": "01-model-connections-default.png, 15-model-catalog-with-real-models.png",
+      "fix": "改用 min-width 弹性列 + 重新分配固定列宽，表格填满容器；模型名称补充 title 悬停。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-07",
+      "severity": "P1",
+      "area": "窄窗口 (1000x760)",
+      "observation": "两张表横向溢出，操作列被裁（“编辑 归”、“测试连”），状态开关被裁。",
+      "evidence": "28-narrow-1000x760-connections.png, 29-narrow-1000x760-catalog.png",
+      "fix": "列宽合计压到窄窗口容器内（连接表 708px / 目录表 710px），窄窗口下不再横向溢出；长名称按设计省略并保留 title。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-08",
+      "severity": "P1",
+      "area": "Provider / 模型编辑抽屉",
+      "observation": "抽屉高度 calc(72vh-170px) 过短：1280x960 下“测试连接/发现模型”被页脚半裁、结果提示在折叠区外不可见；1000x760 下只剩 3 个字段可见。",
+      "evidence": "04-provider-drawer-new.png, 08-connection-test-success.png, 30-narrow-model-editor-drawer.png",
+      "fix": "抽屉高度改为 calc(72vh-118px)（仍在面板内，不越出设置对话框）；测试/发现结果自动滚入可视区。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-09",
+      "severity": "P1",
+      "area": "API Key 交互",
+      "observation": "清除或替换 API Key 并保存后，连接表仍显示上一次测试缓存的“可用”，与“未设置密钥”事实不符（目录 DB 的 keys 已移除该连接）。",
+      "evidence": "27-apikey-cleared.png（保存后仍为“可用”）；data/credential-regression.json",
+      "fix": "连接保存/归档成功后清除该连接的连接测试缓存，状态回到“待配置/未测试”。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-10",
+      "severity": "P2",
+      "area": "HappyWan 配置入口",
+      "observation": "连接行“添加模型”按钮只对 kling-video 显示，HappyWan 连接没有该入口（但模型编辑器本身支持 HappyWan 内置模型）。",
+      "evidence": "21-happywan-saved.png",
+      "fix": "HappyWan 连接行同样提供“添加模型”，打开同一模型编辑抽屉的 HappyWan 内置模型选择。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-11",
+      "severity": "P3",
+      "area": "Provider 抽屉",
+      "observation": "providerDrawer.vue 保留了整段注释掉的旧模板（约 95 行死代码，含过期文案“待加入模型”）；.sideEditor 重复声明 min-height（420px 被 min-height:0 覆盖）。",
+      "evidence": "source review",
+      "fix": "删除注释旧模板；移除重复 min-height。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-12",
+      "severity": "P2",
+      "area": "产品表达",
+      "observation": "默认模型提示语使用英文工程术语“可通过当前构建 Adapter 执行”。",
+      "evidence": "03-default-models.png",
+      "fix": "改为“默认模型仅从已启用、支持对应能力且当前版本可实际执行的模型中选择。”",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-13",
+      "severity": "P3",
+      "area": "产品表达",
+      "observation": "模型连接名称下方直接展示内部连接 ID（eVideo + 32 位十六进制），普通用户无法理解。",
+      "evidence": "01-model-connections-default.png",
+      "fix": "该副行改为“N 个模型”，不再展示内部连接 ID。",
+      "status": "fixed"
+    },
+    {
+      "id": "RR14B-UI-14",
+      "severity": "P3",
+      "area": "HappyWan 模型编辑",
+      "observation": "“HappyWan 内置模型”标题与说明并排，在 390px 抽屉里标题被折成两行。",
+      "evidence": "36-after-fix-model-editor-drawer.png",
+      "fix": "该段标题与说明改为上下堆叠，说明文案去掉协议路径细节。",
+      "status": "fixed"
+    }
+  ],
+  "knownLimitationsNotFixed": [
+    "默认模型下拉使用原生 select，超长选项文本（含“· 本机合成（仅测试）”）在窄宽度下会被截断，无法用 CSS ellipsis。",
+    "连接测试/发现结果只在抽屉内显示一次，关闭抽屉后不保留历史；连接表只保留“可用/未测试/待配置”状态。",
+    "设置面板的页签栏随内容滚动，长列表向下滚动后页签会滚出视野（既有布局，不在本轮范围）。",
+    "抽屉以模型配置面板为定位基准；打开时会先把面板滚回顶部，但面板滚动后抽屉本身仍随内容滚动。",
+    "HappyWan 没有 Kling 那样的“任务测试”面板入口（既有范围，本轮不新增）。",
+    "i18n 词典未重新 extract：新增/改写的中文字面量（默认模型提示、内测开放提示）暂未进入 zhCn/en/messageSources 词条。"
+  ]
+}

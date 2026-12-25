@@ -1,0 +1,54 @@
+Window: "eVideo V2", App: bun.exe.
+	0 window (窗口) eVideo V2 Secondary Actions: Raise
+		1 pane (窗格)
+			2 pane (窗格)
+			3 pane (窗格)
+			4 pane (窗格)
+			5 pane (窗格)
+			6 pane (窗格) eVideo V2
+				7 pane (窗格) (disabled)
+				8 pane (区域) eVideo V2 - Web 内容
+					9 pane (区域)
+						10 pane (区域)
+						11 pane (区域)
+							12 pane (区域)
+								13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+									14 group (组) 先选择项目文件夹
+										15 window (对话框) 先选择项目文件夹 Secondary Actions: Raise
+											16 group (标题)
+												17 text (文本) 新手导览 · 首次进入
+												18 text (文本) 2 / 4
+											19 text (标题) 先选择项目文件夹 ID: tourStepTitle
+											20 text (文本) AI 创作的内容保存在你选择的项目文件夹里。点这里可以挑选空文件夹新建项目，或从已有项目中继续创作。
+											21 group (页脚)
+												22 button (按钮) 跳过本次导览
+												23 button (按钮) 上一步
+												24 button (按钮) 下一步
+								25 pane (区域)
+		26 title bar (标题栏) (settable, string) Value: eVideo V2
+			27 menu bar (菜单栏) 系统 ID: MenuBar
+				28 menu item (菜单项) 系统
+			29 button (按钮) 最小化
+			30 button (按钮) 最大化
+			31 button (按钮) 关闭
+
+Document text: ```
+新手导览 · 首次进入
+2 / 4
+先选择项目文件夹
+AI 创作的内容保存在你选择的项目文件夹里。点这里可以挑选空文件夹新建项目，或从已有项目中继续创作。
+跳过本次导览
+上一步
+下一步
+```
+
+Focused element: 13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+
+Document text:
+新手导览 · 首次进入
+2 / 4
+先选择项目文件夹
+AI 创作的内容保存在你选择的项目文件夹里。点这里可以挑选空文件夹新建项目，或从已有项目中继续创作。
+跳过本次导览
+上一步
+下一步

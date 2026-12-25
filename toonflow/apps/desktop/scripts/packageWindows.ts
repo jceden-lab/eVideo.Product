@@ -5,8 +5,11 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import desktopConfig from "../../../electrobun.config";
 import signWindows from "./signWindows";
+import { releaseIdentityFromEnvironment, windowsProductOutputPrefix } from "./releaseIdentity";
 import { windowsInternalAlpha } from "../../../packages/assets/productBrand";
 import { builds as ffmpegBuilds, downloadSources as ffmpegSources } from "../../../packages/ffmpeg/src/catalog";
+import { licenseServiceConfigEnvironmentVariable, licenseServiceDistributionLabel, readLicenseServiceConfigForPackaging } from "./licenseServiceBuild";
+import { verifyBuiltLicenseServiceConfig, verifyInstallerLicenseServiceConfig } from "./licenseServicePackageAssertion";
 
 if (process.platform !== "win32" || !["x64", "arm64"].includes(process.arch)) {
   throw new Error("NSIS 打包需要 Windows x64/arm64 环境。");
@@ -17,6 +20,10 @@ if (process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1") {
 
 const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);
+const releaseIdentity = releaseIdentityFromEnvironment();
+if (!releaseIdentity) throw new Error("缺少冻结构建身份快照：请通过 build.ts 的 package 流程执行打包。");
+const licenseServiceConfig = readLicenseServiceConfigForPackaging(projectDir, process.env[licenseServiceConfigEnvironmentVariable]);
+await verifyBuiltLicenseServiceConfig(releaseIdentity, projectDir, licenseServiceConfig);
 const nsisDir = resolve("build/desktop/nsis");
 const artifactDir = resolve(desktopConfig.build.artifactFolder);
 const installerDir = resolve("apps/desktop/installer");
@@ -32,7 +39,8 @@ const webViewSdkDir = join(nsisDir, `webViewSdk${webViewSdkVersion}`);
 const webViewCore = join(webViewDir, "Microsoft.Web.WebView2.Core.dll");
 const runningChecker = join(nsisDir, "checkRunning.exe");
 const diskChecker = join(nsisDir, "checkDiskSpace.exe");
-const assemblyInfo = resolve("build/desktop/protocol/assemblyInfo.cs");
+const installPathChecker = join(nsisDir, "checkInstallPath.exe");
+const assemblyInfo = resolve("build/desktop", windowsProductOutputPrefix(releaseIdentity), "protocol/assemblyInfo.cs");
 const initializeInstallScript = join(nsisDir, "initializeInstall.js");
 const quotePowerShell = (value: string) => `'${value.replaceAll("'", "''")}'`;
 const requestedVariants = process.env.eVideoInstallerVariants?.trim();
@@ -48,7 +56,7 @@ if (installerVariants.includes("offline") && (!windowsInternalAlpha || process.a
   throw new Error("离线完整安装包仅用于 eVideo Windows x64 内测。");
 }
 const variantName = (variant: "online" | "offline") =>
-  `${desktopConfig.app.name}-Setup-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}${variant === "offline" ? "-Offline" : ""}.exe`;
+  `${releaseIdentity.installerPrefix}-${releaseIdentity.version}${process.arch === "arm64" ? "-win-arm64" : ""}${variant === "offline" ? "-Offline" : ""}.exe`;
 const sha256 = async (path: string) => new Bun.CryptoHasher("sha256").update(await file(path).arrayBuffer()).digest("hex");
 async function downloadPinned(address: string, output: string, expectedSize: number, expectedSha256: string, maximumSize: number) {
   if (existsSync(output) && (await file(output).size) === expectedSize && await sha256(output) === expectedSha256) return;
@@ -95,7 +103,8 @@ async function downloadPinned(address: string, output: string, expectedSize: num
   }
 }
 const manifest = await file(join(artifactDir, `stable-win-${process.arch}-update.json`)).json();
-if (manifest.version !== desktopConfig.app.version || manifest.platform !== "win" || manifest.arch !== process.arch) {
+if (manifest.version !== releaseIdentity.version || manifest.platform !== "win" || manifest.arch !== process.arch
+  || manifest.identifier !== releaseIdentity.installIdentifier || manifest.channel !== releaseIdentity.channel) {
   throw new Error("构建产物版本或架构不一致，请重新构建。");
 }
 const assemblySource = await file(assemblyInfo).text();
@@ -119,7 +128,7 @@ try {
   await write(tarFile, Bun.zstdDecompressSync(archive));
   const { stdout: archiveListing } = await $`tar.exe -tf ${tarFile}`.quiet();
   const archiveEntries = archiveListing.toString().split(/\r?\n/).filter(Boolean);
-  const runtimeMember = `${desktopConfig.app.name.replace(/\s/g, "")}/bin/bun.exe`;
+  const runtimeMember = `${releaseIdentity.artifactSlug}/bin/bun.exe`;
   if (archiveEntries.filter(name => name === runtimeMember).length !== 1) {
     throw new Error("SDK 更新归档必须包含且仅包含一份目标 Bun，请重新运行 package:desktop。");
   }
@@ -135,7 +144,7 @@ try {
   // ACT: 安装器使用归档中的同一份助手；只读取指定成员的字节，不解压归档路径或链接。
   const helpers = ["startupLauncher.exe", "saveFileDialog.exe", "updateHelper.exe", "runtimeDownloader.exe", "modelCatalogAcl.exe"];
   for (const name of helpers) {
-    const member = `${desktopConfig.app.name.replace(/\s/g, "")}/Resources/app/${name}`;
+    const member = `${releaseIdentity.artifactSlug}/Resources/app/${name}`;
     const { stdout } = await $`tar.exe -xOf ${tarFile} ${member}`.quiet();
     await write(join(stagingDir, name), stdout);
   }
@@ -202,7 +211,8 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:${webViewCore} /out:${join(webViewDir, "checkWebView2.exe")} ${assemblyInfo} ${join(installerDir, "checkWebView2.cs")}`;
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${runningChecker} ${assemblyInfo} ${join(installerDir, "checkRunning.cs")}`;
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${diskChecker} ${assemblyInfo} ${join(installerDir, "checkDiskSpace.cs")}`;
-  await signWindows([join(webViewDir, "checkWebView2.exe"), runningChecker, diskChecker]);
+  await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${installPathChecker} ${assemblyInfo} ${join(installerDir, "checkInstallPath.cs")}`;
+  await signWindows([join(webViewDir, "checkWebView2.exe"), runningChecker, diskChecker, installPathChecker]);
   const runtimeInfo = await file("apps/desktop/runtimeInfo.json").json() as {
     version: string;
     platforms: Record<string, { archiveSize: number; archiveSha256: string }>;
@@ -275,19 +285,56 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
   const signingArgs = process.env.windowsSigningThumbprint?.trim()
     ? [`/DwindowsSignCommand="${process.execPath}" "${join(import.meta.dirname, "signWindows.ts")}"`]
     : [];
+  const installerArtifacts: { file: string; bytes: number; sha256: string }[] = [];
   for (const variant of installerVariants) {
     const outputFile = join(artifactDir, variantName(variant));
     const stagedOutputFile = join(stagingDir, variantName(variant));
     const variantArgs = variant === "offline"
       ? ["/DeVideoOfflinePrerequisites=1", `/DwebView2Standalone=${standaloneInstaller}`]
       : [];
-    await $`${makensis} /INPUTCHARSET UTF8 ${variantArgs} ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappVersion=${
-      desktopConfig.app.version
-    } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DprerequisiteDir=${prerequisiteDir} /DappRequiredBytes=1073741824 /DdiskChecker=${diskChecker} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} ${join(installerDir, "installer.nsi")}`;
+    await $`${makensis} /INPUTCHARSET UTF8 ${variantArgs} ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DdiskChecker=${diskChecker} /DinstallPathChecker=${installPathChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappName=${releaseIdentity.productName} /DappVersion=${
+      releaseIdentity.version
+    } /DappArch=${process.arch} /DappIdentifier=${releaseIdentity.installIdentifier} /DappChannel=${releaseIdentity.channel} /DappManifestFileName=${releaseIdentity.installManifestFileName} /DappCacheNamespace=${releaseIdentity.runtimeCacheNamespace} /DprerequisiteDir=${prerequisiteDir} /DappRequiredBytes=1073741824 /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} ${join(installerDir, "installer.nsi")}`;
     await signWindows([stagedOutputFile]);
+    const licenseAssertion = await verifyInstallerLicenseServiceConfig({
+      installerPath: stagedOutputFile,
+      stagingDirectory: stagingDir,
+      identity: releaseIdentity,
+      expected: licenseServiceConfig,
+    });
+    console.log(`最终安装包授权配置断言通过：${licenseAssertion.member}（${licenseAssertion.bytes} 字节）`);
     renameSync(stagedOutputFile, outputFile);
+    installerArtifacts.push({ file: variantName(variant), bytes: await file(outputFile).size, sha256: await sha256(outputFile) });
     console.log(`NSIS 安装包（${variant}）：${outputFile}`);
   }
+  // 最小构建记录：只保留提交、dirty 状态、工具版本与最终安装包摘要，不建设通用来源证明体系。
+  const gitCommit = (await $`git rev-parse HEAD`.cwd(projectDir).quiet().text()).trim();
+  const dirtyLines = (await $`git status --porcelain=v1`.cwd(projectDir).quiet().text()).split(/\r?\n/).filter(Boolean);
+  const nsisVersion = (await $`${makensis} /VERSION`.quiet().text()).trim();
+  const electrobunVersion = (await file("apps/desktop/node_modules/electrobun/package.json").json() as { version?: unknown }).version;
+  const distributionLabel = licenseServiceDistributionLabel(licenseServiceConfig.environment, releaseIdentity.version);
+  await write(join(artifactDir, `stable-win-${process.arch}-build.json`), `${JSON.stringify({
+    schemaVersion: 1,
+    builtAt: new Date().toISOString(),
+    profileId: releaseIdentity.profileId,
+    productName: releaseIdentity.productName,
+    installIdentifier: releaseIdentity.installIdentifier,
+    channel: releaseIdentity.channel,
+    version: releaseIdentity.version,
+    identityHash: releaseIdentity.identityHash,
+    ...(distributionLabel ? {
+      distributionLabel,
+      licenseEnvironment: licenseServiceConfig.environment,
+    } : {}),
+    git: { commit: gitCommit, dirty: dirtyLines.length > 0, dirtyCount: dirtyLines.length },
+    tools: {
+      bun: process.versions.bun,
+      bunRuntime: runtimeInfo.version,
+      electrobun: typeof electrobunVersion === "string" ? electrobunVersion : "unknown",
+      nsis: nsisVersion,
+    },
+    artifacts: installerArtifacts,
+  }, null, 2)}\n`);
 } finally {
   if (dirname(realpathSync(stagingDir)) !== realpathSync(nsisDir)) throw new Error("拒绝清理暂存目录以外的路径。");
   rmSync(stagingDir, { recursive: true });

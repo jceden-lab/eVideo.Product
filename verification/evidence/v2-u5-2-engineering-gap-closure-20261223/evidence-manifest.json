@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T02:01:24.625Z",
+  "files": [
+    {
+      "path": "data/acl-observed.json",
+      "bytes": 2912,
+      "sha256": "73c53363d99f53daa1b6a6bd5f074ff1ddc8bf1b46375fe73396bf7a72fcde93"
+    },
+    {
+      "path": "data/changed-files.json",
+      "bytes": 1611,
+      "sha256": "35e4e1937b039434b7b0d6bb3313c05dfc0c02435e30dd8325dfd559a7f32954"
+    },
+    {
+      "path": "data/decision-mapping.json",
+      "bytes": 657,
+      "sha256": "d7c5535bbe552c83d46c97e98b5a5be86b0754d494f34883325054543ad91724"
+    },
+    {
+      "path": "data/doctor.json",
+      "bytes": 7241,
+      "sha256": "b8e22f813001db1263181de6f86aece204f131f337bd7ec35e612a9626c43ecd"
+    },
+    {
+      "path": "data/final-worktree.json",
+      "bytes": 295,
+      "sha256": "9652b583ee8d1ae4af3c92923e8cbbf4b3324d682526188e71bafbe15346ecdd"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 5360,
+      "sha256": "0700ee5559698cbbc733a5c484bcb043b7b25a2ef04bf7d901341e7ebb7ea829"
+    },
+    {
+      "path": "data/package-verification.json",
+      "bytes": 2857,
+      "sha256": "d74dedca068aa66bed6db30858ce7f106b1a174be5bb7be11f9447d47b729a27"
+    },
+    {
+      "path": "data/protected-evidence-verification.json",
+      "bytes": 1940,
+      "sha256": "068b7e5de9d0756f36d89e0614eaa94e08e085d40c33edc593cf3182532b3773"
+    },
+    {
+      "path": "data/protected-main-artifacts.json",
+      "bytes": 1105,
+      "sha256": "fda318a3dd4afb966763ff6b9638c61b88588937b7cc06ff62666881f6f55bd6"
+    },
+    {
+      "path": "data/redaction-scan.json",
+      "bytes": 553,
+      "sha256": "233d5e319c5c3b9ce43df42b1c3818a4738e33ea5fd7641125cb806deb5f833f"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 6828,
+      "sha256": "4e3643c5c5aa330a2128d14e8f0b8864bc5265e05cb968052c276d52f40441ad"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 410,
+      "sha256": "47e5b265942e7d724ace7d170d6fe45e32d86b3aff2e19a1fa0a8e6cbfd37ef7"
+    },
+    {
+      "path": "harness/inspectFinalPackage.ts",
+      "bytes": 4849,
+      "sha256": "bd425f257afd0552da430106c69213f616c69c20ab5e9faec3791d8c4cccb37f"
+    },
+    {
+      "path": "harness/inspectIsolatedAcl.ts",
+      "bytes": 2553,
+      "sha256": "58a9bed1e79581d28d287de3ab8390d5ab10e218ef7d59c88743b59d630e62f6"
+    },
+    {
+      "path": "harness/runU52Verification.ps1",
+      "bytes": 6801,
+      "sha256": "1ef09281b0b39b4cf594033bdc831059630885b0bd5504b25b80c746d8710db1"
+    },
+    {
+      "path": "logs/01-licenseBuildConfig.txt",
+      "bytes": 1081,
+      "sha256": "42532cf612ad7125284d749953a9a71276bee8070d066ee7248a867372fd2d1d"
+    },
+    {
+      "path": "logs/02-licenseMigrationSafety.txt",
+      "bytes": 730,
+      "sha256": "41d495b592a4da128212f8907bcca37d130280dc34ad56832d019a68d9ef5624"
+    },
+    {
+      "path": "logs/03-licenseReverseProxyBoundary.txt",
+      "bytes": 470,
+      "sha256": "3804f05f725c36f8187132409a149d7b5262d0b77a64d96cc99f703ffd6ecad7"
+    },
+    {
+      "path": "logs/04-licenseWindowsAcl.txt",
+      "bytes": 466,
+      "sha256": "cb6e799d1722e396c6c5d5b56433a4fbcf7f8c51b2904f16aed2f077b66dae1f"
+    },
+    {
+      "path": "logs/05-licenseRestrictedWhitelist.txt",
+      "bytes": 515,
+      "sha256": "64c771363f85f177664ad3f3224c12fe890a04effaf918e672d9a0a1d05d8d56"
+    },
+    {
+      "path": "logs/10-u2-licenseService.txt",
+      "bytes": 2401,
+      "sha256": "23f7c87977514b0b56ecfe1fb9d8618327a0b3b1fe399b5ed70714372c587ba5"
+    },
+    {
+      "path": "logs/11-u2-licenseServiceSmoke.txt",
+      "bytes": 2231,
+      "sha256": "a591b9772afd29f4b07e2fdaf2548f7770c23c7d227389392bd943ea6b7be56e"
+    },
+    {
+      "path": "logs/12-u3-desktopLicense.txt",
+      "bytes": 3026,
+      "sha256": "ec21868d022df2d12f25bef3619d7db2988d8754eff9d181a80a911e3e62999f"
+    },
+    {
+      "path": "logs/13-u3-desktopLicenseGateway.txt",
+      "bytes": 426,
+      "sha256": "e69902c16562006196183726de8d578b474e1f011255a626cc9334b84be2e89c"
+    },
+    {
+      "path": "logs/14-u3-desktopLicenseAcceptance.txt",
+      "bytes": 1238,
+      "sha256": "02687c788026c073e8b8c1adad007b4f045a2a3ff375f11a7dd4c59896f75828"
+    },
+    {
+      "path": "logs/20-u4-serverLicensePolicy.txt",
+      "bytes": 677,
+      "sha256": "0f0e01b24d5c1455562e4bb1bd8a88aea3677d7e1dcd19eae10d158771e5d2b8"
+    },
+    {
+      "path": "logs/21-u4-serverLicenseHttpBypass.txt",
+      "bytes": 812,
+      "sha256": "bf02ed80bf2c3f14f64021e2d9a16a8e99d65148b64ae443847379475c1a58a4"
+    },
+    {
+      "path": "logs/22-u4-serverLicenseInternalBypass.txt",
+      "bytes": 585,
+      "sha256": "fe22ca8c82e5ee273ea4ac1a27303942d84bfb1f35ec61e378f265c70d4565ec"
+    },
+    {
+      "path": "logs/23-u4-serverLicenseGatewayHandoff.txt",
+      "bytes": 467,
+      "sha256": "00da84d4937e7a83b734b8a0848401e7e06418e310892863322cf433c8651e5b"
+    },
+    {
+      "path": "logs/24-u4-serverLicenseIntegration.txt",
+      "bytes": 241,
+      "sha256": "3337cc01b72363de6394f6a7a872b5cc038ccf3a3ac673056f33ce2c1db863e3"
+    },
+    {
+      "path": "logs/25-u4-serverLicensePluginServerGateway.txt",
+      "bytes": 877,
+      "sha256": "7d5e9d7958977688b136b294d2e2fa7b2b3a7a2d173ab0a610984329d22434d1"
+    },
+    {
+      "path": "logs/26-r2-controlledModelSafety.txt",
+      "bytes": 1128,
+      "sha256": "23bf308c350395ae3ecc5cc520dd2fcaf8a1adb222ec92b80c4c6baf88005178"
+    },
+    {
+      "path": "logs/30-existing-creativePlanV2.txt",
+      "bytes": 2251,
+      "sha256": "35dec01ee2594be23492ba09cc75f708088c549ec482e7e985279c4627836469"
+    },
+    {
+      "path": "logs/30-existing-creativeRuns.txt",
+      "bytes": 1955,
+      "sha256": "0ce8a0ba5c86c4cc2590d16c91e8f60afd01f8c55741d18839ece1149776bb44"
+    },
+    {
+      "path": "logs/30-existing-editing.txt",
+      "bytes": 2564,
+      "sha256": "1fc31a77d7cc16047960c7bf9801108e309565f4f6a42aab517b09f568a3569a"
+    },
+    {
+      "path": "logs/30-existing-editingC3.txt",
+      "bytes": 596,
+      "sha256": "51a659a66fca32ee9c2e779a80ae8dd7f8296910f83603e21a29558e025fa8d7"
+    },
+    {
+      "path": "logs/30-existing-klingVideo45.txt",
+      "bytes": 893,
+      "sha256": "d216b9f06fca78195d58aa471ac477b03077a1ac723424a2a08ee519bc49620b"
+    },
+    {
+      "path": "logs/30-existing-m0Migration.txt",
+      "bytes": 5428,
+      "sha256": "ac3d805e36da3d0a114dc8a97df93176fd73301f15f083309d4d58fef039b949"
+    },
+    {
+      "path": "logs/30-existing-projectModel.txt",
+      "bytes": 764,
+      "sha256": "1b3c0743920f8244bfead83bd7a225e23ca13ad13902976ef899f2bac0863535"
+    },
+    {
+      "path": "logs/30-existing-r3aProductIdentity.txt",
+      "bytes": 1443,
+      "sha256": "e1d7c8e104608c9223cba71bda0681a23b54886cd062a209fd509d9fa59b34d0"
+    },
+    {
+      "path": "logs/30-existing-r3MinimalIsolation.txt",
+      "bytes": 1405,
+      "sha256": "23706e8548a16b50f46a6363df99ae8d7b25bd159ce980e3c11f5f775e21b9cf"
+    },
+    {
+      "path": "logs/30-existing-verificationTools.txt",
+      "bytes": 471,
+      "sha256": "7cad5afd844c6c94039891a7e45d777888933a436f89f4d10e31bbfe27f4db04"
+    },
+    {
+      "path": "logs/40-node-policy-tests.txt",
+      "bytes": 1333,
+      "sha256": "1dbcd49d73b83c225e38d4e7d59dda044b204b339a1a60cd5f162b75b41d8286"
+    },
+    {
+      "path": "logs/50-typecheck-desktop.txt",
+      "bytes": 34,
+      "sha256": "9df57e5a0b95185ca9879b18c6e6fb09ad2129f86cdc0672535c49ceef2ddaad"
+    },
+    {
+      "path": "logs/51-typecheck-licenseServer.txt",
+      "bytes": 16,
+      "sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "path": "logs/52-typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/53-typecheck-web.txt",
+      "bytes": 11,
+      "sha256": "f4ec03838879c86c585aed01d70b7736b973449df2408d8094274ac2143e43a5"
+    },
+    {
+      "path": "logs/60-doctor.txt",
+      "bytes": 7241,
+      "sha256": "15dddfea2784b5fe5a2f08a5cef53aa59f40ed23975117969f901c33bf84dddd"
+    },
+    {
+      "path": "logs/package-build-attempt1-bun-1.3.13.log",
+      "bytes": 4907,
+      "sha256": "f6e1a9be42dcbbb637b0b2ae0dbbefbf05da1fb750ebac2499a48a2426795ba9"
+    },
+    {
+      "path": "logs/package-build-attempt2-resource-path.log",
+      "bytes": 125230,
+      "sha256": "23723d8f16afe151f09869be2e59b32329d09771a83ef697ad69fce2703fc67a"
+    },
+    {
+      "path": "logs/package-build-attempt3-stale-staging-helper.log",
+      "bytes": 125224,
+      "sha256": "8be92048aee7da41db5de88ef9475833532b3f228d793173650a3e3b2dd78adc"
+    },
+    {
+      "path": "logs/package-build.log",
+      "bytes": 129238,
+      "sha256": "4944fb56024f25f681f876ae7b207666c75be416dfac51ed5840e602f3fe0a3d"
+    },
+    {
+      "path": "report.md",
+      "bytes": 12604,
+      "sha256": "9bd81d0e52d23633f236e04faba31b47ccbcc127f4f43822dbd8850a0c7b26bc"
+    }
+  ]
+}

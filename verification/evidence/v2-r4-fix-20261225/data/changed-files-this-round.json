@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-25T10:02:43.6179082+08:00",
+  "files": [
+    {
+      "path": "toonflow/apps/desktop/src/license/licenseClient.ts",
+      "change": "hard deadline via Promise.race + connection: close",
+      "sha256Before": "829B815AE473334481568160F63401DEF936296D74CC03CBFC44ACBB56E0EA28",
+      "sha256After": "7CCE1CE7CCE21AB21E04EC5B0A871582F722E6B595B25DB19899C2914FD07FC5"
+    },
+    {
+      "path": "toonflow/apps/desktop/src/license/licenseController.ts",
+      "change": "active timer, single-flight verifyNow, sanitized failure log",
+      "sha256Before": "291216154D379334BE73B7383242548E4C7FB8F008E79CBA7FF579E1686404A7",
+      "sha256After": "57BD9D80D0034637D82FEC144E5B18433615457C83CA2DC7455D5B5E6F9B1D72"
+    },
+    {
+      "path": "toonflow/apps/web/src/stores/license.ts",
+      "change": "online recovery trigger + verify pending guard",
+      "sha256Before": "BB54CAC4425E0E53AC7A499C28FADEC5A05ED291341F6DC56306E80114A7D03B",
+      "sha256After": "095F66725BDFAB1DF8C093C6467B99E3483F62543F85067D0E937E1982787713"
+    },
+    {
+      "path": "verification/desktopLicenseAcceptance.test.ts",
+      "change": "three R4-05 regression tests appended; helper requestTimeoutMs option",
+      "sha256Before": null,
+      "sha256After": "95FC00ED910091DCE7C74BC7B3E492EAB87AF130A3BE9849F3E1B9B3FED1AD42"
+    }
+  ],
+  "newEvidenceDirectory": "verification/evidence/v2-r4-fix-20261225"
+}

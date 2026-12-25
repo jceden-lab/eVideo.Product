@@ -4,6 +4,7 @@ import {
   type KlingImageProfileId,
   type KlingVideoProfileId,
 } from "./klingCatalog";
+import { happywanProfileIds, type HappywanProfileId } from "./happywanCatalog";
 import { isControlledBetaExecution } from "./controlledExecution";
 
 export const capabilityIds = ["chat", "vision", "image", "video", "transcription"] as const;
@@ -14,6 +15,7 @@ export const protocolIds = [
   "openai-responses",
   "anthropic-messages",
   "kling-video",
+  "happywan-video",
 ] as const;
 export type ProtocolId = typeof protocolIds[number];
 
@@ -21,12 +23,12 @@ export type AdapterId =
   | "openaiCompletions"
   | "openaiResponses"
   | "anthropicMessages"
-  | "klingVideoOmni"
   | "klingVideo"
   | "klingImage"
+  | "happywanVideo"
   | "loopbackImage"
   | "loopbackVideo";
-export type ProfileId = "klingVideoOmni" | KlingImageProfileId | KlingVideoProfileId | "loopbackImage" | "loopbackVideo";
+export type ProfileId = KlingImageProfileId | KlingVideoProfileId | HappywanProfileId | "loopbackImage" | "loopbackVideo";
 export type BuildScope = "development" | "test" | "production";
 export type ExecutionKind = "real" | "synthetic";
 
@@ -38,12 +40,17 @@ export type ProfileReference = {
 export type ProtocolDescriptor = {
   id: ProtocolId;
   displayName: string;
-  family: "OpenAI" | "Anthropic" | "Kling";
+  family: "OpenAI" | "Anthropic" | "Kling" | "HappyWan";
   route: string;
   credentialRequired: boolean;
   testStrategy: "credentialCheck" | "syntheticLoopback";
   allowedConnectionConfigKeys: readonly string[];
   capabilities: readonly CapabilityId[];
+  /**
+   * 用户可在模型编辑器中勾选的能力子集。
+   * 协议在数据层仍可承载内部合成（loopback）夹具，但不得把合成能力作为正常产品能力提供给用户选择。
+   */
+  selectableCapabilities: readonly CapabilityId[];
   adapterIds: readonly AdapterId[];
 };
 
@@ -58,7 +65,6 @@ export type AdapterRegistration = {
 };
 
 export const supportedProfileVersions = {
-  klingVideoOmni: 1,
   klingVideo45Preview: 1,
   klingImage4: 1,
   klingImage3: 1,
@@ -69,6 +75,8 @@ export const supportedProfileVersions = {
   klingVideo3: 1,
   klingVideo3Omni: 1,
   klingVideoO1: 1,
+  happywan: 1,
+  "happywan-prime": 1,
   loopbackImage: 1,
   loopbackVideo: 1,
 } as const satisfies Record<ProfileId, number>;
@@ -80,9 +88,10 @@ export const protocolDescriptors = {
     family: "OpenAI",
     route: "/chat/completions",
     credentialRequired: true,
-    testStrategy: "syntheticLoopback",
+    testStrategy: "credentialCheck",
     allowedConnectionConfigKeys: ["timeout", "retries", "headers", "organization"],
     capabilities: ["chat", "vision", "image", "video"],
+    selectableCapabilities: ["chat", "vision"],
     adapterIds: ["openaiCompletions"],
   },
   "openai-responses": {
@@ -91,9 +100,10 @@ export const protocolDescriptors = {
     family: "OpenAI",
     route: "/responses",
     credentialRequired: true,
-    testStrategy: "syntheticLoopback",
+    testStrategy: "credentialCheck",
     allowedConnectionConfigKeys: ["timeout", "retries", "headers", "organization"],
     capabilities: ["chat", "vision", "image", "video"],
+    selectableCapabilities: ["chat", "vision"],
     adapterIds: ["openaiResponses"],
   },
   "anthropic-messages": {
@@ -102,9 +112,10 @@ export const protocolDescriptors = {
     family: "Anthropic",
     route: "/messages",
     credentialRequired: true,
-    testStrategy: "syntheticLoopback",
+    testStrategy: "credentialCheck",
     allowedConnectionConfigKeys: ["timeout", "retries", "headers", "anthropicVersion", "anthropicBeta"],
     capabilities: ["chat", "vision", "image", "video"],
+    selectableCapabilities: ["chat", "vision"],
     adapterIds: ["anthropicMessages"],
   },
   "kling-video": {
@@ -116,7 +127,20 @@ export const protocolDescriptors = {
     testStrategy: "credentialCheck",
     allowedConnectionConfigKeys: ["timeout", "retries", "headers"],
     capabilities: ["image", "video"],
-    adapterIds: ["klingImage", "klingVideo", "klingVideoOmni"],
+    selectableCapabilities: ["image", "video"],
+    adapterIds: ["klingImage", "klingVideo"],
+  },
+  "happywan-video": {
+    id: "happywan-video",
+    displayName: "HappyWan Videos",
+    family: "HappyWan",
+    route: "/videos",
+    credentialRequired: true,
+    testStrategy: "credentialCheck",
+    allowedConnectionConfigKeys: ["timeout", "retries", "headers"],
+    capabilities: ["video"],
+    selectableCapabilities: ["video"],
+    adapterIds: ["happywanVideo"],
   },
 } as const satisfies Record<ProtocolId, ProtocolDescriptor>;
 
@@ -170,15 +194,6 @@ export const adapterRegistrations = [
     implementationKey: "piAi.anthropicMessages",
   },
   {
-    id: "klingVideoOmni",
-    protocolId: "kling-video",
-    capabilityId: "video",
-    profileIds: ["klingVideoOmni"],
-    executionKind: "real",
-    buildScopes: ["development", "test", "production"],
-    implementationKey: "localProviders.klingVideoOmni",
-  },
-  {
     id: "klingImage",
     protocolId: "kling-video",
     capabilityId: "image",
@@ -195,6 +210,15 @@ export const adapterRegistrations = [
     executionKind: "real",
     buildScopes: ["development", "test", "production"],
     implementationKey: "localProviders.klingVideo",
+  },
+  {
+    id: "happywanVideo",
+    protocolId: "happywan-video",
+    capabilityId: "video",
+    profileIds: happywanProfileIds,
+    executionKind: "real",
+    buildScopes: ["development", "test", "production"],
+    implementationKey: "localProviders.happywanVideo",
   },
   {
     id: "loopbackImage",
@@ -266,9 +290,9 @@ export function isCapabilityId(value: unknown): value is CapabilityId {
 }
 
 export function isProfileId(value: unknown): value is ProfileId {
-  return value === "klingVideoOmni"
-    || klingImageProfileIds.includes(value as KlingImageProfileId)
+  return klingImageProfileIds.includes(value as KlingImageProfileId)
     || klingVideoProfileIds.includes(value as KlingVideoProfileId)
+    || happywanProfileIds.includes(value as HappywanProfileId)
     || value === "loopbackImage" || value === "loopbackVideo";
 }
 

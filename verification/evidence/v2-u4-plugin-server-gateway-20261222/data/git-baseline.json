@@ -1,0 +1,99 @@
+{
+  "collectedAt": "2026-12-22T15:10:38.3178085+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "remoteRelation": "0\t9",
+  "staged": 0,
+  "stashes": 0,
+  "trackedModifiedCount": 67,
+  "untrackedCount": 45,
+  "untrackedEntries": [
+    "docs/eVideoV2U2LicenseServiceImplementationReport.md",
+    "docs/eVideoV2U3DesktopLicenseIntegrationReport.md",
+    "docs/eVideoV2U4LocalServerLicenseEnforcementReport.md",
+    "docs/r3DataPathRootCauseInvestigation.md",
+    "toonflow/apps/desktop/installer/checkInstallPath.cs",
+    "toonflow/apps/desktop/scripts/releaseIdentity.ts",
+    "toonflow/apps/desktop/src/license/",
+    "toonflow/apps/desktop/src/productIdentity.ts",
+    "toonflow/apps/desktop/src/productPaths.ts",
+    "toonflow/apps/desktop/src/singleInstance.ts",
+    "toonflow/apps/licenseServer/",
+    "toonflow/apps/server/src/routes/product/",
+    "toonflow/apps/server/src/utils/license/",
+    "toonflow/apps/server/src/utils/project/processLock.ts",
+    "toonflow/apps/web/src/components/license/",
+    "toonflow/apps/web/src/components/settings/panels/license/",
+    "toonflow/apps/web/src/lib/license.ts",
+    "toonflow/apps/web/src/lib/productIdentity.ts",
+    "toonflow/apps/web/src/stores/license.ts",
+    "toonflow/packages/assets/productProfile.ts",
+    "toonflow/packages/assets/releaseIdentityCore.ts",
+    "verification/desktopLicense.test.ts",
+    "verification/desktopLicenseAcceptance.test.ts",
+    "verification/desktopLicenseGateway.test.ts",
+    "verification/evidence/v2-r3-data-path-fix-20261221/",
+    "verification/evidence/v2-r3-minimal-isolation-20261221/",
+    "verification/evidence/v2-r3-windows-installation-20261221/",
+    "verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/",
+    "verification/evidence/v2-r3-windows-sandbox-run-20261221/",
+    "verification/evidence/v2-r3a-product-identity-20261218/",
+    "verification/evidence/v2-u2-license-service-20261222/",
+    "verification/evidence/v2-u3-desktop-license-20261222/",
+    "verification/evidence/v2-u3-desktop-license-acceptance-20261222/",
+    "verification/evidence/v2-u4-local-server-license-20261222/",
+    "verification/licenseService.test.ts",
+    "verification/licenseServiceSmoke.ts",
+    "verification/r3MinimalIsolation.test.ts",
+    "verification/r3aProductIdentity.test.ts",
+    "verification/serverLicenseGatewayHandoff.test.ts",
+    "verification/serverLicenseHttpBypass.test.ts",
+    "verification/serverLicenseIntegration.test.ts",
+    "verification/serverLicenseInternalBypass.test.ts",
+    "verification/serverLicensePluginServerGateway.test.ts",
+    "verification/serverLicensePolicy.test.ts",
+    "verification/serverLicenseTestKit.ts"
+  ],
+  "relatedFileMtimes": [
+    {
+      "path": "toonflow/apps/server/src/utils/pluginServer/gateway.ts",
+      "lastWriteTime": "2026-11-25T15:00:10.7754205+08:00",
+      "bytes": 12148
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/pluginServer/index.ts",
+      "lastWriteTime": "2026-11-25T15:00:10.7754205+08:00",
+      "bytes": 12070
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/pluginServer/types.ts",
+      "lastWriteTime": "2026-11-25T15:00:10.7754205+08:00",
+      "bytes": 1223
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/license/enforcement.ts",
+      "lastWriteTime": "2026-12-22T14:48:56.4605262+08:00",
+      "bytes": 7564
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/license/index.ts",
+      "lastWriteTime": "2026-12-22T14:48:58.5255469+08:00",
+      "bytes": 783
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/license/policy.ts",
+      "lastWriteTime": "2026-12-22T14:55:18.4111375+08:00",
+      "bytes": 5564
+    },
+    {
+      "path": "toonflow/apps/server/src/app.ts",
+      "lastWriteTime": "2026-12-22T14:49:02.7051081+08:00",
+      "bytes": 8258
+    },
+    {
+      "path": "toonflow/apps/desktop/src/connection.ts",
+      "lastWriteTime": "2026-12-22T14:49:59.6824076+08:00",
+      "bytes": 10356
+    }
+  ]
+}

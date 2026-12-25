@@ -1,0 +1,29 @@
+﻿{
+    "capturedAt":  "2026-12-24T23:39:30.4624221+08:00",
+    "registry":  {
+                     "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\ClientState\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}":  {
+                                                                                                                                      "name":  null,
+                                                                                                                                      "pv":  "158.0.4370.45"
+                                                                                                                                  },
+                     "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}":  {
+                                                                                                                                  "name":  "Microsoft EdgeWebView",
+                                                                                                                                  "pv":  "158.0.4370.45"
+                                                                                                                              }
+                 },
+    "folders":  [
+                    "159.0.4402.72",
+                    "159.0.4402.78",
+                    "SetupMetrics"
+                ],
+    "exe":  [
+                "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe 159.0.4402.72",
+                "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe 159.0.4402.78"
+            ],
+    "processes":  [
+                      "MicrosoftEdgeUpdate:5276:"
+                  ],
+    "windows":  [
+                    "Program Manager|Progman|5904|0,0,1520,786",
+                    "Windows 输入体验|Windows.UI.Core.CoreWindow|7224|0,0,1520,786"
+                ]
+}

@@ -1,0 +1,20 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\controlledModelSafety.test.ts:
+(pass) 受控内测全新隔离环境保留本机合成测试模型，但对话默认不再指向合成模型 [63.73ms]
+(pass) 受控内测旧版本遗留的合成对话默认值会被清除，用户真实对话默认值保留 [4.42ms]
+(pass) 受控内测全新隔离环境默认可执行图片合成 [15.33ms]
+(pass) 受控内测全新隔离环境默认可执行视频合成 [37.67ms]
+(pass) 受控内测按能力放行：真实 Chat 可用，真实 Image/Video/Vision/Transcription 仍被拒绝 [0.58ms]
+(pass) 用户添加真实 Provider、填写凭据并设为默认后，受控内测允许真实 Chat 模型解析且解析不发出请求 [5.91ms]
+(pass) Creative Plan 批准后的真实 Provider 媒体步骤被拒绝且未发出请求 [25.14ms]
+(pass) 图片与视频真实 Provider 请求被拒绝且未发出请求 [5.30ms]
+(pass) 模型设置中的连接测试与任务测试不能触发真实 Provider [2.82ms]
+(pass) Agent 可触达的模型与媒体生成入口无法绕过执行模式限制 [4.39ms]
+(pass) V1 迁移的真实模型配置不能绕过限制且原连接与凭据保留 [5.80ms]
+(pass) UNKNOWN 媒体任务恢复不会自动重新提交任何生成请求 [5.28ms]
+(pass) 非受控开发环境保持既有回环 Chat 能力且 production 保护不变 [5.19ms]
+
+ 13 pass
+ 0 fail
+Ran 13 tests across 1 file. [1.85s]

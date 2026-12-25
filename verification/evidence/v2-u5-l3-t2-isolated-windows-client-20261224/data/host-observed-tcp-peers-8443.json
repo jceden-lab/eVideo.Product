@@ -1,0 +1,33 @@
+{
+  "capturedAtUtc": "2026-12-24T08:34:34.1715360Z",
+  "tool": "Get-NetTCPConnection -LocalPort 8443 (host TCP table, read-only sampling)",
+  "windowSeconds": 40,
+  "intervalMs": 100,
+  "sampleIterations": 64,
+  "servicePid": 46032,
+  "serviceProcessName": "bun",
+  "distinctConnections": [
+    {
+      "localAddress": "192.168.2.90",
+      "localPort": 8443,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Listen",
+      "owningProcess": 46032,
+      "firstSeenUtc": "2026-12-24T08:33:54.7990848Z"
+    },
+    {
+      "localAddress": "192.168.2.90",
+      "localPort": 8443,
+      "remoteAddress": "192.168.2.90",
+      "remotePort": 57170,
+      "state": "Established",
+      "owningProcess": 46032,
+      "firstSeenUtc": "2026-12-24T08:33:55.4186067Z"
+    }
+  ],
+  "distinctRemoteAddresses": [
+    "0.0.0.0",
+    "192.168.2.90"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T06:17:34.685Z",
+  "files": [
+    {
+      "path": "data/final-worktree.json",
+      "bytes": 15074,
+      "sha256": "ebe0da9baf05344dda2403a2c621b2e7d07e47cf710821281fd0eac3a313bd81"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 557,
+      "sha256": "18c293779a68a121af4633de91b1a70538d821476d74d37c1860c95ccdda5237"
+    },
+    {
+      "path": "data/listener-8092.json",
+      "bytes": 254,
+      "sha256": "94be1bfe5930fb7518aa0b6a84f34df8db43dc0e1f3e86d55acb64f168e746b6"
+    },
+    {
+      "path": "data/live-acceptance-results.json",
+      "bytes": 25742,
+      "sha256": "a14663228f4484a07e9c811e7020aac13d4fd47bb01c8a71efb7c4015c8ac685"
+    },
+    {
+      "path": "data/protected-evidence-verification.json",
+      "bytes": 2312,
+      "sha256": "1a70bbfc84fee5859e8517ca6d66335f89b6b95919d71fe0ccd7712d903bbf85"
+    },
+    {
+      "path": "data/protected-installers.json",
+      "bytes": 697,
+      "sha256": "cf120feaa58ccdc4559900585b5160df5401def3c5196ff9dfd250a9207db7f9"
+    },
+    {
+      "path": "data/protected-main-artifacts.json",
+      "bytes": 2041,
+      "sha256": "467c4df2de7408ac9200bf474b806e14560eb1f75c61e9adf6983249b15d8897"
+    },
+    {
+      "path": "data/regression-summary.json",
+      "bytes": 548,
+      "sha256": "ac994e639e7d5cf3f40197feb8518ba6753a01b20bcaf24ecea69b73b848b7dc"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 1325,
+      "sha256": "b13a7d3cf92ec85e91095a9dda53ba8bae1613a8b4e85be59632171f19a56676"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 413,
+      "sha256": "78655d2b137efc4729b67a2e033604c359a32b35e63653d790b06b5d0e86c73f"
+    },
+    {
+      "path": "harness/runU5L2LocalAcceptance.ps1",
+      "bytes": 14692,
+      "sha256": "646f2aa61d5de8d6a04fbab029cc172d9927b14fde99f7ab7e09ca8abe691450"
+    },
+    {
+      "path": "harness/u5l2LiveAcceptance.ts",
+      "bytes": 35623,
+      "sha256": "b7cfc200801e3b721409e75cf66ed95ad5294197cac448e5443052123345aa6e"
+    },
+    {
+      "path": "harness/u5l2ManageAction.ps1",
+      "bytes": 2640,
+      "sha256": "1a2d509b9a38a6d342eebe2c525b1c1f323dcb656fb3c928912ae72a136e6b2a"
+    },
+    {
+      "path": "harness/u5l2RestoreChild.ts",
+      "bytes": 2590,
+      "sha256": "bee9ef1398b9ba8e0205fdecc689be551fce9e541f8c12ea4380b2f61c8dd253"
+    },
+    {
+      "path": "logs/01-server-start.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/01-server-start.txt",
+      "bytes": 900,
+      "sha256": "100ca3c7a8ca71040c718d9bd79277389627ca1e9eeda9c47888eb07f64e7994"
+    },
+    {
+      "path": "logs/02-server-status.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/02-server-status.txt",
+      "bytes": 352,
+      "sha256": "c1d8d5594a2c620965c7fbecdf37f5d92706d3c2ea11d7e44e73ff49adb7b32d"
+    },
+    {
+      "path": "logs/03-server-health.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/03-server-health.txt",
+      "bytes": 106,
+      "sha256": "fcd452f2a82e74bf169c8116a66dae5e6af0d65e827d313e7697178c2d1fcfa3"
+    },
+    {
+      "path": "logs/04-license-data-acl.txt",
+      "bytes": 4351,
+      "sha256": "bbe59b41d1c83fcbf992b6cd3302c22fdc3fe0cc9a59d0d46a1375bf70342da4"
+    },
+    {
+      "path": "logs/05-live-acceptance.txt",
+      "bytes": 2755,
+      "sha256": "ae4f60ab3f29abbbe605583aea0855378013e28171eaffdb78cb731869bf7f29"
+    },
+    {
+      "path": "logs/06-server-status-after.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/06-server-status-after.txt",
+      "bytes": 352,
+      "sha256": "c1d8d5594a2c620965c7fbecdf37f5d92706d3c2ea11d7e44e73ff49adb7b32d"
+    },
+    {
+      "path": "logs/07-u5l1-readiness-regression.txt",
+      "bytes": 1162,
+      "sha256": "e5673a4b61b1d7e8110503aa1fdff9a2dfc0486b1204cac65dd70374f0f4496c"
+    }
+  ]
+}

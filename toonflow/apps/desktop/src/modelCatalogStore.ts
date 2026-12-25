@@ -32,6 +32,7 @@ export type ModelCatalogSecurityOptions = {
   scope: ModelCatalogAclScope;
   userDataRoot: string;
   localAppDataRoot: string;
+  userDataDirectoryName: string;
   legacyCatalogDirectory?: string;
 };
 

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-25T03:17:53.368Z",
+  "count": 18,
+  "files": [
+    {
+      "path": "toonflow/apps/desktop/installer/installer.nsi",
+      "tracked": true,
+      "bytes": 20743,
+      "sha256": "60aec373ff9118417922ab2a724f220f3483b33ed6d7cee750f5db56cc2ba778"
+    },
+    {
+      "path": "toonflow/apps/desktop/src/connection.ts",
+      "tracked": true,
+      "bytes": 10347,
+      "sha256": "ad293143b1cf77c0fb5fafb2314baff16984c2f2cf261a8a8460b8ba0a77c383"
+    },
+    {
+      "path": "toonflow/apps/desktop/src/index.ts",
+      "tracked": true,
+      "bytes": 39239,
+      "sha256": "e7b9fb6083efb995662d28e3abe4ac792cca03c195c6fd611d1ead0ab60d5eac"
+    },
+    {
+      "path": "toonflow/apps/server/src/utils/media/generation.ts",
+      "tracked": true,
+      "bytes": 31595,
+      "sha256": "88ff1dc2c7a1d9b1da238c9520223c788f3378acf5ceea3662b055f1cd2a8e06"
+    },
+    {
+      "path": "toonflow/apps/web/src/components/agent/creativePlanCard.vue",
+      "tracked": true,
+      "bytes": 33693,
+      "sha256": "986ade82235b64421ebfaab1f936d54a083662f597554e211e80fff93c7a0d2d"
+    },
+    {
+      "path": "toonflow/apps/web/src/components/settings/panels/about/index.vue",
+      "tracked": true,
+      "bytes": 1950,
+      "sha256": "c908ae0ba9222e7d7831bc60d956f1809d031c3df7a0320e7842cd81dc81f9cb"
+    },
+    {
+      "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue",
+      "tracked": true,
+      "bytes": 37247,
+      "sha256": "e8c840c84044003f3f863eafba6805c3beb8aeca2be0ab00590fd21c95376ec9"
+    },
+    {
+      "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts",
+      "tracked": true,
+      "bytes": 7874,
+      "sha256": "3c34f24877374b29cbc1ab7259582a4b78daa2577046db22e75d1a4a415eaf79"
+    },
+    {
+      "path": "toonflow/apps/web/src/lib/projectContentModel.ts",
+      "tracked": false,
+      "bytes": 24401,
+      "sha256": "8059e7f2d6338a7f251c44dce82538e869d46c756290054c3d6cece7b2530d8b"
+    },
+    {
+      "path": "toonflow/apps/web/src/pages/hello/index.vue",
+      "tracked": true,
+      "bytes": 10420,
+      "sha256": "9f20dbf9f71c8c9e96eda472aaabc2233f68e22ab391d04cd41b2d535eb13608"
+    },
+    {
+      "path": "toonflow/apps/web/src/pages/home/index.vue",
+      "tracked": true,
+      "bytes": 16475,
+      "sha256": "5544a72e00f981cab209d0dd80394aeb15dcd83ce3d9af8dd36b315cb3c62d76"
+    },
+    {
+      "path": "toonflow/apps/web/src/pages/home/pages/home/index.vue",
+      "tracked": true,
+      "bytes": 20576,
+      "sha256": "c162c3c4da9db5f615b5638652d25fb86e42eee855c7be07c84366430405c290"
+    },
+    {
+      "path": "toonflow/packages/assets/defaultUserProfile.json",
+      "tracked": true,
+      "bytes": 224,
+      "sha256": "df50feac77cd4369808d35a15e8286ed5d9cb833d1f99b42194097fb64f9e639"
+    },
+    {
+      "path": "toonflow/packages/i18n/src/locales/en.json",
+      "tracked": true,
+      "bytes": 420553,
+      "sha256": "42b5daf66e0179b87908019c019fdff90fa5ce4de9e53fb4d6b3631bd734c712"
+    },
+    {
+      "path": "toonflow/packages/i18n/src/locales/zhCn.json",
+      "tracked": true,
+      "bytes": 458297,
+      "sha256": "0dc1e9ec9e8b60c0ea345824e5d0387c747dbf4cc883aa56ed3d456ebeaeeaf3"
+    },
+    {
+      "path": "toonflow/packages/i18n/src/messageSources.json",
+      "tracked": true,
+      "bytes": 682163,
+      "sha256": "5a7b7fbb0cb7c8277cbe55904ce9f0516a8799d278df5871723d65eac8b85d37"
+    },
+    {
+      "path": "verification/m4BrandCopyI18n.test.ts",
+      "tracked": false,
+      "bytes": 5885,
+      "sha256": "15f411800e9738d324228522065b49b564ec7d2db2a8e293768da992676121df"
+    },
+    {
+      "path": "verification/rr30PreReleaseProductClosure.test.ts",
+      "tracked": false,
+      "bytes": 8353,
+      "sha256": "a782d825159e43bb9fc53a7f197f4ff8ab4cd0ca54fdd7bac932d360180336ec"
+    }
+  ]
+}

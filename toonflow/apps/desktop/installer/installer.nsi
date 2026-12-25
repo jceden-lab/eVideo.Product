@@ -6,12 +6,30 @@ XPStyle on
 ManifestDPIAware true
 SetFont "Microsoft YaHei UI" 9
 
-!define appName "eVideo"
+; 产品身份只由 packageWindows.ts 从冻结 ReleaseIdentity 传入；NSIS 不保留另一份默认值。
+!ifndef appName
+  !error "缺少 /DappName"
+!endif
+!ifndef appIdentifier
+  !error "缺少 /DappIdentifier"
+!endif
+!ifndef appChannel
+  !error "缺少 /DappChannel"
+!endif
+!ifndef appManifestFileName
+  !error "缺少 /DappManifestFileName"
+!endif
+!ifndef appCacheNamespace
+  !error "缺少 /DappCacheNamespace"
+!endif
+!ifndef installPathChecker
+  !error "缺少 /DinstallPathChecker"
+!endif
 VIProductVersion "${appVersion}.0"
 VIFileVersion "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${appName}"
 VIAddVersionKey /LANG=2052 "CompanyName" "深圳市伊登软件有限公司"
-VIAddVersionKey /LANG=2052 "FileDescription" "eVideo 安装程序"
+VIAddVersionKey /LANG=2052 "FileDescription" "${appName} 安装程序"
 VIAddVersionKey /LANG=2052 "FileVersion" "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${appVersion}"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) HBAI-Ltd"
@@ -19,7 +37,7 @@ VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) HBAI-Ltd"
 !ifdef windowsSignCommand
   !uninstfinalize '${windowsSignCommand} "%1"' = 0
 !endif
-!define uninstallKey "Software\Microsoft\Windows\CurrentVersion\Uninstall\${appIdentifier}.stable"
+!define uninstallKey "Software\Microsoft\Windows\CurrentVersion\Uninstall\${appIdentifier}.${appChannel}"
 Var removeUserData
 Var removeUserDataCheckbox
 Var installStep
@@ -29,7 +47,7 @@ Name "${appName}"
 Caption "${appName}"
 BrandingText " "
 OutFile "${outputFile}"
-InstallDir "$LOCALAPPDATA\${appIdentifier}\stable"
+InstallDir "$LOCALAPPDATA\${appIdentifier}\${appChannel}"
 ; ACT: SDK 会把 InstallLocation 改成 app 子目录，NSIS 独立保存用户选择的安装根目录。
 InstallDirRegKey HKCU "${uninstallKey}" "eVideoInstallDirectory"
 
@@ -42,7 +60,7 @@ ShowInstDetails nevershow
 !define MUI_UNICON "${appIcon}"
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\app\Resources\app\startupLauncher.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "立即打开 eVideo"
+!define MUI_FINISHPAGE_RUN_TEXT "立即打开 ${appName}"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW showFinishPage
 !insertmacro MUI_PAGE_FINISH
 UninstPage custom un.showUninstallOptions un.leaveUninstallOptions
@@ -65,7 +83,7 @@ Function .onInit
   ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" "Release"
   SetRegView 32
   ${If} $0 < 533320
-    MessageBox MB_OK|MB_ICONSTOP "请先安装 .NET Framework 4.8.1 或更新 Windows，再安装 eVideo ARM64。下载地址：https://dotnet.microsoft.com/download/dotnet-framework/net481" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "请先安装 .NET Framework 4.8.1 或更新 Windows，再安装 ${appName} ARM64。下载地址：https://dotnet.microsoft.com/download/dotnet-framework/net481" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
@@ -110,9 +128,9 @@ checkRunning:
   Pop $1
   ${If} $0 != 0
     ${If} $0 == 1
-      StrCpy $2 "eVideo 仍在运行，请先关闭此安装目录的应用，再点击“重试”。$\r$\n$INSTDIR$\r$\n$1"
+      StrCpy $2 "${appName} 仍在运行，请先关闭此安装目录的应用，再点击“重试”。$\r$\n$INSTDIR$\r$\n$1"
     ${Else}
-      StrCpy $2 "无法确认 eVideo 是否已关闭，已停止${operation}。请关闭应用后重试。$\r$\n检测返回码：$0$\r$\n$1"
+      StrCpy $2 "无法确认 ${appName} 是否已关闭，已停止${operation}。请关闭应用后重试。$\r$\n检测返回码：$0$\r$\n$1"
     ${EndIf}
     DetailPrint "$2"
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$2" /SD IDCANCEL IDRETRY checkRunning
@@ -144,7 +162,7 @@ Function logInstallFailure
   ClearErrors
   FileOpen $3 "$TEMP\eVideoInstall.log" w
   ${IfNot} ${Errors}
-    FileWriteUTF16LE /BOM $3 "eVideo ${appVersion} ${appArch}$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n"
+    FileWriteUTF16LE /BOM $3 "${appName} ${appVersion} ${appArch}$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n"
     FileClose $3
   ${EndIf}
   ClearErrors
@@ -161,7 +179,7 @@ Function un.showUninstallOptions
     SetErrorLevel 2
     Quit
   ${EndIf}
-  ${NSD_CreateLabel} 0 0 100% 24u "即将卸载 eVideo，点击“卸载”继续。"
+  ${NSD_CreateLabel} 0 0 100% 24u "即将卸载 ${appName}，点击“卸载”继续。"
   Pop $0
   ${NSD_CreateCheckbox} 0 36u 100% 14u "同时删除用户数据"
   Pop $removeUserDataCheckbox
@@ -179,11 +197,21 @@ FunctionEnd
 
 Section "Install"
   SetShellVarContext current
-  ; 内测只安装到 eVideo 自有目录，拒绝 /D 指向其他产品。
-  StrCmp "$INSTDIR" "$LOCALAPPDATA\${appIdentifier}\stable" +4
-    MessageBox MB_OK|MB_ICONSTOP "eVideo 内测版只允许安装到自己的默认目录。" /SD IDOK
+  ; 只安装到当前 Profile 自有目录，拒绝 /D 指向其他产品。
+  StrCmp "$INSTDIR" "$LOCALAPPDATA\${appIdentifier}\${appChannel}" +4
+    MessageBox MB_OK|MB_ICONSTOP "${appName} 只允许安装到自己的默认目录。" /SD IDOK
     SetErrorLevel 2
     Abort
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\checkInstallPath.exe" "${installPathChecker}"
+  nsExec::ExecToStack /TIMEOUT=15000 '"$PLUGINSDIR\checkInstallPath.exe" "$INSTDIR"'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONSTOP "安装目录路径不安全或不可用，已停止安装：$\r$\n$INSTDIR$\r$\n$1" /SD IDOK
+    SetErrorLevel 2
+    Abort
+  ${EndIf}
   StrCpy $installStep "创建安装目录"
   ClearErrors
   CreateDirectory "$INSTDIR"
@@ -195,9 +223,9 @@ Section "Install"
   IfErrors installFailed
   StrCpy $INSTDIR $0
   IfFileExists "$INSTDIR\app\*.*" 0 installDirectoryReady
-  ReadINIStr $0 "$INSTDIR\eVideo.ini" "application" "identifier"
+  ReadINIStr $0 "$INSTDIR\${appManifestFileName}" "application" "identifier"
   ${If} $0 != "${appIdentifier}"
-    MessageBox MB_OK|MB_ICONSTOP "所选目录中已有不属于 eVideo 的 app 文件夹，请选择其他安装目录。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "所选目录中已有不属于 ${appName} 的 app 文件夹，请选择其他安装目录。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
@@ -226,7 +254,7 @@ installDirectoryReady:
   File "/oname=$PLUGINSDIR\prerequisites\bun.zip" "${prerequisiteDir}\bun.zip"
   File "/oname=$PLUGINSDIR\prerequisites\ffmpeg-win32-x64.gz" "${prerequisiteDir}\ffmpeg-win32-x64.gz"
   File "/oname=$PLUGINSDIR\prerequisites\ffprobe-win32-x64.gz" "${prerequisiteDir}\ffprobe-win32-x64.gz"
-  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --check'
+  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}" --check'
   Pop $0
   Pop $1
   IntOp $2 $0 & 8
@@ -235,10 +263,10 @@ installDirectoryReady:
     Goto installFailed
   ${EndIf}
   DetailPrint "正在从安装包安装必要组件，不连接网络。"
-  ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --offline "$PLUGINSDIR\prerequisites" --local-root "$LOCALAPPDATA" --quiet' $0
+  ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --offline "$PLUGINSDIR\prerequisites" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}" --quiet' $0
 !else
   DetailPrint "正在准备必要组件，首次安装需要联网下载，完成后将自动继续。"
-  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --check'
+  nsExec::ExecToStack '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}" --check'
   Pop $0
   Pop $1
   IntOp $2 $0 & 8
@@ -247,11 +275,11 @@ installDirectoryReady:
     Goto installFailed
   ${EndIf}
   ${If} $0 == 0
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --quiet' $0
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}" --quiet' $0
   ${ElseIf} ${Silent}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --quiet' $0
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}" --quiet' $0
   ${Else}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA"' $0
+    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" --install "$INSTDIR" "$PLUGINSDIR\runtimeBin" --local-root "$LOCALAPPDATA" --cache-namespace "${appCacheNamespace}"' $0
   ${EndIf}
 !endif
   IfErrors installFailed
@@ -264,7 +292,7 @@ installDirectoryReady:
 !ifdef eVideoOfflinePrerequisites
     StrCpy $installDetail "离线组件准备失败。助手返回码：$0。请重新取得完整的离线安装包。"
 !else
-    StrCpy $installDetail "在线组件准备失败。助手返回码：$0。可重试或改用 eVideo 离线完整安装包。"
+    StrCpy $installDetail "在线组件准备失败。助手返回码：$0。可重试或改用 ${appName} 离线完整安装包。"
 !endif
     Goto installFailed
   ${EndIf}
@@ -280,10 +308,10 @@ installDirectoryReady:
   SetOutPath "$INSTDIR\app"
   IfErrors installFailed
   StrCpy $installStep "写入安装标识"
-  WriteINIStr "$INSTDIR\eVideo.ini" "application" "identifier" "${appIdentifier}"
+  WriteINIStr "$INSTDIR\${appManifestFileName}" "application" "identifier" "${appIdentifier}"
   IfErrors installFailed
   StrCpy $installStep "保存安装目录"
-  WriteINIStr "$INSTDIR\eVideo.ini" "application" "installDirectory" "$INSTDIR"
+  WriteINIStr "$INSTDIR\${appManifestFileName}" "application" "installDirectory" "$INSTDIR"
   IfErrors installFailed
   StrCpy $installStep "创建更新文件目录"
   SetOutPath "$INSTDIR\self-extraction"
@@ -350,20 +378,20 @@ installDirectoryReady:
   WriteRegStr HKCU "${uninstallKey}" "UninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\"'
   WriteRegStr HKCU "${uninstallKey}" "QuietUninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\" /S'
   IfErrors installFailed
-  StrCpy $installStep "创建 eVideo 开始菜单快捷方式"
+  StrCpy $installStep "创建 ${appName} 开始菜单快捷方式"
   CreateShortCut "$SMPROGRAMS\${appName}.lnk" "$INSTDIR\app\Resources\app\startupLauncher.exe" "" "$INSTDIR\app\Resources\app.ico"
   IfErrors installFailed
   CreateShortCut "$DESKTOP\${appName}.lnk" "$INSTDIR\app\Resources\app\startupLauncher.exe" "" "$INSTDIR\app\Resources\app.ico"
   IfErrors 0 installDone
   ; ACT: 快捷方式不影响程序使用，失败时保留成功安装结果并告知手动启动路径。
-  MessageBox MB_OK|MB_ICONEXCLAMATION "eVideo 已安装，但无法创建桌面快捷方式。可以从以下位置启动：$\r$\n$INSTDIR\app\Resources\app\startupLauncher.exe" /SD IDOK
+  MessageBox MB_OK|MB_ICONEXCLAMATION "${appName} 已安装，但无法创建桌面快捷方式。可以从以下位置启动：$\r$\n$INSTDIR\app\Resources\app\startupLauncher.exe" /SD IDOK
   Goto installDone
 
 installFailed:
   DetailPrint "安装未完成，失败步骤：$installStep"
   DetailPrint "$installDetail"
   Call logInstallFailure
-  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 eVideo 后重试。$\r$\n诊断日志：$TEMP\eVideoInstall.log" /SD IDOK
+  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 ${appName} 后重试。$\r$\n诊断日志：$TEMP\eVideoInstall.log" /SD IDOK
   SetErrorLevel 2
   Abort
 installDone:
@@ -371,16 +399,26 @@ SectionEnd
 
 Section "Uninstall"
   SetShellVarContext current
-  GetFullPathName $0 "$INSTDIR"
-  ReadINIStr $1 "$INSTDIR\eVideo.ini" "application" "installDirectory"
-  ${If} $0 != $1
-    MessageBox MB_OK|MB_ICONSTOP "卸载目录与 eVideo 的安装目录不一致，已停止卸载。" /SD IDOK
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\checkInstallPath.exe" "${installPathChecker}"
+  nsExec::ExecToStack /TIMEOUT=15000 '"$PLUGINSDIR\checkInstallPath.exe" "$INSTDIR" --must-exist'
+  Pop $0
+  Pop $1
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONSTOP "卸载目录路径不安全或不可用，已停止卸载：$\r$\n$INSTDIR$\r$\n$1" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
-  ReadINIStr $0 "$INSTDIR\eVideo.ini" "application" "identifier"
+  GetFullPathName $0 "$INSTDIR"
+  ReadINIStr $1 "$INSTDIR\${appManifestFileName}" "application" "installDirectory"
+  ${If} $0 != $1
+    MessageBox MB_OK|MB_ICONSTOP "卸载目录与 ${appName} 的安装目录不一致，已停止卸载。" /SD IDOK
+    SetErrorLevel 2
+    Abort
+  ${EndIf}
+  ReadINIStr $0 "$INSTDIR\${appManifestFileName}" "application" "identifier"
   ${If} $0 != "${appIdentifier}"
-    MessageBox MB_OK|MB_ICONSTOP "无法确认此目录属于 eVideo，已停止卸载。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "无法确认此目录属于 ${appName}，已停止卸载。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
@@ -402,7 +440,7 @@ Section "Uninstall"
   Delete "$INSTDIR\.electrobun-observed-update-result.json"
   Delete "$INSTDIR\闪退请双击我兼容运行.bat"
   IfErrors uninstallFailed
-  ; ACT: 模型配置中心本地数据始终保留，不清理 eVideo 数据根或 localModelCatalog。
+  ; ACT: 模型配置中心本地数据始终保留，不清理任何 Profile 的用户数据根或 localModelCatalog。
   ${If} $removeUserData == ${BST_CHECKED}
     RMDir /r "$INSTDIR\data"
     RMDir /r "$INSTDIR\WebView2"
@@ -418,7 +456,7 @@ Section "Uninstall"
   ; ACT: 清理成功后才移除卸载入口；文件被占用时保留入口供用户重试。
   Delete "$INSTDIR\UninstallNSIS.exe"
   IfErrors uninstallFailed
-  Delete "$INSTDIR\eVideo.ini"
+  Delete "$INSTDIR\${appManifestFileName}"
   IfErrors uninstallMetadataFailed
   ReadRegStr $0 HKCU "${uninstallKey}" "eVideoInstallDirectory"
   ${If} $0 == $INSTDIR
@@ -438,7 +476,7 @@ uninstallMetadataFailed:
   SetErrorLevel 2
   Goto uninstallDone
 uninstallFailed:
-  MessageBox MB_OK|MB_ICONSTOP "未能删除全部文件，请关闭 eVideo 及相关窗口后重新卸载。用户数据仅按刚才的选择处理。" /SD IDOK
+  MessageBox MB_OK|MB_ICONSTOP "未能删除全部文件，请关闭 ${appName} 及相关窗口后重新卸载。用户数据仅按刚才的选择处理。" /SD IDOK
   SetErrorLevel 2
   Abort
 uninstallDone:

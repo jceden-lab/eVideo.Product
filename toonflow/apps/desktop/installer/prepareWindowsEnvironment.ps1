@@ -5,6 +5,7 @@ param(
     [string]$Materials,
     [string]$InstallRoot, [string]$DataDirectory,
     [string]$LocalAppDataRoot = [Environment]::GetFolderPath('LocalApplicationData'),
+    [string]$ReleaseIdentitySnapshot,
     [switch]$Json
 )
 # Offline companion for eVideo Windows x64. No network, process launch, registry or PATH writes.
@@ -55,22 +56,52 @@ function GetWebViewVersion {
     }}
     $versions | Sort-Object -Descending | Select-Object -First 1
 }
+# V1 无参数兼容默认值；与 packages/assets/productProfile.ts 的 V1 字段一致，由独立验收静态护栏校验。
+$installIdentifier = 'local.evideo.desktop'
+$channel = 'stable'
+$installManifestFileName = 'eVideo.ini'
+$runtimeCacheNamespace = 'local.evideo.desktop'
+$installDataDirectoryName = 'data'
+$userDataDirectoryName = 'eVideo'
+$profileId = 'v1'
+# R3-A 身份传递契约：显式传入冻结构建身份快照时只消费快照字段，不推断 Profile。
+if ($ReleaseIdentitySnapshot) {
+    $snapshotPath = PlainPath $ReleaseIdentitySnapshot
+    if (![IO.File]::Exists($snapshotPath)) { throw "构建身份快照不存在：$snapshotPath" }
+    $snapshot = Get-Content -LiteralPath $snapshotPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($null -eq $snapshot -or $snapshot.schemaVersion -ne 1 -or $null -eq $snapshot.identity) { throw '构建身份快照结构无效。' }
+    $identity = $snapshot.identity
+    if ($identity.installIdentifier -notmatch '^[a-z][a-z0-9]*(\.[a-z0-9]+)+$' -or $identity.channel -notmatch '^[a-z][a-z0-9-]*$' -or
+        [string]::IsNullOrWhiteSpace($identity.installManifestFileName) -or [string]::IsNullOrWhiteSpace($identity.runtimeCacheNamespace) -or
+        [string]::IsNullOrWhiteSpace($identity.installDataDirectoryName) -or $identity.userDataDirectoryName -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$') { throw '构建身份快照字段无效。' }
+    $installIdentifier = [string]$identity.installIdentifier
+    $channel = [string]$identity.channel
+    $installManifestFileName = [string]$identity.installManifestFileName
+    $runtimeCacheNamespace = [string]$identity.runtimeCacheNamespace
+    $installDataDirectoryName = [string]$identity.installDataDirectoryName
+    $userDataDirectoryName = [string]$identity.userDataDirectoryName
+    $profileId = [string]$identity.profileId
+}
 try {
     $nativeArch=Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment' -Name PROCESSOR_ARCHITECTURE -ErrorAction SilentlyContinue
     if ($nativeArch -ne 'AMD64' -or $env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw '请在原生 Windows x64 的 64 位 PowerShell 中运行。' }
     if (!$Materials){$Materials=Join-Path $PSScriptRoot 'materials'}
-    $registered=Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\local.evideo.desktop.stable' -Name eVideoInstallDirectory -ErrorAction SilentlyContinue
-    if (!$InstallRoot){if($registered){$InstallRoot=$registered}else{$InstallRoot=Join-Path $LocalAppDataRoot 'local.evideo.desktop\stable'}}
-    $InstallRoot=PlainPath $InstallRoot; $defaultData=Join-Path $InstallRoot 'data'
+    $registered=Get-ItemPropertyValue ('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\' + $installIdentifier + '.' + $channel) -Name eVideoInstallDirectory -ErrorAction SilentlyContinue
+    if (!$InstallRoot){if($registered){$InstallRoot=$registered}else{$InstallRoot=Join-Path $LocalAppDataRoot ($installIdentifier + '\' + $channel)}}
+    $InstallRoot=PlainPath $InstallRoot; $defaultData=Join-Path $InstallRoot $installDataDirectoryName
     if (!$DataDirectory){if($env:TOONFLOW_DATA_DIR){if($Mode -eq 'Prepare'){throw '存在数据目录覆盖；请用 -DataDirectory 明确指定其目标。'};$DataDirectory=$env:TOONFLOW_DATA_DIR}else{$DataDirectory=$defaultData}}
     $DataDirectory=PlainPath $DataDirectory; $bin=PlainPath (Join-Path $DataDirectory 'ffmpeg\win32-x64')
-    $cache=PlainPath (Join-Path $LocalAppDataRoot 'local.evideo.desktop\runtime\bun\1.4.4\windowsx64')
+    if ($profileId -eq 'v2') {
+        $v2ProtectedRoot = PlainPath (Join-Path $LocalAppDataRoot $userDataDirectoryName)
+        if ($DataDirectory -ieq $v2ProtectedRoot -or $DataDirectory.StartsWith($v2ProtectedRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) { throw 'TOONFLOW_DATA_DIR 不得覆盖 V2 受保护根目录。' }
+    }
+    $cache=PlainPath (Join-Path $LocalAppDataRoot ($runtimeCacheNamespace + '\runtime\bun\1.4.4\windowsx64'))
     $zip=Join-Path $cache 'bun.zip'; $installedBun=Join-Path $InstallRoot 'app\bin\bun.exe'; $settings=PlainPath (Join-Path $DataDirectory 'settings.json'); $ffMode='auto'
     if ([IO.File]::Exists($settings)) { $cfg=Get-Content -LiteralPath $settings -Raw -Encoding UTF8 | ConvertFrom-Json; if($cfg -and $cfg.PSObject.Properties['settings'] -and $cfg.settings -and $cfg.settings.PSObject.Properties['ffmpeg'] -and $cfg.settings.ffmpeg -and $cfg.settings.ffmpeg.PSObject.Properties['mode'] -and $cfg.settings.ffmpeg.mode -in @('system','download')){$ffMode=$cfg.settings.ffmpeg.mode} }
     $wv=GetWebViewVersion; $webReady=$null -ne $wv -and $wv -ge [version]'120.0.0.0'; $webInstaller=PlainPath (Join-Path $Materials 'MicrosoftEdgeWebView2RuntimeInstallerX64.exe'); $hasWebKit=Matches $webInstaller $webInstallerSha
     if ($Mode -eq 'Prepare') {
         if ([IO.Directory]::Exists((Join-Path $InstallRoot 'app'))) {
-            $ini=PlainPath (Join-Path $InstallRoot 'eVideo.ini'); if (![IO.File]::Exists($ini) -or !((Get-Content -LiteralPath $ini) -match '^\s*identifier\s*=\s*local\.evideo\.desktop\s*$')) { throw '目标已有 app 但没有 eVideo 安装标识。未写入。' }
+            $ini=PlainPath (Join-Path $InstallRoot $installManifestFileName); if (![IO.File]::Exists($ini) -or !((Get-Content -LiteralPath $ini) -match ('^\s*identifier\s*=\s*' + [regex]::Escape($installIdentifier) + '\s*$'))) { throw '目标已有 app 但没有 eVideo 安装标识。未写入。' }
         }
         if (([IO.File]::Exists($webInstaller) -and !$hasWebKit) -or (!$webReady -and !$hasWebKit)) { throw 'WebView2 离线安装器缺失或不匹配。请取得已核准的 x64 完整安装器，不要使用在线引导器。' }
         $Materials=PlainPath $Materials; $kitZip=Join-Path $Materials 'bun-windows-x64-1.4.4.zip'

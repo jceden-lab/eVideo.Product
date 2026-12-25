@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T15:45:39.105Z",
+  "files": [
+    {
+      "path": "data/case-results.json",
+      "bytes": 4718,
+      "sha256": "64a5381b7ffffeb39153c26def8235c7dfbc791bd4eab20c94e120ddc70c70b7"
+    },
+    {
+      "path": "data/dev-build-summary.json",
+      "bytes": 420,
+      "sha256": "df7b8991ae854b4edfe2b7bca382297edc90dc366efe96a8be77ec1ad5e6ee0a"
+    },
+    {
+      "path": "data/device-store-final.json",
+      "bytes": 741,
+      "sha256": "f71884b507fb67cd1ba91c36afff0e346cbb5717de8febbf7175987064575f07"
+    },
+    {
+      "path": "data/environment.json",
+      "bytes": 2069,
+      "sha256": "17280c2df7b47139f3e5586601d49e856bb713be3486b91e2052863ff053899e"
+    },
+    {
+      "path": "data/r2-empty-project.json",
+      "bytes": 1144,
+      "sha256": "38dd5465586d99c2ab3c36d9bf7fd30a6fd397bdd89aa8a00dfd13fc3c1bfd0b"
+    },
+    {
+      "path": "data/r2-empty2-project.json",
+      "bytes": 318,
+      "sha256": "43a548e803038e2d886e39824e6853e16d13217884721bb1cbd477dafbe5951f"
+    },
+    {
+      "path": "harness/buildRetest.ps1",
+      "bytes": 2694,
+      "sha256": "09a0e230df6c7f5f82677522d75e0a5f573dde557aef390c64f7e0a91f585e89"
+    },
+    {
+      "path": "harness/runDevBuild.ps1",
+      "bytes": 3236,
+      "sha256": "0c94a7d80367da6871b7d2cc244de9d05eab14b4e7bd72b2dfab592d68eb1d8c"
+    },
+    {
+      "path": "harness/startRetestApp.ps1",
+      "bytes": 983,
+      "sha256": "a0795124bbd151925fb084f3d535e523d04408a229a2678c8112c51ffa278fd1"
+    },
+    {
+      "path": "harness/startSyntheticChat.ps1",
+      "bytes": 845,
+      "sha256": "700e81ffbd3413097714c3d268607e248fd9bd699bd9008080c0771244befff8"
+    },
+    {
+      "path": "logs/01-dev-build.stderr.txt",
+      "bytes": 4434,
+      "sha256": "b402a72e1ac46a687eeb986383b09fe13204585ee56296fffc8c7c9ca95776e4"
+    },
+    {
+      "path": "logs/01-dev-build.stdout.txt",
+      "bytes": 124737,
+      "sha256": "965e03609327905090fd0847c9456d36ea3444d58f66a31fb4c6776db682544c"
+    },
+    {
+      "path": "logs/session-r2-empty2.jsonl.txt",
+      "bytes": 18528,
+      "sha256": "7f38a5900d623caac2d2bd4e9f39d4aff056631b7cdcb1ef52d6731ca58e5632"
+    },
+    {
+      "path": "logs/synthetic-chat-requests.jsonl",
+      "bytes": 931,
+      "sha256": "fa82ce56d2a524d97ff4fb69190ffde4d3e77aed98bc75013abbc5eec281bcaa"
+    },
+    {
+      "path": "logs/test-m1RealChatAgent.log",
+      "bytes": 857,
+      "sha256": "66038cd88f05340c186cff50a84d74a6d39979e23f6652678eaa377c76ffcf70"
+    },
+    {
+      "path": "logs/test-m2PlanCardProductization.log",
+      "bytes": 696,
+      "sha256": "fc5e1c69d84b8ea71c1a3d2f24b3fd9a5bc64cfdb5dd1db93b7d8b72ff54647a"
+    },
+    {
+      "path": "logs/test-m5DefectClosure.log",
+      "bytes": 12354,
+      "sha256": "2690af29bab0a92ef07e1d1efe20536552fd11af46ddc1d7b7da13dfdf8bff88"
+    },
+    {
+      "path": "logs/test-m5ProductMaturity.log",
+      "bytes": 1993,
+      "sha256": "894fc0945392331815ed09df0815ad078c8e6d8929637d2a7d25515864012cda"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3351,
+      "sha256": "5c2d1a7fa2499c3d406cc6d941586045b09736c8da80719e7c289b41f4c0ffaf"
+    }
+  ]
+}

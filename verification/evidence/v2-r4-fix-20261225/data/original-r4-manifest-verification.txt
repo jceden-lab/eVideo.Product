@@ -1,0 +1,10 @@
+{
+  "directory": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-r4-clean-windows-20261224",
+  "manifestName": "evidence-manifest.json",
+  "ok": true,
+  "checked": 160,
+  "missing": [],
+  "mismatched": [],
+  "extra": []
+}
+

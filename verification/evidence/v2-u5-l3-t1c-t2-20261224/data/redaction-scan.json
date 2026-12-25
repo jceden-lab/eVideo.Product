@@ -1,0 +1,13 @@
+{
+  "scannedAt": "2026-12-24T16:14:45.8167502+08:00",
+  "directory": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-u5-l3-t1c-t2-20261224",
+  "filesScanned": 49,
+  "patterns": [
+    "privateKeyMarker",
+    "certificatePemBody",
+    "adminTokenValue",
+    "bearerTokenValue"
+  ],
+  "findings": [],
+  "ok": true
+}

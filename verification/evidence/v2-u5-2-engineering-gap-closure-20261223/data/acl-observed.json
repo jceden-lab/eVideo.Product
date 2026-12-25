@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-12-23T02:00:55.841Z",
+  "isolationRoot": "<isolated-temp>",
+  "serviceAccountSid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+  "allowedSids": [
+    "S-1-5-21-3736223876-3929745796-2067958808-1001",
+    "S-1-5-18",
+    "S-1-5-32-544"
+  ],
+  "ordinaryAccountSid": "S-1-5-21-3736223876-3929745796-2067958808-1005",
+  "ordinaryAccountAllowed": false,
+  "checkScriptOk": true,
+  "checkScriptProblem": null,
+  "directoryProtected": true,
+  "inspectedEntries": [
+    {
+      "path": "<isolated-temp>/data",
+      "isDirectory": true,
+      "protected": true,
+      "rules": [
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "<isolated-temp>/data/license.sqlite",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "<isolated-temp>/data/license.sqlite-shm",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "<isolated-temp>/data/license.sqlite-wal",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    }
+  ]
+}

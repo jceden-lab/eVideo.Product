@@ -4,6 +4,7 @@ import { detectLocale, normalizeLocale } from "@toonflow/i18n";
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { hostname } from "node:os";
 import { existsSync, writeAtomicSync } from "@toonflow/file";
 import { file } from "@toonflow/file/bun";
 import { resolve } from "node:path";
@@ -15,7 +16,11 @@ import Electrobun, { ApplicationMenu, BrowserWindow, PATHS, Screen, Utils, Updat
 import { parseInstallUrl } from "./protocol";
 import saveFile, { selectSaveFile } from "./saveFile";
 import createLinuxDebUpdater from "./update/linuxDebUpdater";
-import { productName, windowsInternalAlpha } from "../../../packages/assets/productBrand";
+import { windowsInternalAlpha } from "../../../packages/assets/productBrand";
+import { createProductIdentity, getProductProfile, type ProductIdentity } from "../../../packages/assets/productProfile";
+import { verifyPackagedProductIdentity } from "./productIdentity";
+import { resolveWindowsProductPaths } from "./productPaths";
+import { acquireSingleInstance, type SingleInstanceLease } from "./singleInstance";
 import { setModelExecutionMode } from "../../../packages/modelCatalog/controlledExecution";
 import type createWindowsUpdater from "./update/windowsUpdater";
 import showWindowsNotification from "./windowsNotification";
@@ -23,10 +28,16 @@ import registerWindowAppearance from "./windowAppearance";
 import registerWindowCaption from "./windowCaption";
 import { modelCatalogPreload, registerModelCatalog } from "./modelCatalogBridge";
 import { initializeUserProfile, userProfilePreload } from "./userProfileService";
+import { licensePreload, createLicenseBridge } from "./license/licenseBridge";
+import { desktopLicenseServiceConfigPolicy, resolveLicenseServiceConfig } from "./license/licenseConfig";
+import { createLicenseController, type LicenseController } from "./license/licenseController";
+import { createLicenseCredentialStore, createWindowsDpapiProtector, type LicenseCredentialProtector } from "./license/licenseCredentialStore";
+import type { LicenseSnapshot } from "./license/licenseProtocol";
 
 const execFileAsync = promisify(execFile);
 const isWindows = process.platform === "win32";
-const displayName = isWindows ? productName : "Toonflow";
+let displayName = "eVideo";
+let desktopInstanceLease: SingleInstanceLease | null | undefined;
 const pendingInstalls: PluginInstallRequest[] = [];
 let deliverInstall: ((request: PluginInstallRequest) => void) | undefined;
 function openUrl(url: string) {
@@ -89,23 +100,76 @@ async function start() {
   }
 
   try {
+    // 身份校验必须先于读取用户资料、Model Catalog 或初始化数据目录；不一致时 fail-closed。
+    let productIdentity: ProductIdentity | undefined;
+    if (isWindows) {
+      productIdentity = verifyPackagedProductIdentity({ resourcesFolder: PATHS.RESOURCES_FOLDER });
+      displayName = productIdentity.productName;
+      const profile = getProductProfile(productIdentity.profileId);
+      desktopInstanceLease = acquireSingleInstance(profile.profileId);
+      if (!desktopInstanceLease) {
+        console.error(`${productIdentity.productName} 已在运行，已阻止重复启动。`);
+        await Utils.showMessageBox({ type: "warning", title: productIdentity.productName, message: t`${productIdentity.productName} 已在运行，请切换到已打开的窗口。` });
+        Utils.quit();
+        return;
+      }
+    }
     // Linux 安装目录由包管理器管理，数据使用 XDG 用户目录；Windows/macOS 保留原位置。
     const installDirectory = resolve(PATHS.RESOURCES_FOLDER, process.platform === "darwin" ? "../../.." : "../..");
     const dataOverride = process.env.TOONFLOW_DATA_DIR?.trim();
-    const dataDirectory = dataOverride ? resolve(dataOverride) : (process.platform === "linux"
-      ? resolve(Utils.paths.appData, "toonflow/data") : resolve(installDirectory, "data"));
     const localAppDataRoot = resolve(Utils.paths.appData);
-    const manualTestProfileDirectory = dataOverride ? resolve(dataOverride) : resolve(localAppDataRoot, "eVideo/data");
+    const windowsPaths = isWindows && productIdentity
+      ? resolveWindowsProductPaths({
+          profileId: productIdentity.profileId,
+          installDirectory,
+          localAppDataRoot,
+          dataDirectoryOverride: dataOverride,
+        })
+      : undefined;
+    const dataDirectory = windowsPaths?.serverDataDirectory ?? (dataOverride ? resolve(dataOverride) : (process.platform === "linux"
+      ? resolve(Utils.paths.appData, "toonflow/data") : resolve(installDirectory, "data")));
+    const manualTestProfileDirectory = windowsPaths?.manualTestProfileDirectory ?? (dataOverride ? resolve(dataOverride) : resolve(localAppDataRoot, "eVideo/data"));
     // ACT: 自定义模型目录保留原始路径形态，由 ACL helper 拒绝非绝对路径；其他应用数据仍沿用既有 resolve 语义。
-    const modelCatalogDataRoot = isWindows
-      ? (dataOverride ?? resolve(localAppDataRoot, "eVideo/data"))
-      : dataDirectory;
-    const modelCatalogSecurity = isWindows ? {
+    const modelCatalogDataRoot = windowsPaths?.modelCatalogDataRoot ?? dataDirectory;
+    const modelCatalogSecurity = isWindows && windowsPaths ? {
       helperPath: resolve(PATHS.RESOURCES_FOLDER, "app/modelCatalogAcl.exe"),
-      scope: dataOverride ? "custom" as const : "default" as const,
+      scope: windowsPaths.modelCatalogAclScope,
       localAppDataRoot,
-      legacyCatalogDirectory: dataOverride ? undefined : resolve(dataDirectory, "localModelCatalog"),
+      userDataDirectoryName: windowsPaths.userDataDirectoryName,
+      legacyCatalogDirectory: windowsPaths.legacyCatalogDirectory,
     } : undefined;
+    // U3：Desktop 授权客户端只在 Windows x64 内测版本机模式下启用；其他形态不注入授权桥。
+    const useLocalLicense = isWindows && process.arch === "x64" && windowsInternalAlpha && Boolean(windowsPaths);
+    const licenseDirectory = useLocalLicense && windowsPaths ? resolve(windowsPaths.protectedUserDataRoot, "license") : undefined;
+    let publishLicenseSnapshot: (snapshot: LicenseSnapshot) => void = () => undefined;
+    let licenseController: LicenseController | undefined;
+    if (useLocalLicense && licenseDirectory) {
+      const licenseConfig = resolveLicenseServiceConfig({
+        env: process.env,
+        policy: desktopLicenseServiceConfigPolicy(),
+        configFilePaths: [
+          resolve(PATHS.RESOURCES_FOLDER, "app/resources/licenseService.json"),
+          resolve(PATHS.RESOURCES_FOLDER, "licenseService.json"),
+        ],
+      });
+      let licenseProtector: LicenseCredentialProtector | null = null;
+      try {
+        licenseProtector = createWindowsDpapiProtector();
+      } catch (error) {
+        // DPAPI 不可用时不降级为明文存储，授权客户端会安全失败进入受限状态。
+        console.error("Windows 授权凭据保护不可用：", error instanceof Error ? error.message : error);
+      }
+      const licenseStore = createLicenseCredentialStore({ directory: licenseDirectory, protector: licenseProtector });
+      licenseController = createLicenseController({
+        config: licenseConfig,
+        store: licenseStore,
+        deviceName: `${displayName} ${hostname()}`.slice(0, 64),
+        platform: `${process.platform}-${process.arch}`,
+        onChange: snapshot => publishLicenseSnapshot(snapshot),
+        // 只记录状态与原因码，不记录任何凭据。
+        onLog: event => console.info(event),
+      });
+    }
     // ACT: 先显示原生动画，再加载服务，避免初始化期间没有反馈。
     const startupSettings = await file(resolve(dataDirectory, "settings.json")).json().catch((error) => {
       if (error.code !== "ENOENT") console.error("读取启动设置失败，使用默认启动动画：", error);
@@ -159,7 +223,7 @@ async function start() {
     if (typeof hash !== "string" || !hash) throw new Error(t`应用构建标识缺失，无法同步内置插件`);
     const app = await createApp({
       webRoot: resolve(PATHS.VIEWS_FOLDER, "mainview"),
-      appVersion: typeof version === "string" ? version : "",
+      productIdentity: productIdentity ?? createProductIdentity("v1", typeof version === "string" ? version : "1.0.0"),
       dataDirectory,
       toolsRoot: resolve(PATHS.VIEWS_FOLDER, "../tools"),
       nodesRoot: resolve(PATHS.VIEWS_FOLDER, "../nodes"),
@@ -168,6 +232,11 @@ async function start() {
       // ACT: 暂不安装内置团队，随团队打包一同恢复。
       // agentsRoot: resolve(PATHS.VIEWS_FOLDER, "../agents"),
       pluginRevision: hash,
+      // U4：Windows 内测桌面把 U3 授权控制器作为 Local Server 唯一可信授权来源（进程内对象，
+      // 不来自任何 HTTP 输入）；未拿到控制器时同样 enforce → 受保护操作一律拒绝（fail-closed）。
+      // 其他产品形态（非 Windows 内测桌面）不启用 Local Server 授权边界。
+      licenseEnforcement: useLocalLicense ? "enforce" : "disabled",
+      licenseAuthority: licenseController ?? null,
     });
     const hostSecret = randomBytes(32).toString("hex");
     const { registerHostClient } = await import("@toonflow/server/multiTenant");
@@ -182,7 +251,7 @@ async function start() {
     }, error => {
       console.error("设备连接切换失败：", error);
       void Utils.showMessageBox({ type: "error", title: t`设备连接失败`, message: error instanceof Error ? error.message : String(error) });
-    });
+    }, licenseController ? { licenseGate: licenseController } : undefined);
     if (isClosing) { await connection.close(); return; }
     console.log(`桌面服务：http://127.0.0.1:${connection.port}`);
 
@@ -195,7 +264,7 @@ async function start() {
     const userProfileState = !connection.remote && !connection.hostMode
       ? initializeUserProfile({
           templatePath: resolve(PATHS.RESOURCES_FOLDER, "app/resources/defaultUserProfile.json"),
-          dataDirectory: dataOverride ?? resolve(localAppDataRoot, "eVideo/data"),
+          dataDirectory: windowsPaths?.userProfileDirectory ?? (dataOverride ?? resolve(localAppDataRoot, "eVideo/data")),
           requireAbsoluteDataDirectory: Boolean(dataOverride),
         })
       : undefined;
@@ -207,6 +276,8 @@ async function start() {
     }
     const useLocalCatalog = isWindows && process.arch === 'x64' && windowsInternalAlpha && !connection.remote && !connection.hostMode;
     const catalogToken = randomBytes(32).toString('hex');
+    const licenseToken = randomBytes(32).toString('hex');
+    const licensePreloadScript = licenseController && !connection.remote && !connection.hostMode ? licensePreload(localOrigin, licenseToken) : "";
     const useCustomCaption = useLocalCatalog && process.env.EVIDEO_USE_SYSTEM_TITLEBAR !== '1';
     const createMainWindow = (customCaption: boolean) => new BrowserWindow({
       title: displayName,
@@ -219,6 +290,7 @@ async function start() {
           ${useLocalCatalog ? modelCatalogPreload(localOrigin, catalogToken) : ''}
           ${userProfileState ? userProfilePreload(localOrigin, userProfileState) : ''}
           ${manualTestProfilePreloadScript}
+          ${licensePreloadScript}
           ${customCaption ? `
           if (window === window.top && location.origin === ${JSON.stringify(localOrigin)} && !new URLSearchParams(location.search).has('remote')) {
             Object.defineProperty(window, 'evideoWindow', { value: Object.freeze({ action(action) {
@@ -295,6 +367,19 @@ async function start() {
         }, localOrigin, script => mainWindow.webview.executeJavascript(script))
       : undefined;
     mainWindow.on("close", () => modelCatalog?.close());
+    const licenseBridge = licenseController && licensePreloadScript
+      ? createLicenseBridge({
+          controller: licenseController,
+          origin: localOrigin,
+          replyTo: script => {
+            if (!isClosing) mainWindow.webview.executeJavascript(script);
+          },
+        })
+      : undefined;
+    if (licenseController && licenseBridge) {
+      publishLicenseSnapshot = snapshot => licenseBridge.publish(snapshot);
+      licenseController.start();
+    }
     const quitApproval = new AsyncLocalStorage<boolean>();
     let quitReady = false;
     let quitAckTimer: ReturnType<typeof setTimeout> | undefined;
@@ -449,6 +534,11 @@ async function start() {
         void modelCatalog.handle(detail as { id?: unknown; action?: unknown; payload?: unknown });
         return;
       }
+      if (detail.type === 'evideoLicense' && licenseBridge && !isClosing && !connection.remote && !connection.hostMode
+        && 'token' in detail && detail.token === licenseToken) {
+        void licenseBridge.handle(detail as { id?: unknown; action?: unknown; payload?: unknown });
+        return;
+      }
       if (detail.type === 'evideoWindowAction' && windowCaption && !isClosing && !connection.remote && !connection.hostMode
         && 'token' in detail && detail.token === chromeToken && 'action' in detail) {
         switch (detail.action) {
@@ -493,7 +583,7 @@ async function start() {
     const updater: DesktopRuntime["updater"] = isWindows ? {
       async getLocalInfo() { return { version, channel, hash, baseUrl: "" }; },
       updateInfo() { return undefined; },
-      async checkForUpdate() { return { error: t`eVideo 内测版不提供自动更新` }; },
+      async checkForUpdate() { return { error: t`eVideo 当前版本不提供自动更新` }; },
     }
       : process.platform === "linux" && process.env.TOONFLOW_INSTALL_METHOD === "deb"
         ? createLinuxDebUpdater(PATHS.RESOURCES_FOLDER, dataDirectory, lifecycle) : Updater;
@@ -501,7 +591,7 @@ async function start() {
       openUrl,
       async showNotification(options) {
         if (process.platform === "win32") {
-          await showWindowsNotification(`${identifier}.${channel}`, resolve(PATHS.RESOURCES_FOLDER, "app.ico"), options);
+          await showWindowsNotification(`${identifier}.${channel}`, resolve(PATHS.RESOURCES_FOLDER, "app.ico"), options, displayName);
         } else {
           Utils.showNotification(options);
         }
@@ -601,6 +691,8 @@ async function start() {
     }
     mainWindow.on("close", () => {
       isClosing = true;
+      licenseController?.stop();
+      licenseBridge?.close();
       closeCreationWindow();
       void connection.close().catch(error => console.error("设备连接关闭失败：", error));
       void closeBrowsers().catch(error => console.error("浏览器关闭失败：", error));

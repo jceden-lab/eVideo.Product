@@ -1,0 +1,29 @@
+capturedAt: 2026-12-24T08:37:54.4348307Z
+phase: after the isolated-sandbox probes, host-local control requests from the owner PC (same machine as the service)
+=== host-local: GET /api/license/admin/users/devices?userId=ev-t2-probe-nonexistent (no bearer) ===
+HTTP/1.1 401 Unauthorized
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 88
+Date: Thu, 24 Dec 2026 08:37:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":401,"errorCode":"ADMIN_UNAUTHORIZED","data":null,"message":"管理凭据无效"}
+
+=== host-local: GET /api/license/ev-t2-unknown-route (unknown route baseline) ===
+HTTP/1.1 404 Not Found
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 76
+Date: Thu, 24 Dec 2026 08:37:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":404,"errorCode":"NOT_FOUND","data":null,"message":"接口不存在"}
+
+=== host-local: GET /api/license/health ===
+{"code":200,"data":{"status":"ok"},"message":"成功"}
+HTTP_CODE=200

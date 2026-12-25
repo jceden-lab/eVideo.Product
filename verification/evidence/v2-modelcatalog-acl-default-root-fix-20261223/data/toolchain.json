@@ -1,0 +1,10 @@
+{
+  "node": "v24.19.0",
+  "date": "2026-12-23",
+  "os": "Windows NT 10.0.26300 x64 (开发机)",
+  "bun": {
+    "version": "1.4.4",
+    "sha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244",
+    "path": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe"
+  }
+}

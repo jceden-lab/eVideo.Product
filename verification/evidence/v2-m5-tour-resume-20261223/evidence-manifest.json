@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T12:35:37.470Z",
+  "files": [
+    {
+      "path": "data/git-baseline-after.json",
+      "bytes": 1960,
+      "sha256": "024a26b9db488709412a9a3a0a976ba737b171f0dc68d66b124a9afecafd5b63"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 989,
+      "sha256": "0cc0eee476da224c68bc01c4f6d79c74f5894968f835e8d1083e5551ccccccdd"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 657,
+      "sha256": "793964f55984648e9ae0a620a27ca933e4f9f1f9540d781f16302017ed6f3e38"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 408,
+      "sha256": "0c4c78cb40aef4e633b7313e0a0b87bd13060cf3a945680e39fe068cb3da7f81"
+    },
+    {
+      "path": "logs/01-m5ProductMaturity.txt",
+      "bytes": 1998,
+      "sha256": "b0dce2378125cde7fd1d1fe47e865c3b9a741335d556a18a0632b4ace00e71f8"
+    },
+    {
+      "path": "logs/02-m4BrandCopyI18n.txt",
+      "bytes": 596,
+      "sha256": "3d605139a5ef76fab784c06e921f0c9b9cbb667a7e766086abd0df4d9e6287f2"
+    },
+    {
+      "path": "logs/03-m3ProjectContentWorkspace.txt",
+      "bytes": 3864,
+      "sha256": "ab9e0bffaf3f3bcc823e866219456182c42c4d8fe8e92415ad7b7d4fd9525ac6"
+    },
+    {
+      "path": "logs/04-typecheck-web.txt",
+      "bytes": 63,
+      "sha256": "d2b89c9ce786eae533b8962b2cdf3dce47d1c020fac7abf6f4bf7075699a27bc"
+    },
+    {
+      "path": "logs/05-web-build-isolated.txt",
+      "bytes": 153968,
+      "sha256": "2589cee70652986a468c08b7710e14a0621d8976c40bb50d2cc73bdf0f1c9d50"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3802,
+      "sha256": "ff7325e8ceddb26d7b5aa2525dd6cd2f6dc9a891bafd6256831d33bc09634158"
+    }
+  ]
+}

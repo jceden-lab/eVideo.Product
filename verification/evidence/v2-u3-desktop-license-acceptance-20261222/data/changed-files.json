@@ -1,0 +1,35 @@
+{
+  "round": "U3 验收收口（第二轮）",
+  "productFiles": [
+    {
+      "path": "toonflow/apps/desktop/src/license/licenseGate.ts",
+      "change": "LicenseGate 增加 confirmProtectedOperation；licenseGateRejection 改为异步在线确认；licenseGateMiddleware 等待结果"
+    },
+    {
+      "path": "toonflow/apps/desktop/src/license/licenseController.ts",
+      "change": "新增 confirmProtectedOperation（AUTHORIZED 时 verifyNow 在线确认、并发合并、fail-closed）"
+    },
+    {
+      "path": "toonflow/apps/desktop/src/connection.ts",
+      "change": "Windows 内测网关中间件等待 licenseGateRejection 结果后再分流 app/pass"
+    }
+  ],
+  "tests": [
+    "verification/desktopLicenseAcceptance.test.ts（新增，8 用例）",
+    "verification/desktopLicense.test.ts（适配异步授权门）",
+    "verification/desktopLicenseGateway.test.ts（桩 gate 增加 confirmProtectedOperation，复刻网关中间件改为等待）"
+  ],
+  "docs": [
+    "docs/eVideoV2U3DesktopLicenseIntegrationReport.md（§15 验收收口）",
+    "verification/README.md（补充验收测试命令）"
+  ],
+  "evidence": "verification/evidence/v2-u3-desktop-license-acceptance-20261222/（本轮新增目录）",
+  "untouched": [
+    "toonflow/apps/licenseServer/**（U2 业务规则）",
+    "toonflow/apps/server/**",
+    "toonflow/packages/modelCatalog/**（R2 安全闸门）",
+    "toonflow/bun.lock、toonflow/package.json、任何依赖版本",
+    "toonflow/apps/desktop/src/license/{licenseState,licenseClient,licenseCredentialStore,licenseOperationPolicy,licenseBridge,licenseConfig,licenseProtocol}.ts",
+    "安装器/打包脚本、旧 Alpha 目录、既有证据与 R3 构建产物"
+  ]
+}

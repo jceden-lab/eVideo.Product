@@ -1,0 +1,122 @@
+﻿{
+    "capturedAt":  "2026-12-24T23:28:32.9889832+08:00",
+    "before":  {
+                   "LocalMachine\\Root":  {
+                                              "containsLanLeaf":  false,
+                                              "containsOwnerCa":  false,
+                                              "count":  14
+                                          },
+                   "CurrentUser\\My":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  0
+                                       },
+                   "LocalMachine\\My":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  false,
+                                            "count":  0
+                                        },
+                   "CurrentUser\\Root":  {
+                                             "containsLanLeaf":  false,
+                                             "containsOwnerCa":  false,
+                                             "count":  14
+                                         },
+                   "LocalMachine\\CA":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  false,
+                                            "count":  3
+                                        },
+                   "CurrentUser\\CA":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  3
+                                       }
+               },
+    "certutilExitCode":  0,
+    "certutilOutput":  [
+                           "Root \"受信任的根证书颁发机构\"",
+                           "签名与公钥匹配",
+                           "证书 \"eVideo U5-L3 T0 Temporary Root CA\" 添加到存储。",
+                           "CertUtil: -addstore 命令成功完成。"
+                       ],
+    "after":  {
+                  "LocalMachine\\Root":  {
+                                             "containsLanLeaf":  false,
+                                             "containsOwnerCa":  false,
+                                             "count":  14
+                                         },
+                  "CurrentUser\\My":  {
+                                          "containsLanLeaf":  false,
+                                          "containsOwnerCa":  false,
+                                          "count":  0
+                                      },
+                  "LocalMachine\\My":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  0
+                                       },
+                  "CurrentUser\\Root":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  true,
+                                            "count":  15
+                                        },
+                  "LocalMachine\\CA":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  3
+                                       },
+                  "CurrentUser\\CA":  {
+                                          "containsLanLeaf":  false,
+                                          "containsOwnerCa":  false,
+                                          "count":  3
+                                      }
+              },
+    "ownerCaSha1Thumbprint":  "63654FF4724475C91A783B2D64F110CB42090552",
+    "lanLeafSha1Thumbprint":  "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+    "caOnlyInCurrentUserRoot":  true,
+    "userEnv":  {
+                    "machineRegistry":  null,
+                    "registryHkcuEnvironment":  "1",
+                    "nodeTlsRejectUnauthorizedUser":  null,
+                    "readBackUser":  "1",
+                    "nodeExtraCaCertsUser":  null
+                },
+    "dotnetHttpsHealth":  {
+                              "ok":  true,
+                              "body":  "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}",
+                              "status":  200
+                          },
+    "schannelCurl":  {
+                         "exitCode":  35,
+                         "output":  [
+                                        "curl: (35) schannel: next InitializeSecurityContext failed: CRYPT_E_NO_REVOCATION_CHECK (0x80092012) - 吊销功能无法检查证书是否吊销。",
+                                        "000 ssl_verify_result=0"
+                                    ]
+                     },
+    "schannelCurlNoRevoke":  {
+                                 "exitCode":  0,
+                                 "output":  [
+                                                "200 ssl_verify_result=0"
+                                            ]
+                             },
+    "explorerEnvironmentAfterSet":  {
+                                        "capturedAt":  "2026-12-24T23:29:00.1723102+08:00",
+                                        "pid":  5904,
+                                        "totalVariableCount":  39,
+                                        "selected":  {
+                                                         "NODE_USE_SYSTEM_CA":  "1",
+                                                         "NODE_EXTRA_CA_CERTS":  null,
+                                                         "NODE_TLS_REJECT_UNAUTHORIZED":  null,
+                                                         "SSL_CERT_FILE":  null,
+                                                         "EV_LICENSE_SERVICE_URL":  null,
+                                                         "TOONFLOW_STARTUP_PID":  null,
+                                                         "TOONFLOW_DATA_DIR":  null,
+                                                         "APPDATA":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Roaming",
+                                                         "LOCALAPPDATA":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local",
+                                                         "TEMP":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp"
+                                                     }
+                                    },
+    "ownProcessEnv":  {
+                          "NODE_USE_SYSTEM_CA":  null
+                      }
+}

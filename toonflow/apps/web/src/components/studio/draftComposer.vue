@@ -1,24 +1,14 @@
 <template>
   <div class="draftComposer">
     <cloudMotion v-if="!directory && uiSettings.showHomeMascot" class="homeMascot" mascot label="云芽" />
-    <textarea ref="input" v-model="draft.text" :aria-label="directory ? '项目对话草稿' : '创作草稿'" :placeholder="directory ? '输入项目想法…' : '想创作什么？'" />
+    <textarea ref="input" v-model="draft.text" :aria-label="directory ? '项目对话草稿' : 'AI 创作草稿'" :placeholder="directory ? '输入项目想法…' : '描述你想创作的内容…'" />
     <div v-if="draft.files.length" class="attachments" aria-label="草稿附件">
       <button v-for="(file, index) in draft.files" :key="index" type="button" :aria-label="`移除附件：${file.name}`" :title="file.name" @click="draft.files.splice(index, 1)"><span>{{ file.name }}</span><icon-x :size="13" /></button>
     </div>
     <div class="actions">
       <input ref="fileInput" type="file" multiple :accept="`image/*,video/*,${readableFileAccept}`" hidden @change="attach" />
       <button type="button" aria-label="添加附件" title="添加附件" @click="fileInput?.click()"><icon-paperclip :size="18" /></button>
-      <el-dropdown trigger="click" placement="bottom-start" :showArrow="false" popperClass="draftApprovalMenu" @command="setMode">
-        <button type="button" aria-haspopup="menu" :aria-label="`审批方式：${modeName}`"><icon-shield-check :size="17" />{{ modeName }}<icon-chevron-down :size="13" /></button>
-        <template #dropdown><el-dropdown-menu>
-          <el-dropdown-item v-for="mode in modes" :key="mode.key" :command="mode.key" :disabled="mode.key === 'full'" :aria-label="`${mode.title}，${mode.detail}${approvalMode === mode.key ? '，已选中' : ''}`">
-            <component :is="mode.icon" :size="18" :class="{ warning: mode.key === 'full' }" />
-            <span class="modeCopy"><b :class="{ warning: mode.key === 'full' }">{{ mode.title }}</b><small>{{ mode.detail }}</small></span>
-            <icon-check v-if="approvalMode === mode.key" :size="16" /><small v-else-if="mode.key === 'full'" class="locked"><icon-lock :size="12" />未开放</small>
-          </el-dropdown-item>
-        </el-dropdown-menu></template>
-      </el-dropdown>
-      <modelPopover v-model="selectedModel" v-model:reasoningEffort="reasoningEffort" class="model" :active="active" :disabled="disabled" />
+      <modelPopover v-model="selectedModel" v-model:reasoningEffort="reasoningEffort" class="model" :data-tour="directory ? undefined : 'home-model'" :active="active" :disabled="disabled" />
       <button type="button" class="send" :disabled="!canSend" :aria-label="canSend ? '发送' : '请输入内容并选择模型'" @click="submit"><icon-send-2 :size="16" /></button>
     </div>
     <slot />
@@ -26,12 +16,12 @@
 </template>
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { IconAlertTriangle, IconCheck, IconCircleCheck, IconClock, IconLock, IconPaperclip, IconSend2, IconShieldCheck, IconX } from "@tabler/icons-vue";
+import { IconPaperclip, IconSend2, IconX } from "@tabler/icons-vue";
 import { ElMessage } from "element-plus";
 import { getReadableFileMimeType, readableFileAccept } from "@toonflow/server/documentFormats";
 import { uiSettings } from "@/stores/settings";
 import cloudMotion from "./cloudMotion.vue";
-import { approvalMode, sessionDraft } from "./draftSession";
+import { sessionDraft } from "./draftSession";
 import modelPopover from "@/components/modelPopover.vue";
 import type { AgentAttachment } from "@/components/agent/types";
 
@@ -42,15 +32,6 @@ const input = ref<HTMLTextAreaElement>();
 const fileInput = ref<HTMLInputElement>();
 const selectedModel = ref("");
 const reasoningEffort = ref("");
-const modes = [
-  { key: "ask", title: "请求批准", detail: "每次执行需要授权的操作前，都先询问我。", icon: IconCircleCheck },
-  { key: "risk", title: "帮我批准", detail: "仅遇到风险操作时询问我。", icon: IconClock },
-  { key: "full", title: "完全访问权限", detail: "内测不开放联网或任意文件访问。", icon: IconAlertTriangle },
-] as const;
-const modeName = computed(() => approvalMode.value === "ask" ? "请求批准" : "帮我批准");
-function setMode(value: unknown) {
-  if (value === "ask" || value === "risk") approvalMode.value = value;
-}
 function attach(event: Event) {
   const picker = event.target as HTMLInputElement;
   for (const file of Array.from(picker.files ?? [])) {
@@ -95,13 +76,5 @@ defineExpose({ focus, append });
   .attachments { max-height: 80px; overflow: auto; button { max-width: 100%; background: var(--el-fill-color-light); } span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
   .model { margin-inline-start: auto; color: var(--el-text-color-secondary); }
   .send { background: var(--el-fill-color-light); &:disabled { color: var(--el-text-color-placeholder); cursor: not-allowed; } }
-}
-</style>
-<style lang="scss">
-.el-popper.draftApprovalMenu { max-width: calc(100vw - 20px); background: var(--el-bg-color-overlay); border-color: var(--el-border-color-light);
-  .el-dropdown-menu { padding: 5px; background: var(--el-bg-color-overlay); }
-  .el-dropdown-menu__item { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; align-items: start; gap: 10px; width: min(350px,calc(100vw - 42px)); box-sizing: border-box; border-radius: 6px; padding: 10px; color: var(--el-text-color-primary); line-height: 1.45; }
-  .el-dropdown-menu__item:not(.is-disabled):focus { color: var(--el-text-color-primary); background: var(--el-fill-color-light); }
-  .modeCopy { display: grid; gap: 3px; } small { color: var(--el-text-color-secondary); } .locked { display:inline-flex; align-items:center; gap:3px; } .warning { color: var(--el-color-warning); }
 }
 </style>

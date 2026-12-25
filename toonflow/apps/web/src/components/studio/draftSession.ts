@@ -1,6 +1,5 @@
 import { reactive, ref } from "vue";
 
-export const approvalMode = ref<"ask" | "risk">("ask");
 export const homeDirectory = ref("");
 const drafts = new Map<string, { text: string; files: File[] }>();
 

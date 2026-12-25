@@ -7,7 +7,7 @@
       class="floatingAgent"
       :class="{ docked, dragging: interaction?.mode === 'move' }"
       :style="panelStyle"
-      aria-label="AI 对话"
+      aria-label="AI 创作"
       @pointerdown="startMenuMove"
       @pointermove="moveInteraction"
       @pointerup="stopInteraction"
@@ -75,12 +75,12 @@ const height = computed(() =>
 const resizeHandles = computed(
   () =>
     [
-      { edge: "left", label: "从左侧调整对话宽度" },
+      { edge: "left", label: "从左侧调整 AI 创作宽度" },
       ...(docked.value
         ? []
         : [
-            { edge: "right", label: "从右侧调整对话宽度" },
-            { edge: "bottom", label: "从下方调整对话高度" },
+            { edge: "right", label: "从右侧调整 AI 创作宽度" },
+            { edge: "bottom", label: "从下方调整 AI 创作高度" },
           ]),
     ] as { edge: ResizeEdge; label: string }[]
 );

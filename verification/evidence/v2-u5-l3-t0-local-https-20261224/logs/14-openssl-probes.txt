@@ -1,0 +1,77 @@
+### tls1_2-verify-ip
+exitCode: 0
+  subject=CN=eVideo U5-L3 T0 Loopback Leaf
+  issuer=CN=eVideo U5-L3 T0 Temporary Root CA
+  Verification: OK
+  New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256
+  Protocol: TLSv1.2
+  [stderr] Connecting to 127.0.0.1
+  [stderr] Can't use SSL_get_servername
+  [stderr] depth=1 CN=eVideo U5-L3 T0 Temporary Root CA
+  [stderr] verify return:1
+  [stderr] depth=0 CN=eVideo U5-L3 T0 Loopback Leaf
+  [stderr] verify return:1
+
+### tls1_3-verify-ip
+exitCode: 0
+  subject=CN=eVideo U5-L3 T0 Loopback Leaf
+  issuer=CN=eVideo U5-L3 T0 Temporary Root CA
+  Verification: OK
+  New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+  Protocol: TLSv1.3
+  Verify return code: 0 (ok)
+  [stderr] Connecting to 127.0.0.1
+  [stderr] Can't use SSL_get_servername
+  [stderr] depth=1 CN=eVideo U5-L3 T0 Temporary Root CA
+  [stderr] verify return:1
+  [stderr] depth=0 CN=eVideo U5-L3 T0 Loopback Leaf
+  [stderr] verify return:1
+
+### tls1_1-attempt
+exitCode: 1
+  no peer certificate available
+  Verification: OK
+  New, (NONE), Cipher is (NONE)
+  Protocol: TLSv1.1
+  [stderr] Connecting to 127.0.0.1
+  [stderr] E8AF0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:ssl\record\rec_layer_s3.c:916:SSL alert number 70
+  [stderr] E8AF0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl\ssl_lib.c:2834:
+
+### wrong-ca
+exitCode: 1
+  no peer certificate available
+  Verification error: unable to get local issuer certificate
+  New, (NONE), Cipher is (NONE)
+  Protocol: TLSv1.2
+  [stderr] Connecting to 127.0.0.1
+  [stderr] Can't use SSL_get_servername
+  [stderr] depth=0 CN=eVideo U5-L3 T0 Loopback Leaf
+  [stderr] verify error:num=20:unable to get local issuer certificate
+  [stderr] 70660000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl\statem\statem_clnt.c:2125:
+  [stderr] 70660000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl\ssl_lib.c:2834:
+
+### hostname-mismatch
+exitCode: 1
+  no peer certificate available
+  Verification error: hostname mismatch
+  New, (NONE), Cipher is (NONE)
+  Protocol: TLSv1.2
+  [stderr] Connecting to 127.0.0.1
+  [stderr] Can't use SSL_get_servername
+  [stderr] depth=0 CN=eVideo U5-L3 T0 Loopback Leaf
+  [stderr] verify error:num=62:hostname mismatch
+  [stderr] 34190000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl\statem\statem_clnt.c:2125:
+  [stderr] 34190000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl\ssl_lib.c:2834:
+
+### system-store-only
+exitCode: 1
+  no peer certificate available
+  Verification error: unable to get local issuer certificate
+  New, (NONE), Cipher is (NONE)
+  Protocol: TLSv1.2
+  [stderr] Connecting to 127.0.0.1
+  [stderr] Can't use SSL_get_servername
+  [stderr] depth=0 CN=eVideo U5-L3 T0 Loopback Leaf
+  [stderr] verify error:num=20:unable to get local issuer certificate
+  [stderr] 10760000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl\statem\statem_clnt.c:2125:
+  [stderr] 10760000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl\ssl_lib.c:2834:

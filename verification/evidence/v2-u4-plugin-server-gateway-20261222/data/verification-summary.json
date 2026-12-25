@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "bun": "1.4.4",
+    "bunPath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+    "bunSha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244",
+    "node": "v24.19.0",
+    "platform": "win32-x64",
+    "doctor": "logs/00-doctor.json (exit 0, bunMatchesLock=true)"
+  },
+  "closeout": [
+    { "name": "serverLicensePluginServerGateway", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicensePluginServerGateway.test.ts", "pass": 5, "fail": 0, "log": "logs/10-plugin-server-gateway.txt", "matrix": "data/plugin-gateway-matrix.json" }
+  ],
+  "u4Regression": [
+    { "name": "serverLicensePolicy", "pass": 7, "fail": 0, "log": "logs/20-u4-policy.txt" },
+    { "name": "serverLicenseHttpBypass", "pass": 7, "fail": 0, "log": "logs/21-u4-http-bypass.txt" },
+    { "name": "serverLicenseInternalBypass", "pass": 5, "fail": 0, "log": "logs/22-u4-internal-bypass.txt" },
+    { "name": "serverLicenseGatewayHandoff", "pass": 3, "fail": 0, "log": "logs/23-u4-gateway-handoff.txt" },
+    { "name": "serverLicenseIntegration", "pass": 1, "fail": 0, "log": "logs/24-u4-integration.txt" }
+  ],
+  "otherRegression": [
+    { "name": "typecheck-server", "exit": 0, "log": "logs/30-typecheck-server.txt" },
+    { "name": "r2-controlledModelSafety", "pass": 11, "fail": 0, "log": "logs/31-r2-controlled-model-safety.txt" },
+    { "name": "u3-desktopLicenseGateway", "pass": 2, "fail": 0, "log": "logs/32-u3-desktop-license-gateway.txt" }
+  ],
+  "conclusion": {
+    "bypassFound": false,
+    "productSourceModified": false,
+    "closeoutStatus": "EVIDEO_V2_U4_ACCEPTANCE_VERIFICATION_COMPLETE",
+    "acceptanceRecommendation": "EVIDEO_V2_U4_ACCEPTED_WITH_KNOWN_LIMITATIONS"
+  }
+}

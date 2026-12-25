@@ -1,0 +1,65 @@
+capturedAt: 2026-12-24T16:12:43.7186619+08:00
+=== curl #1: LAN IP, Schannel system store, no --cacert ===
+{"code":200,"data":{"status":"ok"},"message":"成功"}
+HTTP_STATUS=200 ssl_verify_result=0 exit=0
+=== curl #2: LAN IP, explicit --cacert T0 CA ===
+{"code":200,"data":{"status":"ok"},"message":"成功"}
+HTTP_STATUS=200 ssl_verify_result=0 exit=0
+=== curl #3: LAN IP, WRONG CA (untrusted control CA) must fail ===
+HTTP_STATUS=000 ssl_verify_result=0
+curl: (60) schannel: the certificate chain is incomplete
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above. exit=60
+=== curl #4: LAN IP, hostname localhost instead of IP must fail (SAN mismatch) ===
+curl: (7) Failed to connect to localhost:8443 after 0 ms: Could not connect to server
+
+HTTP_STATUS=000 ssl_verify_result=0 exit=7
+=== curl #5: admin API via LAN IP, no bearer (local source allowed to reach guard) ===
+HTTP/1.1 401 Unauthorized
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 88
+Date: Thu, 24 Dec 2026 08:12:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":401,"errorCode":"ADMIN_UNAUTHORIZED","data":null,"message":"管理凭据无效"} exit=0
+=== curl #6: admin API via LAN IP, bogus bearer ===
+HTTP/1.1 401 Unauthorized
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 88
+Date: Thu, 24 Dec 2026 08:12:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":401,"errorCode":"ADMIN_UNAUTHORIZED","data":null,"message":"管理凭据无效"} exit=0
+=== curl #7: admin API via LAN IP, spoofed X-Forwarded-For / Forwarded headers, no bearer ===
+HTTP/1.1 401 Unauthorized
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 88
+Date: Thu, 24 Dec 2026 08:12:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":401,"errorCode":"ADMIN_UNAUTHORIZED","data":null,"message":"管理凭据无效"} exit=0
+=== curl #8: normal license API via LAN IP: verify without token ===
+HTTP/1.1 401 Unauthorized
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 90
+Date: Thu, 24 Dec 2026 08:12:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"code":401,"errorCode":"ACCESS_TOKEN_MISSING","data":null,"message":"缺少访问令牌"} exit=0
+=== curl #9: protected 8092 must not be reachable via LAN IP ===
+curl: (7) Failed to connect to 192.168.2.90:8092 after 2038 ms: Could not connect to server exit=7

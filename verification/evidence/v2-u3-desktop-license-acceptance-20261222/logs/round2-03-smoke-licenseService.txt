@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "listening": "127.0.0.1:58438",
+  "dataDirectoryIsolated": true,
+  "logsSanitized": true,
+  "stepCount": 17,
+  "steps": [
+    {
+      "step": "health",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "admin.createTenant",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "admin.createUser",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.login.device1",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.login.device2",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.login.device3.rejected",
+      "status": 403,
+      "errorCode": "DEVICE_LIMIT_REACHED",
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "step": "auth.verify.ok",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "admin.disableUser",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.verify.userDisabled",
+      "status": 403,
+      "errorCode": "USER_DISABLED",
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "step": "admin.enableUser",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.verify.recovered",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "devices.list",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "devices.revoke",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.refresh",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.verify.rotated",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.logout",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "step": "auth.verify.afterLogout",
+      "status": 401,
+      "errorCode": "ACCESS_TOKEN_INVALID",
+      "expected": 401,
+      "ok": true
+    }
+  ]
+}

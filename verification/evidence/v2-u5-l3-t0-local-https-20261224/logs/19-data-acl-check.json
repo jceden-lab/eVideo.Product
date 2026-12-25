@@ -1,0 +1,137 @@
+{
+  "directory": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+  "allowedSids": [
+    "S-1-5-21-3736223876-3929745796-2067958808-1001",
+    "S-1-5-18",
+    "S-1-5-32-544"
+  ],
+  "ok": true,
+  "problem": null,
+  "entries": [
+    {
+      "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+      "isDirectory": true,
+      "protected": true,
+      "rules": [
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": false,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest\\logs",
+      "isDirectory": true,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest\\license.sqlite",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest\\license.sqlite-shm",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest\\license.sqlite-wal",
+      "isDirectory": false,
+      "protected": false,
+      "rules": [
+        {
+          "sid": "S-1-5-32-544",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-18",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "sid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,15 @@ function result(plan: creative.AnyCreativePlan, extra?: Record<string, unknown>)
   return { content: [{ type: "text" as const, text: JSON.stringify(details) }], details };
 }
 
+function supersededDetails(plan: creative.AnyCreativePlan) {
+  const superseded = plan.supersedes ?? [];
+  if (!superseded.length) return undefined;
+  return {
+    supersededPlanIds: superseded,
+    supersedeNotice: `提交新计划时已取消同一对话中 ${superseded.length} 个较早的待确认计划（状态变为 cancelled，不会再执行）。回复用户时必须如实说明：旧计划已被新计划替代，用户需要重新确认新计划；不得声称旧计划仍然有效或仍在等待确认。`,
+  };
+}
+
 function taskResultState(state: string) {
   if (state === "succeeded") return "succeeded" as const;
   if (state === "unknown") return "unknown" as const;
@@ -62,6 +71,25 @@ async function persistAfterEffect(
 }
 
 export function createCreativeTools(context: ToolContext, sessionFile?: string, runId?: string): ToolDefinition[] {
+  const listMediaModels: ToolDefinition = {
+    name: "listMediaModels",
+    label: "查询可用媒体模型",
+    description: "查询当前可用的图片、视频、音频生成模型。只读，不调用模型、不产生费用。返回项的 providerId 与 modelId 用于 submitCreativePlan / submitCreativePlanV2 的 generateImage、generateVideo 步骤。",
+    promptSnippet: "为 generateImage 或 generateVideo 步骤选定模型前，先用 listMediaModels 查询当前可用的媒体模型。",
+    promptGuidelines: [
+      "图片、视频步骤的 providerId 与 modelId 必须来自 listMediaModels 的返回，不要编造或猜测模型标识；当前没有可用的媒体模型时，直接说明限制，不要提交无法执行的生成步骤。",
+    ],
+    parameters: z.toJSONSchema(z.strictObject({}), { io: "input", target: "draft-07" }),
+    executionMode: "sequential",
+    async execute(_toolCallId, _params, signal) {
+      signal?.throwIfAborted();
+      if (!context.media) throw new Error("当前对话没有可用的媒体模型目录");
+      const models = await context.media.listModels();
+      const details = { models };
+      return { content: [{ type: "text" as const, text: JSON.stringify(details) }], details };
+    },
+  };
+
   const lookupSchema = z.strictObject({
     modelId: z.string().trim().min(1).max(256).describe("当前计划步骤选用的模型 ID（Model Catalog 中显示的模型标识）"),
     capability: z.enum(["image", "video"]).optional().describe("生成类型；生成图片为 image，生成视频为 video"),
@@ -108,6 +136,7 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
       "用户要求创作、生成或制作一个镜头片段时，先用 submitCreativePlan 给出 1–6 个清晰步骤，不要先调用写入或媒体生成工具。计划中的参数必须足够执行：图片/视频步骤填写现有模型选择流程可用的 providerId、modelId 与完整生成参数；视频引用计划中较早的图片步骤时使用 firstFrameFromStep。",
       "图片/视频步骤使用模型专属提示词规范时，先按 listModelPromptSkills 的步骤读取规范，再用其优化提示词；填写 promptSkill（规范名称）与 originalPrompt（优化前提示词），把最终提示词写入 request.prompt。规范只优化提示词，不改变用户要求或已选模型参数。",
       "submitCreativePlan 仅提交计划。只有工具返回的当前计划已经由用户批准后，才可按顺序调用 executeCreativeStep；若计划被修改或拒绝，重新提交新计划，不执行旧步骤。",
+      "同一对话再次调用 submitCreativePlan 会取消尚未执行的旧计划（旧计划变为已取消，不能再执行），工具结果里的 supersededPlanIds 列出被替代的旧计划。回复用户时如实说明旧计划已被新计划替代、需要重新确认新计划，不要说旧计划仍然保留或仍然有效。",
       "用户确认计划后，每轮只执行一个尚未完成的步骤。若步骤返回 unknown 或中断，立即停止，只说明需要查询原任务，不重新提交。",
     ],
     parameters: z.toJSONSchema(creative.creativePlanInputSchema, { io: "input", target: "draft-07" }),
@@ -115,7 +144,7 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
     async execute(_toolCallId, params, signal) {
       signal?.throwIfAborted();
       const plan = await creative.createPlan(context.cwd, params, sessionFile, runId);
-      return result(plan);
+      return result(plan, supersededDetails(plan));
     },
   };
 
@@ -227,6 +256,7 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
       "每个步骤都必须用 dependsOn 明确声明所依赖步骤的 key；被引用对象的步骤必须在依赖闭包中。步骤数上限 64，足以表达 4–6 个镜头的完整计划。",
       "更新已有角色/场景/镜头使用 mode=update 并提供工程中已有的 targetId；新建对象省略 targetId 由系统预分配稳定 ID。图片/视频步骤使用现有模型选择流程可用的 providerId、modelId 与完整参数；需要模型提示词规范时按 listModelPromptSkills 的步骤读取并填写 promptSkill 与 originalPrompt。",
       "submitCreativePlanV2 只提交计划。只有用户确认后才调用 executeCreativePlan 或 executeCreativeStep；未批准的计划不能执行任何有副作用或计费的步骤。",
+      "同一对话再次调用 submitCreativePlanV2 会取消尚未执行的旧计划（旧计划变为已取消，不能再执行），工具结果里的 supersededPlanIds 列出被替代的旧计划。回复用户时如实说明旧计划已被新计划替代、需要重新确认新计划，不要说旧计划仍然保留或仍然有效。",
       "状态为 unknown/interrupted 的媒体步骤只查询原任务，不得重新提交。",
     ],
     parameters: z.toJSONSchema(creative.creativePlanV2InputSchema, { io: "input", target: "draft-07" }),
@@ -234,7 +264,7 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
     async execute(_toolCallId, params, signal) {
       signal?.throwIfAborted();
       const plan = await creative.createPlanV2(context.cwd, params, sessionFile, runId);
-      return result(plan);
+      return result(plan, supersededDetails(plan));
     },
   };
 
@@ -258,5 +288,5 @@ export function createCreativeTools(context: ToolContext, sessionFile?: string, 
     },
   };
 
-  return [listPromptSkills, submitPlan, submitPlanV2, executeStep, executePlan];
+  return [listMediaModels, listPromptSkills, submitPlan, submitPlanV2, executeStep, executePlan];
 }

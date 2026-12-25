@@ -1,0 +1,13 @@
+{
+  "purpose": "新增 toonflow/apps/licenseServer 独立授权服务工作区包，使 Express/Zod/Drizzle 等已锁定依赖可被该包解析并纳入根 typecheck 过滤",
+  "path": "toonflow/bun.lock",
+  "change": "仅新增 apps/licenseServer 工作区条目、@toonflow/licenseServer 的 workspace 解析项，以及该包 devDependencies（@types/bun）的嵌套解析项，共 +20 行、0 删除",
+  "versionsIntroduced": "无新外部包：express ^5.2.1、zod ^4.6.2、drizzle-orm ^0.45.4、@types/express ^5.0.6、typescript ^7.0.2 均为锁内已解析版本；@types/bun 解析为 1.4.4（与锁内其他工作区一致）",
+  "review": "bun 1.4.4 `bun install --prefer-offline --ignore-scripts` 生成；diff 仅 20 行新增；`git diff -- toonflow/bun.lock` 可逐行复核；`bun install --frozen-lockfile` 的既有口径以更新后的锁为准",
+  "rollback": "删除 toonflow/apps/licenseServer 目录后，用本轮开工前备份的 bun.lock（SHA-256 8F770043420B3C8B206001540BE03067FDB4A64D49913A202785BF6BC7CED62E，仅存于会话临时目录，未入仓库）或 git 中该文件的已提交版本恢复；本轮未执行 git checkout/restore，回退由负责人决定",
+  "otherSharedFiles": [
+    { "path": "verification/README.md", "change": "新增 2 条 U2 验证命令与 smoke 工具说明（+10 行）" },
+    { "path": "toonflow/package.json", "change": "未修改" },
+    { "path": "toonflow/electrobun.config.ts", "change": "未修改（授权服务不进入桌面构建/安装包）" }
+  ]
+}

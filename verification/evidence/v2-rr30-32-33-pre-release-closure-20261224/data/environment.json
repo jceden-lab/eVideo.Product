@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "machine": "developer-machine (Windows x64)",
+  "bun": {
+    "version": "1.4.4",
+    "path": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+    "matchesLock": true
+  },
+  "node": "v24.19.0",
+  "evidenceRoot": "verification/evidence/v2-rr30-32-33-pre-release-closure-20261224",
+  "isolation": "temporary directories, isolated LOCALAPPDATA/APPDATA/TEMP/TOONFLOW_DATA_DIR, loopback services, synthetic inputs",
+  "realModelCalls": "none",
+  "realCredentialsUsed": "none",
+  "externalNetworkCalls": "none",
+  "finalInstallerBuilt": false,
+  "cleanMachineInstall": false,
+  "protectedService": "PID 9544, 127.0.0.1:8092 (not stopped/restarted/modified)"
+}

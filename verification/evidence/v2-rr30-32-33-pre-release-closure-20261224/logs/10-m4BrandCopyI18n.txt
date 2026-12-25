@@ -1,0 +1,12 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\m4BrandCopyI18n.test.ts:
+(pass) 用户可见品牌与通知标题统一为产品身份，默认系统提示不再使用旧品牌或计费话术 [1.28ms]
+(pass) i18n 英文覆盖主要 V2 界面，非英文语言缺译回退英文，简体中文保持原文 [72.66ms]
+(pass) 剪辑计划卡以秒编辑并展示缩略图、片段预览与技术信息折叠，不再暴露旧工程表单 [0.41ms]
+(pass) 版权与第三方许可声明在品牌和文案调整后保持完整 [2.28ms]
+
+ 4 pass
+ 0 fail
+Ran 4 tests across 1 file. [827.00ms]
+[exit=0]

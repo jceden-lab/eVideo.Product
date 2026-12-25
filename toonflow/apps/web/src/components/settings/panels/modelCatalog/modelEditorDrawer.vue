@@ -40,11 +40,24 @@
           <small v-if="selectedKlingModel">{{ selectedKlingModel.displayName }} · {{ selectedKlingModel.modelId }}</small>
           <small v-if="originalKey">编辑现有模型时选择内置模型，会同步更新本地和远端 Model ID 以及 Profile。</small>
         </section>
+        <section v-if="isHappywanConnection" class="klingCatalogSection" aria-labelledby="happywanCatalogTitle">
+          <header>
+            <b id="happywanCatalogTitle">HappyWan 内置模型</b>
+            <small>HappyWan 使用 OpenAI Videos 协议，仅提供下列两个视频模型。</small>
+          </header>
+          <select aria-label="选择 HappyWan 内置模型" :value="selectedHappywanModelKey" @change="applyHappywanCatalogModel">
+            <option value="">请选择 HappyWan 模型</option>
+            <option v-for="model in happywanModelEntries" :key="model.key" :value="model.key">
+              {{ model.displayName }} · {{ model.remoteModelId }}
+            </option>
+          </select>
+          <small v-if="originalKey">编辑现有模型时选择内置模型，会同步更新本地和远端 Model ID 以及 Profile。</small>
+        </section>
         <label>模型名称
           <el-input ref="nameInput" v-model="draft.displayName" maxlength="160" placeholder="例如：GPT 文本模型" />
         </label>
         <label>本地 Model ID
-          <el-input v-model.trim="draft.id" maxlength="160" :readonly="!!originalKey && !isKlingConnection" autocomplete="off" spellcheck="false" placeholder="本地唯一 ID" />
+          <el-input v-model.trim="draft.id" maxlength="160" :readonly="!!originalKey && !isKlingConnection && !isHappywanConnection" autocomplete="off" spellcheck="false" placeholder="本地唯一 ID" />
         </label>
         <label>远端 Model ID
           <el-input v-model.trim="draft.remoteModelId" maxlength="256" autocomplete="off" spellcheck="false" placeholder="供应商请求使用的 ID" @input="syncNewModelId" />
@@ -65,9 +78,9 @@
             <input
               type="checkbox"
               :checked="hasCapability(capability.id)"
-              :disabled="isKlingConnection"
+              :disabled="isKlingConnection || isHappywanConnection"
               @change="toggleCapability(capability.id, $event)" />
-            <span><b>{{ capability.label }}</b><small>{{ capabilityDescription(capability.id) }}</small></span>
+            <span><b>{{ capabilityLabel(capability.id) }}</b><small>{{ capabilityDescription(capability.id) }}</small></span>
           </label>
         </section>
 
@@ -75,7 +88,7 @@
           <div v-for="capability in selectedCapabilities" :key="capability.id" class="capabilitySettings">
             <header>
               <b>{{ capabilityLabel(capability.id) }}参数</b>
-              <small>{{ capability.profile ? `Profile: ${capability.profile.id}` : "不持久化额外参数" }}</small>
+              <small>{{ capability.profile ? `Profile: ${profileLabel(capability.profile.id)}` : "不持久化额外参数" }}</small>
             </header>
             <template v-if="isKlingVideoCapability(capability)">
               <div class="settingRow">
@@ -164,12 +177,15 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { IconX } from "@tabler/icons-vue";
 import {
   capabilityOptions,
   getProtocolDescriptor,
   isKlingImageProfile,
   isKlingVideoProfile,
+  happywanCatalogDefinitionToInput,
+  happywanCatalogModels,
   klingCatalogDefinitionToInput,
   klingCatalogModels,
   klingImageConstraints,
@@ -203,6 +219,7 @@ const draft = ref<DraftModel>();
 const originalKey = ref("");
 const originalModelId = ref("");
 const selectedKlingModelKey = ref("");
+const selectedHappywanModelKey = ref("");
 const klingCapabilityFilter = ref<"image" | "video">("video");
 const error = ref("");
 const nameInput = ref<{ focus?: () => void }>();
@@ -212,6 +229,12 @@ const availableConnections = computed(() => props.connections);
 const primaryConnection = computed(() =>
   availableConnections.value.find(connection => connection.id === draft.value?.connectionId));
 const isKlingConnection = computed(() => primaryConnection.value?.protocolId === "kling-video");
+const isHappywanConnection = computed(() => primaryConnection.value?.protocolId === "happywan-video");
+const happywanModelEntries = computed(() => happywanCatalogModels.filter(model =>
+  !existingModelIds.value.has(model.localModelId) || model.key === selectedHappywanModelKey.value));
+const existingModelIds = computed(() => new Set(props.models
+  .filter(model => model.connectionId === draft.value?.connectionId)
+  .map(model => model.id)));
 const selectedKlingModel = computed<KlingCatalogModel | undefined>(() =>
   klingCatalogModels.find(model => model.key === selectedKlingModelKey.value));
 const existingKlingModelIds = computed(() => {
@@ -228,14 +251,16 @@ const existingKlingModelIds = computed(() => {
 const klingModelEntries = computed(() => klingCatalogModels.filter(model =>
   model.capabilityId === klingCapabilityFilter.value
   && (!existingKlingModelIds.value.has(model.localModelId) || model.key === selectedKlingModelKey.value)));
+// 只展示协议声明且面向用户开放的能力子集：非 Kling / HappyWan 协议的 image/video 只有内部合成适配器，不作为可选能力。
 const allowedCapabilities = computed(() => {
   const descriptor = primaryConnection.value ? getProtocolDescriptor(primaryConnection.value.protocolId) : undefined;
-  return capabilityOptions.filter(capability => descriptor?.capabilities.includes(capability.id));
+  const selectable = descriptor?.selectableCapabilities ?? descriptor?.capabilities ?? [];
+  return capabilityOptions.filter(capability => selectable.includes(capability.id));
 });
 const selectedCapabilities = computed(() => draft.value?.capabilities ?? []);
 const modelSummary = computed(() => {
   const connection = primaryConnection.value;
-  if (!connection) return "请选择模型连接。";
+  if (!connection) return translate("请选择模型连接。");
   const labels = draft.value?.capabilities.map(capability => capabilityLabel(capability.id)) ?? [];
   return `${connection.name} · ${getProtocolDescriptor(connection.protocolId).displayName}${labels.length ? ` · ${labels.join(" / ")}` : ""}`;
 });
@@ -261,6 +286,9 @@ function resetDraft(connection: Connection, model?: Model) {
     selectedKlingModelKey.value = "";
     klingCapabilityFilter.value = "video";
   }
+  selectedHappywanModelKey.value = connection.protocolId === "happywan-video" && model
+    ? happywanCatalogModels.find(item => item.localModelId === model.id)?.key ?? ""
+    : "";
 }
 async function openNew(preferredConnectionId?: string) {
   const connection = availableConnections.value.find(item => item.id === preferredConnectionId)
@@ -301,7 +329,19 @@ function connectionChanged() {
     limits: {},
   };
   selectedKlingModelKey.value = "";
+  selectedHappywanModelKey.value = "";
   klingCapabilityFilter.value = "video";
+}
+function applyHappywanCatalogModel(event: Event) {
+  const key = (event.target as HTMLSelectElement).value;
+  selectedHappywanModelKey.value = key;
+  const definition = happywanCatalogModels.find(model => model.key === key);
+  if (!definition || !primaryConnection.value) return;
+  draft.value = {
+    ...happywanCatalogDefinitionToInput(definition),
+    connectionId: primaryConnection.value.id,
+    limits: {},
+  };
 }
 function applyKlingCatalogModel(event: Event) {
   const key = (event.target as HTMLSelectElement).value;
@@ -315,16 +355,25 @@ function applyKlingCatalogModel(event: Event) {
   };
 }
 function capabilityLabel(id: CapabilityId) {
-  return capabilityOptions.find(capability => capability.id === id)?.label ?? id;
+  return {
+    chat: translate("对话"), vision: translate("识图"), image: translate("生图"),
+    video: translate("生视频"), transcription: translate("转写"),
+  }[id] ?? id;
 }
 function capabilityDescription(id: CapabilityId) {
   return ({
-    chat: "支持对话和文本生成。",
-    vision: "支持图像理解与视觉问答。",
-    image: "支持图像生成与参考图编辑。",
-    video: "支持视频生成和动态内容创作。",
-    transcription: "支持音频转写与语言识别。",
+    chat: translate("支持对话和文本生成。"),
+    vision: translate("支持图像理解与视觉问答。"),
+    image: translate("支持图像生成与参考图编辑。"),
+    video: translate("支持视频生成和动态内容创作。"),
+    transcription: translate("支持音频转写与语言识别。"),
   } as Record<CapabilityId, string>)[id];
+}
+function profileLabel(id: string) {
+  if (id === "happywan" || id === "happywan-prime") return id === "happywan" ? "HappyWan" : "HappyWan Prime";
+  if (id === "loopbackImage") return translate("本机图片参数");
+  if (id === "loopbackVideo") return translate("本机视频参数");
+  return id;
 }
 const klingCapabilityOptions = ["image", "video"] as const;
 function imageSizeOptions(capability: ModelCapability) {
@@ -339,7 +388,7 @@ function videoConstraints(capability: ModelCapability) {
   return capability.profile ? klingVideoConstraints(capability.profile.id) : undefined;
 }
 function isKlingVideoCapability(capability: ModelCapability) {
-  return capability.profile?.id === "klingVideoOmni" || isKlingVideoProfile(capability.profile?.id);
+  return isKlingVideoProfile(capability.profile?.id);
 }
 function videoDurationOptions(capability: ModelCapability) {
   return [...(videoConstraints(capability)?.durations ?? Array.from({ length: 28 }, (_value, index) => index + 3))];
@@ -419,6 +468,9 @@ function submit() {
     if (isKlingConnection.value && !originalKey.value && !selectedKlingModelKey.value) {
       throw new Error("请选择 Kling 内置模型。");
     }
+    if (isHappywanConnection.value && !originalKey.value && !selectedHappywanModelKey.value) {
+      throw new Error("请选择 HappyWan 内置模型。");
+    }
     if (!draft.value.id.trim()) throw new Error("请填写本地 Model ID。");
     if (!draft.value.remoteModelId.trim()) throw new Error("请填写远端 Model ID。");
     if (!draft.value.capabilities.length) throw new Error("至少选择一项模型能力。");
@@ -427,7 +479,7 @@ function submit() {
     if (typeof contextWindow === "number" && typeof maxOutput === "number" && maxOutput > contextWindow) {
       throw new Error("输出上限不能大于上下文上限。");
     }
-    const klingVideo = draft.value.capabilities.find(capability => capability.profile?.id === "klingVideoOmni");
+    const klingVideo = draft.value.capabilities.find(capability => isKlingVideoProfile(capability.profile?.id));
     if (klingVideo?.settings?.values.dynamicRange === "hdr" && klingVideo.settings.values.resolution === "720p") {
       throw new Error("Kling HDR 不能与 720p 同时配置。");
     }
@@ -442,7 +494,7 @@ function submit() {
       } as ModelEditorInput,
     });
   } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : "模型配置无效。";
+    error.value = cause instanceof Error ? cause.message : translate("模型配置无效。");
   }
 }
 function showError(message: string) {
@@ -462,8 +514,7 @@ defineExpose({ openNew, openModel, close, showError });
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: min(390px, 100%);
-  height: calc(72vh - 170px);
-  min-height: 420px;
+  height: calc(72vh - 118px);
   max-height: 760px;
   min-height: 0;
   border-left: 1px solid var(--el-border-color-lighter);
@@ -499,7 +550,7 @@ defineExpose({ openNew, openModel, close, showError });
   > span { display: grid; gap: 3px; }
 }
 .klingCatalogSection { display: grid; gap: 9px; padding: 11px; border: 1px solid var(--el-border-color-lighter); border-radius: 8px; background: var(--el-fill-color-lighter);
-  > header { display: flex; justify-content: space-between; gap: 8px; }
+  > header { display: grid; gap: 3px; }
   b { font-size: 12px; }
   select { margin-top: 2px; }
 }

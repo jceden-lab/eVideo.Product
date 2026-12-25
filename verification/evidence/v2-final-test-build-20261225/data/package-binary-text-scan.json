@@ -1,0 +1,50 @@
+{
+  "scannedFile": "installerPayload.tar",
+  "bytes": 141210624,
+  "scannedAt": "2026-12-25T03:02:39.614Z",
+  "counts": {
+    "旧内测文案（应全部为 0）": {
+      "Windows 内测版": 0,
+      "当前内测开放": 0,
+      "Windows 桌面内测版": 0,
+      "eVideo 内测版": 0,
+      "内测期间不使用云端生成": 0,
+      "本内测版不代表上游官方发行": 0,
+      "eVideo 测试团队": 0,
+      "产品体验人员": 0,
+      "王天古": 0,
+      "wangtg@edensoft.com.cn": 0
+    },
+    "新正式文案（应 >0）": {
+      "Windows 桌面版": 21,
+      "当前支持：对话、识图": 1,
+      "eVideo V2 是独立发行版本": 5,
+      "eVideo · 本地创作": 5,
+      "当前版本尚未开放真实图片和视频生成": 5,
+      "eVideo 当前版本不提供自动更新": 1,
+      "eVideo 仅提供本地创作，未开放此功能": 1,
+      "本地创作者": 1,
+      "local-user@evideo.local": 1
+    },
+    "R4-05 修复特征（应 >0）": {
+      "connection:\"close\"": 1,
+      "verifyNow": 2,
+      "NETWORK_UNAVAILABLE": 4,
+      "addEventListener(`online`,()=>{": 1,
+      "state===`RESTRICTED`&&Q.value.reason===`NETWORK_UNAVAILABLE`": 1
+    },
+    "敏感/服务端物料（应为 0，192.168.2.90 应恰为 1）": {
+      "EV_LICENSE_ADMIN_TOKEN": 0,
+      "EV_LICENSE_DATA_DIR": 0,
+      "license.sqlite": 0,
+      "adminToken": 0,
+      "BEGIN PRIVATE KEY": 0,
+      "eVideo U5-L3": 0,
+      "Temporary Root CA": 0,
+      "Internal Test LAN Leaf": 0
+    },
+    "配置地址": {
+      "192.168.2.90": 1
+    }
+  }
+}

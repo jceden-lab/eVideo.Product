@@ -1,0 +1,38 @@
+{
+  "comparedTo": "v2-r4-clean-windows-20261224/data/host-baseline-after.json",
+  "capturedAt": "2026-12-25T10:00:14.3604847+08:00",
+  "semanticComparison": {
+    "protectedProcesses": true,
+    "listeners": true,
+    "health": true,
+    "firewall": true,
+    "environment": true,
+    "certificateStores": true,
+    "defaultRoutes": true,
+    "hostsFileSha256": true,
+    "dnsServers": true,
+    "ipv4": true,
+    "installer": true,
+    "gitBranchAndHead": true,
+    "hostAppData": true,
+    "hyperV": true,
+    "sandboxProcesses": true
+  },
+  "gitPorcelainLines": {
+    "r4After": 252,
+    "r4FixAfter": 253
+  },
+  "dhcpLeaseAfter": [
+    {
+      "leaseExpires": "12/25/2026 17:32:36",
+      "description": "Realtek PCIe GbE Family Controller",
+      "leaseObtained": "12/25/2026 07:32:36",
+      "dhcpEnabled": true,
+      "ip": [
+        "192.168.2.90",
+        "fe80::f32a:3eb:132d:88f8"
+      ],
+      "dhcpServer": "192.168.2.1"
+    }
+  ]
+}

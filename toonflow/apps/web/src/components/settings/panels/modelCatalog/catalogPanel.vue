@@ -1,5 +1,5 @@
 <template>
-  <div class="modelCatalog" :class="{ editorOpen: sideEditorOpen }">
+  <div ref="scrollRoot" class="modelCatalog" :class="{ editorOpen: sideEditorOpen }">
     <nav class="modelTabs" role="tablist" aria-label="模型配置页面">
       <button
         v-for="tab in tabs"
@@ -21,6 +21,7 @@
     <div v-if="!ready" class="loadingState" aria-live="polite">正在读取本机模型配置…</div>
 
     <div v-else class="tabSurface">
+      <p class="hintBar scopeNotice" role="note">当前支持：对话、识图（需在模型中启用“识图”能力）、Kling 图片与视频、HappyWan 视频。转写与音频生成暂未支持。</p>
       <section v-if="activeTab === 'connections'" class="tabPanel" role="tabpanel">
         <header class="panelHead">
           <div>
@@ -38,39 +39,35 @@
           class="modelTable connectionTable"
           emptyText="尚未添加模型连接"
           :aria-label="'模型连接列表'">
-          <el-table-column label="连接名称" width="165">
+          <el-table-column label="连接名称" min-width="148">
             <template #default="{ row }">
               <div class="nameCell">
                 <span class="nameMark">{{ row.name.slice(0, 1) }}</span>
-                <span><b>{{ row.name }}</b><small>{{ row.id }}</small></span>
+                <span><b :title="row.name">{{ row.name }}</b><small>{{ modelsFor(row).length }} 个模型</small></span>
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="协议类型" width="105">
+          <el-table-column label="协议类型" width="104">
             <template #default="{ row }">
-              <span>{{ protocolDescriptor(row).family }}</span>
-              <small class="cellSub">{{ protocolDescriptor(row).displayName }}</small>
+              <span class="protocolName" :title="protocolDescriptor(row).displayName">{{ protocolDescriptor(row).displayName }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="Endpoint" width="130">
-            <template #default="{ row }"><code class="endpoint">{{ row.endpoint }}</code></template>
+          <el-table-column label="Endpoint" min-width="108">
+            <template #default="{ row }"><code class="endpoint" :title="row.endpoint">{{ row.endpoint }}</code></template>
           </el-table-column>
-          <el-table-column label="状态" width="70">
+          <el-table-column label="状态" width="86">
             <template #default="{ row }">
               <span class="stateBadge" :class="connectionState(row).tone">{{ connectionState(row).label }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="模型数量" width="64" align="center">
-            <template #default="{ row }">{{ modelsFor(row).length }} 个</template>
-          </el-table-column>
-          <el-table-column label="操作" width="220" align="right">
+          <el-table-column label="操作" width="262" align="right">
             <template #default="{ row }">
               <div class="rowActions">
                 <el-button link :disabled="busy || !row.enabled" @click="testConnection(row)">测试连接</el-button>
                 <el-button link :disabled="busy || catalogReadOnly" @click="openConnection(row)">编辑</el-button>
-                <el-button v-if="row.protocolId === 'kling-video'" link :disabled="busy || catalogReadOnly || !row.enabled" @click="openModelForConnection(row)">添加模型</el-button>
+                <el-button v-if="row.protocolId === 'kling-video' || row.protocolId === 'happywan-video'" link :disabled="busy || catalogReadOnly || !row.enabled" @click="openModelForConnection(row)">添加模型</el-button>
                 <el-button link :disabled="busy || catalogReadOnly" @click="archiveConnection(row)">归档</el-button>
-                <el-button v-if="klingModels.some(item => item.connectionId === row.id)" link :disabled="busy" @click="openKlingTests(row)">
+                <el-button v-if="klingModels.some(item => item.connectionId === row.id)" link :disabled="busy || catalogReadOnly || !row.enabled" @click="openKlingTests(row)">
                   任务测试
                 </el-button>
               </div>
@@ -107,7 +104,7 @@
           </el-select>
           <el-select v-model="capabilityFilter" aria-label="筛选能力">
             <el-option label="全部能力" value="all" />
-            <el-option v-for="capability in capabilityOptions" :key="capability.id" :label="capability.label" :value="capability.id" />
+            <el-option v-for="capability in capabilityOptions" :key="capability.id" :label="capabilityLabel(capability.id)" :value="capability.id" />
           </el-select>
           <el-select v-model="statusFilter" aria-label="筛选状态">
             <el-option label="全部状态" value="all" />
@@ -122,36 +119,43 @@
           class="modelTable catalogTable"
           :emptyText="activeModels.length ? '没有符合筛选条件的模型' : '尚未添加模型'"
           aria-label="模型目录列表">
-          <el-table-column label="模型名称" width="160">
+          <el-table-column label="模型名称" min-width="156">
             <template #default="{ row }">
               <div class="nameCell">
                 <span class="nameMark modelMark"><icon-cube :size="16" /></span>
-                <span><b>{{ row.displayName || row.id }}</b><small>{{ row.id }}</small></span>
+                <span><b :title="row.displayName || row.id">{{ row.displayName || row.id }}</b><small>{{ row.id }}</small></span>
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="remoteModelId" label="Model ID" width="125" showOverflowTooltip />
-          <el-table-column label="所属连接" width="125">
+          <el-table-column prop="remoteModelId" label="Model ID" min-width="104" showOverflowTooltip />
+          <el-table-column label="所属连接" min-width="94">
             <template #default="{ row }">{{ modelConnection(row)?.name ?? "连接不存在" }}</template>
           </el-table-column>
-          <el-table-column label="能力" width="130">
+          <el-table-column label="能力" width="168">
             <template #default="{ row }">
               <div class="capabilities">
-                <span v-for="capability in row.capabilities" :key="capability.id">{{ capabilityLabel(capability.id) }}</span>
+                <span
+                  v-for="capability in row.capabilities"
+                  :key="capability.id"
+                  :class="{ synthetic: capabilityExecutionKind(row, capability) === 'synthetic' }">
+                  {{ capabilityLabel(capability.id) }}<template v-if="capabilityExecutionKind(row, capability) === 'synthetic'"> · 本机合成（仅测试）</template>
+                </span>
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="状态" width="90">
+          <el-table-column label="状态" width="92">
             <template #default="{ row }">
-              <el-switch
-                :modelValue="row.enabled"
-                inlinePrompt
-                :disabled="busy || catalogReadOnly"
-                @change="value => toggleModel(row, value === true)" />
-              <small class="switchLabel">{{ row.enabled ? "启用" : "停用" }}</small>
+              <div class="stateCell">
+                <el-switch
+                  :modelValue="row.enabled"
+                  inlinePrompt
+                  :disabled="busy || catalogReadOnly"
+                  @change="value => toggleModel(row, value === true)" />
+                <small class="switchLabel">{{ row.enabled ? "启用" : "停用" }}</small>
+              </div>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="105" align="right">
+          <el-table-column label="操作" width="96" align="right">
             <template #default="{ row }">
               <div class="rowActions">
                 <el-button link :disabled="busy || catalogReadOnly" @click="openModel(row)">编辑</el-button>
@@ -170,7 +174,7 @@
           </div>
         </header>
 
-        <p class="hintBar">默认模型仅从已启用且支持对应能力、可通过当前构建 Adapter 执行的模型中选择。</p>
+        <p class="hintBar">默认模型仅从已启用、支持对应能力且当前版本可实际执行的模型中选择。</p>
 
         <div class="defaultList">
           <div v-for="role in choices" :key="role.id" class="defaultRow">
@@ -186,7 +190,7 @@
                 @change="updateDefaultDraft(role.id, $event)">
                 <option value="">未配置</option>
                 <option v-for="option in role.options" :key="option.key" :value="option.key">
-                  {{ option.modelName }} · {{ option.connectionName }}{{ option.executionKind === "synthetic" ? " · 模拟" : "" }}
+                  {{ option.modelName }} · {{ option.connectionName }}{{ option.executionKind === "synthetic" ? " · 本机合成（仅测试）" : "" }}
                 </option>
               </select>
               <small v-if="draftOption(role)">
@@ -233,11 +237,11 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import {
   IconCube,
   IconMessage,
-  IconMicrophone,
   IconMovie,
   IconPhoto,
   IconPhotoPlus,
@@ -254,35 +258,39 @@ import {
   getProtocolDescriptor,
   inspectCatalog,
   isKlingVideoProfile,
+  nativeCatalog,
   readCatalog,
+  resolveAdapter,
   saveCatalog,
   type CapabilityId,
   type CatalogChange,
   type CatalogSnapshotV2,
   type Connection,
   type Model,
+  type ModelCapability,
   type ModelEditorInput,
+  type SelectableCapabilityId,
 } from "./catalogPreview";
 
 type CatalogTab = "connections" | "catalog" | "defaults";
 type TestState = { state: "testing" | "success" | "error"; message?: string; synthetic?: boolean };
 
-const tabs: { id: CatalogTab; label: string }[] = [
-  { id: "connections", label: "模型连接" },
-  { id: "catalog", label: "模型目录" },
-  { id: "defaults", label: "默认模型" },
-];
+const tabs = computed<{ id: CatalogTab; label: string }[]>(() => [
+  { id: "connections", label: translate("模型连接") },
+  { id: "catalog", label: translate("模型目录") },
+  { id: "defaults", label: translate("默认模型") },
+]);
 
-const rolePresentation = {
-  chat: { title: "Chat", description: "用于对话、文本理解和指令响应。", icon: IconMessage },
-  vision: { title: "Vision", description: "用于图像理解、识别和视觉问答。", icon: IconPhoto },
-  image: { title: "Image", description: "用于 AI 图像生成和参考图创作。", icon: IconPhotoPlus },
-  video: { title: "Video", description: "用于 AI 视频生成和素材编辑。", icon: IconMovie },
-  transcription: { title: "Transcription", description: "用于音频转文字和语言识别。", icon: IconMicrophone },
-} satisfies Record<CapabilityId, { title: string; description: string; icon: unknown }>;
+const rolePresentation = computed(() => ({
+  chat: { title: "Chat", description: translate("用于对话、文本理解和指令响应。"), icon: IconMessage },
+  vision: { title: "Vision", description: translate("用于图像理解、识别和视觉问答。"), icon: IconPhoto },
+  image: { title: "Image", description: translate("用于 AI 图像生成和参考图创作。"), icon: IconPhotoPlus },
+  video: { title: "Video", description: translate("用于 AI 视频生成和素材编辑。"), icon: IconMovie },
+}) satisfies Record<SelectableCapabilityId, { title: string; description: string; icon: unknown }>);
 
 const connectionDrawer = ref<InstanceType<typeof providerDrawer>>();
 const editorDrawer = ref<InstanceType<typeof modelEditorDrawer>>();
+const scrollRoot = ref<HTMLElement>();
 const activeTab = ref<CatalogTab>("connections");
 const catalog = ref<CatalogSnapshotV2>({
   revision: 0,
@@ -314,7 +322,7 @@ const choices = computed(() => capabilityOptions.map(role => {
   const selected = catalog.value.catalog.defaults[role.id];
   return {
     ...role,
-    ...rolePresentation[role.id],
+    ...rolePresentation.value[role.id],
     selected: selected ? JSON.stringify([selected.connectionId, selected.modelId]) : "",
     options: defaultCandidates(catalog.value.catalog, role.id, catalog.value.buildScope).filter(option =>
       option.executionKind === "synthetic"
@@ -340,7 +348,7 @@ const klingModels = computed(() => activeConnections.value.flatMap(connection =>
   return activeModels.value
     .filter(model => model.connectionId === connection.id && model.enabled
       && model.capabilities.some(capability => capability.id === "video"
-        && (capability.profile?.id === "klingVideoOmni" || isKlingVideoProfile(capability.profile?.id))))
+        && isKlingVideoProfile(capability.profile?.id)))
     .map(model => ({
       connectionId: connection.id,
       connectionName: connection.name,
@@ -354,10 +362,25 @@ const klingModels = computed(() => activeConnections.value.flatMap(connection =>
 const klingDialogModels = computed(() => klingModels.value.filter(item => item.connectionId === klingDialogConnectionId.value));
 
 function capabilityLabel(id: CapabilityId) {
-  return capabilityOptions.find(capability => capability.id === id)?.label ?? id;
+  return {
+    chat: translate("对话"), vision: translate("识图"), image: translate("生图"),
+    video: translate("生视频"), transcription: translate("转写"),
+  }[id] ?? id;
 }
 function hasCapability(value: unknown, id: CapabilityId) {
   return (value as Model).capabilities.some(capability => capability.id === id);
+}
+// 能力徽标区分真实适配器与仅用于工程测试的本机合成适配器，避免把合成能力当作真实能力展示。
+function capabilityExecutionKind(value: unknown, capability: ModelCapability) {
+  const connection = modelConnection(value);
+  if (!connection) return "unavailable";
+  const resolution = resolveAdapter({
+    protocolId: connection.protocolId,
+    capabilityId: capability.id,
+    profile: capability.profile,
+    buildScope: catalog.value.buildScope,
+  });
+  return resolution.status === "resolved" ? resolution.adapter.executionKind : "unavailable";
 }
 function modelConnection(value: unknown) {
   return catalog.value.catalog.connections.find(connection => connection.id === (value as Model).connectionId);
@@ -374,15 +397,18 @@ function protocolDescriptor(value: unknown) {
 function connectionState(value: unknown) {
   const connection = value as Connection;
   const test = connectionTests.value[connection.id];
-  if (!connection.enabled) return { label: "已停用", tone: "muted" };
-  if (test?.state === "testing") return { label: "测试中", tone: "pending" };
-  if (test?.state === "success") return { label: test.synthetic ? "模拟通过" : "可用", tone: "success" };
-  if (test?.state === "error") return { label: "测试失败", tone: "danger" };
-  if (catalog.value.credentialStatus[connection.id] === "unavailable") return { label: "凭据异常", tone: "danger" };
-  if (getProtocolDescriptor(connection.protocolId).credentialRequired && !catalog.value.credentialStatus[connection.id]) {
-    return { label: "待配置", tone: "muted" };
+  if (!connection.enabled) return { label: translate("已停用"), tone: "muted" };
+  if (test?.state === "testing") return { label: translate("测试中"), tone: "pending" };
+  if (test?.state === "success") {
+    if (!test.synthetic) return { label: translate("可用"), tone: "success" };
+    return nativeCatalog ? { label: translate("配置通过"), tone: "success" } : { label: translate("未验证"), tone: "muted" };
   }
-  return { label: "未测试", tone: "muted" };
+  if (test?.state === "error") return { label: translate("测试失败"), tone: "danger" };
+  if (catalog.value.credentialStatus[connection.id] === "unavailable") return { label: translate("凭据异常"), tone: "danger" };
+  if (getProtocolDescriptor(connection.protocolId).credentialRequired && !catalog.value.credentialStatus[connection.id]) {
+    return { label: translate("待配置"), tone: "muted" };
+  }
+  return { label: translate("未测试"), tone: "muted" };
 }
 function modelEditorInput(model: Model): ModelEditorInput {
   return {
@@ -433,6 +459,12 @@ async function confirmImpact(request: CatalogChange, title: string) {
   );
   return { ...request, confirmDefaultClear: true } as CatalogChange;
 }
+// 模型配置失败时附带稳定的错误码，便于支持与排查（不含路径、输入值或凭据）。
+function catalogErrorText(cause: unknown, fallback: string) {
+  if (!(cause instanceof Error)) return fallback;
+  const code = (cause as Error & { code?: unknown }).code;
+  return typeof code === "string" && code ? `${cause.message}（${code}）` : cause.message;
+}
 async function load() {
   if (busy.value) return;
   busy.value = true;
@@ -442,7 +474,7 @@ async function load() {
     ready.value = true;
     syncDefaultDraft();
   } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : "读取模型配置失败。";
+    error.value = catalogErrorText(cause, "读取模型配置失败。");
   } finally {
     busy.value = false;
   }
@@ -461,12 +493,18 @@ async function change(request: CatalogChange, editing: "connection" | "model" | 
   try {
     const confirmed = await confirmImpact(request, request.kind === "default" ? "修改默认模型？" : "保存模型配置？");
     catalog.value = await saveCatalog(confirmed);
+    // 连接一旦被修改（名称、Endpoint、凭据动作等），旧的连接测试结论不再代表当前配置，必须失效。
+    if (request.kind === "connection" || request.kind === "archiveConnection") {
+      connectionTests.value = Object.fromEntries(
+        Object.entries(connectionTests.value).filter(([id]) => id !== request.connectionId),
+      );
+    }
     if (editing === "connection") connectionDrawer.value?.close();
     if (editing === "model") editorDrawer.value?.close();
     if (!editing) syncDefaultDraft();
     return true;
   } catch (cause) {
-    const message = cause instanceof Error ? cause.message : "保存模型配置失败。";
+    const message = catalogErrorText(cause, "保存模型配置失败。");
     if (editing === "connection") connectionDrawer.value?.showError(message);
     else if (editing === "model") editorDrawer.value?.showError(message);
     else if (!/cancel|cancel/i.test(String(cause))) error.value = message;
@@ -477,6 +515,7 @@ async function change(request: CatalogChange, editing: "connection" | "model" | 
 }
 function openConnection(value?: unknown) {
   const connection = value as Connection | undefined;
+  revealDrawer();
   connectionDrawer.value?.open(
     catalog.value.revision,
     connection,
@@ -486,11 +525,17 @@ function openConnection(value?: unknown) {
 }
 function openModel(value?: unknown) {
   const model = value as Model | undefined;
+  revealDrawer();
   if (model) editorDrawer.value?.openModel(model);
   else editorDrawer.value?.openNew();
 }
 function openModelForConnection(value: unknown) {
+  revealDrawer();
   editorDrawer.value?.openNew((value as Connection).id);
+}
+// 抽屉相对模型配置面板顶部定位；先回到面板顶部，避免从列表下方打开时抽屉上半部被滚出可视区。
+function revealDrawer() {
+  scrollRoot.value?.scrollIntoView({ block: "start" });
 }
 async function saveModel(payload: { connectionId: string; originalId?: string; model: ModelEditorInput }) {
   const connection = activeConnections.value.find(item => item.id === payload.connectionId);
@@ -524,11 +569,17 @@ async function testConnection(value: unknown) {
       config: connection.config,
     }, undefined, new AbortController().signal);
     if (result.success === false) throw new Error(result.message || "连接测试失败。");
+    const synthetic = result.source === "synthetic";
+    const message = synthetic
+      ? nativeCatalog ? "配置检查通过，未连接真实服务。" : "当前为配置预览，尚未验证真实连接。"
+      : result.message || result.output;
     connectionTests.value = {
       ...connectionTests.value,
-      [connection.id]: { state: "success", message: result.message || result.output, synthetic: result.source === "synthetic" },
+      [connection.id]: { state: "success", message, synthetic },
     };
-    ElMessage.success(result.source === "synthetic" ? "本机模拟检查通过，未访问真实服务" : "连接测试通过");
+    ElMessage.success(synthetic
+      ? nativeCatalog ? "配置检查通过，未连接真实服务" : "当前为配置预览，尚未验证真实连接"
+      : "连接测试通过");
   } catch (cause) {
     const message = cause instanceof Error ? cause.message : "连接测试失败。";
     connectionTests.value = { ...connectionTests.value, [connection.id]: { state: "error", message } };
@@ -703,7 +754,7 @@ function openKlingTests(value: unknown) {
   }
   .nameMark { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border: 1px solid var(--el-border-color); border-radius: 7px; background: var(--el-bg-color); font-weight: 650; }
   .modelMark { color: var(--el-text-color-regular); }
-  .cellSub { display: block; margin-top: 3px; font-size: 10px; }
+  .protocolName { display: block; color: var(--el-text-color-regular); font-size: 12px; line-height: 1.4; }
   .endpoint { display: block; overflow: hidden; color: var(--el-text-color-regular); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
   .stateBadge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border: 1px solid var(--el-border-color); border-radius: 999px; color: var(--el-text-color-regular); font-size: 11px; white-space: nowrap;
     &.success { border-color: var(--el-color-success-light-5); color: var(--el-color-success-dark-2); }
@@ -712,13 +763,16 @@ function openKlingTests(value: unknown) {
     &.muted { color: var(--el-text-color-secondary); }
   }
   .rowActions { display: flex; justify-content: flex-end; gap: 2px; flex-wrap: wrap;
-    :deep(.el-button) { margin-left: 0; padding: 4px 5px; font-size: 12px; }
+    :deep(.el-button) { margin-left: 0; padding: 4px 3px; font-size: 12px; }
   }
-  .connectionTable .rowActions { flex-wrap: nowrap; white-space: nowrap; }
+  .connectionTable .rowActions { flex-wrap: nowrap; gap: 1px; white-space: nowrap; }
   .capabilities { display: flex; gap: 5px; flex-wrap: wrap;
-    span { padding: 3px 7px; border-radius: 5px; background: var(--el-fill-color-light); font-size: 10px; white-space: nowrap; }
+    span { padding: 3px 7px; border-radius: 5px; background: var(--el-fill-color-light); font-size: 10px; white-space: nowrap;
+      &.synthetic { background: var(--el-fill-color); color: var(--el-text-color-secondary); border: 1px dashed var(--el-border-color); }
+    }
   }
-  .switchLabel { margin-left: 5px; font-size: 11px; }
+  .stateCell { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .switchLabel { font-size: 11px; }
   .hintBar { padding: 11px 13px; border: 1px solid var(--el-border-color-lighter); border-radius: 7px; background: var(--el-fill-color-lighter); color: var(--el-text-color-regular); font-size: 12px; }
   .defaultList { border-top: 1px solid var(--el-border-color-lighter); }
   .defaultRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1.08fr); gap: 28px; align-items: center; min-height: 89px; padding: 14px 8px; border-bottom: 1px solid var(--el-border-color-lighter); }

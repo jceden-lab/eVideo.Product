@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import components from "unplugin-vue-components/vite";
 import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
-import desktopConfig from "../../electrobun.config.ts";
+import desktopConfig, { desktopProductIdentity } from "../../electrobun.config.ts";
 import postcssConfig from "../../postcss.config.ts";
 import { i18nPlugin } from "@toonflow/i18n/vite";
 
@@ -14,6 +14,7 @@ export default defineConfig(({ command }) => ({
   css: { postcss: postcssConfig },
   define: {
     "import.meta.env.appVersion": JSON.stringify(desktopConfig.app.version),
+    __EVIDEO_EXPECTED_PRODUCT_IDENTITY__: JSON.stringify(desktopProductIdentity),
     __EVIDEO_ENABLE_MANUAL_TEST_PROFILE__: JSON.stringify(process.env.EVIDEO_ENABLE_MANUAL_TEST_PROFILE === "1"),
   },
   server: {

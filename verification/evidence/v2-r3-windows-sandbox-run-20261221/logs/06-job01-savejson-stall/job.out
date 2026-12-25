@@ -1,0 +1,4 @@
+﻿EXCEPTION: Cannot bind argument to parameter 'LiteralPath' because it is null.
+at Say, C:\EVControl\lib.ps1: line 10
+at <ScriptBlock>, C:\EVControl\job.ps1: line 1
+at <ScriptBlock>, C:\EVInput\scripts\agent-loop.ps1: line 19

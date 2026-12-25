@@ -89,6 +89,7 @@ async function seedSyntheticChat(root: string, port: number) {
       scope: "custom",
       userDataRoot: join(root, "data"),
       localAppDataRoot: join(root, "localappdata"),
+      userDataDirectoryName: "eVideo",
     },
   });
   try {

@@ -1,0 +1,58 @@
+capturedAt: 2026-12-24T16:12:00.1464527+08:00
+=== LAN IPv4 (active adapters) ===
+Loopback Pseudo-Interface 1 ifIndex=1 127.0.0.1/8 origin=WellKnown
+以太网 ifIndex=7 192.168.2.90/24 origin=Dhcp
+vEthernet (Default Switch) ifIndex=30 172.23.32.1/20 origin=Manual
+vEthernet (WSL (Hyper-V firewall)) ifIndex=60 172.17.224.1/20 origin=Manual
+=== default route ===
+以太网 -> 192.168.2.1 metric=0
+=== network profile ===
+网络 | 以太网 | Private | Internet
+=== port 8443 listeners ===
+none
+=== port 8092 listeners (protected) ===
+127.0.0.1:8092 pid=9544
+=== firewall (read-only) ===
+Domain Profile Settings: 
+----------------------------------------------------------------------
+State                                 OFF
+Private Profile Settings: 
+----------------------------------------------------------------------
+State                                 OFF
+Public Profile Settings: 
+----------------------------------------------------------------------
+State                                 OFF
+Ok.
+=== existing T0 CA validity ===
+subject=CN=eVideo U5-L3 T0 Temporary Root CA
+issuer=CN=eVideo U5-L3 T0 Temporary Root CA
+notBefore=Dec 24 06:29:36 2026 GMT
+notAfter=Jan 23 06:29:36 2027 GMT
+serial=7A0D57706E13E3859383C66001FA59B1C2DB69F9
+=== existing T0 CA private key usability (check only) ===
+Key is valid
+=== Test-InternalTestCertificate on T0 loopback leaf with -ExpectedLanIp 192.168.2.90 (expected ok:false) ===
+{
+    "action":  "certificate-preflight",
+    "ok":  false,
+    "expectedLanIp":  "192.168.2.90",
+    "sanIncludesLanIp":  false,
+    "validityOk":  true,
+    "serverAuthEkuOk":  true,
+    "keyAclRestricted":  true,
+    "keyMatchesCertificate":  true,
+    "chainTrusted":  true,
+    "trustSource":  "supplied-root",
+    "errors":  [
+                   "Certificate SAN does not include the expected LAN IP."
+               ],
+    "notBefore":  "2026-12-24T06:29:36.0000000Z",
+    "notAfter":  "2027-01-07T06:29:36.0000000Z",
+    "subject":  "CN=eVideo U5-L3 T0 Loopback Leaf",
+    "issuer":  "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "thumbprintSha1":  "E4261477514F9FB2E612E647060044A6E8C0B826",
+    "sanIpAddresses":  [
+
+                       ],
+    "ekuPresent":  true
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "file": "controlledModelSafety.test.ts",
+    "pass": 0,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "verificationTools.test.ts",
+    "pass": 3,
+    "fail": 1,
+    "undiciEnvironmentFailure": false
+  },
+  {
+    "file": "creativePlanV2.test.ts",
+    "pass": 0,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "creativeRuns.test.ts",
+    "pass": 0,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "klingVideo45.test.ts",
+    "pass": 0,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "m0Migration.test.ts",
+    "pass": 0,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "projectModel.test.ts",
+    "pass": 6,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "r3MinimalIsolation.test.ts",
+    "pass": 11,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "r3aProductIdentity.test.ts",
+    "pass": 14,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "editing.test.ts",
+    "pass": 11,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  },
+  {
+    "file": "editingC3.test.ts",
+    "pass": 3,
+    "fail": 1,
+    "undiciEnvironmentFailure": true
+  }
+]

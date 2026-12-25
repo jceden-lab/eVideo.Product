@@ -1,0 +1,52 @@
+=== Status (system store, no TrustedRoot) exit=0 ===
+{
+    "action":  "status",
+    "ok":  true,
+    "running":  true,
+    "health":  true,
+    "mode":  "https",
+    "tls":  true,
+    "listenAddress":  "127.0.0.1",
+    "listenPort":  8443,
+    "listenerAddresses":  [
+                              "127.0.0.1"
+                          ],
+    "listenerMatchesExpected":  true,
+    "loopbackOnly":  true,
+    "dataDirectory":  "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "pidFilePresent":  true
+}
+=== Status (with TrustedRoot) exit=0 ===
+{
+    "action":  "status",
+    "ok":  true,
+    "running":  true,
+    "health":  true,
+    "mode":  "https",
+    "tls":  true,
+    "listenAddress":  "127.0.0.1",
+    "listenPort":  8443,
+    "listenerAddresses":  [
+                              "127.0.0.1"
+                          ],
+    "listenerMatchesExpected":  true,
+    "loopbackOnly":  true,
+    "dataDirectory":  "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "pidFilePresent":  true
+}
+=== Health (system store, no TrustedRoot) exit=0 ===
+{
+    "action":  "health",
+    "ok":  true,
+    "url":  "https://127.0.0.1:8443/api/license/health",
+    "mode":  "https",
+    "tls":  true
+}
+=== Health (with TrustedRoot) exit=0 ===
+{
+    "action":  "health",
+    "ok":  true,
+    "url":  "https://127.0.0.1:8443/api/license/health",
+    "mode":  "https",
+    "tls":  true
+}

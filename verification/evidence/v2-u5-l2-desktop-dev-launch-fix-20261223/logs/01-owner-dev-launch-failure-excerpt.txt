@@ -1,0 +1,12 @@
+# EVIDEO-V2-U5-L2 owner first Desktop launch failure (sanitized excerpt)
+# Source: owner-pasted console output of 'bun apps/desktop/scripts/build.ts dev --profile v2' (key lines only, long lines dropped)
+
+error: script "dev:plugins" exited with code 3
+@toonflow/tool-plugin-developer build: Bun v1.3.13 (bf2e2cec) Windows x64
+@toonflow/tool-plugin-developer build: Args: "D:\DevHome\.bun\bin\bun.exe" "build.ts"
+@toonflow/tool-plugin-developer build: panic(thread 35528): Expected pretty file path to have only forward slashes, got 'E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\packages\tools\pluginDeveloper\
+@toonflow/tool-plugin-developer build: oh no: Bun has crashed. This indicates a bug in Bun, not your code.
+@toonflow/tool-plugin-developer build: Exited with code 3
+stderr: "$ NODE_ENV=dev bun run --filter './packages/tools/*' --filter './packages/nodes/*' --filter './packages/ext/*' build
+error: script "dev:plugins" exited with code 3
+Bun v1.4.4 (Windows x64)

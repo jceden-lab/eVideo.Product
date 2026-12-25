@@ -10,6 +10,11 @@
       <loadingPage v-model:visible="workspaceStore.projectLoadingVisible" v-model:drawn="workspaceStore.projectLoadingDrawn" :active="workspaceStore.projectLoading" />
       <ffmpegRequired v-if="!windowsInternalAlpha && currentUser?.role !== 'user'" />
       <desktopQuit v-if="actualPlatform.isDesktop" />
+      <template v-if="licenseEnabled">
+        <licenseNotice />
+        <licenseLoginDialog />
+      </template>
+      <tourHost v-if="windowsInternalAlpha" />
       <updateBox
         v-if="!windowsInternalAlpha && updateBoxBuild && !installFailure"
         v-model="updateBoxVisible"
@@ -71,9 +76,14 @@ import loadingPage from "@/components/loadingPage.vue";
 import { useMcpControl } from "@/lib/mcpControl";
 import ffmpegRequired from "@/components/settings/ffmpegRequired.vue";
 import desktopQuit from "@/components/desktopQuit.vue";
+import tourHost from "@/components/tour/TourHost.vue";
 import updateBox from "@/components/updateBox.vue";
+import licenseNotice from "@/components/license/licenseNotice.vue";
+import licenseLoginDialog from "@/components/license/licenseLoginDialog.vue";
+import { licenseAvailable } from "@/lib/license";
 import "element-plus/theme-chalk/dark/css-vars.css";
 
+const licenseEnabled = licenseAvailable && actualPlatform.isDesktop;
 if (!windowsInternalAlpha && currentUser.value?.role !== "user") useMcpControl();
 const workspaceStore = useWorkspaceStore();
 

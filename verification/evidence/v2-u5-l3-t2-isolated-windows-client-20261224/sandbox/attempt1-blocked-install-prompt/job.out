@@ -1,0 +1,7 @@
+﻿[16:26:19.821] JOB00 environment: begin
+[16:26:34.626] computer=ADEE8CE1-758C-4 user=WDAGUtilityAccount os=Microsoft Windows 11 企业版 10.0.26100 build=26100
+[16:26:34.634] bun=1.4.4 bunCopyMs=122
+[16:26:34.652] network: tcp8443=True ping=True ipcfg=以太网=172.23.44.207 gw=172.23.32.1
+[16:26:34.664] hostOnlyPaths: E:\Project_ED=False C:\Users\love_=False ProgramData\eVideo=False
+[16:26:34.670] JOB00 DONE
+

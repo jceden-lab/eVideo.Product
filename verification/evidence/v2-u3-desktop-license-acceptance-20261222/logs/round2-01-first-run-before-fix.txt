@@ -1,0 +1,160 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\desktopLicenseAcceptance.test.ts:
+322 |   const response = await fetch(`${gateway.base}/api/project/get`);
+323 |   return { status: response.status, body: await response.json() as any };
+324 | }
+325 | 
+326 | function assertRestricted(response: { status: number; body: any }, expectedReason: string) {
+327 |   assert.equal(response.status, 403);
+               ^
+AssertionError: Expected values to be strictly equal:
+
+200 !== 403
+
+ generatedMessage: true,
+     actual: 200,
+   expected: 403,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at assertRestricted (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:327:10)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:367:7
+      at withService (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:100:18)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:339:9
+(fail) 验收 A：验证成功后断网，在 300 秒验证周期到达之前受保护操作必须被拒绝（无离线宽限期） [244.54ms]
+322 |   const response = await fetch(`${gateway.base}/api/project/get`);
+323 |   return { status: response.status, body: await response.json() as any };
+324 | }
+325 | 
+326 | function assertRestricted(response: { status: number; body: any }, expectedReason: string) {
+327 |   assert.equal(response.status, 403);
+               ^
+AssertionError: Expected values to be strictly equal:
+
+200 !== 403
+
+ generatedMessage: true,
+     actual: 200,
+   expected: 403,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at assertRestricted (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:327:10)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:411:5
+(fail) 验收 B：中央授权服务不可达（连接被拒）时，在验证周期到达之前受保护操作必须被拒绝 [200.14ms]
+322 |   const response = await fetch(`${gateway.base}/api/project/get`);
+323 |   return { status: response.status, body: await response.json() as any };
+324 | }
+325 | 
+326 | function assertRestricted(response: { status: number; body: any }, expectedReason: string) {
+327 |   assert.equal(response.status, 403);
+               ^
+AssertionError: Expected values to be strictly equal:
+
+200 !== 403
+
+ generatedMessage: true,
+     actual: 200,
+   expected: 403,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at assertRestricted (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:327:10)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:454:5
+(fail) 验收 B2：中央授权服务返回 5xx（暂时不可用）时，在验证周期到达之前受保护操作必须被拒绝 [14.41ms]
+(pass) 验收 C：定期验证发生网络超时 → 受限，受保护操作被拒绝，只读浏览仍可用 [1601.52ms]
+322 |   const response = await fetch(`${gateway.base}/api/project/get`);
+323 |   return { status: response.status, body: await response.json() as any };
+324 | }
+325 | 
+326 | function assertRestricted(response: { status: number; body: any }, expectedReason: string) {
+327 |   assert.equal(response.status, 403);
+               ^
+AssertionError: Expected values to be strictly equal:
+
+200 !== 403
+
+ generatedMessage: true,
+     actual: 200,
+   expected: 403,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at assertRestricted (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:327:10)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:515:5
+(fail) 验收 D1：刷新时网络失败 → 受限并拒绝受保护操作，本地仍保留 Refresh Token 但不据此授权 [8.40ms]
+546 |         body: JSON.stringify({ refreshToken }),
+547 |       });
+548 |       assert.equal(revoked.status, 200);
+549 | 
+550 |       const denied = await attemptSave(gateway);
+551 |       assert.equal(denied.status, 403);
+                   ^
+AssertionError: Expected values to be strictly equal:
+
+200 !== 403
+
+ generatedMessage: true,
+     actual: 200,
+   expected: 403,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:551:14
+      at withService (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:100:18)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:528:9
+(fail) 验收 D2：刷新被服务端拒绝（会话已撤销）→ 清理本机凭据回到未登录并拒绝受保护操作 [215.59ms]
+603 |       assert.equal(recovered.state, "AUTHORIZED");
+604 |       assert.ok(typeof recovered.verifiedAt === "number");
+605 |       const allowed = await attemptSave(gateway);
+606 |       assert.equal(allowed.status, 200);
+607 |       assert.equal(gateway.sideEffects.saves, 1);
+608 |       assert.equal(JSON.parse(await readFile(gateway.saveFile, "utf8")).name, "被拒绝的修改");
+                   ^
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- '被拒绝的修改'
+
+ generatedMessage: true,
+     actual: undefined,
+   expected: "被拒绝的修改",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:608:14
+      at withService (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:100:18)
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:574:9
+(fail) 验收 E/F：网络恢复但尚未重新成功验证时仍然受限，重新验证成功后才恢复受保护操作 [246.60ms]
+639 |     for (let index = 0; index < 3; index += 1) assert.equal((await attemptRead(gateway)).status, 200);
+640 |     assert.equal(stub.count("verify"), 0);
+641 | 
+642 |     // 受保护操作：每次操作都向中央授权服务确认一次。
+643 |     assert.equal((await attemptSave(gateway)).status, 200);
+644 |     assert.equal(stub.count("verify"), 1);
+                 ^
+AssertionError: Expected values to be strictly equal:
+
+0 !== 1
+
+ generatedMessage: true,
+     actual: 0,
+   expected: 1,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\desktopLicenseAcceptance.test.ts:644:12
+(fail) 验收 G：只读入口不触发在线确认；受保护入口每次都向中央授权服务确认，并发确认被合并 [11.59ms]
+
+ 1 pass
+ 7 fail
+Ran 8 tests across 1 file. [3.45s]

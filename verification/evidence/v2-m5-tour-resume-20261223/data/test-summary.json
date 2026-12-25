@@ -1,0 +1,7 @@
+[
+  { "log": "01-m5ProductMaturity.txt", "file": "verification/m5ProductMaturity.test.ts", "exit": 0, "pass": 15, "fail": 0 },
+  { "log": "02-m4BrandCopyI18n.txt", "file": "verification/m4BrandCopyI18n.test.ts", "exit": 0, "pass": 4, "fail": 0 },
+  { "log": "03-m3ProjectContentWorkspace.txt", "file": "verification/m3ProjectContentWorkspace.test.ts", "exit": 0, "pass": 9, "fail": 0 },
+  { "log": "04-typecheck-web.txt", "file": "bun run --cwd toonflow/apps/web typecheck", "exit": 0 },
+  { "log": "05-web-build-isolated.txt", "file": "vite build --outDir <TEMP>\\evideo-m5-tour-resume-web-build-20261223", "exit": 0, "files": 1151, "bytes": 36372468 }
+]

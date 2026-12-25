@@ -1,0 +1,15 @@
+$ test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+EXIT=0
+bun test v1.4.4 (38afee6c8)
+
+verification\m1RealChatAgent.test.ts:
+(pass) 真实对话模型经 Model Catalog 完成多轮工具调用、用户确认与项目持久化（确定性回环服务） [543.25ms]
+(pass) 模型生成的工具参数不符合 Schema 时被拒绝且不产生计划或项目副作用 [49.63ms]
+(pass) 真实对话模型返回错误时给出失败原因且不产生项目副作用 [35.00ms]
+(pass) 受控内测只放行真实对话能力：图片、视频与 Agent 间接媒体调用仍被拒绝且不发请求 [13.10ms]
+(pass) 未授权时 Agent 入口被拒绝且不调用模型 [13.63ms]
+
+ 5 pass
+ 0 fail
+Ran 5 tests across 1 file. [2.10s]
+

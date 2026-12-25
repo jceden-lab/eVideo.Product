@@ -1,0 +1,36 @@
+{
+  "task": "EVIDEO-V2-U5-L2-LOCAL-DESKTOP-ACCEPTANCE",
+  "followUp": "owner first Desktop dev launch failed",
+  "status": "FIXED_AND_RELAUNCHED_PENDING_OWNER_UI_ACCEPTANCE",
+  "capturedAt": "2026-12-23T15:28:13.9862760+08:00",
+  "blockers": [
+    {
+      "id": "B1",
+      "symptom": "error: script dev:plugins exited with code 3; @toonflow/tool-plugin-developer build panic: Expected pretty file path to have only forward slashes",
+      "rootCause": "build.ts dev 的内层 workspace 构建脚本调用 PATH 上的 bun（本机为 1.3.13，D:\\DevHome\\.bun\\bin\\bun.exe），不是锁定 bun@1.4.4；Bun 1.3.13 在打包 pluginDeveloper 时 panic 崩溃",
+      "fix": "仅在会话进程环境把 D:\\DevHome\\.bun\\versions\\1.4.4 前置到 PATH（未改仓库文件、未改持久 PATH、未改 bun.lock/packageManager）",
+      "verification": "PATH 前置后用 bun 1.4.4 运行 dev:plugins 退出码 0，tool-plugin-developer 构建成功"
+    },
+    {
+      "id": "B2",
+      "symptom": "Desktop dev 窗口启动即退出（code 1）：产品身份校验失败：Resources/version.json 与冻结身份不一致：name（期望 eVideoV2-dev，实际 eVideo V2-dev）",
+      "rootCause": "electrobun 2.0.5 的 dev 构建把显示名（保留空格）写入 version.json.name（eVideo V2-dev），产物目录名仍为去空格的 eVideoV2-dev；Desktop 运行时校验与构建后校验假设 dev name 去空格（V1 productName 无空格所以 V1 dev 正常，V2 不成立）",
+      "fix": "仅在 dev 模式比较 name 时忽略空白：toonflow/apps/desktop/src/productIdentity.ts（verifyPackagedProductIdentity）与 toonflow/apps/desktop/scripts/releaseIdentity.ts（verifyBuiltWindowsIdentity 的 dev 分支）；package/build 路径保持严格",
+      "verification": "r3aProductIdentity.test.ts 15 pass / 0 fail（含新增：V2 dev 带空格名称通过、异名拒绝）；对真实 dev 产物直接执行 verifyBuiltWindowsIdentity(v2, projectDir, dev) => ok=true"
+    }
+  ],
+  "outcome": {
+    "devBuild": "succeeded",
+    "appLaunched": true,
+    "windowTitle": "eVideo V2",
+    "loginDialogVisible": true,
+    "licenseStateAtCapture": "UNAUTHENTICATED（refresh=null，等待负责人登录）",
+    "licenseService": "http://127.0.0.1:8092 internal-test running"
+  },
+  "notes": [
+    "B1 属本机 PATH 工具链问题，不改仓库即可规避；已写入手动启动命令。",
+    "B2 为 V2 开发构建专有问题；正式/打包路径的身份校验未放宽。",
+    "关闭 Desktop 窗口后 build.ts 会继续执行 verifyBuiltWindowsIdentity(dev)；本轮用同一函数对真实 dev 产物做了等价校验并通过，未通过关闭负责人窗口触发。",
+    "界面截图未纳入封存证据；UI 验收仍为 PENDING_OWNER_MANUAL_ACCEPTANCE。"
+  ]
+}

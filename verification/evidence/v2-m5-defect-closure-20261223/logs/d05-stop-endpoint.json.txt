@@ -1,0 +1,35 @@
+{
+  "mode": "stop",
+  "delayMs": 3000,
+  "stopAfterMs": 600,
+  "modelRequests": 1,
+  "abortedOnServer": 1,
+  "stopStatus": 200,
+  "stopBody": "{\"code\":200,\"data\":null,\"message\":\"成功\"}",
+  "stopLatencyMs": 14,
+  "streamEndedAfterMs": 657,
+  "eventTypes": [],
+  "sessionFiles": [
+    "2026-12-23T14-13-29-392Z_01a2a33f-fcb0-7290-ba51-e6e98a8ca26d.jsonl"
+  ],
+  "assistantMessages": [
+    {
+      "stopReason": "aborted",
+      "content": "[]",
+      "at": "2026-12-23T14:13:29.989Z"
+    }
+  ],
+  "messageEntries": [
+    {
+      "role": "user",
+      "stopReason": null,
+      "at": "2026-12-23T14:13:29.421Z"
+    },
+    {
+      "role": "assistant",
+      "stopReason": "aborted",
+      "at": "2026-12-23T14:13:29.989Z"
+    }
+  ]
+}
+

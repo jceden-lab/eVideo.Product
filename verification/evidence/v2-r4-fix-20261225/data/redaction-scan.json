@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "scannedTextFiles": 32,
+  "patterns": [
+    "access_token",
+    "admin_token_literal",
+    "bearer_value",
+    "deterministic_admin_seed",
+    "private_key_block",
+    "refresh_token",
+    "synthetic_password"
+  ],
+  "hits": [],
+  "hitCount": 0,
+  "screenshots": [
+    {
+      "file": "01-home-authorized.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "02-restricted-network-unavailable.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "03-auto-recovered-authorized.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "05-restricted-second-cycle.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "06-manual-retry-recovered-authorized.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "07-project-created-workspace.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "08-project-canvas-saved.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    },
+    {
+      "file": "09-project-reopened-canvas.png",
+      "width": 1266,
+      "height": 953,
+      "profile_footer_masked": true
+    }
+  ],
+  "allScreenshotFootersMasked": true,
+  "ok": true
+}

@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-25T10:01:50.3141870+08:00",
+  "directory": "C:\\EVProjects\\r4-demo-project",
+  "projectFormat": "eVideoProject",
+  "schemaVersion": 1,
+  "projectId": "dcdf9caa-0455-4002-aec7-ecf27b9a7aa8",
+  "revision": 1,
+  "createdAt": 1798163806179,
+  "updatedAt": 1798163806179,
+  "storyEmpty": true,
+  "arraysEmpty": true,
+  "canvasNodeCount": 2,
+  "canvasEdgeCount": 0,
+  "syntheticSavedText": "R4-07 合成保存验证",
+  "files": [
+    {
+      "Relative": "画布1.json",
+      "Bytes": 1910,
+      "Modified": "2026-12-25T09:59:24.7328438+08:00",
+      "SHA256": "32ACC54191131C7B121A53E68B2A6727356B81B21F156A3C4A58D7F323FFD605"
+    },
+    {
+      "Relative": "project.json",
+      "Bytes": 318,
+      "Modified": "2026-12-25T09:56:46.1846055+08:00",
+      "SHA256": "163E26607A53DBF730680E632DC312A6377BABC77AE92F30D8DB76BF3D6DCA30"
+    },
+    {
+      "Relative": "assets\\455d1ef8-479e-4ab0-bd8c-1e31ed1cbcca\\content.md",
+      "Bytes": 24,
+      "Modified": "2026-12-25T09:57:52.9940184+08:00",
+      "SHA256": "DE16ED22D8B04245C3B296652D4E061B55F99DD8773FF5A9185E6A1E9EDE7014"
+    },
+    {
+      "Relative": "assets\\5dcf7d3d-b9cb-46ba-a556-4c58c234b5f3\\content.md",
+      "Bytes": 0,
+      "Modified": "2026-12-25T09:57:32.3004391+08:00",
+      "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ]
+}

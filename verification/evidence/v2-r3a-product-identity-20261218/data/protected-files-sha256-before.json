@@ -1,0 +1,66 @@
+[
+  {
+    "path": "toonflow/apps/web/src/components/agent/conversation/messageList.vue",
+    "sha256": "9d3e2dfd8bbcf3e682120317e47cc29e3b055e35039319d1f3c75cf4b89d7475"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue",
+    "sha256": "f3aa06514633443fbf632bdec1721a0b812d80ab93f6f251799fc44c6a975ad1"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts",
+    "sha256": "1054617759fb60a3819179c71eb62b23004fb32a12aca1f83becdbc6c48c1a81"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue",
+    "sha256": "255fd0a8eeb43e6617572d127c4f93489b8ea0f49399ce8269e7c34ea8f8e518"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue",
+    "sha256": "293889db9f4ab45a0149e69565f77e517b0adf9d2af9e503e40c7e45e4b34a5d"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/draftComposer.vue",
+    "sha256": "4d79086166e666a2163538fd1d0fbb77c93b80358e2fb42282f21c2bed8db25c"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/guideBook.vue",
+    "sha256": "a7e261b267731fb3103f5d1d7bdd9295d6f12e18620b4262d54318ad3aad2638"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/homeComposer.vue",
+    "sha256": "0b966bf2b8d31cf46fed927e82e5f16dc5daea6b74f39ab6cbbd342f8150b4a4"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/paperBoatStudy.ts",
+    "sha256": "58c2b5e193030351e4d859a762699c5af443eba0575348ab75bd47d0beba657a"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/storyPreview.vue",
+    "sha256": "875f36523686c885cbadef3344307a0445dc99f88d293c90c3f8e4aede9991fd"
+  },
+  {
+    "path": "toonflow/apps/web/src/components/studio/studioNav.vue",
+    "sha256": "85e51b912302ad4c4af25fa209ff990ea56d355b637a33b758ad6116af68d39a"
+  },
+  {
+    "path": "toonflow/apps/web/src/pages/hello/index.vue",
+    "sha256": "91950b404ca1d8ac2960823da4c70e4c00ee642d8cc1e90d9b2ad53c8f069b8d"
+  },
+  {
+    "path": "toonflow/apps/web/src/pages/home/index.vue",
+    "sha256": "2372aa1307aee45767437d546d2acec982ab5065bc14ca6c88ada647f2e305a3"
+  },
+  {
+    "path": "toonflow/apps/web/src/pages/workspace/components/floatingAgent.vue",
+    "sha256": "b4ca4de1f6958a525094b825be601ce812a235d148ad1e10ef683ef22112470e"
+  },
+  {
+    "path": "toonflow/apps/web/src/pages/workspace/index.vue",
+    "sha256": "bbf19c2ebfc3a9adeb2272d7732d4d3fdb25162ccd7ef91a9d22442ff199e84f"
+  },
+  {
+    "path": "toonflow/apps/web/src/pages/workspace/panels/canvas/components/canvasEmpty.vue",
+    "sha256": "d4412fef9d3307bf7033c5263517f390a8eaf7b06493a9e3738312cd9ee9d720"
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T06:33:31.975Z",
+  "files": [
+    {
+      "path": "data/changed-files.json",
+      "bytes": 1762,
+      "sha256": "8ed002080399a01f37000012a349587cd952d4e832023baa997dfadcd0058b04"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 442,
+      "sha256": "b9e85bf7754c36975e86c96363a8f95a61a5c8bc4d23aa11e121a60aeeccf69f"
+    },
+    {
+      "path": "data/scenario-matrix.json",
+      "bytes": 5946,
+      "sha256": "a5ae6dc7603eeb0379c52706eb7a1ac8e826fa658fa84bec71b9216784d4b4ce"
+    },
+    {
+      "path": "data/verification-summary.json",
+      "bytes": 7220,
+      "sha256": "4d00c27c24d6bc378cce3a01ff5f09da9f3cd1d232200a806145430f1b305cdd"
+    },
+    {
+      "path": "logs/round2-01-first-run-before-fix.txt",
+      "bytes": 7545,
+      "sha256": "84feb9b3e647d4f343e28901bef4933a21b6f03bf24cf5ef6177797f8c8f1a5a"
+    },
+    {
+      "path": "logs/round2-02-baseline-before-product-fix.txt",
+      "bytes": 6441,
+      "sha256": "74b89f0e14ff31e381a8a52c295f32d7db6f2addf0c9f559d7c0b8eb9ae4f870"
+    },
+    {
+      "path": "logs/round2-03-after-fix-desktopLicense.txt",
+      "bytes": 3027,
+      "sha256": "23722d401abc1f65f3129e999064de4491fa486e38fbf433e52c38517f635496"
+    },
+    {
+      "path": "logs/round2-03-after-fix-desktopLicenseAcceptance.txt",
+      "bytes": 1238,
+      "sha256": "43eadb5afa5f5d3db7645af157d6875a84854ced400dbf18f27bd7c2a1975860"
+    },
+    {
+      "path": "logs/round2-03-after-fix-desktopLicenseGateway.txt",
+      "bytes": 426,
+      "sha256": "dcdcae9fbcb0b48332a95c737c804411f3df0271221a246e10a3744c95b24dbe"
+    },
+    {
+      "path": "logs/round2-03-bun1313-acceptance.txt",
+      "bytes": 1238,
+      "sha256": "6bc8e94f48555994e522cff09603424e2fcf31c3dfdf12d1ddbbe447df526bd0"
+    },
+    {
+      "path": "logs/round2-03-bun1313-u3-gateway.txt",
+      "bytes": 428,
+      "sha256": "c26c8f0e732f04043a3637478981a544f30bb773c0a6d0ef3176d7654241d724"
+    },
+    {
+      "path": "logs/round2-03-bun1313-u3-tests.txt",
+      "bytes": 2939,
+      "sha256": "aecd52d365eee673b8c3f4fdec071cdecc4961a8d7cd1e6cd9ba14fa51e0a7c3"
+    },
+    {
+      "path": "logs/round2-03-creativePlanV2.txt",
+      "bytes": 2250,
+      "sha256": "9db3c056c5ef6ee5173a8c18cad2b8e9d9bf7385918b005bcb9e8789dd914692"
+    },
+    {
+      "path": "logs/round2-03-creativeRuns.txt",
+      "bytes": 1957,
+      "sha256": "9bdb723d33009f9997fe942c25572f43d80a769b425b11c664625e421973f649"
+    },
+    {
+      "path": "logs/round2-03-desktop-bundle-smoke.txt",
+      "bytes": 243,
+      "sha256": "33d3f9d893eb32173b19e2dbb72b9464e59f3b7b382462b4c7bb2d827b86c62f"
+    },
+    {
+      "path": "logs/round2-03-doctor.json",
+      "bytes": 5384,
+      "sha256": "52a034cdc70bcb2025c028f5c81727fef7258c40e2337c9506d1dba18c0bb6c6"
+    },
+    {
+      "path": "logs/round2-03-editing.txt",
+      "bytes": 2565,
+      "sha256": "418fda5dd4907b42537e9b2ec51a079c25770e91733dfcc73830d65480936f2c"
+    },
+    {
+      "path": "logs/round2-03-editingC3.txt",
+      "bytes": 596,
+      "sha256": "806a37f42472baa4075aac13aaa115fb04485ac1f612110094ced33b2724dde1"
+    },
+    {
+      "path": "logs/round2-03-klingVideo45.txt",
+      "bytes": 893,
+      "sha256": "29fa1e549365b6f162990b45ad492d269b58c9537d9365d61cbd120ff6069931"
+    },
+    {
+      "path": "logs/round2-03-licenseService.txt",
+      "bytes": 2400,
+      "sha256": "568366f38ac0ae6c862f0e750983fb67af3690ef77176bd3f6da685ec8e9faa3"
+    },
+    {
+      "path": "logs/round2-03-m0Migration.txt",
+      "bytes": 5428,
+      "sha256": "b50f80c117527f69a8e32faafca334ca3763db06dfe08526b3de24805a01d23a"
+    },
+    {
+      "path": "logs/round2-03-node-policy.txt",
+      "bytes": 1332,
+      "sha256": "05000a3963e1bc101fa79027c37d5c35b165768acc91a52cfea4568431cf273a"
+    },
+    {
+      "path": "logs/round2-03-projectModel.txt",
+      "bytes": 764,
+      "sha256": "7f194ea544e8e5f4d6291abeb77020a3ca536e122135da952ec72d6f94d6e992"
+    },
+    {
+      "path": "logs/round2-03-r2-controlledModelSafety.txt",
+      "bytes": 1130,
+      "sha256": "ad7e6b197a0f4bf5659765807829361adfbe7051cad3ca162d61e8d241cff309"
+    },
+    {
+      "path": "logs/round2-03-r3aProductIdentity.txt",
+      "bytes": 1444,
+      "sha256": "677407d78f3b591b21d8e124c2d4538f057c8d760875b4a0c82c6e805605b32a"
+    },
+    {
+      "path": "logs/round2-03-r3MinimalIsolation.txt",
+      "bytes": 1406,
+      "sha256": "3e3de381c6e0f4f59abfce9b4af7f12300b3b13066f7dd68e90a974e7637085f"
+    },
+    {
+      "path": "logs/round2-03-smoke-licenseService.txt",
+      "bytes": 2231,
+      "sha256": "fbf84f7838c9a5e59aa836ace39e0de5addde28a3377b06c62a021da6378e725"
+    },
+    {
+      "path": "logs/round2-03-typecheck-desktop.txt",
+      "bytes": 34,
+      "sha256": "9df57e5a0b95185ca9879b18c6e6fb09ad2129f86cdc0672535c49ceef2ddaad"
+    },
+    {
+      "path": "logs/round2-03-typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/round2-03-typecheck-web.txt",
+      "bytes": 11,
+      "sha256": "f4ec03838879c86c585aed01d70b7736b973449df2408d8094274ac2143e43a5"
+    },
+    {
+      "path": "logs/round2-03-verificationTools.txt",
+      "bytes": 472,
+      "sha256": "df66acd14d1e4b77515dba18bccf948f85ce447a28d4d779128eb70d4d2bb083"
+    },
+    {
+      "path": "report.md",
+      "bytes": 14124,
+      "sha256": "413c04671a54a45169d1c0b7a5a054336b5082fa033f0b7646557baeccb48437"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "unauthorizedControlPlane": {
+    "attempts": [
+      "POST /api/pluginServer/connect",
+      "GET /api/pluginServer/events?connectionId=9733046a-2531-4c61-a562-42523663b343",
+      "POST /api/pluginServer/message"
+    ],
+    "status": 403,
+    "gatewayOpened": false
+  },
+  "gatewayServeOptions": {
+    "hostname": "0.0.0.0",
+    "port": 0,
+    "maxRequestBodySize": 8388608,
+    "idleTimeout": 60,
+    "serviceUrlShape": "http://<gateway-host>/pluginServices/<serviceId>/<redacted-43>/",
+    "serviceUrlHostSource": "networkInterfaces() 非回环 IPv4（产品既有实现）"
+  },
+  "gatewayProbes": {
+    "probes": [
+      "GET / → 404（网关根路径）",
+      "POST /api/project/initialize → 404（控制面路径（不在网关命名空间））",
+      "GET /pluginServices/eb913428-6dc3-4291-ad05-7fe7ff329500/<redacted-43>/hello → 404（伪造服务 ID）",
+      "GET /pluginServices/<serviceId>/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/hello → 404（错误服务凭据）",
+      "GET /pluginServices/<serviceId>/<redacted-43>/not-registered → 404（已注册服务但未注册路由）",
+      "POST /pluginServices/<serviceId>/<redacted-43>/hello → 404（已注册服务但方法不匹配）"
+    ],
+    "forwardedWithValidServiceCredential": 200,
+    "gatewayBindsAllInterfaces": "0.0.0.0",
+    "note": "网关不检查授权，但只能转发到已注册插件服务的渲染进程处理器；未授权调用者没有服务凭据，探测一律 404。"
+  },
+  "unauthorizedProtectedAttempts": {
+    "http": [
+      {
+        "entry": "项目初始化",
+        "method": "POST",
+        "path": "/api/project/initialize",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "项目保存",
+        "method": "PUT",
+        "path": "/api/project/save",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "工作区文件写入",
+        "method": "PUT",
+        "path": "/api/workspaces/files/write",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "AI 媒体生成",
+        "method": "POST",
+        "path": "/api/ai/media/generate",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "媒体任务恢复",
+        "method": "POST",
+        "path": "/api/ai/media/tasks/status",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "Agent 对话",
+        "method": "POST",
+        "path": "/api/agent",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "Agent 创建",
+        "method": "POST",
+        "path": "/api/agent/create",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "渲染启动",
+        "method": "POST",
+        "path": "/api/editing/render/start",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      },
+      {
+        "entry": "Creative Plan 保存",
+        "method": "PUT",
+        "path": "/api/creative/plans/save",
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED",
+        "state": "RESTRICTED",
+        "reason": "DEVICE_REVOKED"
+      }
+    ],
+    "internal": [
+      {
+        "entry": "媒体生成 generateMedia",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "FFmpeg 执行",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "媒体任务恢复 mediaTasks.status",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "Agent 运行 agent.run",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "渲染收尾 finalizeRenderJob",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "Creative Plan 步骤执行",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      },
+      {
+        "entry": "Agent 工具执行 governAgentTools",
+        "restricted": true,
+        "status": 403,
+        "errorCode": "LICENSE_RESTRICTED"
+      }
+    ],
+    "agentToolSideEffects": 0,
+    "projectCreated": false,
+    "canvasUnchanged": true,
+    "mediaTaskRecordUnchanged": true,
+    "gatewayRequestStatusAfterRevocation": 504
+  },
+  "authorizedFlow": {
+    "allowed": {
+      "initialized": 200,
+      "written": 200
+    },
+    "confirmationsWhileAuthorized": 3,
+    "deniedAfterRevocation": {
+      "initialized": 403,
+      "written": 403,
+      "initializedError": "LICENSE_RESTRICTED",
+      "writtenError": "LICENSE_RESTRICTED"
+    },
+    "gatewayRequestStatusAfterRevocation": 504
+  },
+  "sourceGuards": {
+    "gatewayImports": [
+      "./types",
+      "@toonflow/plugin-server/protocol",
+      "node:crypto",
+      "node:os"
+    ],
+    "policyClassification": {
+      "POST /api/pluginServer/connect": "protected",
+      "GET /api/pluginServer/events": "protected",
+      "POST /api/pluginServer/message": "protected"
+    },
+    "u3GatewayClassification": {
+      "GET /api/pluginServer/events": "read",
+      "POST /api/pluginServer/connect": "protected"
+    },
+    "whitelistHasPluginServer": false,
+    "gatewayImportsBusinessModules": false
+  }
+}

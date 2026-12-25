@@ -1,0 +1,2 @@
+{"module":"toonflow/apps/desktop/src/license/licenseClient.ts","baseUrl":"https://127.0.0.1:8443","bunVersion":"1.4.4","env":{"NODE_USE_SYSTEM_CA":"1","NODE_EXTRA_CA_CERTS":""},"verifyWithInvalidToken":{"ok":false,"error":{"kind":"http","status":401,"errorCode":"ACCESS_TOKEN_INVALID"}},"loginWithNonexistentAccount":{"ok":false,"error":{"kind":"http","status":401,"errorCode":"INVALID_CREDENTIALS"}},"listDevicesWithInvalidToken":{"ok":false,"error":{"kind":"http","status":401,"errorCode":"ACCESS_TOKEN_INVALID"}}}
+

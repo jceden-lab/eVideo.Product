@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\r\n    \"action\":  \"status\",\r\n    \"ok\":  false,\r\n    \"running\":  false,\r\n    \"health\":  false,\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true,\r\n    \"listenAddress\":  \"127.0.0.1\",\r\n    \"listenPort\":  8443,\r\n    \"listenerAddresses\":  [\r\n\r\n                          ],\r\n    \"listenerMatchesExpected\":  false,\r\n    \"loopbackOnly\":  false,\r\n    \"dataDirectory\":  \"C:\\\\ProgramData\\\\eVideo\\\\LicenseInternalTest\",\r\n    \"pidFilePresent\":  false\r\n}",
+  "stderr": "",
+  "command": "Status E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\deploy\\internal-test\\Manage-InternalTestLicenseServer.ps1 -Action Status -DataDirectory C:\\ProgramData\\eVideo\\LicenseInternalTest -ListenAddress 127.0.0.1 -ListenPort 8443 -CertificatePath <TLS_DIR>\\leaf.pem -PrivateKeyPath <TLS_DIR>\\leaf.key -TrustedRootCertificatePath <TLS_DIR>\\ca.pem"
+}

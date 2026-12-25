@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-25T10:03:00.4294165+08:00",
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "porcelainLines": 252,
+    "trackedModified": 124,
+    "untracked": 128,
+    "staged": 0
+  },
+  "licenseServices": [
+    {
+      "pid": 9544,
+      "listener": "127.0.0.1:8092",
+      "startTime": "2026-12-23T15:34:14.441233+08:00",
+      "healthHttp": 200
+    },
+    {
+      "pid": 46032,
+      "listener": "192.168.2.90:8443",
+      "startTime": "2026-12-24T16:12:17.899259+08:00",
+      "healthHttps": 200
+    }
+  ],
+  "installer": {
+    "path": "out/u5l4FinalBuild/run-20261224-165922/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "fileVersion": "2.0.0.0",
+    "productVersion": "2.0.0"
+  },
+  "r4Evidence": {
+    "path": "verification/evidence/v2-r4-clean-windows-20261224",
+    "verifyManifestOk": true,
+    "checked": 160,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  "targetProjectDirectory": {
+    "path": "C:\\EVProjects\\r4-demo-project",
+    "existedBefore": false,
+    "emptyBeforeCreate": true
+  },
+  "sandbox": {
+    "featureState": "Disabled",
+    "reusableInstance": false
+  },
+  "sourceProtection": {
+    "gitLocks": 0,
+    "targetFilesModifiedBeforeRound": [
+      "2026-12-22",
+      "2026-12-23"
+    ],
+    "otherDeveloperWritesDetected": false
+  }
+}

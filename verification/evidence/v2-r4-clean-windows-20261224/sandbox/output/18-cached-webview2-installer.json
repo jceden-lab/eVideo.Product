@@ -1,0 +1,21 @@
+﻿{
+    "capturedAt":  "2026-12-24T23:44:34.2518029+08:00",
+    "attempts":  [
+                     {
+                         "exe":  "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\Download\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}\\159.0.4402.78\\MicrosoftEdge_X64_159.0.4402.78.exe",
+                         "bytes":  287353680,
+                         "version":  "159.0.4402.78",
+                         "signature":  "Valid",
+                         "signer":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                         "exitCode":  11,
+                         "durationSeconds":  6.1,
+                         "pvAfter":  "158.0.4370.45"
+                     }
+                 ],
+    "finalFolders":  [
+                         "159.0.4402.72",
+                         "159.0.4402.78",
+                         "SetupMetrics"
+                     ],
+    "finalPv":  "158.0.4370.45"
+}

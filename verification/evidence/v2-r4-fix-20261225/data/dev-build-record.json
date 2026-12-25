@@ -1,0 +1,23 @@
+{
+  "purpose": "R4-05/R4-07 real Desktop GUI validation only; not a release package",
+  "kind": "development build (dev-win-x64/eVideoV2-dev)",
+  "sourceHead": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "sourceWorktreeDirty": true,
+  "sourceBase": "out/u5l4FinalBuild/run-20261224-165922/workspace/toonflow snapshot (build metadata dirtyCount=250) plus the three fixed files copied from current main and SHA-256 verified",
+  "fixedFileSha256": {
+    "licenseClient": "7CCE1CE7CCE21AB21E04EC5B0A871582F722E6B595B25DB19899C2914FD07FC5",
+    "licenseController": "57BD9D80D0034637D82FEC144E5B18433615457C83CA2DC7455D5B5E6F9B1D72",
+    "webLicenseStore": "095F66725BDFAB1DF8C093C6467B99E3483F62543F85067D0E937E1982787713"
+  },
+  "command": "bun apps/desktop/scripts/build.ts dev --profile v2",
+  "tools": {
+    "bun": "1.4.4",
+    "electrobun": "2.0.5"
+  },
+  "output": "out/r4FixValidation/run-20261225-0925/buildsrc2/toonflow/build/desktop/products/v2/app/dev-win-x64/eVideoV2-dev",
+  "outputSha256": null,
+  "outputRetained": false,
+  "formalInstallerBuilt": false,
+  "formalInstallerOverwritten": false,
+  "cleanup": "round runtime tree removed after evidence export"
+}

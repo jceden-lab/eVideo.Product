@@ -4,6 +4,7 @@
   "private": true,
   "exports": {
     "./productBrand": "./productBrand.ts",
+    "./productProfile": "./productProfile.ts",
     "./manualTestProfile": "./manualTestProfile.ts",
     "./userProfile": "./userProfile.ts",
     "./*": "./*"

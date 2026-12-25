@@ -1,0 +1,66 @@
+{
+  "capturedAtUtc": "2026-12-24T08:38:27.0689011Z",
+  "lanInstanceSamePidAlive": true,
+  "lanInstanceStartTimeUnchanged": true,
+  "lanInstanceCommandLineUnchanged": true,
+  "loopbackInstanceSamePidAlive": true,
+  "loopbackInstanceStartTimeUnchanged": true,
+  "loopbackInstanceCommandLineUnchanged": true,
+  "listenersIdentical": true,
+  "hostTrustStoreIdentical": true,
+  "hostEnvIdentical": true,
+  "firewallProfilesIdentical": true,
+  "hostIpv4Identical": true,
+  "hostDnsIdentical": true,
+  "hostsFileSha256Identical": true,
+  "caDirectoryFilesIdentical": true,
+  "licenseDataDirFilesIdentical": true,
+  "licenseDataDirLogsIdentical": true,
+  "hypervVmsIdentical": true,
+  "gitBranchUnchanged": true,
+  "gitHeadUnchanged": true,
+  "gitTrackedChangedCountBefore": 124,
+  "gitTrackedChangedCountAfter": 124,
+  "gitUntrackedCountBefore": 126,
+  "gitUntrackedCountAfter": 126,
+  "windowsSandboxLocalAppDataDirBefore": false,
+  "windowsSandboxLocalAppDataDirAfter": false,
+  "sandboxProcessesAfter": [
+    "vmcompute"
+  ],
+  "hostHealthBefore": {
+    "plain": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": null,
+      "body": "000",
+      "exitCode": 35,
+      "curlArgs": ""
+    },
+    "sslNoRevoke": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": 200,
+      "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}\r",
+      "exitCode": 0,
+      "curlArgs": "--ssl-no-revoke"
+    }
+  },
+  "hostHealthAfter": {
+    "plain": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": null,
+      "body": "000",
+      "exitCode": 35,
+      "curlArgs": ""
+    },
+    "sslNoRevoke": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": 200,
+      "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}\r",
+      "exitCode": 0,
+      "curlArgs": "--ssl-no-revoke"
+    }
+  },
+  "evidenceDirNamesCountBefore": 43,
+  "evidenceDirNamesCountAfter": 43,
+  "newEvidenceDirNames": []
+}

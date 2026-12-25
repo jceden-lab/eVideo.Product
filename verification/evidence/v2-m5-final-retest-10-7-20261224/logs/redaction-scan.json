@@ -1,0 +1,9 @@
+{
+  "scannedAt": "2026-12-24T09:06:49.0390100+08:00",
+  "patterns": [
+    "account display name",
+    "account email"
+  ],
+  "hits": 0,
+  "result": "PASS"
+}

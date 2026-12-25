@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-12-23T20:52:00+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "worktreeStatusEntriesAfter": 744,
+  "entriesAddedThisSession": 13,
+  "addedPaths": [
+    "docs/eVideoV2M5DesktopAcceptanceChecklist.md",
+    "toonflow/apps/web/src/lib/tour/resume.ts",
+    "verification/evidence/v2-m5-tour-resume-20261223/README.md",
+    "verification/evidence/v2-m5-tour-resume-20261223/data/git-baseline-after.json",
+    "verification/evidence/v2-m5-tour-resume-20261223/data/git-baseline.json",
+    "verification/evidence/v2-m5-tour-resume-20261223/data/test-summary.json",
+    "verification/evidence/v2-m5-tour-resume-20261223/data/toolchain.json",
+    "verification/evidence/v2-m5-tour-resume-20261223/evidence-manifest.json",
+    "verification/evidence/v2-m5-tour-resume-20261223/logs/01-m5ProductMaturity.txt",
+    "verification/evidence/v2-m5-tour-resume-20261223/logs/02-m4BrandCopyI18n.txt",
+    "verification/evidence/v2-m5-tour-resume-20261223/logs/03-m3ProjectContentWorkspace.txt",
+    "verification/evidence/v2-m5-tour-resume-20261223/logs/04-typecheck-web.txt",
+    "verification/evidence/v2-m5-tour-resume-20261223/logs/05-web-build-isolated.txt"
+  ],
+  "modifiedExistingPaths": [
+    "toonflow/apps/web/src/lib/tour/state.ts",
+    "toonflow/apps/web/src/lib/tour/types.ts",
+    "toonflow/apps/web/src/lib/tour/controller.ts",
+    "toonflow/apps/web/src/components/tour/TourHost.vue",
+    "toonflow/apps/web/src/lib/localVideoRegistration.ts",
+    "toonflow/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue",
+    "verification/m5ProductMaturity.test.ts",
+    "docs/eVideoV2ProductMaturityM5Plan.md",
+    "docs/eVideoV2ImplementationPlan.md",
+    "verification/README.md"
+  ],
+  "note": "收尾比对：只出现本轮新增（13 个新文件）与上列已存在的未提交/未跟踪文件修改；未删除、清理、回滚或覆盖任何既有未提交工作。"
+}

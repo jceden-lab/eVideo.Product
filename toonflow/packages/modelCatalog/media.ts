@@ -26,7 +26,9 @@ type MediaProfileKey =
   | "kling-video-4.0-flash"
   | "kling-video-3.0"
   | "kling-video-3.0-omni"
-  | "kling-video-o1";
+  | "kling-video-o1"
+  | "happywan-video"
+  | "happywan-prime-video";
 type MediaProfile = Pick<MediaModel, "type" | "mode" | "imageSizes" | "imageRatios" | "durationResolutionMap" | "audio" | "rules">;
 export const localMediaProfiles = {
   "loopback-image": { type: "image", mode: ["text", "singleImage", "multiReference"], imageSizes: ["1K", "2K"], imageRatios: ["1:1", "16:9", "9:16"], rules: [] },
@@ -159,6 +161,40 @@ export const localMediaProfiles = {
       { type: "switch", field: "watermark", title: "同时生成水印版本", value: false },
     ],
   },
+  // HappyWan / HappyWan Prime：OpenAI Videos 协议（POST /v1/videos、GET /v1/videos/{id}、/content）。
+  // 上游只接受公网可访问的素材 URL，不支持 remix；编辑/延长通过 reference_video 素材完成。
+  "happywan-video": {
+    type: "video",
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:10", "videoReference:5", "audioReference:5"]],
+    durationResolutionMap: [
+      { duration: Array.from({ length: 15 }, (_value, index) => index + 1), resolution: ["480P", "720P", "1080P"] },
+    ],
+    audio: "optional",
+    rules: [
+      { type: "select", field: "aspectRatio", title: "画面比例", value: "16:9", options: [
+        { label: "16:9", value: "16:9" }, { label: "9:16", value: "9:16" }, { label: "1:1", value: "1:1" },
+        { label: "4:3", value: "4:3" }, { label: "3:4", value: "3:4" }, { label: "自适应（编辑/延长）", value: "adaptive" },
+      ] },
+      { type: "switch", field: "watermark", title: "添加水印", value: false },
+      { type: "switch", field: "promptExtend", title: "开启提示词改写", value: false },
+    ],
+  },
+  "happywan-prime-video": {
+    type: "video",
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:10", "videoReference:5", "audioReference:5"]],
+    durationResolutionMap: [
+      { duration: Array.from({ length: 15 }, (_value, index) => index + 1), resolution: ["480P", "720P", "1080P"] },
+    ],
+    audio: "optional",
+    rules: [
+      { type: "select", field: "aspectRatio", title: "画面比例", value: "16:9", options: [
+        { label: "16:9", value: "16:9" }, { label: "9:16", value: "9:16" }, { label: "1:1", value: "1:1" },
+        { label: "4:3", value: "4:3" }, { label: "3:4", value: "3:4" }, { label: "自适应（编辑/延长）", value: "adaptive" },
+      ] },
+      { type: "switch", field: "watermark", title: "添加水印", value: false },
+      { type: "switch", field: "promptExtend", title: "开启提示词改写", value: false },
+    ],
+  },
 } satisfies Record<MediaProfileKey, MediaProfile>;
 
 export function projectLocalMedia(catalog: Catalog, adapters: ReadonlySet<MediaAdapter>) {
@@ -171,7 +207,6 @@ export function projectLocalMedia(catalog: Catalog, adapters: ReadonlySet<MediaA
 }
 
 const adapterProfiles = {
-  klingVideoOmni: "kling-video-omni",
   klingVideo: "kling-video-4.0",
   klingImage: "kling-image-4.0",
   klingVideo4: "kling-video-4.0",
@@ -179,12 +214,12 @@ const adapterProfiles = {
   klingVideo3: "kling-video-3.0",
   klingVideo3Omni: "kling-video-3.0-omni",
   klingVideoO1: "kling-video-o1",
+  happywanVideo: "happywan-video",
   loopbackImage: "loopback-image",
   loopbackVideo: "loopback-video",
 } as const satisfies Record<string, MediaProfileKey>;
 
 const profileMediaProfiles = {
-  klingVideoOmni: "kling-video-omni",
   klingVideo45Preview: "kling-video-4.5-preview",
   klingVideo4: "kling-video-4.0",
   klingVideo4Flash: "kling-video-4.0-flash",
@@ -195,6 +230,8 @@ const profileMediaProfiles = {
   klingImage3: "kling-image-3.0",
   klingImage3Omni: "kling-image-3.0-omni",
   klingImageO1: "kling-image-o1",
+  happywan: "happywan-video",
+  "happywan-prime": "happywan-prime-video",
   loopbackImage: "loopback-image",
   loopbackVideo: "loopback-video",
 } as const satisfies Record<ProfileId, MediaProfileKey>;

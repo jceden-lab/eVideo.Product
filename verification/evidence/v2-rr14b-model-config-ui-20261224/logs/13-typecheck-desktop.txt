@@ -1,0 +1,3 @@
+$ bun run --cwd toonflow/apps/desktop typecheck  (exit 0)
+$ bun scripts/build.ts typecheck
+

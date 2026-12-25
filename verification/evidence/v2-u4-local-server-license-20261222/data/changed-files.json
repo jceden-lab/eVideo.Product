@@ -1,0 +1,59 @@
+{
+  "phase": "EVIDEO-V2-U4-LOCAL-SERVER-LICENSE-ENFORCEMENT",
+  "productCode": {
+    "added": [
+      "toonflow/apps/server/src/utils/license/policy.ts",
+      "toonflow/apps/server/src/utils/license/enforcement.ts",
+      "toonflow/apps/server/src/utils/license/index.ts"
+    ],
+    "modified": [
+      "toonflow/apps/server/package.json",
+      "toonflow/apps/server/src/app.ts",
+      "toonflow/apps/server/src/agent/a2a/index.ts",
+      "toonflow/apps/server/src/agent/runtime/index.ts",
+      "toonflow/apps/server/src/agent/tools/index.ts",
+      "toonflow/apps/server/src/utils/creativeRuns.ts",
+      "toonflow/apps/server/src/utils/editing/renderJobs.ts",
+      "toonflow/apps/server/src/utils/ffmpeg/index.ts",
+      "toonflow/apps/server/src/utils/mcp/tools.ts",
+      "toonflow/apps/server/src/utils/media/generation.ts",
+      "toonflow/apps/server/src/utils/media/preview.ts",
+      "toonflow/apps/server/src/utils/media/tasks.ts",
+      "toonflow/apps/server/src/utils/singleAgent/index.ts",
+      "toonflow/apps/desktop/src/index.ts",
+      "toonflow/apps/desktop/src/connection.ts"
+    ]
+  },
+  "verification": {
+    "added": [
+      "verification/serverLicenseTestKit.ts",
+      "verification/serverLicensePolicy.test.ts",
+      "verification/serverLicenseHttpBypass.test.ts",
+      "verification/serverLicenseInternalBypass.test.ts",
+      "verification/serverLicenseGatewayHandoff.test.ts",
+      "verification/serverLicenseIntegration.test.ts"
+    ],
+    "modified": [
+      "verification/README.md",
+      "verification/editing.test.ts",
+      "verification/editingC3.test.ts",
+      "verification/m0Migration.test.ts",
+      "verification/projectModel.test.ts",
+      "verification/r3aProductIdentity.test.ts"
+    ]
+  },
+  "docs": {
+    "added": ["docs/eVideoV2U4LocalServerLicenseEnforcementReport.md"],
+    "modified": ["docs/eVideoV2ImplementationPlan.md", "docs/eVideoV2ProductStrategyAndRoadmap.md"]
+  },
+  "evidence": ["verification/evidence/v2-u4-local-server-license-20261222/"],
+  "notModified": [
+    "toonflow/apps/licenseServer/**（U2 业务规则）",
+    "toonflow/apps/desktop/src/license/**（U3 凭据保护与授权状态机）",
+    "toonflow/packages/modelCatalog/**（R2 真实模型安全闸门）",
+    "toonflow/apps/desktop/installer/**、scripts/**、electrobun.config.ts（打包与安装器）",
+    "toonflow/apps/web/**、toonflow/bun.lock、toonflow/package.json",
+    "根目录旧 Alpha 目录（apps/ services/ scripts/ tests/）",
+    "既有证据目录与构建产物（toonflow/build/**）"
+  ]
+}

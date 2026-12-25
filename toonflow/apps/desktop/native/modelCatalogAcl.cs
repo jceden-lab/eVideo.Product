@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
 internal static class modelCatalogAcl
@@ -640,33 +641,17 @@ internal static class modelCatalogAcl
 
     private static void checkDefaultParents(string eVideoRoot, string dataRoot, SecurityIdentifier user)
     {
-        if (Directory.Exists(eVideoRoot))
+        // ACT: P0-10 口径修订（2026-12-23）：eVideoV2 与 data 是 eVideo 多个自有数据共用根
+        //（user-profile、授权凭据目录 license 等），父目录只校验自身安全属性（owner、受保护 DACL、
+        //访问权、非重解析点），不再按名称枚举兄弟条目；未知兄弟条目不阻塞、也不会被递归修改 ACL。
+        //模型目录自身的专用性仍由 checkCatalogContent 与逐文件 ACL 校验把关。
+        foreach (var parent in new[] { eVideoRoot, dataRoot })
         {
-            verifyRepairableDirectory(eVideoRoot, user, "CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-            foreach (var child in Directory.GetFileSystemEntries(eVideoRoot))
+            if (!Directory.Exists(parent)) continue;
+            verifyRepairableDirectory(parent, user, "CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
+            foreach (var child in Directory.GetFileSystemEntries(parent))
             {
-                if (!Directory.Exists(child) || !Path.GetFileName(child).Equals("data", StringComparison.OrdinalIgnoreCase)
-                    || isReparse(child))
-                    throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-            }
-        }
-        if (Directory.Exists(dataRoot))
-        {
-            verifyRepairableDirectory(dataRoot, user, "CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-            foreach (var child in Directory.GetFileSystemEntries(dataRoot))
-            {
-                var name = Path.GetFileName(child);
                 if (isReparse(child))
-                    throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-                // ACT: 正式用户资料与模型目录共用默认数据根；手动测试资料只由编译期开关启用。
-                if (Directory.Exists(child))
-                {
-                    if (!name.Equals("localModelCatalog", StringComparison.OrdinalIgnoreCase))
-                        throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
-                }
-                else if (!File.Exists(child)
-                    || (!name.Equals("user-profile.json", StringComparison.OrdinalIgnoreCase)
-                        && !name.Equals("manual-test-profile.json", StringComparison.OrdinalIgnoreCase)))
                     throw new AclFailure("CATALOG_DEFAULT_PARENT_NOT_DEDICATED");
             }
         }
@@ -717,11 +702,16 @@ internal static class modelCatalogAcl
         var configuredLocalAppData = text(request, "localAppDataRoot", true);
         var local = configuredLocalAppData == null ? localAppData() : fullPath(configuredLocalAppData);
         requirePlainDirectory(local, true);
-        var eVideo = Path.Combine(local, "eVideo");
+        var directoryName = text(request, "userDataDirectoryName");
+        if (directoryName == null || !Regex.IsMatch(directoryName, "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"))
+            throw new AclFailure("CATALOG_SECURITY_PATH_INVALID");
+        var eVideo = Path.Combine(local, directoryName);
         var data = Path.Combine(eVideo, "data");
+        var declaredRoot = fullPath(text(request, "userDataRoot"));
         var catalog = fullPath(text(request, "catalogDirectory"));
         var backup = fullPath(text(request, "backupDirectory"));
-        if (!samePath(catalog, Path.Combine(data, "localModelCatalog"))
+        if (!samePath(declaredRoot, data)
+            || !samePath(catalog, Path.Combine(data, "localModelCatalog"))
             || !samePath(backup, Path.Combine(catalog, "backups")))
             throw new AclFailure("CATALOG_SECURITY_PATH_INVALID");
         checkDefaultParents(eVideo, data, user);

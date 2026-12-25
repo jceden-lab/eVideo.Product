@@ -1,0 +1,23 @@
+{
+  "name": "@toonflow/licenseServer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "migrate": "bun src/migrate.ts",
+    "build": "bun build src/index.ts --target=bun --minify --outdir build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@toonflow/file": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.2.1",
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/express": "^5.0.6",
+    "typescript": "^7.0.2"
+  }
+}

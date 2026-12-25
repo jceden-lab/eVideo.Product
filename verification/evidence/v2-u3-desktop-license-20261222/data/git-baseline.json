@@ -1,0 +1,57 @@
+{
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "behind": 0,
+  "stash": 0,
+  "staged": 0,
+  "baseline": {
+    "trackedModified": 52,
+    "untrackedEntries": 24,
+    "note": "U2 收尾后、U3 开工前的只读基线（含 R1–R3 与 U2 既有改动）"
+  },
+  "final": {
+    "trackedModified": 55,
+    "untrackedEntries": 33,
+    "note": "含本轮 U3 新增的未跟踪文件与证据目录"
+  },
+  "u3ModifiedTrackedFiles": [
+    "toonflow/apps/desktop/src/connection.ts",
+    "toonflow/apps/desktop/src/index.ts",
+    "toonflow/apps/web/src/App.vue",
+    "toonflow/apps/web/src/main.ts",
+    "toonflow/apps/web/src/components/settings/index.vue",
+    "toonflow/apps/web/src/components/studio/workbenchUserCard.vue",
+    "verification/README.md"
+  ],
+  "u3NewFiles": [
+    "toonflow/apps/desktop/src/license/licenseProtocol.ts",
+    "toonflow/apps/desktop/src/license/licenseClient.ts",
+    "toonflow/apps/desktop/src/license/licenseConfig.ts",
+    "toonflow/apps/desktop/src/license/licenseCredentialStore.ts",
+    "toonflow/apps/desktop/src/license/licenseState.ts",
+    "toonflow/apps/desktop/src/license/licenseOperationPolicy.ts",
+    "toonflow/apps/desktop/src/license/licenseGate.ts",
+    "toonflow/apps/desktop/src/license/licenseController.ts",
+    "toonflow/apps/desktop/src/license/licenseBridge.ts",
+    "toonflow/apps/web/src/lib/license.ts",
+    "toonflow/apps/web/src/stores/license.ts",
+    "toonflow/apps/web/src/components/license/licenseLoginDialog.vue",
+    "toonflow/apps/web/src/components/license/licenseNotice.vue",
+    "toonflow/apps/web/src/components/settings/panels/license/index.vue",
+    "verification/desktopLicense.test.ts",
+    "verification/desktopLicenseGateway.test.ts",
+    "verification/evidence/v2-u3-desktop-license-20261222/",
+    "docs/eVideoV2U3DesktopLicenseIntegrationReport.md"
+  ],
+  "untouched": [
+    "toonflow/apps/licenseServer/**（U2 授权服务业务规则未改动）",
+    "toonflow/packages/modelCatalog/** 与 R2 真实模型安全闸门",
+    "toonflow/apps/server/**（本轮未修改任何 Local Server 源码）",
+    "toonflow/packages/multiTenant/**",
+    "toonflow/apps/desktop/installer/**、scripts/packageWindows*.ts、electrobun.config.ts",
+    "旧 Alpha 目录（apps/、services/、scripts/、tests/）与既有安装包/验收证据"
+  ],
+  "gitCommandsRun": "只读命令（status/log/rev-parse/rev-list/diff）；未执行 commit、push、reset、clean、restore、checkout、rebase、merge、stash"
+}

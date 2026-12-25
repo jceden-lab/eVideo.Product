@@ -1,0 +1,35 @@
+PASS [wp1-health] 隔离 internal-test 授权服务回环健康
+PASS [wp1-tenant-create] 管理员创建合成测试租户
+PASS [wp1-owner-account-create] 管理员创建固定到期日测试账号
+PASS [wp3-device1-login] 设备 1 登录激活
+PASS [wp3-device2-login] 设备 2 登录激活
+PASS [wp3-device-list] 设备列表显示两台有效设备（额度 2）
+PASS [wp3-device3-rejected] 第三台设备登录被拒绝
+PASS [wp3-verify-before-revoke] 设备 1 撤销前验证通过
+PASS [wp3-admin-revoke-device1] 管理员撤销设备 1
+PASS [wp3-verify-after-device-revoke] 设备 1 撤销后下一次验证被拒绝
+PASS [wp3-refresh-after-device-revoke] 设备 1 撤销后刷新令牌同样被拒绝
+PASS [wp3-device-slot-released] 设备撤销后释放槽位，第三台设备可激活
+PASS [wp3-user-disabled] 用户禁用后下一次验证/登录被拒绝
+PASS [wp3-user-enabled] 用户重新启用后验证恢复
+PASS [wp3-tenant-disabled] 租户禁用后下一次验证/登录被拒绝
+PASS [wp3-tenant-enabled] 租户重新启用后验证恢复
+PASS [wp3-entitlement-expired] 授权到期后下一次验证/刷新被拒绝
+PASS [wp3-admin-extend] 管理员延期后账号重新获得授权
+PASS [wp3-admin-extend-rejects-earlier] 管理员延期只接受晚于当前到期时间
+PASS [wp3-device-cleanup] 自动化检查结束后释放测试账号设备槽位
+PASS [wp2-desktop-start] Desktop 授权客户端启动并生成 DPAPI deviceKey
+PASS [wp2-desktop-login] Desktop 授权客户端登录成功并展示授权身份
+PASS [wp2-dpapi-credential-file] Refresh Token / deviceKey 仅以 DPAPI 保护形式落盘
+PASS [wp2-desktop-restart-restore] Desktop 重启（新进程）后凭据读取与授权恢复
+PASS [wp4-server-stop] 停止隔离 internal-test 授权服务
+PASS [wp4-restricted-on-service-down] 授权服务不可用时受保护操作在线确认失败并进入受限
+PASS [wp5-restricted-readonly-allowed] 受限状态只读浏览仍放行（网关授权门）
+PASS [wp5-restricted-creative-rejected] 受限状态项目/素材写入、媒体生成、Agent、FFmpeg、渲染全部拒绝
+PASS [wp4-server-restart] 重新启动隔离 internal-test 授权服务
+PASS [wp4-recover-after-service-restart] 服务恢复后客户端重新验证并恢复授权
+PASS [wp5-authorized-protected-allowed] 授权恢复后受保护入口重新放行
+PASS [wp2-credential-directory-cleanup] 隔离 DPAPI 凭据目录已清理
+PASS [wp1-server-status-running] 验收结束时隔离授权服务运行中且仅监听回环
+PASS [wp3-owner-device-slots-free] 交接前测试账号无占用设备，两个槽位留给负责人人工验收
+U5L2_LIVE_ACCEPTANCE={"total":34,"passed":34,"failed":0,"failedIds":[]}

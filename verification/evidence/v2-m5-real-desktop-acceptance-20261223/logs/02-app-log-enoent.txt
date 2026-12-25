@@ -1,0 +1,8 @@
+[2026-12-23T13:04:25.432Z] [error] Error: ENOENT: no such file or directory, realpath 'C:\Users\love_\eVideoAcceptance\v2-m5-real-desktop-20261223\acc\workspaces\m5-empty\assets\videos'
+  code: 'ENOENT',
+  path: 'C:\\Users\\love_\\eVideoAcceptance\\v2-m5-real-desktop-20261223\\acc\\workspaces\\m5-empty\\assets\\videos',
+  syscall: 'realpath',
+[2026-12-23T13:06:12.502Z] [error] Error: ENOENT: no such file or directory, realpath 'C:\Users\love_\eVideoAcceptance\v2-m5-real-desktop-20261223\acc\workspaces\m5-empty\assets\videos'
+  code: 'ENOENT',
+  path: 'C:\\Users\\love_\\eVideoAcceptance\\v2-m5-real-desktop-20261223\\acc\\workspaces\\m5-empty\\assets\\videos',
+  syscall: 'realpath',

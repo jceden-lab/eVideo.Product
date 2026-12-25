@@ -38,8 +38,8 @@ export async function createAgentModel(providerId: string, modelId: string, thin
       // ACT: 默认不传推理参数，避免 SDK 把内部 off 升到模型支持的首档。
       id: model.id, name: model.label, reasoning: configured.thinkingLevel === undefined ? false : model.reasoning, thinkingLevelMap: model.thinkingLevelMap,
       compat: configured.thinkingLevel === undefined ? { ...model.compat, supportsMidConvoEffort: false } : model.compat,
-      // ACT: 保留图片输入，由实际供应方判断该模型是否支持。
-      input: ["text", "image"],
+      // ACT: 只有模型在模型目录中显式声明 `vision` 能力时才注册图片输入；chat 不会自动带来识图。
+      input: configured.supportsVision ? ["text", "image"] : ["text"],
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
       contextWindow: model.contextWindow, maxTokens: model.maxOutputTokens,
     }],

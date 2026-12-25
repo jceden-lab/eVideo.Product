@@ -1,0 +1,61 @@
+{
+  "scannedAt": "2026-12-24T06:42:58.067Z",
+  "evidenceDirectory": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-u5-l3-t0-local-https-20261224",
+  "evidenceFileCount": 36,
+  "evidenceFindings": {
+    "harness/captureEnvironment.ps1": [
+      "absoluteCertificateDirectoryPath"
+    ],
+    "harness/prepareCertificates.ps1": [
+      "absoluteCertificateDirectoryPath"
+    ],
+    "harness/redactionScan.ts": [
+      "keyMarker:-----BEGIN PRIVATE KEY-----",
+      "keyMarker:-----BEGIN RSA PRIVATE KEY-----",
+      "keyMarker:-----BEGIN EC PRIVATE KEY-----",
+      "pemCertificateBody"
+    ],
+    "harness/runLifecycleVerification.ps1": [
+      "absoluteCertificateDirectoryPath"
+    ]
+  },
+  "evidenceFindingsByBucket": {
+    "logs": {},
+    "data": {},
+    "harness": {
+      "harness/captureEnvironment.ps1": [
+        "absoluteCertificateDirectoryPath"
+      ],
+      "harness/prepareCertificates.ps1": [
+        "absoluteCertificateDirectoryPath"
+      ],
+      "harness/redactionScan.ts": [
+        "keyMarker:-----BEGIN PRIVATE KEY-----",
+        "keyMarker:-----BEGIN RSA PRIVATE KEY-----",
+        "keyMarker:-----BEGIN EC PRIVATE KEY-----",
+        "pemCertificateBody"
+      ],
+      "harness/runLifecycleVerification.ps1": [
+        "absoluteCertificateDirectoryPath"
+      ]
+    },
+    "other": {}
+  },
+  "evidenceLogsClean": true,
+  "evidenceDataClean": true,
+  "evidenceHarnessNote": "harness/ 是可复现的验证脚本：3 个脚本含本次临时 TLS 目录的默认参数值；redactionScan.ts 自身含检测用 PEM 标记字面量。均不含私钥内容。",
+  "repository": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product",
+  "repositoryFileCount": 277975,
+  "repositoryPrivateKeyMarkerHits": [
+    {
+      "path": "out/toonflowAlphaTools/npmCache/jose@6.2.12@@@1/dist/webapi/key/import.js",
+      "bytes": 2279,
+      "lastWriteTime": "2026-11-25T07:02:17.231Z"
+    }
+  ],
+  "repositoryCertificateDirectoryPathHits": [
+    "docs/eVideoV2ReleaseReadinessInventory.md"
+  ],
+  "repositoryPemOrKeyFileNames": [],
+  "repositoryCertificateDirectoryPathClean": false
+}

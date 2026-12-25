@@ -1,0 +1,87 @@
+{
+  "toonflowCanvas": true,
+  "nodes": [
+    {
+      "id": "5dcf7d3d-b9cb-46ba-a556-4c58c234b5f3",
+      "type": "remote-textNode",
+      "initialized": false,
+      "position": {
+        "x": 504,
+        "y": 460
+      },
+      "data": {
+        "label": "文本",
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "VIDEO",
+              "IMAGE",
+              "STRING",
+              "FILE"
+            ],
+            "label": "视频、图片、文本、文件输入"
+          },
+          {
+            "id": "text",
+            "type": "source",
+            "dataType": "STRING",
+            "label": "文本输出"
+          }
+        ],
+        "outputs": {},
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": ""
+            }
+          ]
+        ],
+        "model": "",
+        "textPath": "assets/5dcf7d3d-b9cb-46ba-a556-4c58c234b5f3/content.md"
+      }
+    },
+    {
+      "id": "455d1ef8-479e-4ab0-bd8c-1e31ed1cbcca",
+      "type": "remote-textNode",
+      "initialized": false,
+      "position": {
+        "x": 614,
+        "y": 713
+      },
+      "data": {
+        "label": "粘贴文本.txt",
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "VIDEO",
+              "IMAGE",
+              "STRING",
+              "FILE"
+            ],
+            "label": "视频、图片、文本、文件输入"
+          },
+          {
+            "id": "text",
+            "type": "source",
+            "dataType": "STRING",
+            "label": "文本输出"
+          }
+        ],
+        "outputs": {},
+        "model": "",
+        "textPath": "assets/455d1ef8-479e-4ab0-bd8c-1e31ed1cbcca/content.md"
+      }
+    }
+  ],
+  "edges": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

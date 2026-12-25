@@ -19,10 +19,16 @@
       </button>
     </div>
   </div>
+  <div v-else class="canvasEmpty canvasBoundary" role="note" aria-label="画布说明">
+    <div class="boundaryHint">
+      <icon-info-circle :size="20" aria-hidden="true" />
+      <div><strong>当前画布暂无内容</strong><span>通过 AI 创作生成的内容保存在当前项目中，不会自动添加到画布。</span></div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { IconBox, IconClick } from "@tabler/icons-vue";
+import { IconBox, IconClick, IconInfoCircle } from "@tabler/icons-vue";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { getNodeIcon } from "../loadNodeComponent";
 
@@ -110,6 +116,25 @@ const actions = [
         background: var(--el-fill-color-darker);
       }
     }
+  }
+
+  &.canvasBoundary .boundaryHint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    max-width: min(100%, 460px);
+    padding: 12px 16px;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--el-bg-color-overlay) 82%, transparent);
+    color: var(--el-text-color-secondary);
+    text-align: start;
+
+    > svg { flex: none; }
+    > div { display: grid; gap: 3px; }
+    strong { color: var(--el-text-color-regular); font-size: 13px; font-weight: 600; }
+    span { font-size: 12px; line-height: 1.6; }
   }
 }
 </style>

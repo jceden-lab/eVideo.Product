@@ -1,3 +1,5 @@
+import { translate } from "@toonflow/i18n";
+
 export const creativePlanHistoryUnavailableMessage = "该创作计划记录未随项目迁移到当前环境。项目中的创作内容和已生成素材不受影响。";
 
 export type CreativePlanLoadFailure = {
@@ -23,15 +25,15 @@ export function classifyCreativePlanLoadError(cause: unknown): CreativePlanLoadF
   const response = failure?.response;
   const status = typeof response?.status === "number" ? response.status : undefined;
   if (status === 404) {
-    return { kind: "unavailable", message: creativePlanHistoryUnavailableMessage };
+    return { kind: "unavailable", message: translate("该创作计划记录未随项目迁移到当前环境。项目中的创作内容和已生成素材不受影响。") };
   }
-  const detail = messageText(response?.data?.message) || messageText(failure?.message) || "未知错误";
+  const detail = messageText(response?.data?.message) || messageText(failure?.message) || translate("未知错误");
   if (status !== undefined) {
-    return { kind: "error", message: `读取创作计划失败（HTTP ${status}）：${detail}` };
+    return { kind: "error", message: translate("读取创作计划失败（HTTP {0}）：{1}", [status, detail]) };
   }
   const networkCode = messageText(failure?.code);
   if (networkCode.startsWith("ERR_") || /network|fetch|connection|connect|timeout|socket/i.test(detail)) {
-    return { kind: "error", message: `无法连接本机服务，创作计划未加载：${detail}` };
+    return { kind: "error", message: translate("无法连接本机服务，创作计划未加载：{0}", [detail]) };
   }
-  return { kind: "error", message: `读取创作计划失败：${detail}` };
+  return { kind: "error", message: translate("读取创作计划失败：{0}", [detail]) };
 }

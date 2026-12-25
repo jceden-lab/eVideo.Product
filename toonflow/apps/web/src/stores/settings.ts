@@ -2,6 +2,7 @@ import { accentSchemes, type AccentScheme } from "@/lib/accentSchemes";
 import axios from "axios";
 import { windowsInternalAlpha } from "@toonflow/assets/productBrand";
 import { normalizeLocale } from "@toonflow/i18n";
+import { translate } from "@toonflow/i18n/vue";
 import { computed, nextTick, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { getNodeModelKey, invalidateNodeModels, readNodeModels, subscribeNodeModels } from "@toonflow/nodes-scaffold/nodeAi";
@@ -12,6 +13,7 @@ import type { ReasoningEfforts, ThinkingLevel } from "@toonflow/server/modelReas
 import type { ProviderSources } from "@toonflow/server/channel";
 import type { ChatCatalogItemV2, ChatCatalogResponseV2, ChatCatalogState } from "../../../../packages/modelCatalog/chat";
 import http from "@/lib/http";
+import { createStoreBucketStorage } from "@/lib/devicePreferenceStorage";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import "element-plus/es/components/message/style/css";
 
@@ -51,6 +53,23 @@ export const settingsStorage = {
     settings.value.stores = { ...(settings.value.stores as Record<string, unknown> | undefined), [key]: JSON.parse(value) };
   },
 };
+
+function settingsStores() {
+  const stores = settings.value.stores;
+  return stores && typeof stores === "object" && !Array.isArray(stores) ? stores as Record<string, unknown> : {};
+}
+
+/**
+ * EVIDEO-V2-M5-ACCEPTANCE-DEFECT-CLOSURE（D-02）：设备级界面状态存储。
+ *
+ * 直接复用既有 `settings.stores` 桶（服务端数据目录下的 settings.json，随设置自动保存），
+ * 与项目列表、文档布局等界面状态同一机制：同一台设备 / 同一个数据目录下跨进程稳定，
+ * 不依赖每次启动都不同的 `http://127.0.0.1:<随机端口>` origin，也不写项目文件。
+ */
+export const devicePreferenceStorage = createStoreBucketStorage(
+  () => settingsStores(),
+  next => { settings.value.stores = next; },
+);
 
 type UiDefaults = {
   appearancePresetVersion: number;
@@ -234,6 +253,7 @@ type ResolvedAiModel = {
   reference?: { connectionId: string; modelId: string };
   credentialStatus?: "stored" | "missing" | "unavailable";
   isDefault?: boolean;
+  executionKind?: "real" | "synthetic";
 };
 const availableModels = ref<ResolvedAiModel[]>([]);
 export const modelChoices = computed(() => availableModels.value.map(model => ({ ...model, value: getNodeModelKey(model) })));
@@ -243,13 +263,13 @@ export const chatCatalogError = ref("");
 let chatCatalogRequest = 0;
 
 export const chatCatalogLabel = computed(() => {
-  if (chatCatalogLoading.value) return "正在读取模型…";
-  if (chatCatalogError.value) return "模型列表读取失败";
-  if (!chatCatalog.value || chatCatalog.value.state === "not_initialized") return "模型配置尚未初始化";
-  if (chatCatalog.value.state === "empty") return "暂无可用模型";
-  if (chatCatalog.value.state === "credentials_missing") return "模型凭据缺失";
-  if (chatCatalog.value.defaultStatus === "invalid") return "默认模型已失效";
-  return "选择模型";
+  if (chatCatalogLoading.value) return translate("正在读取模型…");
+  if (chatCatalogError.value) return translate("模型列表读取失败");
+  if (!chatCatalog.value || chatCatalog.value.state === "not_initialized") return translate("模型配置尚未初始化");
+  if (chatCatalog.value.state === "empty") return translate("尚未配置对话模型");
+  if (chatCatalog.value.state === "credentials_missing") return translate("模型凭据缺失");
+  if (chatCatalog.value.defaultStatus === "invalid") return translate("默认模型已失效");
+  return translate("选择模型");
 });
 
 function applyModelReasoning(models: ResolvedAiModel[]) {
@@ -273,14 +293,16 @@ export async function refreshModelChoices(fresh = false, signal?: AbortSignal) {
       if (data.code !== 200 || !Array.isArray(data.data)) throw new Error(data.message || "读取模型目录失败");
       if (version !== multiTenantVersion || request !== chatCatalogRequest) return;
       const defaultStatus = headers["x-toonflow-chat-default-status"];
+      // 内置本机合成对话只保留为工程测试能力，不作为正式创作入口的候选模型。
+      const realModels = data.data.filter(model => model.executionKind !== "synthetic");
       chatCatalog.value = {
-        state: (headers["x-toonflow-chat-catalog-state"] ?? (data.data.length ? "ready" : "empty")) as ChatCatalogState,
+        state: (realModels.length ? headers["x-toonflow-chat-catalog-state"] ?? "ready" : "empty") as ChatCatalogState,
         revision: Number(headers["x-toonflow-chat-catalog-revision"] ?? 0),
-        models: data.data,
-        defaultChat: data.data.find(model => model.isDefault)?.reference ?? null,
+        models: realModels,
+        defaultChat: realModels.find(model => model.isDefault)?.reference ?? null,
         defaultStatus: defaultStatus === "valid" || defaultStatus === "invalid" ? defaultStatus : "none",
       };
-      applyModelReasoning(data.data.map(model => ({
+      applyModelReasoning(realModels.map(model => ({
         providerId: model.providerId,
         providerLabel: model.providerLabel,
         modelId: model.modelId,
@@ -294,6 +316,7 @@ export async function refreshModelChoices(fresh = false, signal?: AbortSignal) {
         reference: model.reference,
         credentialStatus: model.credentialStatus,
         isDefault: model.isDefault,
+        executionKind: model.executionKind,
       })));
     } catch (error) {
       if (request !== chatCatalogRequest || signal?.aborted) return;

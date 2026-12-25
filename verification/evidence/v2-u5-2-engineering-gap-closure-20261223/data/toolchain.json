@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-12-23T09:53:06.6538579+08:00",
+  "pathBun": "1.3.13",
+  "lockedBun": "1.4.4",
+  "lockedBunPath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+  "node": "v24.19.0",
+  "electrobun": "2.0.5",
+  "nsis": "v3.13",
+  "cscExists": true,
+  "sevenZipExists": true,
+  "toonflowDependenciesInstalled": true,
+  "licenseServerDependenciesInstalled": true,
+  "hutchLockExists": true
+}

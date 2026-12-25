@@ -1,0 +1,54 @@
+Window: "eVideo V2", App: bun.exe.
+	0 window (窗口) eVideo V2 Secondary Actions: Raise
+		1 pane (窗格)
+			34 pane (窗格)
+			35 pane (窗格)
+			36 pane (窗格)
+			37 pane (窗格)
+			3 pane (窗格) eVideo V2
+				4 pane (窗格) (disabled)
+				5 pane (区域) eVideo V2 - Web 内容
+					6 pane (区域)
+						7 pane (区域)
+						8 pane (区域)
+							9 pane (区域)
+								10 document (文档) eVideo V2 Value: http://127.0.0.1:59900/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+									38 group (组)
+										39 window (对话框) 从这里开始创作 Secondary Actions: Raise
+											40 group (标题)
+												41 text (文本) 新手导览 · 首次进入
+												42 text (文本) 1 / 4
+											43 text (标题) 从这里开始创作 ID: tourStepTitle
+											44 text (文本) 在上面写下你想做的内容，选好项目文件夹和对话模型后发送。AI 会先给你一份创作计划，确认之后才会写入项目。
+											45 group (页脚)
+												46 button (按钮) 跳过本次导览
+												47 button (按钮) (disabled) 上一步
+												48 button (按钮) 下一步
+								26 pane (区域)
+		27 title bar (标题栏) (settable, string) Value: eVideo V2
+			28 menu bar (菜单栏) 系统 ID: MenuBar
+				29 menu item (菜单项) 系统
+			30 button (按钮) 最小化
+			31 button (按钮) 最大化
+			32 button (按钮) 关闭
+
+Document text: ```
+新手导览 · 首次进入
+1 / 4
+从这里开始创作
+在上面写下你想做的内容，选好项目文件夹和对话模型后发送。AI 会先给你一份创作计划，确认之后才会写入项目。
+跳过本次导览
+上一步
+下一步
+```
+
+Focused element: 3 pane (窗格) eVideo V2
+
+Document text:
+新手导览 · 首次进入
+1 / 4
+从这里开始创作
+在上面写下你想做的内容，选好项目文件夹和对话模型后发送。AI 会先给你一份创作计划，确认之后才会写入项目。
+跳过本次导览
+上一步
+下一步

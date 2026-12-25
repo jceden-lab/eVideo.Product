@@ -1,0 +1,61 @@
+{
+  "capturedAt": "2026-12-21T10:17:53.4341568+08:00",
+  "gitHead": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "gitBranch": "V1.0.0.0_dev",
+  "porcelainCount": 110,
+  "preexistingAssets": [
+    {
+      "asset": "startupLauncher.exe",
+      "sha256AtPostCheck": "3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093",
+      "sha256AtPreflight": "3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093",
+      "unchanged": true
+    },
+    {
+      "asset": "settings.json",
+      "sha256AtPostCheck": "8fa05b9702232dfda366351923f89f24cb72bcf804393455a06febdc69afac78",
+      "sha256AtPreflight": "8fa05b9702232dfda366351923f89f24cb72bcf804393455a06febdc69afac78",
+      "unchanged": true
+    },
+    {
+      "asset": "eVideo.ini",
+      "sha256AtPostCheck": "0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87",
+      "sha256AtPreflight": "0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87",
+      "unchanged": true
+    },
+    {
+      "asset": "UninstallNSIS.exe",
+      "sha256AtPostCheck": "a86078b13895e898fca8dc164388224ee895e26d6c9f1df2e4ca837cd442cbc2",
+      "sha256AtPreflight": "a86078b13895e898fca8dc164388224ee895e26d6c9f1df2e4ca837cd442cbc2",
+      "unchanged": true
+    },
+    {
+      "asset": "modelCatalog.sqlite-wal",
+      "sha256AtPostCheck": "d185931bfda4ad425f66dbad59f97be3ef947cf1709b62c38df134191516b7de",
+      "sha256AtPreflight": "d185931bfda4ad425f66dbad59f97be3ef947cf1709b62c38df134191516b7de",
+      "unchanged": true
+    },
+    {
+      "asset": "manual-test-profile.json",
+      "sha256AtPostCheck": "795f0b25d2e93b92f7c8423a92c912c65030337c262f8bc6e0ab191396c7578e",
+      "sha256AtPreflight": "795f0b25d2e93b92f7c8423a92c912c65030337c262f8bc6e0ab191396c7578e",
+      "unchanged": true
+    },
+    {
+      "asset": "modelCatalog.sqlite",
+      "sha256AtPostCheck": "51f22341a967931acb3f9be0ed4a489c043a44b5dc258b756c080ecf4085c9e3",
+      "sha256AtPreflight": "51f22341a967931acb3f9be0ed4a489c043a44b5dc258b756c080ecf4085c9e3",
+      "unchanged": true
+    }
+  ],
+  "allAssetsUnchanged": true,
+  "uninstallKeysMatching": [
+    "local.evideo.desktop.stable",
+    "local.toonflow.desktop.stable"
+  ],
+  "v2InstallDirStillAbsent": true,
+  "v2UserDataRootStillAbsent": true,
+  "productProcessCount": 0,
+  "installerOrUninstallerExecutedThisRound": false,
+  "note": "收尾只读复核：既有资产哈希与预检一致；未出现 V2 安装或数据目录；无产品进程。",
+  "porcelainCountNote": "预检时 102 条；差值仅为本轮在 verification/evidence/v2-r3-windows-installation-20261221/ 下新建的未跟踪证据文件，无已跟踪文件被修改。"
+}

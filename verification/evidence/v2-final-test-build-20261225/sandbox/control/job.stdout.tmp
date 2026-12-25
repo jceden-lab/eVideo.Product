@@ -1,0 +1,38 @@
+copied app.log: 544 bytes
+--- full app.log
+[2026-12-25T03:09:32.612Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Fri Dec 25 11:09:32 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-25T03:09:33.632Z] [log] 桌面服务：http://127.0.0.1:59595
+[2026-12-25T03:10:20.798Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/AUTHENTICATING
+[2026-12-25T03:10:20.938Z] [info] 授权状态：AUTHENTICATING/AUTHENTICATING -> UNAUTHENTICATED/INVALID_CREDENTIALS
+[Fri Dec 25 11:16:20 2026] File dialog cancelled or no selection made
+--- installed tree (top)
+
+Name                       Length 
+----                       ------ 
+app                               
+data                              
+self-extraction                   
+WebView2                          
+.electrobun-uninstall.json 450    
+eVideoV2.ini               142    
+uninstall.exe              1298432
+UninstallNSIS.exe          61393  
+闪退请双击我兼容运行.bat             116    
+
+
+
+--- data dir
+
+FullName                                                                                          Length
+--------                                                                                          ------
+C:\Users\WDAGUtilityAccount\AppData\Local\eVideoV2\data\user-profile.json                            225
+C:\Users\WDAGUtilityAccount\AppData\Local\eVideoV2\data\license\licenseCredentials.json              442
+C:\Users\WDAGUtilityAccount\AppData\Local\eVideoV2\data\localModelCatalog\modelCatalog.sqlite       4096
+C:\Users\WDAGUtilityAccount\AppData\Local\eVideoV2\data\localModelCatalog\modelCatalog.sqlite-shm  32768
+C:\Users\WDAGUtilityAccount\AppData\Local\eVideoV2\data\localModelCatalog\modelCatalog.sqlite-wal  20632
+
+
+
+--- desktop shortcut
+True

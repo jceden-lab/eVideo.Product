@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T05:39:45.620Z",
+  "files": [
+    {
+      "path": "data/changed-files.json",
+      "bytes": 1921,
+      "sha256": "c30c1c62cfa7ad067c42a997147c966d0019dc4ab7de221d74220e0730f26fe3"
+    },
+    {
+      "path": "data/final-worktree.json",
+      "bytes": 14583,
+      "sha256": "8a81b8e1f8d9afde4ab4de03958b75ebd098189806b0f0f82cde7267c1aa2dc3"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 529,
+      "sha256": "8a6b320b386e08bb78f5a817da2186c611456392a848fa4233cbc1957bdf3a50"
+    },
+    {
+      "path": "data/not-executed.json",
+      "bytes": 1357,
+      "sha256": "c813543b12e41d25c0569020631af6b60793e9cfca352ef31f3941c8f6865697"
+    },
+    {
+      "path": "data/protected-evidence-verification.json",
+      "bytes": 2121,
+      "sha256": "1c9038135911cf3116da48b445371c51b606680b7e6a538772d8a4b11f9b8e36"
+    },
+    {
+      "path": "data/protected-installers.json",
+      "bytes": 697,
+      "sha256": "cf120feaa58ccdc4559900585b5160df5401def3c5196ff9dfd250a9207db7f9"
+    },
+    {
+      "path": "data/protected-main-artifacts.json",
+      "bytes": 1921,
+      "sha256": "9aa69ac2cca1ae13d35469021c2c1d52b1be6a4dcc7432742fa7190192a91059"
+    },
+    {
+      "path": "data/redaction-scan.json",
+      "bytes": 661,
+      "sha256": "bf2988f23347229eb09dc1ae0d764904a3807fb09e80f01a91e80fec59bf0e55"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 3463,
+      "sha256": "886a02fcc959b3a19c9e344a699e96e6e0538a22f84dee87b3ef2e743e71305e"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 467,
+      "sha256": "6f549d45d5fb1122d47e26087ae9498044aaf3b20c33a99eda164cb5808da87b"
+    },
+    {
+      "path": "harness/runU5L1Verification.ps1",
+      "bytes": 13113,
+      "sha256": "9f49f92e93c693b440fa0cbdaa30a3042801749681cd428736c8d5f7e02391de"
+    },
+    {
+      "path": "logs/01-licenseInternalTestReadiness.txt",
+      "bytes": 1162,
+      "sha256": "dd5b4bea6757e288d13e5c680185c739bbacbad4a84d1497018084679f185292"
+    },
+    {
+      "path": "logs/02-licenseReverseProxyBoundary.txt",
+      "bytes": 488,
+      "sha256": "be76a5d9597810b4e3353171e9a393046ce67dff643c8592159e0a2e23c6bf68"
+    },
+    {
+      "path": "logs/03-licenseBuildConfig.txt",
+      "bytes": 1081,
+      "sha256": "1e17315d63b107e702dbf7550a68e81e8b983040609619bfa1f32337f354144e"
+    },
+    {
+      "path": "logs/04-u2-licenseService.txt",
+      "bytes": 2401,
+      "sha256": "52140b505cdac36f1bbd24aa87e5d3752236929a308411b5ce1bf15fdbb2e26c"
+    },
+    {
+      "path": "logs/05-u2-licenseMigrationSafety.txt",
+      "bytes": 730,
+      "sha256": "c18623f773a5b6309aa964f3674a05e6b5623f3bb979dd0315eb0ddf61c8f651"
+    },
+    {
+      "path": "logs/06-u2-licenseWindowsAcl.txt",
+      "bytes": 466,
+      "sha256": "20ecff8e4d028387f7974ea8f4b625327f5a8e623da0e9bd9c09fed4b5f0654e"
+    },
+    {
+      "path": "logs/07-u3-desktopLicense.txt",
+      "bytes": 3021,
+      "sha256": "898a27e20b925ec8333c58546c1e98f3bf76e430853def94e349565d866ffcde"
+    },
+    {
+      "path": "logs/08-u4-serverLicensePolicy.txt",
+      "bytes": 677,
+      "sha256": "2c5816ed2eab765ac0ac8826ff6a96e85db7c73ab536fe0517c9a5169f9801c4"
+    },
+    {
+      "path": "logs/09-u2-licenseServiceSmoke.txt",
+      "bytes": 2231,
+      "sha256": "a76e9301d6e352b02ac20670e818022b7fcb96ecf1de95b6b1684021d0774d04"
+    },
+    {
+      "path": "logs/10-typecheck-licenseServer.txt",
+      "bytes": 16,
+      "sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "path": "logs/11-typecheck-desktop.txt",
+      "bytes": 34,
+      "sha256": "9df57e5a0b95185ca9879b18c6e6fb09ad2129f86cdc0672535c49ceef2ddaad"
+    },
+    {
+      "path": "logs/12-typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/13-typecheck-web.txt",
+      "bytes": 11,
+      "sha256": "f4ec03838879c86c585aed01d70b7736b973449df2408d8094274ac2143e43a5"
+    },
+    {
+      "path": "logs/14-powershell-syntax.txt",
+      "bytes": 271,
+      "sha256": "626f659742b34f02e1e172b72775b72d35d4b97ecec2109cabaf24d41607f643"
+    },
+    {
+      "path": "logs/15-doctor.txt",
+      "bytes": 7427,
+      "sha256": "ef96d8b5af7394f39de5ef1e10232c53c235173363825997d315f69281c5e413"
+    },
+    {
+      "path": "report.md",
+      "bytes": 8903,
+      "sha256": "632451cdd39495b8d910c795e28a0f56d5af0c0b23af1b96cc9d8668fde7e09b"
+    }
+  ]
+}

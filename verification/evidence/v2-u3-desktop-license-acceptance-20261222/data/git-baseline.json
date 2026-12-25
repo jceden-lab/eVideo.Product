@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-22T14:19:10.0365632+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "behind": 0,
+  "stagedEntries": 0,
+  "trackedModified": 55,
+  "untrackedEntries": 33,
+  "stashCount": 0,
+  "worktreeEntryCount": 88,
+  "note": "只读采集；本轮未执行 commit/push/reset/clean/restore/checkout/rebase/merge/stash"
+}

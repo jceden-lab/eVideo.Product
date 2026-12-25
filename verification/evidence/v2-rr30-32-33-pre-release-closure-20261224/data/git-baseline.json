@@ -1,0 +1,37 @@
+{
+  "task": "EVIDEO-V2-RR30-32-33-PRE-RELEASE-PRODUCT-CLOSURE",
+  "capturedAtStart": "2026-12-24T12:19:55+08:00",
+  "capturedAtEnd": "2026-12-24T12:33:23+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "aheadBehind": "ahead 9 / behind 0 (no fetch)",
+  "start": {
+    "porcelainLines": 928,
+    "trackedModified": 121,
+    "untracked": 807,
+    "staged": 0,
+    "stash": 0,
+    "worktrees": 1
+  },
+  "end": {
+    "porcelainLines": 970,
+    "trackedModified": 124,
+    "untracked": 846,
+    "staged": 0,
+    "stash": 0,
+    "worktrees": 1
+  },
+  "gitWriteOperations": [],
+  "protectedLicenseService": {
+    "pid": 9544,
+    "listen": "127.0.0.1:8092",
+    "unchanged": true,
+    "creationDate": "2026-12-23T15:34:14+08:00"
+  },
+  "concurrentModification": {
+    "observedDuringWindow": false,
+    "lastPreExistingWrite": "2026-12-24T12:17:11+08:00 (RR14-B evidence manifest)",
+    "note": "all repository writes after 2026-12-24T12:19:30+08:00 are attributable to this task"
+  }
+}

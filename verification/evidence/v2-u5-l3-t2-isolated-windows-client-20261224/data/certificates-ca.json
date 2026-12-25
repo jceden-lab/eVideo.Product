@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-24T16:39:00+08:00",
+  "note": "Public certificate metadata and fingerprints only. No PEM body, no private key, no key file content was read, copied or written into this evidence directory.",
+  "ca": {
+    "sourceOnOwnerHost": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224\\ca.pem (T0 root CA, reused unchanged since T1c)",
+    "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "serial": "7A0D57706E13E3859383C66001FA59B1C2DB69F9",
+    "sha1Thumbprint": "63654FF4724475C91A783B2D64F110CB42090552",
+    "sha256Fingerprint": "4BD9C2A52CB8C6401E95DA59F39CB3E3388F89FE823E1944AB9775BA23B7D2C4",
+    "fileSha256": "f87b8962c79331967e0e85d34ec3b3815aa43b9d521d77be0905cdc9c8ae2b91",
+    "fileBytes": 1224,
+    "notBeforeUtc": "2026-12-24T06:29:36Z",
+    "notAfterUtc": "2027-01-23T06:29:36Z",
+    "basicConstraints": "CA:TRUE, pathlen:0",
+    "keyUsage": "Certificate Sign, Off-line CRL Signing, CRL Signing",
+    "hasPrivateKeyInHandedFile": false,
+    "matchesOwnerHostCa": {
+      "sha256LeafFingerprintMatched": true,
+      "sha1ThumbprintMatched": true,
+      "hostFileSha256MatchedT1cRecord": true,
+      "verifiedInsideGuestFromMappedCopy": true
+    }
+  },
+  "whatWasTransferredIntoTheIsolatedClient": {
+    "files": ["ca.pem (public root certificate)", "untrusted-ca.pem (public certificate of the unrelated control CA, negative test only)"],
+    "privateKeyFilesTransferred": 0,
+    "caKeyFileMappedIntoGuest": false
+  },
+  "installationInGuest": {
+    "store": "CurrentUser\\Root",
+    "methodThatSucceeded": "certutil.exe -user -addstore Root <mapped ca.pem> inside the disposable guest",
+    "storeCountsBefore": { "CurrentUser\\Root": 15, "LocalMachine\\Root": 15, "CurrentUser\\My": 0, "LocalMachine\\My": 0, "CurrentUser\\CA": 3, "LocalMachine\\CA": 3 },
+    "storeCountsAfter": { "CurrentUser\\Root": 16, "LocalMachine\\Root": 15, "CurrentUser\\My": 0, "LocalMachine\\My": 0, "CurrentUser\\CA": 3, "LocalMachine\\CA": 3 },
+    "presentAfterInCurrentUserRoot": true,
+    "presentAfterInLocalMachineRoot": false,
+    "hasPrivateKeyAfter": false,
+    "leafCertificateInstalledAnywhere": false,
+    "leafLanSha1ThumbprintChecked": "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+    "unrelatedControlCaInstalledAnywhere": false,
+    "storeEnumerationNote": "The guest's very first Cert: provider snapshot (job 00) listed 14/14 root entries; the X509Store enumeration used by job 01 listed 15/15 before the install and 16/15 after. Only CurrentUser\\Root gained the CA; LocalMachine\\Root was unchanged within the same enumeration."
+  },
+  "t0LanLeaf": {
+    "subject": "CN=eVideo U5-L3 T2 Internal Test LAN Leaf",
+    "sha1Thumbprint": "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+    "sha256Fingerprint": "2B7B01EA2BA6DC9C73F3E6328A548A0BF83D5BF5D618CF1B66C339EFE9CCFFCB",
+    "san": "IP:192.168.2.90, IP:127.0.0.1",
+    "note": "served by PID 46032 on 192.168.2.90:8443; the leaf itself was never copied into the guest and never installed"
+  },
+  "unrelatedControlCa": {
+    "subject": "CN=eVideo U5-L3 T0 Untrusted Control CA",
+    "sha1Thumbprint": "0D5039FA673D2E160B10CDFA810852E3944C4269",
+    "sha256Fingerprint": "3E2328AF94741BF6B9806BEE86CEF7CAEBFBAAB159F787D767950EE6A865E726",
+    "useInThisRound": "mapped read-only into the guest and referenced only through NODE_EXTRA_CA_CERTS / curl --cacert for the T2-05 negative test; never installed"
+  },
+  "evidence": ["sandbox/out/00-sandbox-environment.json", "sandbox/out/01-ca-inspection-and-install.json"]
+}

@@ -1,0 +1,2 @@
+# 新 helper 对真实 %LOCALAPPDATA%\eVideoV2\data 执行 ensure（与桌面启动相同请求）
+{"ok":true,"errorCode":null,"currentUserSid":"<当前用户>"}`n# 修订前同一请求返回 CATALOG_DEFAULT_PARENT_NOT_DEDICATED`n

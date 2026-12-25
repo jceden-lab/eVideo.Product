@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-23T14:16:42.8050026+08:00",
+  "bun": "1.4.4",
+  "command": "bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseInternalTestReadiness.test.ts",
+  "reason": "U5-L2 只对 toonflow/apps/licenseServer/deploy/internal-test/Manage-InternalTestLicenseServer.ps1 做了一处最小修复（Get-Content 显式 -Encoding UTF8），因此补跑 U5-L1 静态就绪回归确认未被破坏。",
+  "passed": 8,
+  "failed": 0,
+  "exitCode": 0,
+  "log": "logs/07-u5l1-readiness-regression.txt"
+}

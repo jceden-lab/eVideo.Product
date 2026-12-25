@@ -6,6 +6,7 @@ import {
   type ModelReference,
 } from "./catalogV2";
 import { getProtocolDescriptor, type ProtocolId } from "./protocolRegistryA1";
+import { isBuiltinSyntheticLoopbackConnection } from "./controlledExecution";
 
 export const chatProtocolIds = [
   "openai-completions",
@@ -31,6 +32,11 @@ export type ChatCatalogItemV2 = {
   credentialStatus: ChatCredentialStatus;
   selectable: boolean;
   isDefault: boolean;
+  // 模型是否在目录中显式声明 `vision` 能力并解析到真实协议适配器。
+  // 只有为 true 时运行时才会向该模型发送图片内容；chat 能力不会自动带来识图能力。
+  supportsVision: boolean;
+  // 对话执行来源：真实模型服务，或内置本机合成连接（仅工程测试用）。
+  executionKind: "real" | "synthetic";
 };
 
 export type ChatCatalogState = "ready" | "empty" | "credentials_missing" | "not_initialized";
@@ -67,6 +73,21 @@ function projectModel(snapshot: CatalogSnapshotV2, connection: Connection, model
       buildScope: snapshot.buildScope,
     });
     if (!["openaiCompletions", "openaiResponses", "anthropicMessages"].includes(execution.adapterId)) return undefined;
+    let supportsVision = false;
+    if (model.capabilities.some(capability => capability.id === "vision")) {
+      try {
+        const visionExecution = createExecutionSnapshot(snapshot.catalog, {
+          connectionId: connection.id,
+          modelId: model.id,
+          capabilityId: "vision",
+          buildScope: snapshot.buildScope,
+        });
+        supportsVision = ["openaiCompletions", "openaiResponses", "anthropicMessages"].includes(visionExecution.adapterId)
+          && visionExecution.executionKind === "real";
+      } catch {
+        supportsVision = false;
+      }
+    }
     const credential = credentialStatus(snapshot, connection);
     return {
       providerId: connection.id,
@@ -83,6 +104,8 @@ function projectModel(snapshot: CatalogSnapshotV2, connection: Connection, model
       credentialStatus: credential,
       selectable: credential === "stored",
       isDefault: false,
+      supportsVision,
+      executionKind: isBuiltinSyntheticLoopbackConnection(connection) ? "synthetic" : execution.executionKind,
     };
   } catch {
     return undefined;

@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\rr30PreReleaseProductClosure.test.ts:
+(pass) 正式桌面路径默认不启动、不种入本机合成回环；测试开关只接受显式测试环境值 [0.78ms]
+(pass) 合成模型与回环发现仅存在于测试夹具路径，产品运行路径没有调用方 [54.38ms]
+(pass) verification 显式种子化仍可运行，保留内部自动化测试所需的合成能力 [35.29ms]
+(pass) 模型配置页没有假预览发现、demo 模型或测试域名占位，连接测试与模型发现保持真实入口 [0.80ms]
+(pass) 能力入口与真实能力矩阵一致：Transcription 不在可选入口，非 Kling/HappyWan 图片视频不可选 [0.32ms]
+(pass) 用户可见品牌清理与版权保护同时成立 [0.58ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [1079.00ms]
+[exit=0]

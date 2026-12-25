@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-18T09:38:43.430Z",
+  "files": [
+    {
+      "path": "data/desktop-build-metadata.json",
+      "bytes": 112,
+      "sha256": "07753646553f9c60997926eaf488ff098e54a86c0ea8f092b6c24bdd37065e7c"
+    },
+    {
+      "path": "data/git-state-after.json",
+      "bytes": 3723,
+      "sha256": "c0c27bae4f55391af872cd79decdc73b21773e346c0eb274efca8fb391008f20"
+    },
+    {
+      "path": "data/protected-files-sha256-after.json",
+      "bytes": 2760,
+      "sha256": "04e45cb59f7b65fad7a52e8c47df6e600a2bd9257e68b361d9552554e1183724"
+    },
+    {
+      "path": "data/protected-files-sha256-before.json",
+      "bytes": 2760,
+      "sha256": "04e45cb59f7b65fad7a52e8c47df6e600a2bd9257e68b361d9552554e1183724"
+    },
+    {
+      "path": "data/release-identity-snapshot-v1.json",
+      "bytes": 710,
+      "sha256": "3b36463fd23a83c932a2132ac0a1ad49164a098c00e58b03a53ee77ef81639d8"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 1742,
+      "sha256": "27dc4a2c0ed2ec4fad40c1557ef2e9d210622074fce80286b468b5c15d4db802"
+    },
+    {
+      "path": "logs/build-server.txt",
+      "bytes": 373,
+      "sha256": "d613e1b496e7e27b9b8253ec27ec90ee37aba2fd1c2f9da45088f1032c6db52f"
+    },
+    {
+      "path": "logs/test-controlledModelSafety.txt",
+      "bytes": 1130,
+      "sha256": "a14d5a046647b8ccbaa12285e83f76371b3f0f54f3e2d8a872b24aa1991dbccf"
+    },
+    {
+      "path": "logs/test-node-policy.txt",
+      "bytes": 1330,
+      "sha256": "c0734ed9b7719fca312525c683c9c61a1bf917c2e26073b9c760102b1b776801"
+    },
+    {
+      "path": "logs/test-r3aProductIdentity.txt",
+      "bytes": 1453,
+      "sha256": "c652b5ddcdaa6409519ce6c7266cac75572705aaed7d034b947c87aaa63338d6"
+    },
+    {
+      "path": "logs/typecheck-desktop.txt",
+      "bytes": 34,
+      "sha256": "9df57e5a0b95185ca9879b18c6e6fb09ad2129f86cdc0672535c49ceef2ddaad"
+    },
+    {
+      "path": "logs/typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/typecheck-web.txt",
+      "bytes": 11,
+      "sha256": "f4ec03838879c86c585aed01d70b7736b973449df2408d8094274ac2143e43a5"
+    }
+  ]
+}

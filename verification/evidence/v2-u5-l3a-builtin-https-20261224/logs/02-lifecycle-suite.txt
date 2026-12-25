@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseLifecycleTls.test.ts:
+(pass) U5-L3A 生命周期脚本：新增监听地址/端口/证书/私钥参数与 TLS 环境变量，不按进程名终止进程 [208.43ms]
+(pass) U5-L3A 生命周期：TLS 模式 Start/Status/Health/Stop 行为正确，Stop 不影响受保护 PID 9544 [13473.60ms]
+(pass) U5-L3A 生命周期：参数缺失、不匹配与不安全路径明确失败，且不触碰受保护实例 [11014.24ms]
+(pass) U5-L3A 生命周期：伪造指向受保护实例的 PID 文件时 Stop 不会终止它 [5193.00ms]
+
+ 4 pass
+ 0 fail
+Ran 4 tests across 1 file. [30.96s]

@@ -1,0 +1,2 @@
+{"label":"T1-baseline-CA-installed-no-env","bunVersion":"1.4.4","bunRevision":"38afee6c84fcf48c0edb2466aa4b27d287a59c30","url":"https://127.0.0.1:8443/api/license/health","env":{"NODE_USE_SYSTEM_CA":"","NODE_EXTRA_CA_CERTS":"","NODE_TLS_REJECT_UNAUTHORIZED":null,"SSL_CERT_FILE":""},"caCertificateCounts":{"default":118,"system":140,"bundled":118},"caPemPresentInScope":{"default":false,"system":true,"bundled":false},"fetch":{"ok":false,"errorName":"TypeError","errorCode":"UNABLE_TO_VERIFY_LEAF_SIGNATURE","errorMessage":"unable to verify the first certificate"}}
+

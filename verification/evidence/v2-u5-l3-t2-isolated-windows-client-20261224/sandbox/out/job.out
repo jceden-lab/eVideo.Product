@@ -1,0 +1,10 @@
+﻿[16:37:21.611] JOB08 desktop app launch attempt: begin
+[16:37:26.314] copied dev build: exit=1 files=1734 ms=4610
+[16:37:26.506] files present: launcher=True bun=True mainJs=True launcherSha=f1ff292a33266227
+[16:37:26.558] launcher started pid=6940 EV_LICENSE_SERVICE_URL=https://192.168.2.90:8443 NODE_USE_SYSTEM_CA=1
+[16:37:33.063] waited for desktop local service: ready=True ms=6499
+[16:37:41.329] processCount=2 names=launcher.exe,bun.exe windows=bun.exe :: eVideo
+[16:37:41.337] listening=127.0.0.1:50000,127.0.0.1:49890 tcpToService=0
+[16:37:43.416] cleanup: stopped=6860,6940 remaining=
+[16:37:43.416] JOB08 DONE
+

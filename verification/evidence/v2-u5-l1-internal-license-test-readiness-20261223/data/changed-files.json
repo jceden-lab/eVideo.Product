@@ -1,0 +1,34 @@
+{
+  "note": "Incremental U5-L1 files only; pre-existing U2-U5 dirty work was not reset or overwritten.",
+  "modifiedExisting": [
+    "docs/eVideoV2ImplementationPlan.md",
+    "docs/eVideoV2ProductStrategyAndRoadmap.md",
+    "docs/eVideoV2U5DeploymentReadinessReport.md",
+    "toonflow/apps/desktop/scripts/licenseServiceBuild.ts",
+    "toonflow/apps/desktop/scripts/packageWindows.ts",
+    "toonflow/apps/desktop/src/globals.d.ts",
+    "toonflow/apps/licenseServer/deploy/nginxRateLimit.txt",
+    "toonflow/apps/licenseServer/readme.md",
+    "toonflow/apps/licenseServer/src/config.ts",
+    "toonflow/apps/licenseServer/src/index.ts",
+    "toonflow/apps/licenseServer/src/migrate.ts",
+    "toonflow/packages/assets/licenseServiceConfig.ts",
+    "verification/README.md",
+    "verification/licenseReverseProxyBoundary.test.ts"
+  ],
+  "added": [
+    "docs/eVideoV2U5L1InternalTestLicenseOperations.md",
+    "toonflow/apps/desktop/resources/licenseService.internal-test.template.json",
+    "toonflow/apps/licenseServer/deploy/internal-test/README.md",
+    "toonflow/apps/licenseServer/deploy/internal-test/Manage-InternalTestLicenseServer.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/InternalTestFirewallCommon.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/Add-InternalTestFirewallRule.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/Get-InternalTestFirewallRule.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/Remove-InternalTestFirewallRule.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/Test-InternalTestCertificate.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/Test-InternalTestTlsEndpoint.ps1",
+    "toonflow/apps/licenseServer/deploy/internal-test/owner-inputs.template.json",
+    "verification/licenseInternalTestReadiness.test.ts"
+  ],
+  "evidenceDirectory": "verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/"
+}

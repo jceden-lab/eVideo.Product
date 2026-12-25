@@ -1,0 +1,31 @@
+bun test v1.3.13 (bf2e2cec)
+
+verification\verificationTools.test.ts:
+(pass) 证据目录 seal 与 verify-manifest 检测缺失、篡改与多余文件 [16.00ms]
+(pass) inspect-plan 校验采用记录与媒体任务一致性，并报告不一致 [15.00ms]
+(pass) desktopSandbox 生成的隔离环境变量全部指向目标根
+136 |     process.execPath, join(projectRoot, "verification", "evideoVerify.ts"), "doctor",
+137 |   ], { cwd: projectRoot, stdout: "pipe", stderr: "pipe" });
+138 |   const [stdout, stderr, code] = await Promise.all([
+139 |     new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
+140 |   ]);
+141 |   assert.equal(code, 0, stderr);
+               ^
+AssertionError: Expected values to be strictly equal:
+
+1 !== 0
+
+ generatedMessage: true,
+     actual: 1,
+   expected: 0,
+   operator: "strictEqual",
+       code: "ERR_ASSERTION"
+
+      at E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\verificationTools.test.ts:141:10
+      at processTicksAndRejections (native:7:39)
+(fail) doctor CLI 校验 Bun 锁版本并报告隔离边界 [188.00ms]
+
+ 3 pass
+ 1 fail
+Ran 4 tests across 1 file. [1135.00ms]
+

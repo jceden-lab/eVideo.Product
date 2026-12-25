@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-24",
+  "environment": "developer-machine (Windows x64), isolated TEMP + loopback + synthetic inputs; no real model calls",
+  "bun": "1.4.4",
+  "tests": {
+    "controlledModelSafety": { "pass": 13, "fail": 0 },
+    "klingVideo45": { "pass": 8, "fail": 0 },
+    "happywanVideo": { "pass": 11, "fail": 0 },
+    "rr14RealCapabilityClosure": { "pass": 8, "fail": 0 },
+    "m1RealChatAgent": { "pass": 6, "fail": 0 },
+    "m2PlanCardProductization": { "pass": 5, "fail": 0 },
+    "m4BrandCopyI18n": { "pass": 4, "fail": 0 },
+    "modelCatalogA1": { "pass": 19, "fail": 0 },
+    "modelCatalogV2": { "pass": 10, "fail": 0 },
+    "realModelAcceptance04ChatV2": { "pass": 6, "fail": 0 },
+    "nodePolicyTests": { "pass": 13, "fail": 0 }
+  },
+  "checks": {
+    "typecheckServer": "exit 0",
+    "typecheckDesktop": "exit 0",
+    "typecheckWeb": "exit 0",
+    "webBuildIsolated": { "exit": 0, "files": 1152, "bytes": 36380801 }
+  },
+  "desktopWalkthrough": {
+    "build": "dev build from current working tree (round-4, 12:09:42)",
+    "screenshots": 39,
+    "windowSizes": ["1280x960", "1000x760"],
+    "realModelCalls": "none",
+    "stubKind": "controlled loopback HTTP responses for GET /v1/models"
+  },
+  "credentialRegression": {
+    "plaintextSecretInCatalogDb": false,
+    "storedKeysAreDpapiBlobs": true,
+    "clearedKeyRemovedFromKeyMap": true,
+    "keyNotEchoedInUi": true
+  },
+  "realModelCalls": "none",
+  "realCredentialsUsed": "none",
+  "capabilitiesMarkedRealE2eVerified": []
+}

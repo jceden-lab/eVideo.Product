@@ -1,0 +1,49 @@
+{
+  "storage": "acc\\serverdata\\settings.json → settings.stores",
+  "keys": ["evideo.tour.state.v1", "evideo.home.directory.v1"],
+  "snapshots": [
+    {
+      "at": "21:50 首次启动（全新隔离数据目录）",
+      "observation": "首页自动出现 home 导览 1/4；逐步点完并点「完成」",
+      "tourState": { "home": { "completedRevision": 1, "skippedRevision": 0, "autoShownRevision": 1 } }
+    },
+    {
+      "at": "21:52 选择项目文件夹 dc-empty 后",
+      "observation": "写入设备级存储；此时代码缺陷（stores 适配器用 JSON.parse 处理纯路径字符串）导致未落盘 —— 已在修复后重新验证",
+      "homeDirectory": null
+    },
+    {
+      "at": "21:59 重建（含 stores 适配器修复）后重启",
+      "observation": "home 导览不再自动播放（new origin 63510）；重新选择 dc-empty → 落盘",
+      "homeDirectory": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-defect-closure-20261223\\acc\\workspaces\\dc-empty"
+    },
+    {
+      "at": "22:05 重启（new origin 63603）",
+      "observation": "首页直接恢复 dc-empty（无「还没有选择项目文件夹」提示）；home 导览未自动播放；打开画布进入工作区时 workspace 导览 1/5 自动出现（首次进入）"
+    },
+    {
+      "at": "22:06 进入 workspace 导览第 2 步后强制结束进程",
+      "tourStateWorkspace": { "autoShownRevision": 1, "progress": { "revision": 1, "stepId": "detail", "stepIndex": 1 } }
+    },
+    {
+      "at": "22:07 重启（new origin 58808）后进入工作区",
+      "observation": "workspace 导览恢复到 2/5「内容详情与下一步」（不是从 1/5 重来）"
+    },
+    {
+      "at": "22:07 点击「跳过本次导览」后",
+      "tourStateWorkspace": { "skippedRevision": 1, "progress": null }
+    },
+    {
+      "at": "22:08 重启（new origin 57568）后进入工作区",
+      "observation": "home / workspace 导览都不再自动播放（跳过状态跨进程生效）"
+    },
+    {
+      "at": "22:10 帮助 → 新手导览 → 手动重播「首次进入」并点「完成」",
+      "tourState": {
+        "home": { "completedRevision": 1, "skippedRevision": 0, "autoShownRevision": 1, "manualReplays": 1, "progress": null },
+        "workspace": { "completedRevision": 0, "skippedRevision": 1, "autoShownRevision": 1, "manualReplays": 0 }
+      },
+      "observation": "手动重播只增加 manualReplays；自动播放记录（completed/skipped/autoShown）保持不变，且手动重播期间不写 progress"
+    }
+  ]
+}

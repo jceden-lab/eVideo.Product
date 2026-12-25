@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-23T14:15:11.6925639+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "aheadBehind": "## V1.0.0.0_dev...origin/V1.0.0.0_dev [ahead 9]",
+  "staged": 0,
+  "stash": 0,
+  "trackedModifiedEntries": 67,
+  "untrackedEntries": 63,
+  "mergeHeadPresent": false,
+  "rebaseHeadPresent": false,
+  "cherryPickHeadPresent": false,
+  "worktrees": [
+    "E:/Project_ED/AI.Private/eVideo.Workspace/projects/eVideo.Product  aeab540 [V1.0.0.0_dev]"
+  ]
+}

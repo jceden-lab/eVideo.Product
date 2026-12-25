@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "task": "EVIDEO-V2-FINAL-DELIVERY",
+  "environment": "development-machine (owner PC); not a clean Windows image",
+  "command": "bun apps/desktop/scripts/build.ts package --profile v2 --license-environment internal-test --license-service-url \"https://192.168.2.90:8443\"",
+  "buildEnv": {
+    "PATH_first": "D:\\DevHome\\.bun\\versions\\1.4.4",
+    "DASH_RELEASE_OFFLINE": "1",
+    "eVideoInstallerVariants": "offline",
+    "HUTCH_HOME": "<runDir>/workspace/toonflow/.hutch"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "dirty": true,
+    "dirtyCountInBuildRecord": 256
+  },
+  "tools": {
+    "bun": "1.4.4",
+    "bunRuntime": "1.4.4",
+    "electrobun": "2.0.5",
+    "nsis": "v3.13",
+    "sevenZip": "C:/Program Files/7-Zip/7z.exe"
+  },
+  "isolation": {
+    "kind": "fresh full robocopy /SL copy into a unique out/ run directory; no directory junctions to any previous workspace",
+    "symlinksPreserved": 3382,
+    "symlinksEscapingCopyRoot": 0,
+    "files": 143675,
+    "bytes": 2568350000,
+    "excluded": [
+      "out",
+      "data",
+      "output",
+      ".playwright-cli",
+      ".cottontail-tmp",
+      "build/desktop/acceptance-package",
+      "build/desktop/app",
+      "build/desktop/candidate",
+      "build/desktop/products",
+      "build/desktop/artifacts",
+      "build/desktop/smokeData",
+      "build/desktop/verify-stable-*",
+      "build/desktop/nsis/payload*"
+    ],
+    "oldBuildWorkspaceReused": false
+  },
+  "builds": [
+    {
+      "order": 1,
+      "status": "SUPERSEDED (copy cleanup incomplete: built-in default profile still showed test-team identity)",
+      "runDir": "out/finalTestBuild/run-20261225-102419",
+      "artifact": "out/finalTestBuild/run-20261225-102419/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445634696,
+      "sha256": "5ef726fe33ef9ebce2f5669d191dec55073bd5ed8ad9ea9a1860aa07760d1602",
+      "exitCode": 0,
+      "seconds": 405.9,
+      "startedAt": "2026-12-25T10:25:31+08:00",
+      "finishedAt": "2026-12-25T10:32:17+08:00",
+      "verifiedInSandbox": true,
+      "note": "sandbox run 1 (archived under sandbox-build1-superseded) found the remaining test-team copy in the sidebar profile card"
+    },
+    {
+      "order": 2,
+      "status": "FINAL",
+      "runDir": "out/finalTestBuild/run-20261225-105215",
+      "artifact": "out/finalTestBuild/run-20261225-105215/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445653046,
+      "sha256": "cd95b8e3b14fa25031012ccd79f46bedad3a4e98e36101dbc85b9ebed8c4d4c8",
+      "exitCode": 0,
+      "seconds": 505.8,
+      "startedAt": "2026-12-25T10:53:37+08:00",
+      "finishedAt": "2026-12-25T11:02:03+08:00",
+      "verifiedInSandbox": true
+    }
+  ],
+  "version": "2.0.0",
+  "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+  "distributionLabel": "V2.0.0 Internal Test Build",
+  "licenseEnvironment": "internal-test",
+  "licenseServiceUrl": "https://192.168.2.90:8443",
+  "licenseServiceJson": {
+    "schemaVersion": 1,
+    "environment": "internal-test",
+    "serviceUrl": "https://192.168.2.90:8443",
+    "verifyIntervalSeconds": 300
+  },
+  "licenseServiceJsonBytes": 136,
+  "licenseServiceJsonLocationInPackage": "eVideoV2/Resources/app/resources/licenseService.json",
+  "signing": "NotSigned (windowsSigningThumbprint not configured)",
+  "originalInstallerUntouched": {
+    "path": "out/u5l4FinalBuild/run-20261224-165922/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6"
+  }
+}

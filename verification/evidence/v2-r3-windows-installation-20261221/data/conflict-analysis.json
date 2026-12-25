@@ -1,0 +1,111 @@
+{
+  "capturedAt": "2026-12-21T10:17:31.5211654+08:00",
+  "sourceOfExpectedTargets": [
+    "toonflow/apps/desktop/installer/installer.nsi（InstallDir / uninstallKey / CreateShortCut / 卸载删除范围）",
+    "toonflow/packages/assets/productProfile.ts（v1/v2 冻结 Profile）",
+    "toonflow/apps/desktop/src/productPaths.ts（受保护用户数据根 = %LOCALAPPDATA%\\<userDataDirectoryName>\\data）",
+    "toonflow/apps/desktop/scripts/packageWindows.ts（/DappName /DappIdentifier /DappChannel /DappManifestFileName /DappCacheNamespace 来自冻结构建身份）",
+    "verification/evidence/v2-r3-minimal-isolation-20261221/receipts/*-build-receipt.json（身份与 SHA-256）"
+  ],
+  "targets": [
+    {
+      "profile": "v1",
+      "productName": "eVideo",
+      "installIdentifier": "local.evideo.desktop",
+      "version": "1.0.0",
+      "installDir": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable",
+      "installDirExists": true,
+      "installDirState": "已存在真实 V1 安装（2026-12-10，约 1.05GB，9514 文件）",
+      "uninstallKey": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.stable",
+      "uninstallKeyExists": true,
+      "manifest": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\eVideo.ini (exists)",
+      "shortcuts": [
+        "C:\\Users\\love_\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\eVideo.lnk (exists)",
+        "E:\\Desktop\\eVideo.lnk (exists)"
+      ],
+      "protectedUserDataRoot": "C:\\Users\\love_\\AppData\\Local\\eVideo\\data",
+      "protectedUserDataRootExists": true,
+      "installDataDir": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\data",
+      "installDataDirExists": true,
+      "runtimeCacheNamespace": "local.evideo.desktop",
+      "runtimeCacheParentExists": true
+    },
+    {
+      "profile": "v2",
+      "productName": "eVideo V2",
+      "installIdentifier": "local.evideo.desktop.v2",
+      "version": "2.0.0",
+      "installDir": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2\\stable",
+      "installDirExists": false,
+      "installDirState": "不存在（干净目标）",
+      "uninstallKey": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.v2.stable",
+      "uninstallKeyExists": false,
+      "manifest": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2\\stable\\eVideoV2.ini (absent)",
+      "shortcuts": [
+        "C:\\Users\\love_\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\eVideo V2.lnk (absent)",
+        "E:\\Desktop\\eVideo V2.lnk (absent)"
+      ],
+      "protectedUserDataRoot": "C:\\Users\\love_\\AppData\\Local\\eVideoV2\\data",
+      "protectedUserDataRootExists": false,
+      "installDataDir": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2\\stable\\data",
+      "installDataDirExists": false,
+      "runtimeCacheNamespace": "local.evideo.desktop.v2",
+      "runtimeCacheParentExists": false
+    }
+  ],
+  "collisions": [
+    {
+      "id": "C1",
+      "severity": "blocking",
+      "item": "A 安装 V1",
+      "conflict": "新 V1 安装包的默认安装目录与卸载注册表键和本机既有真实 V1 安装完全相同。installer.nsi 在 $INSTDIR\\app 已存在且 eVideo.ini identifier 匹配时会继续安装：先 RMDir /r app\\Resources\\app\\{nodes,tools,skills,providers}，再解压覆盖 app，并重写 eVideo.ini、快捷方式与卸载键。",
+      "expected": "在无既有安装的隔离环境首次安装 V1",
+      "actualIfRun": "就地覆盖开发机上正在使用的既有 eVideo 1.0.0 安装（旧构建 2026-12-10/12-11，app 助手 SHA-256 与 R3 新构建不同）"
+    },
+    {
+      "id": "C2",
+      "severity": "blocking",
+      "item": "E 卸载 V1（以及卸载 V2 后“V1 仍可启动、数据正常”的回归基线）",
+      "conflict": "V1 卸载器会删除 $INSTDIR\\app、self-extraction、UninstallNSIS.exe、eVideo.ini、快捷方式与 HKCU 卸载键；勾选“同时删除用户数据”会删除 $INSTDIR\\data（含 settings.json 与 WebView2 状态）。这些都不是本轮创建的安装。",
+      "expected": "卸载本轮自己安装的 V1",
+      "actualIfRun": "不可逆移除开发机上既有可用安装及其 settings/WebView2 状态，无法恢复（仅 1 个 Windows 更新还原点，无快照）"
+    },
+    {
+      "id": "C3",
+      "severity": "blocking",
+      "item": "C 用户数据隔离 / B 同时启动",
+      "conflict": "V1 的受保护用户数据根 %LOCALAPPDATA%\\eVideo\\data 已存在且为真实用户数据（localModelCatalog 的 sqlite/WAL/SHM 与 manual-test-profile.json），新 V1 与既有安装共用同一身份与同一数据根。真实启动 V1 会打开真实凭据/模型目录与真实设置，不能作为“合成输入”验收；也无法区分 V1 数据是被本轮还是历史写入。",
+      "expected": "全新且仅含本轮合成数据的 %LOCALAPPDATA%\\eVideo\\data",
+      "actual": "真实既有 V1 用户数据（4 个文件，57793 字节）"
+    },
+    {
+      "id": "C4",
+      "severity": "blocking",
+      "item": "整体环境",
+      "conflict": "物理开发机 + 单一交互式开发用户 love_；已装上游 Toonflow 2.0.12（E:\\SoftWare\\stable，卸载键 local.toonflow.desktop.stable）与大量开发/验收遗留（C:\\Users\\love_\\eVideoAcceptance 5.88GB、18 个沙箱目录）；C: 仅剩 18.4GB；无虚拟机快照或系统还原方案。",
+      "expected": "独立、可恢复的 Windows x64 验收环境",
+      "actual": "共享开发宿主"
+    }
+  ],
+  "cleanishTargets": [
+    "V2 安装目录、卸载键、快捷方式、受保护数据根在采集时均不存在"
+  ],
+  "decision": {
+    "status": "EVIDEO_V2_R3_WINDOWS_INSTALLATION_BLOCKED_BY_ENVIRONMENT",
+    "installerLaunched": false,
+    "uninstallerLaunched": false,
+    "registryModified": false,
+    "productFilesModified": false,
+    "userDataModified": false,
+    "cleanupPerformed": false,
+    "reason": "环境不满足“独立、可恢复”且无法安全控制既有用户数据；按任务第二节停止。"
+  },
+  "blockedItems": [
+    "A 安装 V1",
+    "A 安装 V2（同轮门禁，未单独执行）",
+    "B 同时启动（依赖 A）",
+    "C 用户数据隔离实测（依赖 A/B）",
+    "D 项目并发保护真实双进程实测（依赖 A/B）",
+    "E 卸载隔离（依赖 A）"
+  ]
+}

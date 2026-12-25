@@ -1,0 +1,31 @@
+$ test --tsconfig toonflow/apps/server/tsconfig.json verification/creativeRuns.test.ts
+EXIT=0
+bun test v1.4.4 (38afee6c8)
+
+verification\creativeRuns.test.ts:
+(pass) 未批准计划和重复确认均被拒绝 [16.56ms]
+(pass) 同一批准步骤只能启动一次 [10.45ms]
+(pass) 新计划取消同会话旧批准，旧计划不能继续执行 [8.84ms]
+(pass) 批准后篡改执行参数会使摘要校验失效 [5.13ms]
+(pass) 重启后的无任务运行步骤转为 interrupted，不自动重试 [5.59ms]
+(pass) 未知媒体任务只查询原任务并保持 unknown [16.40ms]
+(pass) 图片和视频产物可分别采用并保留各自的来源步骤与哈希 [16.66ms]
+(pass) 采用时重新校验文件存在性和哈希，不改写项目原文件 [12.65ms]
+(pass) 旧 adoptedPath 计划可读取，新增采用不会覆盖历史采用记录 [11.67ms]
+(pass) 现有 Skill 目录按 metadata.models 和 modes 匹配模型提示词规范 [31.73ms]
+(pass) 计划保存优化后的最终 Prompt、原始 Prompt 与规范版本哈希 [12.34ms]
+(pass) 提示词规范与模型或生成类型不匹配、缺少原始 Prompt 时拒绝提交 [29.35ms]
+(pass) 批准后篡改原始 Prompt 或规范哈希会使审批摘要失效 [23.60ms]
+(pass) 未使用规范的生成步骤保持兼容且不伪造追溯字段 [10.86ms]
+(pass) 规范在提交计划时形成快照，之后修改技能文件不改变已批准计划的追溯记录 [22.58ms]
+(pass) 执行已批准步骤时传给媒体模型的请求使用规范优化后的最终提示词 [48.09ms]
+(pass) 保存待确认计划的标题和目标不会改写提示词规范追溯与最终请求 [15.89ms]
+(pass) localWrite 拒绝越界路径和绝对路径 [0.79ms]
+(pass) localWrite 目标已存在时失败且不覆盖原文件 [16.93ms]
+(pass) hasCreativePlan 和 listPlans 与会话中的待确认计划保持一致 [18.67ms]
+(pass) governAgentTools 实际包装入口在计划前后都只放行允许的工具 [28.08ms]
+
+ 21 pass
+ 0 fail
+Ran 21 tests across 1 file. [1.88s]
+

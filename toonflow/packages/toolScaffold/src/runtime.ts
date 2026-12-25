@@ -79,6 +79,8 @@ export interface CanvasContext extends CanvasInfo {
 
 export interface MediaModel {
   rules?: Rule[];
+  /** 执行来源：真实媒体适配器，或仅用于工程测试的本机合成适配器。 */
+  executionKind?: "real" | "synthetic";
   supportsPrice?: boolean;
   providerId: string;
   providerLabel: string;

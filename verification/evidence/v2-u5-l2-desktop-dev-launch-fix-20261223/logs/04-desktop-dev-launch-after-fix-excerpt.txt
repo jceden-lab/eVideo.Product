@@ -1,0 +1,10 @@
+# EVIDEO-V2-U5-L2 Desktop dev launch AFTER fixes (sanitized excerpt)
+# Command: bun apps/desktop/scripts/build.ts dev --profile v2 (workspace PATH prepended with bun 1.4.4 dir; EV_LICENSE_SERVICE_URL=http://127.0.0.1:8092)
+# Full log kept outside the repo (system TEMP); only startup marker lines are recorded here.
+
+L1370: electrobun build complete: E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\build/desktop/products/v2/app\dev-win-x64
+L1371: Launcher starting on windows...
+L1377: Dev build detected - console output enabled
+L1382: [LAUNCHER] Loaded identifier: local.evideo.desktop.v2, name: eVideo V2-dev, channel: dev
+L1385: WebView2: Loaded 2 auto-grant permission(s) from build.json
+L1389: [WebView2] NavigationStarting fired for webview 1

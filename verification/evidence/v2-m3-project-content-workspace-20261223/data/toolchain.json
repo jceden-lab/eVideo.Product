@@ -1,0 +1,7 @@
+{
+  "recordedAt": "2026-12-23",
+  "bun": { "path": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe", "version": "1.4.4", "sha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244" },
+  "node": "v24.19.0",
+  "webBuild": "vite build --outDir <TEMP>/evideo-m3-web-build（隔离输出目录，未写入 toonflow/build）",
+  "note": "Bun 与 toonflow/package.json 的 packageManager=bun@1.4.4 一致；本轮只改动 apps/web 与 verification/docs，未改动 server/desktop。"
+}

@@ -1,0 +1,49 @@
+<Configuration>
+  <!-- EVIDEO-V2-FINAL-DELIVERY: one-time disposable Windows Sandbox for the rebuilt installer.
+       Networking enabled only so the guest can reach the owner host LAN licence service
+       https://192.168.2.90:8443. Mapped read-only: harness scripts, the NEW installer artifacts,
+       owner CA PUBLIC certificate, official Microsoft-signed WebView2 installer (guest-only
+       environment remediation). No host profile, trust store, env var, eVideo data dir,
+       account handover document, licence database or admin credential is mapped. -->
+  <VGpu>Disable</VGpu>
+  <Networking>Enable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MemoryInMB>8192</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-final-test-build-20261225\harness</HostFolder>
+      <SandboxFolder>C:\EVInput\scripts</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\out\finalTestBuild\run-20261225-102419\artifacts\v2</HostFolder>
+      <SandboxFolder>C:\EVInput\artifacts</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-final-test-build-20261225\sandbox\input\ca</HostFolder>
+      <SandboxFolder>C:\EVInput\ca</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-r4-tools</HostFolder>
+      <SandboxFolder>C:\EVInput\tools</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-final-test-build-20261225\sandbox\output</HostFolder>
+      <SandboxFolder>C:\EVOutput</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-final-test-build-20261225\sandbox\control</HostFolder>
+      <SandboxFolder>C:\EVControl</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\EVInput\scripts\agent-loop-v2.ps1</Command>
+  </LogonCommand>
+</Configuration>

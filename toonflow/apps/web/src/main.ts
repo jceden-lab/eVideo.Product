@@ -14,9 +14,17 @@ import { actualPlatform } from "@/lib/platform";
 import { getMissingBrowserFeatures } from "@/lib/browserCapabilities";
 import { publicWeb } from "@/stores/multiTenant";
 import { detectLocale, locale, setLocale, translate } from "@toonflow/i18n/vue";
+import { assertServerProductIdentity, productDisplayName } from "@/lib/productIdentity";
+import { initializeLicense } from "@/stores/license";
+import { setModelExecutionMode } from "../../../packages/modelCatalog/controlledExecution";
 
 ensureCherryIconFont();
+// 与桌面宿主保持同一执行模式判定：存在本机模型目录桥时，宿主按受控内测模式解析适配器
+// （本机合成适配器可用）。渲染进程同步该判定，只用于「设置 → 默认模型」的候选项展示，
+// 不参与任何服务端执行闸门；真实图片/视频请求仍由服务端在请求前拒绝。
+if ((window as Window & { evideoModelCatalog?: unknown }).evideoModelCatalog) setModelExecutionMode("controlledBeta");
 setLocale(detectLocale(navigator.languages));
+document.title = productDisplayName();
 document.documentElement.classList.toggle("dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
 document.documentElement.lang = locale.value;
 document.documentElement.dir = isRtlLocale(locale.value) ? "rtl" : "ltr";
@@ -40,6 +48,8 @@ async function notifyDesktopReady(failed = false) {
 async function initialize() {
   if (requiresWebView2Update) throw new Error("当前 Microsoft Edge WebView2 Runtime 版本过旧。请联系管理员修复或更新 WebView2，完成后退出并重新打开应用。");
   if (requiresMobileWebViewUpdate) throw new Error("当前移动端浏览器内核缺少所需能力。请更新应用和系统浏览器内核，完成后退出并重新打开应用。");
+  await assertServerProductIdentity();
+  await initializeLicense();
   const { session, app: tenantApp } = await initializeMultiTenant();
   app = tenantApp ?? await createCreationApp(session);
   app.mount("#app");

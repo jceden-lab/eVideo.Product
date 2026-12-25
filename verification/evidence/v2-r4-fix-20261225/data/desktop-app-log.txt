@@ -1,0 +1,28 @@
+[2026-12-25T01:44:42.516Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Fri Dec 25 09:44:42 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-25T01:44:42.737Z] [error] eVideo V2 已在运行，已阻止重复启动。
+[2026-12-25T01:45:16.841Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Fri Dec 25 09:45:16 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-25T01:45:17.729Z] [log] 桌面服务：http://127.0.0.1:61128
+[2026-12-25T01:45:39.837Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/AUTHENTICATING
+[2026-12-25T01:45:40.362Z] [info] 授权状态：AUTHENTICATING/AUTHENTICATING -> AUTHORIZED/NONE
+[2026-12-25T01:48:10.367Z] [info] 授权验证失败：network
+[2026-12-25T01:48:10.368Z] [info] 授权状态：AUTHORIZED/NONE -> RESTRICTED/NETWORK_UNAVAILABLE
+[2026-12-25T01:50:40.367Z] [info] 授权验证失败：network
+[2026-12-25T01:53:10.395Z] [info] 授权状态：RESTRICTED/NETWORK_UNAVAILABLE -> AUTHORIZED/NONE
+[2026-12-25T01:55:40.370Z] [info] 授权验证失败：network
+[2026-12-25T01:55:40.371Z] [info] 授权状态：AUTHORIZED/NONE -> RESTRICTED/NETWORK_UNAVAILABLE
+[2026-12-25T01:56:05.662Z] [info] 授权状态：RESTRICTED/NETWORK_UNAVAILABLE -> AUTHORIZED/NONE
+[2026-12-25T01:57:52.904Z] [error] Error: EEXIST: file already exists, mkdir 'C:\EVProjects\r4-demo-project\assets'
+    at async CT (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\out\r4FixValidation\run-20261225-0925\buildsrc2\toonflow\build\desktop\products\v2\app\dev-win-x64\eVideoV2-dev\Resources\app\bun\index.js:1:7882)
+    at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\out\r4FixValidation\run-20261225-0925\buildsrc2\toonflow\build\desktop\products\v2\app\dev-win-x64\eVideoV2-dev\Resources\app\bun\index.js:8154:12094) {
+  code: 'EEXIST',
+  path: 'C:\\EVProjects\\r4-demo-project\\assets',
+  syscall: 'mkdir',
+  errno: -4075
+}
+[2026-12-25T01:58:50.518Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Fri Dec 25 09:58:50 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-25T01:58:51.564Z] [log] 桌面服务：http://127.0.0.1:57570
+[2026-12-25T01:58:53.014Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING
+[2026-12-25T01:58:53.194Z] [info] 授权状态：AUTHENTICATING/RESTORING -> AUTHORIZED/NONE

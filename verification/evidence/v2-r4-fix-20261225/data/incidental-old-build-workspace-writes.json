@@ -1,0 +1,192 @@
+{
+  "capturedAt": "2026-12-25T10:02:53.8900021+08:00",
+  "path": "out/u5l4FinalBuild/run-20261224-165922/workspace",
+  "cause": "isolated build copy initially used directory junctions for dependencies; plugin builds followed links and wrote generated bundles into the old build workspace",
+  "count": 30,
+  "scope": "generated toonflow/build/ext, toonflow/build/nodes and toonflow/data copies only",
+  "installerTouched": false,
+  "r4EvidenceTouched": false,
+  "formalBuildArtifactsTouched": false,
+  "files": [
+    {
+      "relative": "toonflow\\build\\ext\\canvasNode.ext.js",
+      "bytes": 5784,
+      "modified": "2026-12-25T09:38:30.4118460+08:00",
+      "sha256": "C440A8BA3AC0C4A45A7B5E3F857690513889FCC251B0723553798DB5E13C71A1"
+    },
+    {
+      "relative": "toonflow\\build\\ext\\image.ext.js",
+      "bytes": 11872,
+      "modified": "2026-12-25T09:38:30.1281328+08:00",
+      "sha256": "7E4E54F7704CDB379F5E1F2A582310D0AAF8F078C808EFC7586FDF9C05E90E02"
+    },
+    {
+      "relative": "toonflow\\build\\ext\\md.ext.js",
+      "bytes": 53911,
+      "modified": "2026-12-25T09:38:32.0763184+08:00",
+      "sha256": "19E9F2ABFB164405C591C55ABCA8C5FFC34A72348792E584336F1E436C1EC6F4"
+    },
+    {
+      "relative": "toonflow\\build\\ext\\media.ext.js",
+      "bytes": 15410,
+      "modified": "2026-12-25T09:38:31.7745741+08:00",
+      "sha256": "980945034077A8E7E510B3CFCBA8F5415891B199F4BB1A9BA26C7EA58D3C4007"
+    },
+    {
+      "relative": "toonflow\\build\\ext\\txt.ext.js",
+      "bytes": 11935,
+      "modified": "2026-12-25T09:38:28.5759645+08:00",
+      "sha256": "21453493056921865FAB23E153B1C09FC8552CF4F7DEF7578FE29A30F85B7432"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\audioGenerationNode.umd.js",
+      "bytes": 604960,
+      "modified": "2026-12-25T09:38:36.4445786+08:00",
+      "sha256": "2B82FD12BDA1A4DEADA268496B56C2C26FE9A05CC5AFA8F5892388772F4A37CA"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\audioNode.umd.js",
+      "bytes": 241312,
+      "modified": "2026-12-25T09:38:32.0231612+08:00",
+      "sha256": "85AC89037454B3908A38C3A30569AF7CC9662DD694B322E6C9D8D0D4ECDB4CBE"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\director3dNode.umd.js",
+      "bytes": 1696344,
+      "modified": "2026-12-25T09:38:33.0106056+08:00",
+      "sha256": "CB588AD9B876448D4237A4D76767A348CDEEBF48F537A502721018CC19C59A46"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\frameAnalysisNode.umd.js",
+      "bytes": 345993,
+      "modified": "2026-12-25T09:38:36.2105750+08:00",
+      "sha256": "7C7FA18597CBC94E236591B16968668672CCF3C5D40F5565A6AEE96B2266BEC9"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\imageGenerationNode.umd.js",
+      "bytes": 755339,
+      "modified": "2026-12-25T09:38:37.0314226+08:00",
+      "sha256": "A45656CD926B82294FAB16D4DC6CBF3C0A6EB87DF63C952F167D391DF8CD2ECF"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\imageNode.umd.js",
+      "bytes": 520512,
+      "modified": "2026-12-25T09:38:32.9438496+08:00",
+      "sha256": "9A2F9F00C096438382EBD8EFB6850E60C172297CA354CC9D010C682EE0647825"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\textNode.umd.js",
+      "bytes": 405778,
+      "modified": "2026-12-25T09:38:32.2429327+08:00",
+      "sha256": "4482FD9D7902F106950944C96518EE2CFDC954DED308C8B98F88FF59AB605671"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\trumanMap.umd.js",
+      "bytes": 4740651,
+      "modified": "2026-12-25T09:38:47.1302741+08:00",
+      "sha256": "CF41D6E78EA491A7D6808EA55EB51CA70071C7FCAB0FE92671FA766CD57F0B96"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\videoGenerationNode.umd.js",
+      "bytes": 617943,
+      "modified": "2026-12-25T09:38:36.5780334+08:00",
+      "sha256": "8F0D58E3D585971A37C91795DE401601ACDE1E6654F44F0AAD09E9A94DCA7877"
+    },
+    {
+      "relative": "toonflow\\build\\nodes\\videoNode.umd.js",
+      "bytes": 238849,
+      "modified": "2026-12-25T09:38:32.1753993+08:00",
+      "sha256": "8BCD7352576B6C7D770F37457E7D3F1B2BD7D2E7F62C6BAB4DA8B8C60ECB37D0"
+    },
+    {
+      "relative": "toonflow\\data\\ext\\canvasNode.ext.js",
+      "bytes": 5784,
+      "modified": "2026-12-25T09:38:30.4118460+08:00",
+      "sha256": "C440A8BA3AC0C4A45A7B5E3F857690513889FCC251B0723553798DB5E13C71A1"
+    },
+    {
+      "relative": "toonflow\\data\\ext\\image.ext.js",
+      "bytes": 11872,
+      "modified": "2026-12-25T09:38:30.1281328+08:00",
+      "sha256": "7E4E54F7704CDB379F5E1F2A582310D0AAF8F078C808EFC7586FDF9C05E90E02"
+    },
+    {
+      "relative": "toonflow\\data\\ext\\md.ext.js",
+      "bytes": 53911,
+      "modified": "2026-12-25T09:38:32.0763184+08:00",
+      "sha256": "19E9F2ABFB164405C591C55ABCA8C5FFC34A72348792E584336F1E436C1EC6F4"
+    },
+    {
+      "relative": "toonflow\\data\\ext\\media.ext.js",
+      "bytes": 15410,
+      "modified": "2026-12-25T09:38:31.7745741+08:00",
+      "sha256": "980945034077A8E7E510B3CFCBA8F5415891B199F4BB1A9BA26C7EA58D3C4007"
+    },
+    {
+      "relative": "toonflow\\data\\ext\\txt.ext.js",
+      "bytes": 11935,
+      "modified": "2026-12-25T09:38:28.5759645+08:00",
+      "sha256": "21453493056921865FAB23E153B1C09FC8552CF4F7DEF7578FE29A30F85B7432"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\audioGenerationNode.umd.js",
+      "bytes": 604960,
+      "modified": "2026-12-25T09:38:36.4445786+08:00",
+      "sha256": "2B82FD12BDA1A4DEADA268496B56C2C26FE9A05CC5AFA8F5892388772F4A37CA"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\audioNode.umd.js",
+      "bytes": 241312,
+      "modified": "2026-12-25T09:38:32.0231612+08:00",
+      "sha256": "85AC89037454B3908A38C3A30569AF7CC9662DD694B322E6C9D8D0D4ECDB4CBE"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\director3dNode.umd.js",
+      "bytes": 1696344,
+      "modified": "2026-12-25T09:38:33.0106056+08:00",
+      "sha256": "CB588AD9B876448D4237A4D76767A348CDEEBF48F537A502721018CC19C59A46"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\frameAnalysisNode.umd.js",
+      "bytes": 345993,
+      "modified": "2026-12-25T09:38:36.2105750+08:00",
+      "sha256": "7C7FA18597CBC94E236591B16968668672CCF3C5D40F5565A6AEE96B2266BEC9"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\imageGenerationNode.umd.js",
+      "bytes": 755339,
+      "modified": "2026-12-25T09:38:37.0314226+08:00",
+      "sha256": "A45656CD926B82294FAB16D4DC6CBF3C0A6EB87DF63C952F167D391DF8CD2ECF"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\imageNode.umd.js",
+      "bytes": 520512,
+      "modified": "2026-12-25T09:38:32.9438496+08:00",
+      "sha256": "9A2F9F00C096438382EBD8EFB6850E60C172297CA354CC9D010C682EE0647825"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\textNode.umd.js",
+      "bytes": 405778,
+      "modified": "2026-12-25T09:38:32.2429327+08:00",
+      "sha256": "4482FD9D7902F106950944C96518EE2CFDC954DED308C8B98F88FF59AB605671"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\trumanMap.umd.js",
+      "bytes": 4740651,
+      "modified": "2026-12-25T09:38:47.1302741+08:00",
+      "sha256": "CF41D6E78EA491A7D6808EA55EB51CA70071C7FCAB0FE92671FA766CD57F0B96"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\videoGenerationNode.umd.js",
+      "bytes": 617943,
+      "modified": "2026-12-25T09:38:36.5780334+08:00",
+      "sha256": "8F0D58E3D585971A37C91795DE401601ACDE1E6654F44F0AAD09E9A94DCA7877"
+    },
+    {
+      "relative": "toonflow\\data\\nodes\\videoNode.umd.js",
+      "bytes": 238849,
+      "modified": "2026-12-25T09:38:32.1753993+08:00",
+      "sha256": "8BCD7352576B6C7D770F37457E7D3F1B2BD7D2E7F62C6BAB4DA8B8C60ECB37D0"
+    }
+  ]
+}

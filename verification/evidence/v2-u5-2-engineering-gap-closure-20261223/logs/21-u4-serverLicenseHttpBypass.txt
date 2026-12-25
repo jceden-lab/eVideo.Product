@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicenseHttpBypass.test.ts:
+(pass) 未授权时所有受保护入口都被 Local Server 自身拒绝，且没有副作用 [95.33ms]
+(pass) 每次受保护请求都向可信授权来源在线确认（不缓存、不设本地窗口） [0.02ms]
+(pass) 未授权时只读入口仍然可用，且不触发在线确认 [64.35ms]
+(pass) HTTP 请求头、Cookie 与请求体中的授权字段无法伪造授权 [1.54ms]
+(pass) 授权有效时受保护操作正常执行；授权失效后立即拒绝且不再产生副作用 [27.17ms]
+(pass) 无法确认授权状态（授权来源异常）时按受限拒绝 [1.24ms]
+(pass) Local Server 重启（授权来源丢失）后重新回到默认未授权 [1.74ms]
+
+ 7 pass
+ 0 fail
+Ran 7 tests across 1 file. [1.82s]

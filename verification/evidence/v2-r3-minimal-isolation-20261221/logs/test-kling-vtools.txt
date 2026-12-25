@@ -1,0 +1,21 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\klingVideo45.test.ts:
+(pass) Kling 4.5 Profile、模型投影与参数边界独立于 Video 4.0 [1.07ms]
+(pass) Text to Video 使用 4.5 专用请求结构，480p 不自动转换为最终视频 [36.16ms]
+(pass) Image to Video 将本地首帧映射为 contents，并支持 45 秒 1080p [12.80ms]
+(pass) 4.5 在提交前拒绝 720p、越界时长、不支持比例和非 director 模式 [2.90ms]
+(pass) 首帧校验拒绝过小、异常宽高比、非 JPEG/PNG 和超过 30 MB 的图片 [30.18ms]
+(pass) 查询失败进入 unknown，重启恢复只查询外部任务 ID，不重复 POST [9.74ms]
+(pass) 提交响应丢失保留 external_task_id，重启后按该 ID 查询原任务 [1709.38ms]
+(pass) Kling 结果下载依赖校验域名、公网解析并返回已验证媒体 [1.42ms]
+
+verification\verificationTools.test.ts:
+(pass) 证据目录 seal 与 verify-manifest 检测缺失、篡改与多余文件 [20.61ms]
+(pass) inspect-plan 校验采用记录与媒体任务一致性，并报告不一致 [8.74ms]
+(pass) desktopSandbox 生成的隔离环境变量全部指向目标根 [0.25ms]
+(pass) doctor CLI 校验 Bun 锁版本并报告隔离边界 [248.04ms]
+
+ 12 pass
+ 0 fail
+Ran 12 tests across 2 files. [4.01s]

@@ -1,0 +1,184 @@
+{
+  "capturedAt": "2026-12-24T16:11:00.1822086+08:00",
+  "launcherPath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe",
+  "licenseServiceUrlOverride": "https://127.0.0.1:8443",
+  "launcherPid": 46228,
+  "bunChildFound": true,
+  "settleSeconds": 18,
+  "processTree": [
+    {
+      "pid": 46228,
+      "parentPid": 22348,
+      "name": "launcher.exe",
+      "commandLine": "\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe\""
+    },
+    {
+      "pid": 31968,
+      "parentPid": 46228,
+      "name": "bun.exe",
+      "commandLine": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\..\\Resources\\main.js"
+    },
+    {
+      "pid": 44308,
+      "parentPid": 31968,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=bun.exe --webview-exe-version=1.4.4 --user-data-dir=\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --edge-webview-custom-scheme=appdata,1,1,views,1,1 --allow-insecure-localhost --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-web-security --mojo-named-platform-channel-pipe=31968.43364.766124659315472874 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd"
+    },
+    {
+      "pid": 28256,
+      "parentPid": 44308,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView /prefetch:4 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=332,65568 --database=E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=159.0.8154.113 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=159.0.4402.78 --initial-client-data=0x190,0x194,0x198,0x16c,0x1a0,0x7ff919185a30,0x7ff919185a40,0x7ff919185a50"
+    },
+    {
+      "pid": 17300,
+      "parentPid": 44308,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir=\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\" --webview-exe-name=bun.exe --webview-exe-version=1.4.4 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --edge-webview-custom-scheme=appdata,1,1,views,1,1 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --ssd-skip-read-main-dll --metrics-shmem-handle=2240,i,6188689897657550115,7959188682541442286,262144 --field-trial-handle=2304,i,11066832930569594617,17300275257719323944,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2312,i,15235540764139038749,4875849946562185269,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2292 /prefetch:2 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd"
+    },
+    {
+      "pid": 26896,
+      "parentPid": 44308,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-data-dir=\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\" --webview-exe-name=bun.exe --webview-exe-version=1.4.4 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --edge-webview-custom-scheme=appdata,1,1,views,1,1 --ssd-skip-read-main-dll --metrics-shmem-handle=2568,i,13899293768436000912,9881694621831936889,524288 --field-trial-handle=2304,i,11066832930569594617,17300275257719323944,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2312,i,15235540764139038749,4875849946562185269,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2572 /prefetch:11 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd"
+    },
+    {
+      "pid": 42916,
+      "parentPid": 44308,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-data-dir=\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\" --webview-exe-name=bun.exe --webview-exe-version=1.4.4 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --edge-webview-custom-scheme=appdata,1,1,views,1,1 --ssd-skip-read-main-dll --metrics-shmem-handle=2960,i,6647552991724931485,11365371351372819625,524288 --field-trial-handle=2304,i,11066832930569594617,17300275257719323944,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2312,i,15235540764139038749,4875849946562185269,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2972 /prefetch:13 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd"
+    },
+    {
+      "pid": 21756,
+      "parentPid": 44308,
+      "name": "msedgewebview2.exe",
+      "commandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe.WebView2\\EBWebView\" --webview-exe-name=bun.exe --webview-exe-version=1.4.4 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --edge-webview-custom-scheme=appdata,1,1,views,1,1 --allow-insecure-localhost --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-skip-read-main-dll --launch-time-ticks=268732747761 --metrics-shmem-handle=4216,i,17379370639455059226,13563409258105683765,1048576 --field-trial-handle=2304,i,11066832930569594617,17300275257719323944,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2312,i,15235540764139038749,4875849946562185269,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4224 /pfhostedapp:4e4750120f23913f9f09742755f5601688b297dd /prefetch:1"
+    }
+  ],
+  "windowTitles": [
+    {
+      "pid": 31968,
+      "name": "bun.exe",
+      "title": "eVideo V2"
+    }
+  ],
+  "tcpConnections": [
+    {
+      "localAddress": "0.0.0.0",
+      "localPort": 49714,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Bound",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "0.0.0.0",
+      "localPort": 49705,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Bound",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "0.0.0.0",
+      "localPort": 49702,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Bound",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "0.0.0.0",
+      "localPort": 49701,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Bound",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "0.0.0.0",
+      "localPort": 49698,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Bound",
+      "owningProcess": 26896
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 50138,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 49698,
+      "state": "Established",
+      "owningProcess": 31968
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 50138,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Listen",
+      "owningProcess": 31968
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 50000,
+      "remoteAddress": "0.0.0.0",
+      "remotePort": 0,
+      "state": "Listen",
+      "owningProcess": 31968
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 49714,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 10809,
+      "state": "Established",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 49705,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 10809,
+      "state": "Established",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 49702,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 10809,
+      "state": "Established",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 49701,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 10809,
+      "state": "Established",
+      "owningProcess": 44308
+    },
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 49698,
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 50138,
+      "state": "Established",
+      "owningProcess": 26896
+    }
+  ],
+  "cleanup": {
+    "stoppedPids": [
+      31968,
+      44308,
+      28256,
+      17300,
+      26896,
+      42916,
+      21756,
+      46228
+    ],
+    "remainingPids": []
+  }
+}

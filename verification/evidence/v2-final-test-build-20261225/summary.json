@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "task": "EVIDEO-V2-FINAL-DELIVERY",
+  "executedDate": "2026-12-25",
+  "finalStatus": "EVIDEO_V2_FINAL_TEST_BUILD_COMPLETE_WITH_LIMITATIONS",
+  "environment": {
+    "hostClass": "development-machine",
+    "validationEnvironment": "one-time disposable Windows Sandbox (x64)",
+    "cleanPhysicalMachine": false
+  },
+  "deliverable": {
+    "path": "out/finalTestBuild/run-20261225-105215/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445653046,
+    "sha256": "cd95b8e3b14fa25031012ccd79f46bedad3a4e98e36101dbc85b9ebed8c4d4c8",
+    "version": "2.0.0",
+    "fileVersion": "2.0.0.0",
+    "productName": "eVideo V2",
+    "signed": false,
+    "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+    "distributionLabel": "V2.0.0 Internal Test Build",
+    "licenseEnvironment": "internal-test",
+    "licenseServiceUrl": "https://192.168.2.90:8443",
+    "licenseServiceJsonBytes": 136
+  },
+  "supersededBuild": {
+    "path": "out/finalTestBuild/run-20261225-102419/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445634696,
+    "sha256": "5ef726fe33ef9ebce2f5669d191dec55073bd5ed8ad9ea9a1860aa07760d1602",
+    "reason": "built-in default profile still exposed test-team identity; rebuilt after copy fix",
+    "mustNotDistribute": true
+  },
+  "originalInstaller": {
+    "path": "out/u5l4FinalBuild/run-20261224-165922/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "untouched": true
+  },
+  "r4FixIncluded": {
+    "inNewPackage": true,
+    "evidence": [
+      "data/package-r4fix-presence.json",
+      "test-results/desktopLicenseAcceptance.txt"
+    ],
+    "automated": {
+      "desktopLicenseAcceptance": "11 pass / 0 fail",
+      "desktopLicense": "28 pass / 0 fail",
+      "desktopLicenseGateway": "2 pass / 0 fail",
+      "typecheckDesktop": "exit 0",
+      "typecheckWeb": "exit 0"
+    }
+  },
+  "uiCopyCleanup": {
+    "filesChanged": 12,
+    "i18nKeysRenamed": 11,
+    "defaultProfileReplaced": true,
+    "testsUpdated": 2,
+    "logicChanged": false,
+    "packageOldWordingHits": 0
+  },
+  "userGuide": {
+    "path": "docs/eVideoV2UserGuide.md",
+    "sizeAndShaUpdated": true,
+    "feedbackPlaceholderRemoved": true,
+    "ownerActionMarked": true
+  },
+  "verification": {
+    "environment": "one-time Windows Sandbox (disposable)",
+    "installerShaInGuest": "cd95b8e3b14fa25031012ccd79f46bedad3a4e98e36101dbc85b9ebed8c4d4c8",
+    "items": {
+      "installerStarts": "PASS",
+      "webview2Check": "PASS_WITH_GUEST_ONLY_REMEDIATION",
+      "desktopStarts": "PASS",
+      "loginPageShown": "PASS",
+      "modelSettingsPageShown": "PASS",
+      "projectCreateSaveReopen": "NOT_VERIFIED",
+      "licenseServiceConnectivity": "PASS",
+      "normalExit": "PASS"
+    },
+    "formalAccountsUsed": [],
+    "deviceSlotsChanged": false,
+    "realModelCalls": 0
+  },
+  "build": {
+    "isolated": true,
+    "junctionToOldWorkspace": false,
+    "symlinksPreserved": 3382,
+    "symlinksEscaping": 0,
+    "command": "bun apps/desktop/scripts/build.ts package --profile v2 --license-environment internal-test --license-service-url \"https://192.168.2.90:8443\"",
+    "exitCode": 0,
+    "seconds": 505.8,
+    "tools": {
+      "bun": "1.4.4",
+      "bunRuntime": "1.4.4",
+      "electrobun": "2.0.5",
+      "nsis": "v3.13"
+    }
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "ahead": 9,
+    "porcelainBefore": 254,
+    "porcelainAfter": 256,
+    "staged": 0,
+    "commitMade": false,
+    "pushMade": false,
+    "filesChangedThisRound": 18
+  },
+  "protection": {
+    "licenseServicesPids": [
+      9544,
+      46032
+    ],
+    "licenseServicesHealth": "200 before and after",
+    "hostProtectedStateEqual": true,
+    "originalR4EvidenceManifestsOk": true,
+    "sandboxInstancesDestroyed": 2
+  },
+  "limitations": [
+    "verification item 6 (new project / save / reopen) not verified on the clean sandbox package because no formal account was used (browse-only) and the native folder picker could not be confirmed by automation",
+    "pristine Windows Sandbox image has a stale WebView2 EdgeUpdate registration; installer WebView2 check fails there until the guest-only registry alignment is applied (same as R4)",
+    "validation ran in Windows Sandbox on the development machine, not on a separate clean physical Windows machine",
+    "21 non-en/zh locale dictionaries keep the renamed-away keys; new keys fall back to English for those locales",
+    "distributionLabel V2.0.0 Internal Test Build remains in build.json only",
+    "feedback channel must be completed by the owner before distribution",
+    "zhCn/messageSources were not fully regenerated with extract; pre-existing stale keys remain"
+  ],
+  "evidence": {
+    "directory": "verification/evidence/v2-final-test-build-20261225",
+    "redactionRealSecretHits": 0,
+    "manifest": "evidence-manifest.json"
+  }
+}

@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicensePolicy.test.ts:
+(pass) 未列入白名单的入口默认受保护（默认拒绝） [0.34ms]
+(pass) 只读白名单内的入口放行 [0.84ms]
+(pass) 按实际副作用分类：GET 也可能受保护，POST 也可能只读 [0.04ms]
+(pass) 路径歧义与穿越一律 fail-closed [0.09ms]
+(pass) /mcp 与 /a2a 是 Agent 执行入口，任何方法都受保护 [0.04ms]
+(pass) 静态前端资源只读方法放行，其余方法受保护 [0.02ms]
+(pass) 路由表与只读白名单一致：白名单无失效条目，其余入口全部受保护 [15.07ms]
+
+ 7 pass
+ 0 fail
+Ran 7 tests across 1 file. [787.00ms]

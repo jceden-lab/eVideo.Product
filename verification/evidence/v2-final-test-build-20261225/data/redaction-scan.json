@@ -1,0 +1,79 @@
+{
+  "scannedAt": "2026-12-25T03:20:15.930Z",
+  "filesScanned": 89,
+  "bytesScanned": 2533774,
+  "patterns": [
+    "license access token prefix",
+    "license refresh token prefix",
+    "bearer header value",
+    "private key block",
+    "admin token env assignment",
+    "formal account names",
+    "account handover document",
+    "sqlite database file",
+    "private CA subject",
+    "json password field with value"
+  ],
+  "hits": [
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/guest-ca-and-user-env.json",
+      "pattern": "private CA subject",
+      "count": 2,
+      "classification": "benign: public CA certificate subject shown by certutil/certificate inventory, and the scan needle list itself; not secret material"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/guest-environment.json",
+      "pattern": "private CA subject",
+      "count": 4,
+      "classification": "benign: public CA certificate subject shown by certutil/certificate inventory, and the scan needle list itself; not secret material"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/host-baseline-after.json",
+      "pattern": "account handover document",
+      "count": 1,
+      "classification": "benign: file NAME/size/hash only in the host inventory baseline (no document content)"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/host-baseline-before.json",
+      "pattern": "account handover document",
+      "count": 1,
+      "classification": "benign: file NAME/size/hash only in the host inventory baseline (no document content)"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/package-binary-text-scan.json",
+      "pattern": "private key block",
+      "count": 1,
+      "classification": "benign: appears only inside data/package-binary-text-scan.json as the scan needle text with count 0 in the package"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/package-binary-text-scan.json",
+      "pattern": "sqlite database file",
+      "count": 1,
+      "classification": "benign: appears only inside data/package-binary-text-scan.json as the scan needle text with count 0 in the package"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/data/package-binary-text-scan.json",
+      "pattern": "private CA subject",
+      "count": 3,
+      "classification": "benign: public CA certificate subject shown by certutil/certificate inventory, and the scan needle list itself; not secret material"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/sandbox/output/00-guest-environment.json",
+      "pattern": "private CA subject",
+      "count": 4,
+      "classification": "benign: public CA certificate subject shown by certutil/certificate inventory, and the scan needle list itself; not secret material"
+    },
+    {
+      "file": "verification/evidence/v2-final-test-build-20261225/sandbox/output/01-ca-and-user-env.json",
+      "pattern": "private CA subject",
+      "count": 2,
+      "classification": "benign: public CA certificate subject shown by certutil/certificate inventory, and the scan needle list itself; not secret material"
+    }
+  ],
+  "hitCount": 9,
+  "realSecretHits": 0,
+  "notes": [
+    "证据中出现的 synthetic 探针口令 probe-not-a-real-credential-2026 为一次性假口令，仅用于向不存在的用户发起登录探测，不是任何真实凭据。",
+    "证据不含正式账号密码、令牌、授权数据库原件、CA 私钥或账号交付文档副本。"
+  ]
+}

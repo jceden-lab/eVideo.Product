@@ -1,0 +1,89 @@
+Window: "eVideo V2", App: bun.exe.
+	0 window (窗口) eVideo V2 Secondary Actions: Raise
+		1 pane (窗格)
+			2 pane (窗格)
+			3 pane (窗格)
+			4 pane (窗格)
+			5 pane (窗格)
+			6 pane (窗格) eVideo V2
+				7 pane (窗格) (disabled)
+				8 pane (区域) eVideo V2 - Web 内容
+					9 pane (区域)
+						10 pane (区域)
+						11 pane (区域)
+							12 pane (区域)
+								13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+									32 group (标题) 窗口顶栏
+										33 image (图形) eVideo
+										34 button (按钮) 收起侧栏 Description: 收起侧栏
+											35 image (图形)
+										36 button (按钮) 最小化 Description: 最小化
+											37 image (图形)
+										38 button (按钮) 最大化 Description: 最大化
+											39 image (图形)
+										40 button (按钮) 关闭窗口 Description: 关闭窗口
+											41 image (图形)
+									42 group (补充) 侧栏
+										43 group (章节标题)
+											44 text (文本) eVideo V2
+											45 text (文本) v2.0.0
+											46 button (按钮) 搜索会话和项目 Description: 搜索会话和项目
+												47 image (图形)
+										48 group (导航) 主要功能
+											49 button (按钮) 首页 Description: 首页
+												50 image (图形)
+											51 button (按钮) 项目 Description: 项目
+												52 image (图形)
+											53 button (按钮) 素材 Description: 素材
+												54 image (图形)
+										55 button (按钮) 最近项目 (0) Description: 最近项目 (0)
+											56 image (图形)
+										57 button (按钮) 新建项目 Description: 新建项目
+											58 image (图形)
+										59 group (章节页脚)
+											60 button (按钮) [redacted-user]，用户 Description: [redacted-user]
+												61 image (图形)
+									62 group (区域) 欢迎使用 eVideo V2
+										63 text (标题) 欢迎使用 eVideo V2 ID: deskTitle
+										64 text (文本) AI 创作生成的内容保存在当前项目中，与画布内容分别独立保存，目前不会自动同步。
+										65 status bar (状态)
+											66 text (文本) 还没有选择项目文件夹。AI 创作的内容会保存到你选择的项目文件夹里，可以先选一个空文件夹新建项目。
+											67 button (按钮) 选择项目文件夹
+											68 text (文本) 还没有可用的对话模型。AI 创作需要先在「设置 → 模型」里配置一个对话模型连接。
+											69 button (按钮) 前往模型设置
+										70 group (组) 快捷指令
+											71 button (按钮) AI 拆分镜：在 AI 创作中发送，不会写入画布 Description: 在 AI 创作中发送，不会写入画布
+												72 image (图形)
+											73 button (按钮) AI 写镜头描述：在 AI 创作中发送，不会写入画布 Description: 在 AI 创作中发送，不会写入画布
+												74 image (图形)
+											75 button (按钮) AI 整理素材：在 AI 创作中发送，不会写入画布 Description: 在 AI 创作中发送，不会写入画布
+												76 image (图形)
+										77 image (图形) 云芽
+										78 text field (编辑) (settable, string) AI 创作草稿 Description: 描述你想创作的内容…
+										79 button (按钮) 添加附件 Description: 添加附件
+											80 image (图形)
+										81 button (按钮) 模型与思考强度设置 Description: 尚未配置对话模型
+										82 button (按钮) (disabled) 请输入内容并选择模型
+											83 image (图形)
+										84 button (按钮) 选择项目 Description: 选择项目 ID: el-id-8941-5
+											85 image (图形)
+											86 text (文本) 选择项目
+											87 image (图形)
+										88 button (按钮) (disabled) 打开画布 Description: 打开画布；AI 创作的内容保存在当前项目中，不会自动写入画布
+											89 image (图形)
+								25 pane (区域)
+		26 title bar (标题栏) (settable, string) Value: eVideo V2
+			27 menu bar (菜单栏) 系统 ID: MenuBar
+				28 menu item (菜单项) 系统
+			29 button (按钮) 最小化
+			30 button (按钮) 最大化
+			31 button (按钮) 关闭
+
+Document text: ```
+AI 创作草稿
+```
+
+Focused element: 13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+
+Document text:
+AI 创作草稿

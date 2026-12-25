@@ -1,0 +1,98 @@
+{
+  "probedAt": "2026-12-24T06:34:34.346Z",
+  "endpoint": "127.0.0.1:8443",
+  "certificateFacts": {
+    "subject": "CN=eVideo U5-L3 T0 Loopback Leaf",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "san": "IP Address:127.0.0.1",
+    "sanMatchesLoopbackIp": true,
+    "sanMatchesLocalhostName": false,
+    "issuedByCa": true,
+    "signatureVerifiedByCaPublicKey": true,
+    "validFrom": "Dec 24 06:29:36 2026 GMT",
+    "validTo": "Jan  7 06:29:36 2027 GMT",
+    "fingerprintSha1": "E4:26:14:77:51:4F:9F:B2:E6:12:E6:47:06:00:44:A6:E8:C0:B8:26",
+    "fingerprintSha256": "AA:41:1D:1C:78:BD:B8:D9:38:3E:19:5A:40:E6:24:AF:77:2C:8C:35:80:15:6E:51:AE:47:E5:CB:DE:D0:60:B6",
+    "isCa": false
+  },
+  "httpsHealthWithCorrectCa": {
+    "ok": true,
+    "status": 200,
+    "code": 200,
+    "healthStatus": "ok"
+  },
+  "httpsHealthWithWrongCa": {
+    "ok": true,
+    "rejected": true,
+    "error": "TypeError: unable to verify the first certificate"
+  },
+  "httpsHealthSystemTrustStore": {
+    "ok": true,
+    "rejected": true,
+    "error": "TypeError: unable to verify the first certificate"
+  },
+  "plainHttpToTlsPort": {
+    "ok": true,
+    "rejected": true,
+    "error": "TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  "tls11Attempt": {
+    "connected": false,
+    "error": "Error: error:1000042e:SSL routines:OPENSSL_internal:TLSV1_ALERT_PROTOCOL_VERSION"
+  },
+  "tls12Attempt": {
+    "connected": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.2",
+    "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
+    "peerSubject": "eVideo U5-L3 T0 Loopback Leaf",
+    "peerIssuer": "eVideo U5-L3 T0 Temporary Root CA",
+    "peerSubjectAltName": "IP Address:127.0.0.1"
+  },
+  "tls12PlusAttempt": {
+    "connected": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "peerSubject": "eVideo U5-L3 T0 Loopback Leaf",
+    "peerIssuer": "eVideo U5-L3 T0 Temporary Root CA",
+    "peerSubjectAltName": "IP Address:127.0.0.1"
+  },
+  "tls13Attempt": {
+    "connected": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "peerSubject": "eVideo U5-L3 T0 Loopback Leaf",
+    "peerIssuer": "eVideo U5-L3 T0 Temporary Root CA",
+    "peerSubjectAltName": "IP Address:127.0.0.1"
+  },
+  "adminNoBearer": {
+    "status": 401,
+    "code": 401,
+    "deviceCount": null
+  },
+  "adminWrongBearer": {
+    "status": 401,
+    "code": 401,
+    "deviceCount": null
+  },
+  "adminSpoofedForwardHeadersNoBearer": {
+    "status": 401,
+    "code": 401,
+    "deviceCount": null
+  },
+  "adminValidBearer": {
+    "status": 404,
+    "code": 404,
+    "deviceCount": null
+  },
+  "adminValidBearerSpoofedForwardHeaders": {
+    "status": 404,
+    "code": 404,
+    "deviceCount": null
+  }
+}

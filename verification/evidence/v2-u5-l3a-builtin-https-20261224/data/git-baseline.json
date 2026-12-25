@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-24T14:18:19.3399501+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "behind": 0,
+  "worktrees": [
+    "E:/Project_ED/AI.Private/eVideo.Workspace/projects/eVideo.Product  aeab540 [V1.0.0.0_dev]"
+  ],
+  "stashCount": 0,
+  "statusCounts": {
+    "staged": 0,
+    "trackedModified": 124,
+    "untracked": 123,
+    "total": 247
+  },
+  "gitWritesPerformed": "none (no reset/clean/restore/checkout/rebase/merge/commit/push/stash)",
+  "note": "工作区在本轮开工前即存在上轮遗留的未提交改动；本轮只在本工作区内新增/修改 U5-L3A 相关文件，未回滚、未覆盖任何他人在途改动。"
+}

@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-25T10:02:29.9321265+08:00",
+  "source": "isolated TOONFLOW_DATA_DIR settings.json",
+  "projectList": {
+    "project": {
+      "directory": "C:\\EVProjects\\r4-demo-project",
+      "name": "r4-demo-project",
+      "lastOpenedAt": 1798163960495
+    },
+    "projectList": [
+      {
+        "directory": "C:\\EVProjects\\r4-demo-project",
+        "name": "r4-demo-project",
+        "lastOpenedAt": 1798163960495
+      }
+    ],
+    "sceneList": [],
+    "lastChatSessionByDirectory": {},
+    "lastChatModelByDirectory": {}
+  },
+  "homeDirectoryStored": false,
+  "tourStatePresent": true
+}

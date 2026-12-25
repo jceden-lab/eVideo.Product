@@ -1,0 +1,210 @@
+{
+  "task": "EVIDEO-V2-U5-L3-T1-T2 INTERNAL TEST HTTPS DEPLOYMENT",
+  "status": "T1C_PASSED_T2_OWNER_PC_DEPLOYED_CROSS_PC_PENDING",
+  "capturedAt": "2026-12-24T16:20:00+08:00",
+  "machine": "owner-pc / development machine (Windows, current user)",
+  "runtime": {
+    "bun": "1.4.4",
+    "bunRevision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "bunExecutableSha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244",
+    "desktopDevLauncherSha256": "F1FF292A332662277B81113AFEBDAF032916D19023D016FD795190B95C532CFE"
+  },
+  "t1c": {
+    "rootCertificate": {
+      "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+      "sha1Thumbprint": "63654FF4724475C91A783B2D64F110CB42090552",
+      "serial": "7A0D57706E13E3859383C66001FA59B1C2DB69F9",
+      "notAfter": "2027-01-23T06:29:36Z",
+      "installedStore": "CurrentUser\\Root",
+      "installedVia": "certutil -user -addstore Root <public ca.pem>; interactive confirmation accepted (SHA-1 fingerprint shown matched)",
+      "hasPrivateKey": false,
+      "presentOnlyInCurrentUserRoot": true,
+      "leafCertificateInstalledAsRoot": false,
+      "evidence": ["logs/01-trust-store-after-install.txt"]
+    },
+    "userEnvironment": {
+      "name": "NODE_USE_SYSTEM_CA",
+      "value": "1",
+      "scope": "User (HKCU\\Environment)",
+      "machineScopeValue": null,
+      "NODE_EXTRA_CA_CERTS_set": false,
+      "NODE_TLS_REJECT_UNAUTHORIZED_set": false,
+      "SSL_CERT_FILE_set": false,
+      "evidence": ["logs/02-user-env-node-use-system-ca.txt"]
+    },
+    "freshProcessReadsSetting": true,
+    "bunDefaultTrustDoesNotReadWindowsStore": {
+      "withoutEnvFingerprint": "logs/04-bun-probe-no-env.json",
+      "caPemPresentInDefaultScope": false,
+      "fetchResult": "UNABLE_TO_VERIFY_LEAF_SIGNATURE with CA installed in CurrentUser\\Root but NODE_USE_SYSTEM_CA unset"
+    },
+    "bunWithSystemCa": {
+      "defaultTrustCountWithoutEnv": 118,
+      "defaultTrustCountWithEnv": 258,
+      "systemScopeCount": 140,
+      "t0CaPresentInDefaultScopeWhenEnabled": true,
+      "httpsHealthStatus": 200,
+      "evidence": ["logs/05-bun-probe-system-ca.json"]
+    },
+    "negativeControls": {
+      "hostnameMismatchRejected": "ERR_TLS_CERT_ALTNAME_INVALID (https://localhost:8443 with NODE_USE_SYSTEM_CA=1)",
+      "wrongCaLeafRejected": "UNABLE_TO_VERIFY_LEAF_SIGNATURE (leaf signed by unrelated control CA, with NODE_USE_SYSTEM_CA=1)",
+      "evidence": ["logs/06-bun-probe-hostname-mismatch.json", "logs/10-wrong-ca-negative.jsonl", "logs/09-negative-untrusted-leaf-tempdir.txt"]
+    },
+    "desktopRealLicenseClientGlobalFetch": {
+      "module": "toonflow/apps/desktop/src/license/licenseClient.ts (createLicenseApiClient, default global fetch)",
+      "withSystemCa": {
+        "verifyInvalidToken": "http 401 ACCESS_TOKEN_INVALID",
+        "loginNonexistentAccount": "http 401 INVALID_CREDENTIALS",
+        "listDevicesInvalidToken": "http 401 ACCESS_TOKEN_INVALID"
+      },
+      "withoutEnv": "network error (TLS handshake rejected) for all three calls",
+      "evidence": ["logs/07-desktop-license-client-probe.json", "logs/08-desktop-license-client-probe-no-env.json"]
+    },
+    "launcherEnvironmentInheritance": {
+      "freshLogonStyleEnvBuiltFromRegistry": true,
+      "registryUserVarPresent": true,
+      "electrobunLauncher": {
+        "launcherPath": "toonflow/build/desktop/products/v2/app/dev-win-x64/eVideoV2-dev/bin/launcher.exe",
+        "launcherEnvNodeUseSystemCa": "1",
+        "bunChildPid": 45728,
+        "bunChildEnvNodeUseSystemCa": "1",
+        "bunChildEnvLicenseServiceUrl": "https://127.0.0.1:8443",
+        "evidence": ["logs/13-launcher-env-with-user-env/launcher-env-probe.json"]
+      },
+      "fullFormalChainStartupLauncher": {
+        "chain": "startupLauncher.exe -> launcher.exe -> bun.exe main.js",
+        "startupLauncherPid": 30416,
+        "bunChildPid": 46624,
+        "bunChildEnvNodeUseSystemCa": "1",
+        "bunChildEnvLicenseServiceUrl": "https://192.168.2.90:8443",
+        "bunChildEnvToonflowStartupPid": "30416",
+        "evidence": ["logs/29-startup-launcher-chain-env/launcher-env-probe.json"]
+      },
+      "sourceReview": "toonflow/apps/desktop/native/startupLauncher.cs starts launcher.exe with UseShellExecute=false and does not clear EnvironmentVariables; only removes ELECTROBUN_LAUNCHER_PID/ELECTROBUN_INSTALL_ROOT_NAME and sets TOONFLOW_STARTUP_PID. No product code was changed."
+    },
+    "realDesktopAppStartup": {
+      "launchedVia": "startupLauncher.exe / launcher.exe with fresh logon-style env, EV_LICENSE_SERVICE_URL=https://127.0.0.1:8443 (dev build override), T0 HTTPS service running",
+      "windowTitle": "eVideo V2",
+      "bundledLocalServer": "http://127.0.0.1:50138 (listening, owned by Desktop bun child)",
+      "licenseStateTransitions": ["UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING (restore of previously stored refresh credential)", "AUTHENTICATING/RESTORING -> UNAUTHENTICATED/SESSION_INVALID"],
+      "interpretation": "SESSION_INVALID can only be produced by an HTTP-level 401 business error from the service; a TLS/network failure would have yielded RESTRICTED/NETWORK_UNAVAILABLE. The Desktop global fetch therefore completed HTTPS with normal certificate validation. The app window opened normally; no model provider call was made.",
+      "evidence": ["logs/14-desktop-startup-observation.json", "logs/15-desktop-launcher-console-excerpt.txt"]
+    },
+    "t1bNeeded": false,
+    "t1bImplemented": false,
+    "productCodeChanges": "none"
+  },
+  "t2": {
+    "ownerLanIpv4": "192.168.2.90",
+    "interfaceAlias": "以太网",
+    "prefixLength": 24,
+    "prefixOrigin": "Dhcp",
+    "gateway": "192.168.2.1",
+    "networkProfile": "Private",
+    "firewall": "Domain/Private/Public all OFF; no firewall rule was read-modified, added or enabled",
+    "port8443OccupancyBeforeT2": "none (T1c loopback instance was stopped first)",
+    "existingCa": {
+      "reused": true,
+      "newCaCreated": false,
+      "caPrivateKeyCopied": false,
+      "notBefore": "2026-12-24T06:29:36Z",
+      "notAfter": "2027-01-23T06:29:36Z",
+      "privateKeyUsable": "openssl pkey -check: Key is valid",
+      "filesUnchangedByThisRound": true,
+      "evidence": ["logs/17-t2-readonly-preflight.txt", "data/certificates-t2.json"]
+    },
+    "t0LoopbackLeafNotReusable": "Test-InternalTestCertificate -ExpectedLanIp 192.168.2.90 => ok:false 'Certificate SAN does not include the expected LAN IP.'",
+    "newLanLeaf": {
+      "path": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224\\lan-leaf.pem",
+      "privateKeyPath": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224\\lan-leaf.key",
+      "subject": "CN=eVideo U5-L3 T2 Internal Test LAN Leaf",
+      "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+      "serial": "5C5EFBC8D9A4EAEB6ABE104243C1AA4BBD749E97",
+      "sha1Thumbprint": "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+      "san": ["IP:192.168.2.90", "IP:127.0.0.1"],
+      "extendedKeyUsage": "TLS Web Server Authentication (serverAuth)",
+      "basicConstraints": "CA:FALSE",
+      "keyUsage": "Digital Signature, Key Encipherment",
+      "notBefore": "2026-12-24T08:12:04Z",
+      "notAfter": "2027-01-07T08:12:04Z",
+      "keyMatchesCertificate": true,
+      "repoPreflight": "Test-InternalTestCertificate.ps1 -ExpectedLanIp 192.168.2.90 -TrustedRootPath <T0 CA> => ok:true",
+      "evidence": ["data/certificates-t2.json", "logs/18-t2-certificate-preflight.txt"]
+    },
+    "service": {
+      "startedWith": "Windows PowerShell 5.1 Manage-InternalTestLicenseServer.ps1 -Action Start",
+      "listenAddress": "192.168.2.90",
+      "listenPort": 8443,
+      "scheme": "https",
+      "tlsMinVersion": "TLSv1.2",
+      "dataDirectory": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+      "secondDatabaseInitialized": false,
+      "accountsCreated": 0,
+      "pid": 46032,
+      "startedAtUtc": "2026-12-24T08:12:17.8992590Z",
+      "statusOk": true,
+      "healthOk": true,
+      "listenerAddresses": ["192.168.2.90"],
+      "loopbackOnly": false,
+      "listenerMatchesExpected": true,
+      "adminTokenPersistence": "ephemeral random token supplied via process environment only; not stored in any file, log or evidence",
+      "leftRunningAtRoundEnd": true,
+      "evidence": ["logs/19-t2-lifecycle-start.stdout.txt", "logs/20-t2-lifecycle-status-health.txt"]
+    },
+    "ownerPcLanVerification": {
+      "curlSystemStore": "https://192.168.2.90:8443/api/license/health => 200, ssl_verify_result=0 (Schannel, no --cacert)",
+      "curlExplicitT0Ca": "200, ssl_verify_result=0",
+      "curlWrongCa": "exit 60, schannel certificate chain is incomplete",
+      "bunWithoutEnv": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "bunWithSystemCa": "200 ok",
+      "bunWithOnlyWrongExtraCa": "UNABLE_TO_VERIFY_LEAF_SIGNATURE (NODE_EXTRA_CA_CERTS=<untrusted control CA>, NODE_USE_SYSTEM_CA unset)",
+      "desktopRealLicenseClientViaLanIp": "verify 401 ACCESS_TOKEN_INVALID; login nonexistent 401 INVALID_CREDENTIALS; listDevices 401 ACCESS_TOKEN_INVALID",
+      "opensslSClient": "Verify return code 0 (ok), TLSv1.3; untrusted control CA => Verify return code 21",
+      "normalLicenseApi": "GET /api/license/auth/verify without token => 401 ACCESS_TOKEN_MISSING; POST login nonexistent => 401 INVALID_CREDENTIALS; GET /api/license/health => 200",
+      "protectedLoopbackOnly8092": "http://192.168.2.90:8092 => connection failed (curl exit 7); still only 127.0.0.1:8092 owned by PID 9544",
+      "evidence": ["logs/21-t2-lan-curl-probes.txt", "logs/22-t2-bun-probe-no-env.json", "logs/23-t2-bun-probe-system-ca.json", "logs/24-t2-desktop-license-client-probe.json", "logs/25-t2-wrong-ca-extra-ca-certs.json", "logs/26-t2-openssl-sclient.txt"]
+    },
+    "adminApiNonLocalSourceRejection": {
+      "ownerPcViaLanIp": "source is the host's own interface address => treated as local; no bearer => 401 ADMIN_UNAUTHORIZED; bogus bearer => 401 ADMIN_UNAUTHORIZED; spoofed X-Forwarded-For/Forwarded still 401 (headers ignored, local guard passed)",
+      "wslProbe": "from WSL2 guest 172.17.233.49 -> 401 ADMIN_UNAUTHORIZED (host observed the connection as a local interface address; not a non-local source)",
+      "trueNonLocalRuntimeNegative": "NOT OBSERVED ON OWNER PC - requires a second machine; covered only by automated verification/licenseBuiltInHttps.test.ts (LAN source => 404 NOT_FOUND) re-run in T0",
+      "staticReview": "licenseServer/src/lib/localClient.ts: only request.socket.remoteAddress is compared with loopback + local interfaces + configured host; non-local => 404 NOT_FOUND, headers not trusted"
+    },
+    "databaseInspection": {
+      "tables": 8,
+      "rowCounts": {"licenseAccessToken": 0, "licenseAuditLog": 0, "licenseDevice": 0, "licenseEntitlement": 0, "licenseSchemaMigration": 1, "licenseSession": 0, "licenseTenant": 0, "licenseUser": 0},
+      "readDidNotModifyDatabase": true,
+      "evidence": ["logs/28-database-inspection.json"]
+    }
+  },
+  "protectedInstancePid9544": {
+    "before": {"alive": true, "creationDate": "2026-12-23T15:34:14+08:00", "healthHttpStatus": 200},
+    "after": {"alive": true, "creationDate": "2026-12-23T15:34:14+08:00", "healthHttpStatus": 200},
+    "commandLineUnchanged": true,
+    "listener": "127.0.0.1:8092",
+    "untouched": true
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "gitWriteOperations": "none",
+    "trackedFilesChangedByThisRound": 0,
+    "newUntrackedPathCreatedByThisRound": "verification/evidence/v2-u5-l3-t1c-t2-20261224/",
+    "porcelainCountBeforeRound": 248,
+    "porcelainCountAfterRound": 249
+  },
+  "persistentStateChanged": [
+    "Cert:\\CurrentUser\\Root gained eVideo U5-L3 T0 Temporary Root CA (SHA-1 63654FF4...)",
+    "HKCU\\Environment NODE_USE_SYSTEM_CA=1",
+    "New certificate directory C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224 (new leaf key/cert only)",
+    "LicenseInternalTest data dir used by the new LAN HTTPS instance; 3 runtime log pairs + server.pid.json added by the lifecycle script",
+    "LAN HTTPS instance PID 46032 left running on 192.168.2.90:8443"
+  ],
+  "notDone": [
+    "Second Windows test PC: not provided; cross-computer verification (CA import, NODE_USE_SYSTEM_CA, LAN HTTPS Desktop request, wrong CA, admin API non-local 404) NOT executed",
+    "U5-L4 installer build with --license-environment internal-test --license-service-url https://192.168.2.90:8443, RR-31 accounts, R4 clean-machine acceptance",
+    "Real model calls",
+    "Windows firewall changes (explicitly prohibited; firewall remains OFF)"
+  ]
+}

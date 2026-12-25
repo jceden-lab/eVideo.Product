@@ -1,0 +1,27 @@
+{
+  "phase": "EVIDEO-V2-U4-PLUGIN-SERVER-SECURITY-CLOSEOUT",
+  "productCode": {
+    "added": [],
+    "modified": []
+  },
+  "verification": {
+    "added": ["verification/serverLicensePluginServerGateway.test.ts"],
+    "modified": ["verification/README.md"]
+  },
+  "docs": {
+    "added": [],
+    "modified": ["docs/eVideoV2U4LocalServerLicenseEnforcementReport.md"]
+  },
+  "evidence": ["verification/evidence/v2-u4-plugin-server-gateway-20261222/"],
+  "notModified": [
+    "toonflow/**（全部产品源码；pluginServer 相关文件与 HEAD 一致，git diff 为空）",
+    "toonflow/apps/licenseServer/**（U2 业务规则）",
+    "toonflow/apps/desktop/src/license/**（U3 凭据保护与授权状态机）",
+    "toonflow/packages/modelCatalog/**（R2 真实模型安全闸门）",
+    "toonflow/apps/desktop/installer/**、scripts/**、electrobun.config.ts（打包与安装器）",
+    "toonflow/apps/web/**、toonflow/bun.lock、toonflow/package.json",
+    "根目录旧 Alpha 目录（apps/ services/ scripts/ tests/）",
+    "既有证据目录（含 v2-u4-local-server-license-20261222/ 的封存清单）与构建产物（toonflow/build/**）"
+  ],
+  "note": "既有 U4 证据目录已由 evideoVerify seal 封存；向其追加文件会使 verify-manifest 报“多余文件”，故追加证据放在同级新目录。"
+}

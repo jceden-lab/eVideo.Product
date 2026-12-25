@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-24",
+  "environment": "developer-machine (Windows x64), isolated TEMP / loopback / synthetic inputs; no real model calls",
+  "bun": "1.4.4",
+  "tests": {
+    "rr30PreReleaseProductClosure": {
+      "pass": 6,
+      "fail": 0
+    },
+    "rr33CredentialSecurityRegression": {
+      "pass": 4,
+      "fail": 0
+    },
+    "controlledModelSafety": {
+      "pass": 13,
+      "fail": 0
+    },
+    "rr14RealCapabilityClosure": {
+      "pass": 8,
+      "fail": 0
+    },
+    "happywanVideo": {
+      "pass": 11,
+      "fail": 0
+    },
+    "klingVideo45": {
+      "pass": 8,
+      "fail": 0
+    },
+    "m1RealChatAgent": {
+      "pass": 6,
+      "fail": 0
+    },
+    "m2PlanCardProductization": {
+      "pass": 5,
+      "fail": 0
+    },
+    "m3ProjectContentWorkspace": {
+      "pass": 9,
+      "fail": 0
+    },
+    "m4BrandCopyI18n": {
+      "pass": 4,
+      "fail": 0
+    },
+    "modelCatalogA1": {
+      "pass": 19,
+      "fail": 0
+    },
+    "modelCatalogV2": {
+      "pass": 10,
+      "fail": 0
+    },
+    "realModelAcceptance04ChatV2": {
+      "pass": 6,
+      "fail": 0
+    },
+    "r3aProductIdentity": {
+      "pass": 15,
+      "fail": 0
+    },
+    "licenseBuildConfig": {
+      "pass": 9,
+      "fail": 0
+    },
+    "licenseInternalTestReadiness": {
+      "pass": 8,
+      "fail": 0
+    },
+    "nodePolicyTests": {
+      "pass": 13,
+      "fail": 0
+    }
+  },
+  "total": {
+    "pass": 154,
+    "fail": 0
+  },
+  "checks": {
+    "typecheckServer": "exit 0",
+    "typecheckDesktop": "exit 0",
+    "typecheckWeb": "exit 0",
+    "webBuildIsolated": {
+      "exit": 0,
+      "files": 1152,
+      "bytes": 36381291
+    },
+    "devDesktopBuild": {
+      "buildComplete": true,
+      "syntheticTestModelsEnabled": false,
+      "repoDevDataUnchanged": true
+    },
+    "isolatedDesktopDefaultCatalog": {
+      "connections": 0,
+      "models": 0,
+      "defaults": 0,
+      "credentialStatusEntries": 0,
+      "syntheticPresent": false
+    }
+  },
+  "notExecuted": [
+    "真实模型/媒体调用（需负责人授权与测试凭据）",
+    "正式安装包构建、安装、升级/卸载、干净 Windows x64 R4",
+    "RR14-B 39 张截图的重复桌面走查"
+  ],
+  "capabilitiesMarkedRealE2eVerified": []
+}

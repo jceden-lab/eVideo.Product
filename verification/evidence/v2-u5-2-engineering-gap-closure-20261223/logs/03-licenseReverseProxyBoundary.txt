@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseReverseProxyBoundary.test.ts:
+(pass) D-16A 默认 trust proxy 保持关闭，客户端 X-Forwarded-For 不能重置登录 IP 限流 [93.84ms]
+(pass) D-16A 应用层登录限流默认值与实现均未关闭或扩大信任边界 [0.79ms]
+(pass) D-16A 反向代理模板按真实 TCP 对端限流并覆盖登录入口，不信任客户端转发头 [0.41ms]
+
+ 3 pass
+ 0 fail
+Ran 3 tests across 1 file. [1008.00ms]

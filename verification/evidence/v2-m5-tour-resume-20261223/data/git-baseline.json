@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-12-23T20:26:40+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "aheadOfUpstreamCommits": 9,
+  "worktreeStatusEntriesAtStart": 731,
+  "modifiedTrackedFilesAtStart": 109,
+  "untrackedFilesAtStart": 622,
+  "stagedEntriesAtStart": 0,
+  "stashEntries": 0,
+  "worktrees": 1,
+  "latestWorkspaceWriteBeforeStart": "2026-12-23 20:23:26 (docs/eVideoV2ProductMaturityM5Plan.md)",
+  "concurrentSessionsDetected": false,
+  "note": "开工前重新核实分支、HEAD 与工作区：731 项（109 已修改未暂存 + 622 未跟踪），暂存 0、stash 0、单 worktree，与 M5 第一轮收尾一致（该轮记录的 728 之后又写入了 M5 证据 README 与 evidence-manifest.json）。最近 30 分钟窗口内只有 M5 第一轮的写入（最新 20:23:26），无其他会话或写入者。本轮未执行 reset / clean / restore / checkout / stash / rebase / merge / commit / push。"
+}

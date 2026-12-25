@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseRestrictedWhitelist.test.ts:
+(pass) D-13 只读白名单分类保持不变：作品可查看，项目/素材/生成/渲染/创作执行默认拒绝 [0.80ms]
+(pass) D-13 受限时作品只读可用；项目/素材写入、生成、FFmpeg、渲染、Creative Plan 与 Agent 均 403 且无副作用 [90.91ms]
+(pass) D-13 设置偏好等既有非创作操作在受限状态仍按现有策略工作 [15.80ms]
+
+ 3 pass
+ 0 fail
+Ran 3 tests across 1 file. [1.77s]

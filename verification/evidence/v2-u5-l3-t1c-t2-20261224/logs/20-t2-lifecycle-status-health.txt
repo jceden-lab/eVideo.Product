@@ -1,0 +1,52 @@
+=== T2 Status (system store, no TrustedRoot) exit=0 ===
+{
+    "action":  "status",
+    "ok":  true,
+    "running":  true,
+    "health":  true,
+    "mode":  "https",
+    "tls":  true,
+    "listenAddress":  "192.168.2.90",
+    "listenPort":  8443,
+    "listenerAddresses":  [
+                              "192.168.2.90"
+                          ],
+    "listenerMatchesExpected":  true,
+    "loopbackOnly":  false,
+    "dataDirectory":  "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "pidFilePresent":  true
+}
+=== T2 Status (with TrustedRoot) exit=0 ===
+{
+    "action":  "status",
+    "ok":  true,
+    "running":  true,
+    "health":  true,
+    "mode":  "https",
+    "tls":  true,
+    "listenAddress":  "192.168.2.90",
+    "listenPort":  8443,
+    "listenerAddresses":  [
+                              "192.168.2.90"
+                          ],
+    "listenerMatchesExpected":  true,
+    "loopbackOnly":  false,
+    "dataDirectory":  "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "pidFilePresent":  true
+}
+=== T2 Health (system store) exit=0 ===
+{
+    "action":  "health",
+    "ok":  true,
+    "url":  "https://192.168.2.90:8443/api/license/health",
+    "mode":  "https",
+    "tls":  true
+}
+=== T2 Health (with TrustedRoot) exit=0 ===
+{
+    "action":  "health",
+    "ok":  true,
+    "url":  "https://192.168.2.90:8443/api/license/health",
+    "mode":  "https",
+    "tls":  true
+}

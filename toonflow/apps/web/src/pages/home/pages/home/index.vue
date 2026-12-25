@@ -6,7 +6,7 @@
         <h1>eVideo 创作台</h1>
       </div>
       <template v-if="windowsInternalAlpha">
-        <p class="workspaceHint">新建一个本地工作区，写分镜并导入素材。内测期间不使用云端生成。</p>
+        <p class="workspaceHint">新建一个本地工作区，写分镜并导入素材。内容全部在本机处理，不上传云端。</p>
         <el-button type="primary" :loading="loading" :disabled="disabled" @click="emit('create')">新建项目</el-button>
         <el-button v-if="recentProjects[0]" :disabled="disabled" @click="emit('open', recentProjects[0])">继续创作</el-button>
       </template>

@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-23T21:33:00+08:00",
+  "command": "git status --porcelain=v1 -b",
+  "branch": "## V1.0.0.0_dev...origin/V1.0.0.0_dev [ahead 9]",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "porcelainDefaultLines": 206,
+  "modifiedOrStaged": 109,
+  "staged": 0,
+  "untrackedEntriesDefaultMode": 97,
+  "stash": 0,
+  "worktrees": 1,
+  "note": "工作区是 M1–M5 连续未提交工作；本轮不执行 reset/clean/restore/checkout/stash/rebase/merge/commit/push"
+}

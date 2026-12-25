@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "builtAt": "2026-12-21T02:08:43.681Z",
+  "profileId": "v2",
+  "productName": "eVideo V2",
+  "installIdentifier": "local.evideo.desktop.v2",
+  "channel": "stable",
+  "version": "2.0.0",
+  "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+  "git": {
+    "commit": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "dirty": true,
+    "dirtyCount": 59
+  },
+  "tools": {
+    "bun": "1.4.4",
+    "bunRuntime": "1.4.4",
+    "electrobun": "2.0.5",
+    "nsis": "v3.13"
+  },
+  "artifacts": [
+    {
+      "file": "eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445595278,
+      "sha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56"
+    }
+  ]
+}

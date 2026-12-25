@@ -1,0 +1,221 @@
+# branch.oid aeab5405adaf485846fe57a980b515734db00d8e
+# branch.head V1.0.0.0_dev
+# branch.upstream origin/V1.0.0.0_dev
+# branch.ab +9 -0
+1 .M N... 100644 100644 100644 a145c1199cb2ec4402905958eb7e652eb97c7987 a145c1199cb2ec4402905958eb7e652eb97c7987 docs/eVideoV2ImplementationPlan.md
+1 .M N... 100644 100644 100644 b6fe6f39c728ae3a6f353c1beda878ebf9e5cdcc b6fe6f39c728ae3a6f353c1beda878ebf9e5cdcc docs/eVideoV2ProductStrategyAndRoadmap.md
+1 .M N... 100644 100644 100644 730eadaee9ebd3f323998a39103712da4aa712ce 730eadaee9ebd3f323998a39103712da4aa712ce docs/modelCatalogWindowsAclRemediationPlan.md
+1 .M N... 100644 100644 100644 a017afd1e0cb5c329f124cd5d4c780b2ad891bbc a017afd1e0cb5c329f124cd5d4c780b2ad891bbc toonflow/apps/desktop/installer/initializeInstall.ts
+1 .M N... 100644 100644 100644 ca62fcb947fda469ae435e197e7cadf3467484db ca62fcb947fda469ae435e197e7cadf3467484db toonflow/apps/desktop/installer/installer.nsi
+1 .M N... 100644 100644 100644 9824a1fbfe3705a28928ecf38b2e11d25ea9bbed 9824a1fbfe3705a28928ecf38b2e11d25ea9bbed toonflow/apps/desktop/installer/prepareWindowsEnvironment.ps1
+1 .M N... 100644 100644 100644 5f078553dc52a830e1625cdf4e0902d635eb23f1 5f078553dc52a830e1625cdf4e0902d635eb23f1 toonflow/apps/desktop/native/modelCatalogAcl.cs
+1 .M N... 100644 100644 100644 ac5fbb27f3aa7606cda1dc1595ad94e7f73aa839 ac5fbb27f3aa7606cda1dc1595ad94e7f73aa839 toonflow/apps/desktop/native/runtimeDownloader.cs
+1 .M N... 100644 100644 100644 0d91a5d5d155607154c13180be76e1c345397fd0 0d91a5d5d155607154c13180be76e1c345397fd0 toonflow/apps/desktop/scripts/build.ts
+1 .M N... 100644 100644 100644 3e0362f667dee42adaa5137baffbb2eeb979f579 3e0362f667dee42adaa5137baffbb2eeb979f579 toonflow/apps/desktop/scripts/packageWindows.ts
+1 .M N... 100644 100644 100644 925031ef12727ba875d85133e3d2a78955ab9e5c 925031ef12727ba875d85133e3d2a78955ab9e5c toonflow/apps/desktop/src/connection.ts
+1 .M N... 100644 100644 100644 7adede8951f8ef1a6aceab1f0c8c084a5a8dbb6b 7adede8951f8ef1a6aceab1f0c8c084a5a8dbb6b toonflow/apps/desktop/src/globals.d.ts
+1 .M N... 100644 100644 100644 dc85df019a0ccdddc2628cea540db3b3bbd9febf dc85df019a0ccdddc2628cea540db3b3bbd9febf toonflow/apps/desktop/src/index.ts
+1 .M N... 100644 100644 100644 7abdc18003af3939cea354ef8969952f73e81958 7abdc18003af3939cea354ef8969952f73e81958 toonflow/apps/desktop/src/localGatewayPolicy.ts
+1 .M N... 100644 100644 100644 fd8f39c88921d44549ee9e620455d2e5d24d0290 fd8f39c88921d44549ee9e620455d2e5d24d0290 toonflow/apps/desktop/src/modelCatalogAcl.ts
+1 .M N... 100644 100644 100644 f09ed4c883d138686986ae83459ff5a6f68789ff f09ed4c883d138686986ae83459ff5a6f68789ff toonflow/apps/desktop/src/modelCatalogBridge.ts
+1 .M N... 100644 100644 100644 4387114dadf564061324d7d47f5cf2047d135cfe 4387114dadf564061324d7d47f5cf2047d135cfe toonflow/apps/desktop/src/modelCatalogDataMigration.ts
+1 .M N... 100644 100644 100644 e1b8b1187bce4d40105a22208280520d851b3e6f e1b8b1187bce4d40105a22208280520d851b3e6f toonflow/apps/desktop/src/modelCatalogStore.ts
+1 .M N... 100644 100644 100644 29e16e9832852892f9d81556519e3c5f0bd5c4a9 29e16e9832852892f9d81556519e3c5f0bd5c4a9 toonflow/apps/desktop/src/syntheticLoopback.ts
+1 .M N... 100644 100644 100644 d057cb4f5aebcca7c585d77fa91d6b587df2e56e d057cb4f5aebcca7c585d77fa91d6b587df2e56e toonflow/apps/desktop/src/windowsNotification.ts
+1 .M N... 100644 100644 100644 ea4ed6db19c8d129d8dcfbd1bc9e9d14241baf48 ea4ed6db19c8d129d8dcfbd1bc9e9d14241baf48 toonflow/apps/mobile/src/server.ts
+1 .M N... 100644 100644 100644 467598fc7155360fdaedd477b0b95858b395c1f9 467598fc7155360fdaedd477b0b95858b395c1f9 toonflow/apps/server/package.json
+1 .M N... 100644 100644 100644 9d5acb1c873002dc7295578e8673304e07b51690 9d5acb1c873002dc7295578e8673304e07b51690 toonflow/apps/server/src/agent/a2a/index.ts
+1 .M N... 100644 100644 100644 b60b6ecea857f76b3963a7ba364fb460c439fb4e b60b6ecea857f76b3963a7ba364fb460c439fb4e toonflow/apps/server/src/agent/runtime/index.ts
+1 .M N... 100644 100644 100644 86819176dead402f87559c61d6aac778583201b6 86819176dead402f87559c61d6aac778583201b6 toonflow/apps/server/src/agent/runtime/prompt.ts
+1 .M N... 100644 100644 100644 a6585834f04675a75a461c383b39c0591d174258 a6585834f04675a75a461c383b39c0591d174258 toonflow/apps/server/src/agent/runtime/sessions.ts
+1 .M N... 100644 100644 100644 82bfea44e006a25a2ba5d8b1c1f533ca63781b04 82bfea44e006a25a2ba5d8b1c1f533ca63781b04 toonflow/apps/server/src/agent/runtime/types.ts
+1 .M N... 100644 100644 100644 ce31201a54d77c58d44888fa62f6db3de4d91950 ce31201a54d77c58d44888fa62f6db3de4d91950 toonflow/apps/server/src/agent/tools/creative.ts
+1 .M N... 100644 100644 100644 bd98dabffb817442374ff65f9b831aa8914027f6 bd98dabffb817442374ff65f9b831aa8914027f6 toonflow/apps/server/src/agent/tools/creativePolicy.ts
+1 .M N... 100644 100644 100644 cb3669d010b1b2cabba31a7d0b0612b2ba9ac19f cb3669d010b1b2cabba31a7d0b0612b2ba9ac19f toonflow/apps/server/src/agent/tools/index.ts
+1 .M N... 100644 100644 100644 bf476bbc6da5488bc5e02a5327757f23731482b7 bf476bbc6da5488bc5e02a5327757f23731482b7 toonflow/apps/server/src/app.ts
+1 .M N... 100644 100644 100644 c305692c145a6e126e5b6f17e108017149db686c c305692c145a6e126e5b6f17e108017149db686c toonflow/apps/server/src/index.ts
+1 .M N... 100644 100644 100644 54149b3cd5c55c48deba9c551d3622ff9990ada9 54149b3cd5c55c48deba9c551d3622ff9990ada9 toonflow/apps/server/src/router.ts
+1 .M N... 100644 100644 100644 c5a548acfd80a43538cbe7d15e6327da53a6a7a4 c5a548acfd80a43538cbe7d15e6327da53a6a7a4 toonflow/apps/server/src/routes/agent.ts
+1 .M N... 100644 100644 100644 c296617d2480cc38339d7329f19e47f2f9d2509d c296617d2480cc38339d7329f19e47f2f9d2509d toonflow/apps/server/src/routes/workspaces/files/write.ts
+1 .M N... 100644 100644 100644 27e1f1dd7831f08f6c3c0163681c3892f9c66421 27e1f1dd7831f08f6c3c0163681c3892f9c66421 toonflow/apps/server/src/types/creative.ts
+1 .M N... 100644 100644 100644 22705387837a7717d08f723473a6ababde56aa76 22705387837a7717d08f723473a6ababde56aa76 toonflow/apps/server/src/utils/ai/chatV2.ts
+1 .M N... 100644 100644 100644 326c6032b2da663ab72bff0f4a8dd0c046cef9e3 326c6032b2da663ab72bff0f4a8dd0c046cef9e3 toonflow/apps/server/src/utils/creativeRuns.ts
+1 .M N... 100644 100644 100644 b33329d26d8190a757915d687f20e88011bcbafa b33329d26d8190a757915d687f20e88011bcbafa toonflow/apps/server/src/utils/editing/renderJobs.ts
+1 .M N... 100644 100644 100644 bceece23bf0c73ddec70394f73d624c3379413da bceece23bf0c73ddec70394f73d624c3379413da toonflow/apps/server/src/utils/ffmpeg/index.ts
+1 .M N... 100644 100644 100644 dbc14854be2d1484d3ccfb07a4301c22a9482d98 dbc14854be2d1484d3ccfb07a4301c22a9482d98 toonflow/apps/server/src/utils/mcp/tools.ts
+1 .M N... 100644 100644 100644 c49ca88d9a6d36e9b62ae2642d3031b54c2ae4a8 c49ca88d9a6d36e9b62ae2642d3031b54c2ae4a8 toonflow/apps/server/src/utils/media/generation.ts
+1 .M N... 100644 100644 100644 2ed87f754e8fcfedd29c1ca953c2835b38d6c34e 2ed87f754e8fcfedd29c1ca953c2835b38d6c34e toonflow/apps/server/src/utils/media/localProviders.ts
+1 .M N... 100644 100644 100644 775624537d438520cf029852f749e442ae9242d9 775624537d438520cf029852f749e442ae9242d9 toonflow/apps/server/src/utils/media/preview.ts
+1 .M N... 100644 100644 100644 7c126fc121fe4f6d5509e225a1fa023ba3e2161a 7c126fc121fe4f6d5509e225a1fa023ba3e2161a toonflow/apps/server/src/utils/media/syntheticMedia.ts
+1 .M N... 100644 100644 100644 3714bcbf0fb5c01d5222db6b2a81471ab7cc1282 3714bcbf0fb5c01d5222db6b2a81471ab7cc1282 toonflow/apps/server/src/utils/media/tasks.ts
+1 .M N... 100644 100644 100644 2c111750266709e46887467e8d5d7387038ae74c 2c111750266709e46887467e8d5d7387038ae74c toonflow/apps/server/src/utils/project/index.ts
+1 .M N... 100644 100644 100644 c269bbb8bcbe0c61e51803ddadceac097f970d7e c269bbb8bcbe0c61e51803ddadceac097f970d7e toonflow/apps/server/src/utils/project/protection.ts
+1 .M N... 100644 100644 100644 81798a982cd8b47a528f6d109bdfe1531dfb52df 81798a982cd8b47a528f6d109bdfe1531dfb52df toonflow/apps/server/src/utils/singleAgent/index.ts
+1 .M N... 100644 100644 100644 ca5af4436fc06d72334da87d9e3c6ad71cc0d77f ca5af4436fc06d72334da87d9e3c6ad71cc0d77f toonflow/apps/server/src/utils/workspace/files.ts
+1 .M N... 100644 100644 100644 3dd160524d53fe52679adac25bc921d620555557 3dd160524d53fe52679adac25bc921d620555557 toonflow/apps/web/src/App.vue
+1 .M N... 100644 100644 100644 499cc0502007f2069efd32a7cb7f7c38f73e9856 499cc0502007f2069efd32a7cb7f7c38f73e9856 toonflow/apps/web/src/bootstrap/creation.ts
+1 .M N... 100644 100644 100644 18dd7df886c29980c795849e33b740a827e9a5cb 18dd7df886c29980c795849e33b740a827e9a5cb toonflow/apps/web/src/components/agent/conversation.vue
+1 .M N... 100644 100644 100644 c6c8451431026595a29b55f71b23da65c754bfe7 c6c8451431026595a29b55f71b23da65c754bfe7 toonflow/apps/web/src/components/agent/conversation/messageList.vue
+1 .M N... 100644 100644 100644 3d6ab11d17738d78fc5f651fc686245f79ba6088 3d6ab11d17738d78fc5f651fc686245f79ba6088 toonflow/apps/web/src/components/agent/creativePlanCard.vue
+1 .M N... 100644 100644 100644 6205aedc5e9a648a72a490f6ff4aab271e487d76 6205aedc5e9a648a72a490f6ff4aab271e487d76 toonflow/apps/web/src/components/agent/editPlanCard.vue
+1 .M N... 100644 100644 100644 83dddb9d4a6522bb56fac461c49a0f31429300e0 83dddb9d4a6522bb56fac461c49a0f31429300e0 toonflow/apps/web/src/components/agent/index.vue
+1 .M N... 100644 100644 100644 0856d147ea2904449fe0c5b9406041d90b2d622c 0856d147ea2904449fe0c5b9406041d90b2d622c toonflow/apps/web/src/components/agent/replyStream.ts
+1 .M N... 100644 100644 100644 fe61f281a4e602610c4f86dcadf33eee1be02149 fe61f281a4e602610c4f86dcadf33eee1be02149 toonflow/apps/web/src/components/agent/types.ts
+1 .M N... 100644 100644 100644 b3dbb6ed44bec9fe3a7d3eeb13c544342a684540 b3dbb6ed44bec9fe3a7d3eeb13c544342a684540 toonflow/apps/web/src/components/desktopQuit.vue
+1 .M N... 100644 100644 100644 477b4522beb208b2d77d526cb142ef892b80e0b9 477b4522beb208b2d77d526cb142ef892b80e0b9 toonflow/apps/web/src/components/modelPopover.vue
+1 .M N... 100644 100644 100644 cb65f73856b18f3885bb3ef41c013fbcae42daab cb65f73856b18f3885bb3ef41c013fbcae42daab toonflow/apps/web/src/components/settings/index.vue
+1 .M N... 100644 100644 100644 30651d0db8329acb0a4d01abefca642a689a466b 30651d0db8329acb0a4d01abefca642a689a466b toonflow/apps/web/src/components/settings/panels/about/index.vue
+1 .M N... 100644 100644 100644 c59308bb1a4954be58b27bdd5a78405880db3034 c59308bb1a4954be58b27bdd5a78405880db3034 toonflow/apps/web/src/components/settings/panels/general/ui.vue
+1 .M N... 100644 100644 100644 9e9e0dfd014d3b9ddb34d33ed1442b17fb477b68 9e9e0dfd014d3b9ddb34d33ed1442b17fb477b68 toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue
+1 .M N... 100644 100644 100644 b024df837565f3adf9fc8209a5e94b3f22d041e2 b024df837565f3adf9fc8209a5e94b3f22d041e2 toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts
+1 .M N... 100644 100644 100644 60faf9edd96f792db200a73289a062c68e0af0f5 60faf9edd96f792db200a73289a062c68e0af0f5 toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue
+1 .M N... 100644 100644 100644 1085d921f59cc5fb012ca060b51041df65942829 1085d921f59cc5fb012ca060b51041df65942829 toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue
+1 .M N... 100644 100644 100644 658b184065529f942589cc4333b0d2f3d4574372 658b184065529f942589cc4333b0d2f3d4574372 toonflow/apps/web/src/components/singleAgentDialog.vue
+1 .M N... 100644 100644 100644 ee93d166ae62ef0ecdb0ca236ff7731ac059ae5e ee93d166ae62ef0ecdb0ca236ff7731ac059ae5e toonflow/apps/web/src/components/studio/draftComposer.vue
+1 .M N... 100644 100644 100644 615a25fe64b4c4d37c3828d5c7adefc88c6619da 615a25fe64b4c4d37c3828d5c7adefc88c6619da toonflow/apps/web/src/components/studio/draftSession.ts
+1 .M N... 100644 100644 100644 82cb687b6292dfaae081853f5cb77aed8e9011d1 82cb687b6292dfaae081853f5cb77aed8e9011d1 toonflow/apps/web/src/components/studio/guideBook.vue
+1 .M N... 100644 100644 100644 c370afebf87e363b829f1fec53d1c0eef6db658c c370afebf87e363b829f1fec53d1c0eef6db658c toonflow/apps/web/src/components/studio/homeComposer.vue
+1 .M N... 100644 100644 100644 925fa24e7028f1b4862727dc889c80d22abafc08 925fa24e7028f1b4862727dc889c80d22abafc08 toonflow/apps/web/src/components/studio/paperBoatStudy.ts
+1 .M N... 100644 100644 100644 e1369822710fb37f251aea9d2d421244d7fcee97 e1369822710fb37f251aea9d2d421244d7fcee97 toonflow/apps/web/src/components/studio/projectChat.vue
+1 .M N... 100644 100644 100644 c7653d904164ed3ede1c086cde50cb44f7489f33 c7653d904164ed3ede1c086cde50cb44f7489f33 toonflow/apps/web/src/components/studio/storyPreview.vue
+1 .M N... 100644 100644 100644 d16bae8b34edb880f1eabe7f0f37147df8031a6c d16bae8b34edb880f1eabe7f0f37147df8031a6c toonflow/apps/web/src/components/studio/studioNav.vue
+1 .M N... 100644 100644 100644 7936d03660e177116a1c40a28c1999ad25f7a99a 7936d03660e177116a1c40a28c1999ad25f7a99a toonflow/apps/web/src/components/studio/workbenchNav.vue
+1 .M N... 100644 100644 100644 5f070f02c0ca9a8d4fe53b67e641675d31a2cf91 5f070f02c0ca9a8d4fe53b67e641675d31a2cf91 toonflow/apps/web/src/components/studio/workbenchUserCard.vue
+1 .M N... 100644 100644 100644 7adede8951f8ef1a6aceab1f0c8c084a5a8dbb6b 7adede8951f8ef1a6aceab1f0c8c084a5a8dbb6b toonflow/apps/web/src/globals.d.ts
+1 .M N... 100644 100644 100644 380c8f644cbd260a283585a077c7ce5cc323923a 380c8f644cbd260a283585a077c7ce5cc323923a toonflow/apps/web/src/lib/creativePlanError.ts
+1 .M N... 100644 100644 100644 85cd7723d0cd0e426056adb777c06fdc839bb00f 85cd7723d0cd0e426056adb777c06fdc839bb00f toonflow/apps/web/src/lib/editModel.ts
+1 .M N... 100644 100644 100644 4077234f5ca36cfa3aec4f2ec989c676677b3506 4077234f5ca36cfa3aec4f2ec989c676677b3506 toonflow/apps/web/src/lib/projectModel.ts
+1 .M N... 100644 100644 100644 9048f74062e7e094e2b4ef53fcda16cf1ebdc34b 9048f74062e7e094e2b4ef53fcda16cf1ebdc34b toonflow/apps/web/src/main.ts
+1 .M N... 100644 100644 100644 bac8befc2d3aaef2e6bd522accc73441749ddf71 bac8befc2d3aaef2e6bd522accc73441749ddf71 toonflow/apps/web/src/pages/hello/index.vue
+1 .M N... 100644 100644 100644 d612544e751e26e5f12440a9cf87744b4dadf9b6 d612544e751e26e5f12440a9cf87744b4dadf9b6 toonflow/apps/web/src/pages/home/index.vue
+1 .M N... 100644 100644 100644 a8dc955f70aed458ffd5dc2557c2bc923135e7f1 a8dc955f70aed458ffd5dc2557c2bc923135e7f1 toonflow/apps/web/src/pages/workspace/components/floatingAgent.vue
+1 .M N... 100644 100644 100644 c6b7094c3942a53ee1d95849d77cdc90fb91f927 c6b7094c3942a53ee1d95849d77cdc90fb91f927 toonflow/apps/web/src/pages/workspace/index.vue
+1 .M N... 100644 100644 100644 6c38f39feace1006aa7aac34e9ff481ea8782df9 6c38f39feace1006aa7aac34e9ff481ea8782df9 toonflow/apps/web/src/pages/workspace/panels/canvas/components/canvasEmpty.vue
+1 .M N... 100644 100644 100644 fd376ded55fa5195ff5edde0378a487901af43ce fd376ded55fa5195ff5edde0378a487901af43ce toonflow/apps/web/src/pages/workspace/panels/document/components/fileTree.vue
+1 .M N... 100644 100644 100644 b2703b43f27369aff875b26378161543ed654f73 b2703b43f27369aff875b26378161543ed654f73 toonflow/apps/web/src/stores/settings.ts
+1 .M N... 100644 100644 100644 b926a8ff0d00824a17f9cd927363b02844e10d8d b926a8ff0d00824a17f9cd927363b02844e10d8d toonflow/apps/web/vite.config.ts
+1 .M N... 100644 100644 100644 706ce132fb58bc4a992a589667051e234dc5782a 706ce132fb58bc4a992a589667051e234dc5782a toonflow/bun.lock
+1 .M N... 100644 100644 100644 8143162b9db1576dbda9e01ad552e31d46cf27f6 8143162b9db1576dbda9e01ad552e31d46cf27f6 toonflow/electrobun.config.ts
+1 .M N... 100644 100644 100644 73c280bd6aad8a883cb61d4a6e0bfb2d69de967c 73c280bd6aad8a883cb61d4a6e0bfb2d69de967c toonflow/packages/assets/package.json
+1 .M N... 100644 100644 100644 2f70a2ffe0ff40a4b7fbf5b039158343099794e2 2f70a2ffe0ff40a4b7fbf5b039158343099794e2 toonflow/packages/assets/productBrand.ts
+1 .M N... 100644 100644 100644 af8f5e75a960c02521c90e4fa2a0ecdf9912299b af8f5e75a960c02521c90e4fa2a0ecdf9912299b toonflow/packages/i18n/readme.md
+1 .M N... 100644 100644 100644 4e4a4f96b9e03ada2d2fbe119c387cd8d4a932ff 4e4a4f96b9e03ada2d2fbe119c387cd8d4a932ff toonflow/packages/i18n/src/index.ts
+1 .M N... 100644 100644 100644 b35e6425737fe17c916ba1a470038a768e938aff b35e6425737fe17c916ba1a470038a768e938aff toonflow/packages/i18n/src/locales/en.json
+1 .M N... 100644 100644 100644 d481a05edd65761e4077d266147e4277439dbf08 d481a05edd65761e4077d266147e4277439dbf08 toonflow/packages/i18n/src/locales/zhCn.json
+1 .M N... 100644 100644 100644 6666305bf319552d55cedd437400d45e1f953953 6666305bf319552d55cedd437400d45e1f953953 toonflow/packages/i18n/src/messageSources.json
+1 .M N... 100644 100644 100644 5d797df8e547e285b8c2245bef4a598890256118 5d797df8e547e285b8c2245bef4a598890256118 toonflow/packages/i18n/src/vue.ts
+1 .M N... 100644 100644 100644 39160698132662a45e277fb4fc6df6f1ec1fc65e 39160698132662a45e277fb4fc6df6f1ec1fc65e toonflow/packages/modelCatalog/chat.ts
+1 .M N... 100644 100644 100644 e21eb18cf02f740f46ebfa56288aade2bfc88279 e21eb18cf02f740f46ebfa56288aade2bfc88279 toonflow/packages/modelCatalog/controlledExecution.ts
+1 .M N... 100644 100644 100644 e3dfb2e4ab38b66e4e44354a703872d337ec9a58 e3dfb2e4ab38b66e4e44354a703872d337ec9a58 verification/README.md
+1 .M N... 100644 100644 100644 9f6f36e0e7055aec898716d6677d5e29ea6aea9a 9f6f36e0e7055aec898716d6677d5e29ea6aea9a verification/controlledModelSafety.test.ts
+1 .M N... 100644 100644 100644 591a6bfb46c806ab8b8f7f0676e389c08a800ca4 591a6bfb46c806ab8b8f7f0676e389c08a800ca4 verification/creativePolicy.test.ts
+1 .M N... 100644 100644 100644 27c2748defd7f8538e1f8dc2a42f789cb631efbe 27c2748defd7f8538e1f8dc2a42f789cb631efbe verification/desktopSandbox.ts
+1 .M N... 100644 100644 100644 89186d1bf694729aaad9935705d1562a88c72e07 89186d1bf694729aaad9935705d1562a88c72e07 verification/editing.test.ts
+1 .M N... 100644 100644 100644 6186b37310403613ecc1bcd65435431db4473e0d 6186b37310403613ecc1bcd65435431db4473e0d verification/editingC3.test.ts
+1 .M N... 100644 100644 100644 bf1489d070de45d47f6ab6bf332fcc44a2875065 bf1489d070de45d47f6ab6bf332fcc44a2875065 verification/m0Migration.test.ts
+1 .M N... 100644 100644 100644 c95978f8d6f23b78e742de95ad02522ef854ad6e c95978f8d6f23b78e742de95ad02522ef854ad6e verification/projectModel.test.ts
+? docs/eVideoV2M1RealLlmCreativeAgentReport.md
+? docs/eVideoV2M2PlanCardProductizationReport.md
+? docs/eVideoV2M3ProjectContentWorkspaceReport.md
+? docs/eVideoV2M5AcceptanceDefectClosureReport.md
+? docs/eVideoV2M5DesktopAcceptanceChecklist.md
+? docs/eVideoV2M5RealDesktopRetestReport.md
+? docs/eVideoV2ProductMaturityBaseline.md
+? docs/eVideoV2ProductMaturityM4Report.md
+? docs/eVideoV2ProductMaturityM5Plan.md
+? docs/eVideoV2U2LicenseServiceImplementationReport.md
+? docs/eVideoV2U3DesktopLicenseIntegrationReport.md
+? docs/eVideoV2U4LocalServerLicenseEnforcementReport.md
+? docs/eVideoV2U5DeploymentReadinessReport.md
+? docs/eVideoV2U5L1InternalTestLicenseOperations.md
+? docs/eVideoV2U5L2LocalDesktopAcceptanceReport.md
+? docs/modelCatalogAclDefaultRootFixReport.md
+? docs/r3DataPathRootCauseInvestigation.md
+? toonflow/apps/desktop/installer/checkInstallPath.cs
+? toonflow/apps/desktop/resources/
+? toonflow/apps/desktop/scripts/licenseServiceBuild.ts
+? toonflow/apps/desktop/scripts/licenseServicePackageAssertion.ts
+? toonflow/apps/desktop/scripts/releaseIdentity.ts
+? toonflow/apps/desktop/src/license/
+? toonflow/apps/desktop/src/productIdentity.ts
+? toonflow/apps/desktop/src/productPaths.ts
+? toonflow/apps/desktop/src/singleInstance.ts
+? toonflow/apps/licenseServer/
+? toonflow/apps/server/src/routes/product/
+? toonflow/apps/server/src/utils/license/
+? toonflow/apps/server/src/utils/project/processLock.ts
+? toonflow/apps/web/src/components/license/
+? toonflow/apps/web/src/components/settings/panels/license/
+? toonflow/apps/web/src/components/tour/
+? toonflow/apps/web/src/lib/creativePlanSync.ts
+? toonflow/apps/web/src/lib/devicePreferenceStorage.ts
+? toonflow/apps/web/src/lib/homeDirectoryPreference.ts
+? toonflow/apps/web/src/lib/license.ts
+? toonflow/apps/web/src/lib/localVideoRegistration.ts
+? toonflow/apps/web/src/lib/productIdentity.ts
+? toonflow/apps/web/src/lib/projectContentModel.ts
+? toonflow/apps/web/src/lib/projectContentState.ts
+? toonflow/apps/web/src/lib/projectEditOutputs.ts
+? toonflow/apps/web/src/lib/tour/
+? toonflow/apps/web/src/lib/useProjectEditOutputs.ts
+? toonflow/apps/web/src/lib/userFacingError.ts
+? toonflow/apps/web/src/pages/workspace/panels/content/
+? toonflow/apps/web/src/stores/license.ts
+? toonflow/packages/assets/licenseServiceConfig.ts
+? toonflow/packages/assets/productProfile.ts
+? toonflow/packages/assets/releaseIdentityCore.ts
+? verification/checkLicenseDataAcl.ts
+? verification/desktopLicense.test.ts
+? verification/desktopLicenseAcceptance.test.ts
+? verification/desktopLicenseGateway.test.ts
+? verification/evidence/v2-m1-real-llm-creative-agent-20261223/
+? verification/evidence/v2-m2-plan-card-productization-20261223/
+? verification/evidence/v2-m3-project-content-workspace-20261223/
+? verification/evidence/v2-m5-defect-closure-20261223/
+? verification/evidence/v2-m5-final-retest-10-7-20261224/
+? verification/evidence/v2-m5-product-maturity-20261223/
+? verification/evidence/v2-m5-real-desktop-acceptance-20261223/
+? verification/evidence/v2-m5-real-desktop-retest-20261223/
+? verification/evidence/v2-m5-tour-resume-20261223/
+? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/
+? verification/evidence/v2-r3-data-path-fix-20261221/
+? verification/evidence/v2-r3-minimal-isolation-20261221/
+? verification/evidence/v2-r3-windows-installation-20261221/
+? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/
+? verification/evidence/v2-r3-windows-sandbox-run-20261221/
+? verification/evidence/v2-r3a-product-identity-20261218/
+? verification/evidence/v2-u2-license-service-20261222/
+? verification/evidence/v2-u3-desktop-license-20261222/
+? verification/evidence/v2-u3-desktop-license-acceptance-20261222/
+? verification/evidence/v2-u4-local-server-license-20261222/
+? verification/evidence/v2-u4-plugin-server-gateway-20261222/
+? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/
+? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/
+? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/
+? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/
+? verification/licenseBuildConfig.test.ts
+? verification/licenseDataAclInspection.ts
+? verification/licenseInternalTestReadiness.test.ts
+? verification/licenseMigrationSafety.test.ts
+? verification/licenseRestrictedWhitelist.test.ts
+? verification/licenseReverseProxyBoundary.test.ts
+? verification/licenseService.test.ts
+? verification/licenseServiceSmoke.ts
+? verification/licenseWindowsAcl.test.ts
+? verification/m1RealChatAcceptance.ts
+? verification/m1RealChatAgent.test.ts
+? verification/m2PlanCardProductization.test.ts
+? verification/m3ProjectContentWorkspace.test.ts
+? verification/m4BrandCopyI18n.test.ts
+? verification/m5DefectClosure.test.ts
+? verification/m5ProductMaturity.test.ts
+? verification/modelCatalogAclDefaultRoot.test.ts
+? verification/r3MinimalIsolation.test.ts
+? verification/r3aProductIdentity.test.ts
+? verification/serverLicenseGatewayHandoff.test.ts
+? verification/serverLicenseHttpBypass.test.ts
+? verification/serverLicenseIntegration.test.ts
+? verification/serverLicenseInternalBypass.test.ts
+? verification/serverLicensePluginServerGateway.test.ts
+? verification/serverLicensePolicy.test.ts
+? verification/serverLicenseTestKit.ts

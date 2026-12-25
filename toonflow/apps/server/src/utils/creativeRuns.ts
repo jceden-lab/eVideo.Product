@@ -9,9 +9,10 @@ import { currentIdentity } from "@/utils/multiTenant/context";
 import { resolveWorkspacePath } from "@/utils/workspace/files";
 import { resolveCreativePromptSkill } from "@/utils/creativePromptSkills";
 import { getProjectState, patchProject, type ProjectPatch, type ProjectPatchResult } from "@/utils/project";
-import { modelExecutionBlockedCode } from "../../../../packages/modelCatalog/controlledExecution";
+import { isModelExecutionBlockedMessage, modelExecutionBlockedCode } from "../../../../packages/modelCatalog/controlledExecution";
 import type { GeneratedMedia } from "@toonflow/tools-scaffold/runtime";
 import type { CreativePlanView } from "@/types/creative";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 const relativePath = z.string().min(1).max(2048).refine(
   path => !/^[\\/]|[:\u0000-\u001f]/.test(path)
@@ -115,6 +116,11 @@ const planV1RecordSchema = z.strictObject({
   sourceRunId: z.uuid().optional(),
   executionRunIds: z.array(z.uuid()).max(128).optional(),
   revision: z.number().int().positive(),
+  // 用户可见的计划内容版本：只在用户修改计划内容时递增，与内部并发控制用的 revision 无关。
+  contentVersion: z.number().int().positive().optional(),
+  // 同一对话内新旧计划的替代关系：提交新计划会取消旧的待确认计划（生命周期不变，只记录关联）。
+  supersedes: z.array(z.uuid()).max(64).optional(),
+  supersededBy: z.uuid().optional(),
   title: z.string().min(1).max(120),
   goal: z.string().min(1).max(4000),
   status: z.enum(["proposed", "approved", "rejected", "running", "completed", "failed", "cancelled"]),
@@ -327,6 +333,11 @@ const planV2RecordSchema = z.strictObject({
   sourceRunId: z.uuid().optional(),
   executionRunIds: z.array(z.uuid()).max(128).optional(),
   revision: z.number().int().positive(),
+  // 用户可见的计划内容版本：只在用户修改计划内容时递增，与内部并发控制用的 revision 无关。
+  contentVersion: z.number().int().positive().optional(),
+  // 同一对话内新旧计划的替代关系：提交新计划会取消旧的待确认计划（生命周期不变，只记录关联）。
+  supersedes: z.array(z.uuid()).max(64).optional(),
+  supersededBy: z.uuid().optional(),
   title: z.string().min(1).max(120),
   goal: z.string().min(1).max(4000),
   request: z.string().min(1).max(20000),
@@ -358,11 +369,14 @@ export function planView(plan: AnyCreativePlan): CreativePlanView {
   return {
     id: plan.id,
     revision: plan.revision,
+    contentVersion: plan.contentVersion ?? 1,
     title: plan.title,
     goal: plan.goal,
     status: plan.status,
     ...(plan.sourceRunId ? { sourceRunId: plan.sourceRunId } : {}),
     executionRunIds: plan.executionRunIds ?? [],
+    ...(plan.supersedes ? { supersedes: plan.supersedes } : {}),
+    ...(plan.supersededBy ? { supersededBy: plan.supersededBy } : {}),
     ...(plan.approval ? { approvalRevision: plan.approval.revision } : {}),
     ...(plan.adoptedPath ? { adoptedPath: plan.adoptedPath } : {}),
     adoptions: (plan.adoptions ?? []).flatMap(adoption => {
@@ -402,6 +416,7 @@ export function planView(plan: AnyCreativePlan): CreativePlanView {
         ...(step.runId ? { runId: step.runId } : {}),
         artifacts: step.artifacts,
         ...(step.error ? { error: step.error } : {}),
+        ...(step.state === "failed" && isModelExecutionBlockedMessage(step.error) ? { blockedByPolicy: true } : {}),
         input,
       };
     }),
@@ -486,12 +501,15 @@ function planV2View(plan: CreativePlanV2): CreativePlanView {
   return {
     id: plan.id,
     revision: plan.revision,
+    contentVersion: plan.contentVersion ?? 1,
     version: 2,
     title: plan.title,
     goal: plan.goal,
     status: plan.status,
     ...(plan.sourceRunId ? { sourceRunId: plan.sourceRunId } : {}),
     executionRunIds: plan.executionRunIds ?? [],
+    ...(plan.supersedes ? { supersedes: plan.supersedes } : {}),
+    ...(plan.supersededBy ? { supersededBy: plan.supersededBy } : {}),
     ...(plan.approval ? { approvalRevision: plan.approval.revision } : {}),
     adoptions: [],
     projectId: plan.projectId,
@@ -511,6 +529,7 @@ function planV2View(plan: CreativePlanV2): CreativePlanView {
       ...(step.runId ? { runId: step.runId } : {}),
       artifacts: step.artifacts,
       ...(step.error ? { error: step.error } : {}),
+      ...(step.state === "failed" && isModelExecutionBlockedMessage(step.error) ? { blockedByPolicy: true } : {}),
       ...(step.result ? { result: step.result } : {}),
       input: v2StepInputView(step),
     })),
@@ -802,12 +821,15 @@ async function refreshPlan(cwd: string, planId: string) {
 export async function createPlan(cwd: string, input: unknown, sessionFile?: string, sourceRunId?: string) {
   const parsed = creativePlanInputSchema.parse(input);
   return withSessionLock(cwd, sessionFile, async () => {
+    const planId = crypto.randomUUID();
+    const superseded: string[] = [];
     if (sessionFile) {
       for (const existing of await storedPlans(cwd)) {
         if (existing.sessionFile !== sessionFile) continue;
         if (existing.status === "running") throw Object.assign(new Error("当前对话已有执行中的创作计划，请等待其结束或处理异常后再提交新计划"), { status: 409 });
         if (existing.status === "proposed" || existing.status === "approved") {
-          await updatePlan(cwd, existing.id, existing.revision, current => ({ ...current, status: "cancelled" }));
+          await updatePlan(cwd, existing.id, existing.revision, current => ({ ...current, status: "cancelled", supersededBy: planId }));
+          superseded.push(existing.id);
         }
       }
     }
@@ -846,10 +868,11 @@ export async function createPlan(cwd: string, input: unknown, sessionFile?: stri
     }
     const plan = planV1RecordSchema.parse({
       version: 1,
-      id: crypto.randomUUID(),
+      id: planId,
       ...(sessionFile ? { sessionFile } : {}),
       ...(sourceRunId ? { sourceRunId } : {}),
       revision: 1,
+      ...(superseded.length ? { supersedes: superseded } : {}),
       title: parsed.title,
       goal: parsed.goal,
       status: "proposed",
@@ -909,6 +932,8 @@ export async function savePlanEdits(cwd: string, planId: string, input: unknown)
     }
     return updatePlan(cwd, planId, plan.revision, current => ({
       ...current,
+      // 用户可见的内容版本只跟随“用户修改计划内容”递增；确认、拒绝、执行推进只增加内部 revision。
+      contentVersion: (current.contentVersion ?? 1) + 1,
       title: edits.title,
       goal: edits.goal,
       steps: current.steps.map(step => {
@@ -1121,12 +1146,15 @@ export async function createPlanV2(cwd: string, input: unknown, sessionFile?: st
   const project = state.project;
   const projectShots = project.shots;
   return withSessionLock(cwd, sessionFile, async () => {
+    const planId = crypto.randomUUID();
+    const superseded: string[] = [];
     if (sessionFile) {
       for (const existing of await storedPlans(cwd)) {
         if (existing.sessionFile !== sessionFile) continue;
         if (existing.status === "running") throw Object.assign(new Error("当前对话已有执行中的创作计划，请等待其结束或处理异常后再提交新计划"), { status: 409 });
         if (existing.status === "proposed" || existing.status === "approved") {
-          await updatePlan(cwd, existing.id, existing.revision, current => ({ ...current, status: "cancelled" }));
+          await updatePlan(cwd, existing.id, existing.revision, current => ({ ...current, status: "cancelled", supersededBy: planId }));
+          superseded.push(existing.id);
         }
       }
     }
@@ -1376,10 +1404,11 @@ export async function createPlanV2(cwd: string, input: unknown, sessionFile?: st
     const now = Date.now();
     const plan = planV2RecordSchema.parse({
       version: 2,
-      id: crypto.randomUUID(),
+      id: planId,
       ...(sessionFile ? { sessionFile } : {}),
       ...(sourceRunId ? { sourceRunId } : {}),
       revision: 1,
+      ...(superseded.length ? { supersedes: superseded } : {}),
       title: parsed.title,
       goal: parsed.goal,
       request: parsed.userRequest ?? parsed.goal,
@@ -1485,6 +1514,8 @@ async function persistV2AfterEffect(cwd: string, planId: string, stepId: string,
 }
 
 export async function executePlanStepV2(cwd: string, planId: string, stepId: string, runId: string, signal?: AbortSignal): Promise<{ plan: CreativePlanV2; step: CreativeStepV2 }> {
+  // U4：Creative Plan 步骤执行的统一授权边界（Agent 工具与内部续跑都经过这里）。
+  await requireServerProtectedOperation("creative.executeStep");
   const initial = await readPlan(cwd, planId);
   if (!initial) throw Object.assign(new Error("创作计划不存在"), { status: 404 });
   if (initial.version !== 2) throw Object.assign(new Error("该计划不是多镜头创作计划（v2）"), { status: 400 });
@@ -1590,6 +1621,8 @@ export async function executePlanStepV2(cwd: string, planId: string, stepId: str
 }
 
 export async function runPlanV2(cwd: string, planId: string, runId: string, options: { signal?: AbortSignal; maxSteps?: number } = {}) {
+  // U4：整计划执行的授权边界；未授权时不推进任何步骤。
+  await requireServerProtectedOperation("creative.runPlan");
   const initial = await getPlan(cwd, planId);
   if (initial.version !== 2) throw Object.assign(new Error("该计划不是多镜头创作计划（v2）"), { status: 400 });
   if (initial.status === "proposed" || initial.status === "rejected" || initial.status === "cancelled") {

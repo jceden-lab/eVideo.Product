@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T14:15:56.237Z",
+  "files": [
+    {
+      "path": "data/desktop-observations.json",
+      "bytes": 5149,
+      "sha256": "4abace1b44033853403b1457ee5be5781693b1de8daa941ad4209f643282ea56"
+    },
+    {
+      "path": "data/dev-build-summary.json",
+      "bytes": 574,
+      "sha256": "c387fce00cc747f2b93a8e5587c9f9368511a47ded6f72915c91b1b3f0fc3944"
+    },
+    {
+      "path": "data/device-store-snapshots.json",
+      "bytes": 2561,
+      "sha256": "4f183e707207c78c9c66ea3be652c0118b410292deb02ab4209f9f6f0254f950"
+    },
+    {
+      "path": "data/environment.json",
+      "bytes": 2882,
+      "sha256": "b2878f599ca6f3fe8ff03df8d1fc7cf64f13eba09ff8389e29b4eba547e05f75"
+    },
+    {
+      "path": "data/git-baseline-before.json",
+      "bytes": 487,
+      "sha256": "ad76be8d9707b025263c5ca1c527fa072f53742b33451b36a2e26c2c17168678"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 2394,
+      "sha256": "fa4fc16aeb120344073d4f26a5ea632a2cc6ab7b510aca56b1b7006bc8505cfa"
+    },
+    {
+      "path": "harness/d05StopProbe.ts",
+      "bytes": 8973,
+      "sha256": "642f4eb61d38afc34d9821357842a0c389215c79a0624f71211f1f1e61cd5cdf"
+    },
+    {
+      "path": "harness/runDevBuild.ps1",
+      "bytes": 3223,
+      "sha256": "f58d7e183beea0a4cd5aa96fb30c4d65cb83609dbaf3c018dc918cec073e927b"
+    },
+    {
+      "path": "harness/startAcceptanceApp.ps1",
+      "bytes": 1060,
+      "sha256": "15d36982f88417e7ee09dcfca6be96ba64ed2c0f4c033f6d391ef0db00b5b120"
+    },
+    {
+      "path": "harness/startSyntheticChat.ps1",
+      "bytes": 1110,
+      "sha256": "2a5b0de867048d8bd37e4dd91c505d3eb3b3a967baad34ba06761f81205bb373"
+    },
+    {
+      "path": "logs/01-dev-build.stderr.txt",
+      "bytes": 4434,
+      "sha256": "4db613d4f15b7ae1cfe6a0025c2d7aa1c31559f2b53d9bf63d5ad5a98ecc12af"
+    },
+    {
+      "path": "logs/01-dev-build.stdout.txt",
+      "bytes": 125246,
+      "sha256": "e89b4f942a1305d4910f2004467b1a76f174d800ee528fd231c7b428fe03834b"
+    },
+    {
+      "path": "logs/branch-after.txt",
+      "bytes": 14,
+      "sha256": "ae27b452de8f8bdb33c3876b96be5a303afc40d2476f4816ae0677e0990fd7a7"
+    },
+    {
+      "path": "logs/d05-client-abort.json.txt",
+      "bytes": 723,
+      "sha256": "15fc71c1a2c46ec0bfe3c1edf814e87c09b0c09ab5205d1fa242f7c5fc7d59d1"
+    },
+    {
+      "path": "logs/d05-stop-endpoint.json.txt",
+      "bytes": 776,
+      "sha256": "06dbf380b746231b8ac5dbebb1d5faa221318a828a0993374bc530a59fd9b63d"
+    },
+    {
+      "path": "logs/git-status-after-default.txt",
+      "bytes": 11116,
+      "sha256": "e7b717e548e1c01c2a9c6f47056dc4c8572221761782243a82af65624cd168e2"
+    },
+    {
+      "path": "logs/git-status-after.txt",
+      "bytes": 64594,
+      "sha256": "f4dfcc1b0023f7534f140eb9c16065e4ff2798ca1608b9188dde9f5d0ed99569"
+    },
+    {
+      "path": "logs/head-after.txt",
+      "bytes": 120,
+      "sha256": "36cde4888bc920e8981242ce086ed7570e1120d6a6331eec08afe452d00b1555"
+    },
+    {
+      "path": "logs/test-creativePlanV2.log",
+      "bytes": 2252,
+      "sha256": "cdaa63497946377d72db90fb6533ad921c9042a143722db05dcdeede37803c4b"
+    },
+    {
+      "path": "logs/test-creativeRuns.log",
+      "bytes": 1956,
+      "sha256": "1a0288654e1930ecab6c6cd5d5eb7864e90b21196199bc7677031723057a9e58"
+    },
+    {
+      "path": "logs/test-editing.log",
+      "bytes": 2566,
+      "sha256": "66cde7b22040303f473cd50b2fc092a444545656fe18fe623c1e07dadb6baf90"
+    },
+    {
+      "path": "logs/test-editingC3-rerun.log",
+      "bytes": 598,
+      "sha256": "cdd3c5733589271b43766aef3b4bff875c6d23bf89e6362657dcf94d4790d39d"
+    },
+    {
+      "path": "logs/test-editingC3.log",
+      "bytes": 1237,
+      "sha256": "f16535825153beaa86074c5847d15b2c23dd16ac3ebab8f348dbffd5ba9765cc"
+    },
+    {
+      "path": "logs/test-m0Migration.log",
+      "bytes": 5430,
+      "sha256": "0ec1bc44d81b808930bcd283c6f75ffe19af01644596ec7b601b3ea6475b1d3f"
+    },
+    {
+      "path": "logs/test-m1RealChatAgent.log",
+      "bytes": 857,
+      "sha256": "b6a4616524521339d12533461ff73c4f9951e9b8878ab7b26b0464ae730ea607"
+    },
+    {
+      "path": "logs/test-m2PlanCardProductization.log",
+      "bytes": 696,
+      "sha256": "3765654c160238306c0caaa61801fadffa29f6c546bab05baf000c6a31f2ec6d"
+    },
+    {
+      "path": "logs/test-m3ProjectContentWorkspace.log",
+      "bytes": 4476,
+      "sha256": "bb2ad7503c5b7fc153f911ec8b4876c2b62720e1841bf48e004dff7374189032"
+    },
+    {
+      "path": "logs/test-m4BrandCopyI18n.log",
+      "bytes": 591,
+      "sha256": "44c78c8c13dd58aeb585c386f19cb1f1f33c0cb8c5cb590a5e7a78311a6aef17"
+    },
+    {
+      "path": "logs/test-m5DefectClosure.log",
+      "bytes": 12354,
+      "sha256": "d3865388d050d34ea9525afe5818c15ee96832fcc67edc9020fce3d1cf5225de"
+    },
+    {
+      "path": "logs/test-m5ProductMaturity.log",
+      "bytes": 1993,
+      "sha256": "31761625572db7039f2c4a8f4a951512a1427fde368049bd0cc61f1779a6dea3"
+    },
+    {
+      "path": "logs/test-projectModel.log",
+      "bytes": 766,
+      "sha256": "964701eb55839aab19ea744c4a1cfa90ad6a670bd960d6b474d2f492b504df4c"
+    },
+    {
+      "path": "logs/typecheck-desktop.log",
+      "bytes": 36,
+      "sha256": "fecc1920625ebd8d251703020c4c4f82ecf5edc6d4a9028bc8f80ad65d20e739"
+    },
+    {
+      "path": "logs/typecheck-i18n.log",
+      "bytes": 18,
+      "sha256": "13c7701df915f6712efaed46918437c59d75a2c3064b8b59a40bcef60c2e4735"
+    },
+    {
+      "path": "logs/typecheck-server.log",
+      "bytes": 9,
+      "sha256": "7211180b33354d9925bba8a3f7b453b5d49da5c9ee57360677fe4fcea35af55d"
+    },
+    {
+      "path": "logs/typecheck-web.log",
+      "bytes": 13,
+      "sha256": "4dabfc67e7cf79926dd10db14029a8cc5e0bf240ab8c4fa5cb65d34ce9708b9f"
+    },
+    {
+      "path": "logs/web-build-smoke.log",
+      "bytes": 170180,
+      "sha256": "a35a9ebf270cb7ad40efc3c67b2b0fb70bd5cb1c5b0a0131a89ee06645160c35"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5811,
+      "sha256": "001c20d8c005418513a6a195f481e25e8dc245f8c1214609f384c838524a09ec"
+    }
+  ]
+}

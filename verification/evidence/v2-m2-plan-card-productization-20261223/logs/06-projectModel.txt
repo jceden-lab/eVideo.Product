@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\projectModel.test.ts:
+(pass) 旧项目没有 project.json 时只读兼容，显式初始化不改原文件 [13.28ms]
+(pass) 工程文件对非法 JSON、未知版本和不符合 schema 的内容给出明确错误且不改写 [5.02ms]
+(pass) 素材登记、稳定 ID、衍生素材引用、revision 冲突和原始素材保护 [39.12ms]
+(pass) 写入失败时保留原有 project.json [5071.75ms]
+(pass) ZIP 工程文件校验素材存在性、哈希和旧项目兼容 [6.70ms]
+(pass) 真实 HTTP 路由完成初始化、保存、原始素材保护和 ZIP 导出回读 [816.39ms]
+(pass) 本机桌面网关只放行新增工程接口的对应方法 [0.24ms]
+
+ 7 pass
+ 0 fail
+Ran 7 tests across 1 file. [6.99s]

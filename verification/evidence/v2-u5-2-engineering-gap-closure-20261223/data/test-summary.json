@@ -1,0 +1,279 @@
+{
+  "generatedAt": "2026-12-23T10:00:48.6188920+08:00",
+  "bun": "1.4.4",
+  "allExitCodesZero": true,
+  "results": [
+    {
+      "name": "01-licenseBuildConfig",
+      "kind": "bunTest",
+      "file": "verification/licenseBuildConfig.test.ts",
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "name": "02-licenseMigrationSafety",
+      "kind": "bunTest",
+      "file": "verification/licenseMigrationSafety.test.ts",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "03-licenseReverseProxyBoundary",
+      "kind": "bunTest",
+      "file": "verification/licenseReverseProxyBoundary.test.ts",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "04-licenseWindowsAcl",
+      "kind": "bunTest",
+      "file": "verification/licenseWindowsAcl.test.ts",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "05-licenseRestrictedWhitelist",
+      "kind": "bunTest",
+      "file": "verification/licenseRestrictedWhitelist.test.ts",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "10-u2-licenseService",
+      "kind": "bunTest",
+      "file": "verification/licenseService.test.ts",
+      "exitCode": 0,
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "11-u2-licenseServiceSmoke",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "11-u2-smoke-json",
+      "kind": "observation",
+      "exitCode": 0,
+      "ok": true,
+      "steps": 17
+    },
+    {
+      "name": "12-u3-desktopLicense",
+      "kind": "bunTest",
+      "file": "verification/desktopLicense.test.ts",
+      "exitCode": 0,
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "name": "13-u3-desktopLicenseGateway",
+      "kind": "bunTest",
+      "file": "verification/desktopLicenseGateway.test.ts",
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "14-u3-desktopLicenseAcceptance",
+      "kind": "bunTest",
+      "file": "verification/desktopLicenseAcceptance.test.ts",
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "20-u4-serverLicensePolicy",
+      "kind": "bunTest",
+      "file": "verification/serverLicensePolicy.test.ts",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "21-u4-serverLicenseHttpBypass",
+      "kind": "bunTest",
+      "file": "verification/serverLicenseHttpBypass.test.ts",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "22-u4-serverLicenseInternalBypass",
+      "kind": "bunTest",
+      "file": "verification/serverLicenseInternalBypass.test.ts",
+      "exitCode": 0,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "23-u4-serverLicenseGatewayHandoff",
+      "kind": "bunTest",
+      "file": "verification/serverLicenseGatewayHandoff.test.ts",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "24-u4-serverLicenseIntegration",
+      "kind": "bunTest",
+      "file": "verification/serverLicenseIntegration.test.ts",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "25-u4-serverLicensePluginServerGateway",
+      "kind": "bunTest",
+      "file": "verification/serverLicensePluginServerGateway.test.ts",
+      "exitCode": 0,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "26-r2-controlledModelSafety",
+      "kind": "bunTest",
+      "file": "verification/controlledModelSafety.test.ts",
+      "exitCode": 0,
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-creativePlanV2",
+      "kind": "bunTest",
+      "file": "verification/creativePlanV2.test.ts",
+      "exitCode": 0,
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-creativeRuns",
+      "kind": "bunTest",
+      "file": "verification/creativeRuns.test.ts",
+      "exitCode": 0,
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-editing",
+      "kind": "bunTest",
+      "file": "verification/editing.test.ts",
+      "exitCode": 0,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-editingC3",
+      "kind": "bunTest",
+      "file": "verification/editingC3.test.ts",
+      "exitCode": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-klingVideo45",
+      "kind": "bunTest",
+      "file": "verification/klingVideo45.test.ts",
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-m0Migration",
+      "kind": "bunTest",
+      "file": "verification/m0Migration.test.ts",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-projectModel",
+      "kind": "bunTest",
+      "file": "verification/projectModel.test.ts",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-r3aProductIdentity",
+      "kind": "bunTest",
+      "file": "verification/r3aProductIdentity.test.ts",
+      "exitCode": 0,
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-r3MinimalIsolation",
+      "kind": "bunTest",
+      "file": "verification/r3MinimalIsolation.test.ts",
+      "exitCode": 0,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "30-existing-verificationTools",
+      "kind": "bunTest",
+      "file": "verification/verificationTools.test.ts",
+      "exitCode": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "40-node-policy-tests",
+      "kind": "nodeTest",
+      "exitCode": 0,
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "50-typecheck-desktop",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "51-typecheck-licenseServer",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "52-typecheck-server",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "53-typecheck-web",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "60-doctor",
+      "kind": "command",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "60-doctor-json",
+      "kind": "observation",
+      "exitCode": 0,
+      "bunMatchesLock": true,
+      "isolatedDataDirectory": true,
+      "productVerificationImports": 0
+    }
+  ]
+}

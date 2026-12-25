@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "label": "after",
+  "capturedAt": "2026-12-25T10:00:14.3604847+08:00",
+  "computer": "CCTVNULL",
+  "user": "CCTVNULL\\love_",
+  "protectedProcesses": [
+    {
+      "executablePath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "parentPid": 42892,
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+      "pid": 9544,
+      "present": true,
+      "name": "bun.exe",
+      "creationDate": "2026-12-23T15:34:14.4412330+08:00"
+    },
+    {
+      "executablePath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "parentPid": 7704,
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+      "pid": 46032,
+      "present": true,
+      "name": "bun.exe",
+      "creationDate": "2026-12-24T16:12:17.8992590+08:00"
+    }
+  ],
+  "listeners": [
+    {
+      "localAddress": "127.0.0.1",
+      "owningProcess": 9544,
+      "localPort": 8092
+    },
+    {
+      "localAddress": "192.168.2.90",
+      "owningProcess": 46032,
+      "localPort": 8443
+    }
+  ],
+  "health": {
+    "https://192.168.2.90:8443/api/license/health": {
+      "ok": true,
+      "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}",
+      "status": 200
+    },
+    "http://127.0.0.1:8092/api/license/health": {
+      "ok": true,
+      "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}",
+      "status": 200
+    }
+  },
+  "servedLeafCertificate": {
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "san": "IP Address=192.168.2.90, IP Address=127.0.0.1",
+    "thumbprintSha1": "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+    "notAfter": "2027-01-07T08:12:04.0000000Z",
+    "subject": "CN=eVideo U5-L3 T2 Internal Test LAN Leaf",
+    "serialNumber": "5C5EFBC8D9A4EAEB6ABE104243C1AA4BBD749E97",
+    "notBefore": "2026-12-24T08:12:04.0000000Z"
+  },
+  "caPublicCertificate": {
+    "notBefore": "2026-12-24T06:29:36.0000000Z",
+    "file": "sandbox/input/ca/ca.pem",
+    "hasPrivateKey": false,
+    "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "fileSha256": "f87b8962c79331967e0e85d34ec3b3815aa43b9d521d77be0905cdc9c8ae2b91",
+    "fileBytes": 1224,
+    "thumbprintSha1": "63654FF4724475C91A783B2D64F110CB42090552",
+    "notAfter": "2027-01-23T06:29:36.0000000Z",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA"
+  },
+  "network": {
+    "defaultRoutes": [
+      {
+        "nextHop": "192.168.2.1",
+        "ifIndex": 7,
+        "metric": 0
+      }
+    ],
+    "dhcp": [
+      {
+        "leaseExpires": "12/25/2026 17:32:36",
+        "description": "Realtek PCIe GbE Family Controller",
+        "leaseObtained": "12/25/2026 07:32:36",
+        "dhcpEnabled": true,
+        "ip": [
+          "192.168.2.90",
+          "fe80::f32a:3eb:132d:88f8"
+        ],
+        "dhcpServer": "192.168.2.1"
+      }
+    ],
+    "dnsServers": [
+      {
+        "alias": "WLAN",
+        "servers": [
+          "192.168.6.209",
+          "119.29.29.29"
+        ]
+      },
+      {
+        "alias": "本地连接* 1",
+        "servers": []
+      },
+      {
+        "alias": "本地连接* 2",
+        "servers": []
+      },
+      {
+        "alias": "以太网",
+        "servers": [
+          "192.168.6.209",
+          "119.29.29.29"
+        ]
+      },
+      {
+        "alias": "以太网 2",
+        "servers": []
+      },
+      {
+        "alias": "蓝牙网络连接",
+        "servers": []
+      },
+      {
+        "alias": "Loopback Pseudo-Interface 1",
+        "servers": []
+      },
+      {
+        "alias": "vEthernet (Default Switch)",
+        "servers": []
+      },
+      {
+        "alias": "vEthernet (WSL (Hyper-V firewall))",
+        "servers": []
+      }
+    ],
+    "ipv4": [
+      {
+        "alias": "vEthernet (WSL (Hyper-V firewall))",
+        "prefix": 20,
+        "ip": "172.17.224.1"
+      },
+      {
+        "alias": "vEthernet (Default Switch)",
+        "prefix": 20,
+        "ip": "172.23.32.1"
+      },
+      {
+        "alias": "以太网",
+        "prefix": 24,
+        "ip": "192.168.2.90"
+      },
+      {
+        "alias": "Loopback Pseudo-Interface 1",
+        "prefix": 8,
+        "ip": "127.0.0.1"
+      }
+    ],
+    "hostsFileSha256": "cf386cbe17b349a46af2c3d2ecbfcb156b3d0e2c8fe3dfe780a4015bd91dbcda"
+  },
+  "firewall": [
+    {
+      "name": "Domain",
+      "enabled": 0
+    },
+    {
+      "name": "Private",
+      "enabled": 0
+    },
+    {
+      "name": "Public",
+      "enabled": 0
+    }
+  ],
+  "environment": {
+    "machineNodeUseSystemCa": null,
+    "userEvLicenseServiceUrl": null,
+    "userNodeTlsRejectUnauthorized": null,
+    "userNodeExtraCaCerts": null,
+    "userNodeUseSystemCa": "1"
+  },
+  "certificateStores": {
+    "CurrentUser\\CA": {
+      "count": 41
+    },
+    "LocalMachine\\My": {
+      "count": 1
+    },
+    "LocalMachine\\CA": {
+      "count": 19
+    },
+    "CurrentUser\\My": {
+      "count": 42
+    },
+    "CurrentUser\\Root": {
+      "count": 62
+    },
+    "LocalMachine\\Root": {
+      "count": 55
+    }
+  },
+  "git": {
+    "porcelainLines": 253,
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e"
+  },
+  "installer": {
+    "path": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\u5l4FinalBuild\\run-20261224-165922\\artifacts\\v2\\eVideo-V2-Setup-2.0.0-Offline.exe",
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "bytes": 445668301,
+    "lastWriteTimeUtc": "2026-12-24T09:39:26.4538835Z"
+  },
+  "hostWebView2": {
+    "name": "Microsoft Edge WebView2 Runtime",
+    "version": "159.0.4402.78"
+  },
+  "hyperV": {
+    "vms": [
+      {
+        "generation": 2,
+        "state": "Off",
+        "name": "eVideoA2Offline-20261208"
+      }
+    ]
+  },
+  "sandboxProcesses": [],
+  "hostAppData": {
+    "v2InstallDirExists": false,
+    "eVideoV2DataFiles": [
+      {
+        "rel": "user-profile.json",
+        "bytes": 237,
+        "lastWrite": "2026-12-23T07:25:47.1366219Z"
+      },
+      {
+        "rel": "license\\licenseCredentials.json",
+        "bytes": 442,
+        "lastWrite": "2026-12-24T08:10:42.7529290Z"
+      },
+      {
+        "rel": "localModelCatalog\\modelCatalog.sqlite",
+        "bytes": 4096,
+        "lastWrite": "2026-12-23T07:25:47.4877331Z"
+      },
+      {
+        "rel": "localModelCatalog\\modelCatalog.sqlite-shm",
+        "bytes": 32768,
+        "lastWrite": "2026-12-24T08:10:42.4332833Z"
+      },
+      {
+        "rel": "localModelCatalog\\modelCatalog.sqlite-wal",
+        "bytes": 82432,
+        "lastWrite": "2026-12-23T09:33:01.5706159Z"
+      }
+    ]
+  },
+  "tempLeftovers": [
+    "evideo-r4-dbcopy-000127",
+    "evideo-r4-dbcopy-afterlogin-001107",
+    "evideo-r4-dbcopy-before-231234",
+    "evideo-r4-dbcopy-offline-002530",
+    "evideo-r4-tools",
+    "evideo-t2-iso2-20261224",
+    "evideo-t2-isolated-20261224"
+  ]
+}

@@ -1,0 +1,16 @@
+$ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/rr14RealCapabilityClosure.test.ts
+bun test v1.4.4 (38afee6c8)
+
+verification\rr14RealCapabilityClosure.test.ts:
+(pass) 受控内测真实能力白名单：chat/vision/image/video，transcription 不在清单内 [0.45ms]
+(pass) Vision 不继承 Chat 状态：只有模型显式声明 vision 能力时才注册图片输入 [13.51ms]
+(pass) klingVideoOmni 适配器注册已清理；旧 v2 目录里的该 Profile 读取时归一到可执行 Profile [3.19ms]
+(pass) WP05-REAL-01：Kling 任务成功后 providerTaskId、remoteStatus、usage 与 billing 真实落盘 [66.05ms]
+(pass) 模型配置真实连接测试与真实模型发现（GET /models），错误分类且不回显 API Key [9.50ms]
+(pass) 模型配置入口只展示有真实适配器的能力：非 Kling/HappyWan 协议的 image/video 不再可选 [0.30ms]
+(pass) HappyWan 在受控内测按真实能力放行，并走与 Kling 相同的模型目录与授权链路 [9.29ms]
+(pass) 默认模型候选：受控内测下真实媒体模型可被选为默认，合成模型仍标注 synthetic [0.99ms]
+
+ 8 pass
+ 0 fail
+Ran 8 tests across 1 file. [1488.00ms]

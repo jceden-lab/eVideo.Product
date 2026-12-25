@@ -3,12 +3,14 @@ import { localModelCatalogDirectory } from "../../../packages/modelCatalog/catal
 import { CatalogV2Error } from "../../../packages/modelCatalog/catalogV2";
 import { klingCatalogDefinitionToInput, type ModelEditorInput } from "../../../packages/modelCatalog/catalogOperations";
 import { klingReadyCatalogModels } from "../../../packages/modelCatalog/klingCatalog";
+import { happywanCatalogDefinitionToInput } from "../../../packages/modelCatalog/catalogOperations";
+import { happywanCatalogModels } from "../../../packages/modelCatalog/happywanCatalog";
 import { setLocalModelCatalogHost } from "../../../packages/modelCatalog/host";
 import { openModelCatalog } from "./modelCatalogStore";
 import { openModelCredentialProtection } from "./modelCredential";
 import { ModelCatalogSecurityError, type ModelCatalogAclScope } from "./modelCatalogAcl";
-import { inspectLoopbackModels } from "./modelCatalogLoopback";
 import { testLocalMediaProvider } from "@toonflow/server/localModelProvider";
+import { discoverLocalChatModels, testLocalChatProvider } from "@toonflow/server/localModelInspect";
 import { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } from "./syntheticLoopback";
 import { modelExecutionBlockedCode, setModelExecutionMode } from "../../../packages/modelCatalog/controlledExecution";
 
@@ -17,6 +19,7 @@ export type LocalModelCatalogRegistration = {
   helperPath: string;
   scope: ModelCatalogAclScope;
   localAppDataRoot: string;
+  userDataDirectoryName: string;
   legacyCatalogDirectory?: string;
 };
 
@@ -73,12 +76,16 @@ export function registerModelCatalog(
   replyTo: (script: string) => void,
 ) {
   let store: ReturnType<typeof openModelCatalog> | undefined;
-  const syntheticLoopback = startSyntheticLoopbackServer();
+  // ACT: 合成回环只用于工程测试。正式构建默认不启动回环服务、不写入合成连接/模型/默认值；
+  // 只有显式 EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS=1 的测试构建才启用。
+  const syntheticTestModelsEnabled = typeof __EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS__ !== "undefined"
+    && __EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS__;
+  const syntheticLoopback = syntheticTestModelsEnabled ? startSyntheticLoopbackServer() : undefined;
   const active = new Map<string, AbortController>();
   let closed = false;
   function localStore() {
     if (!store) {
-      // 受控内测宿主：只允许本机合成适配器与内置回环合成连接执行。
+      // 受控内测宿主：真实能力按负责人确认清单执行；合成适配器仅工程测试能力。
       setModelExecutionMode("controlledBeta");
       store = openModelCatalog(
         join(options.modelCatalogDataRoot, localModelCatalogDirectory),
@@ -90,16 +97,19 @@ export function registerModelCatalog(
             scope: options.scope,
             userDataRoot: options.modelCatalogDataRoot,
             localAppDataRoot: options.localAppDataRoot,
+            userDataDirectoryName: options.userDataDirectoryName,
             legacyCatalogDirectory: options.legacyCatalogDirectory,
           },
         },
       );
-      try {
-        seedSyntheticLoopbackCatalog(store, syntheticLoopback.origin);
-      } catch (error) {
-        store.close();
-        store = undefined;
-        throw error;
+      if (syntheticLoopback) {
+        try {
+          seedSyntheticLoopbackCatalog(store, syntheticLoopback.origin);
+        } catch (error) {
+          store.close();
+          store = undefined;
+          throw error;
+        }
       }
     }
     return store;
@@ -150,9 +160,35 @@ export function registerModelCatalog(
             ),
           } });
         }
+        if (connection.protocolId === "happywan-video") {
+          if (typeof connection.id !== "string") throw new Error("供应商配置无效。");
+          if (action === "discover") return reply({ value: {
+            source: "builtin",
+            models: happywanCatalogModels.map(model => happywanCatalogDefinitionToInput(model) satisfies ModelEditorInput),
+          } });
+          const secret = typeof request.secret === "string" && request.secret ? request.secret : localStore().readSecret(connection.id);
+          if (!secret) throw new Error("请先设置 HappyWan API Key。");
+          return reply({ value: {
+            source: "real",
+            ...await testLocalMediaProvider(
+              "happywanVideo",
+              connection as Parameters<typeof testLocalMediaProvider>[1],
+              secret,
+              controller.signal,
+            ),
+          } });
+        }
+        // OpenAI / Anthropic 三种对话协议：真实模型发现与真实连接测试（GET /models，不发送对话请求）。
+        if (typeof connection.id !== "string") throw new Error("供应商配置无效。");
+        const secret = typeof request.secret === "string" && request.secret ? request.secret : localStore().readSecret(connection.id);
+        const inspectConnection = connection as Parameters<typeof testLocalChatProvider>[0];
+        if (action === "discover") return reply({ value: {
+          source: "real",
+          ...await discoverLocalChatModels(inspectConnection, secret ?? "", controller.signal),
+        } });
         return reply({ value: {
-          source: "synthetic",
-          ...await inspectLoopbackModels(action, connection.protocolId, controller.signal),
+          source: "real",
+          ...await testLocalChatProvider(inspectConnection, secret ?? "", controller.signal),
         } });
       }
       reply({ error: "不支持此模型配置操作。" });
@@ -164,6 +200,9 @@ export function registerModelCatalog(
       const message = known ? catalogErrorMessage(error.code)
         : security ? "模型配置目录安全检查失败，模型配置中心暂不可用。"
           : error instanceof Error && /^[\u3400-\u9fff]/.test(error.message) ? error.message : "本机模型配置操作失败。";
+      // 只记录稳定的错误码，不记录路径、输入值或凭据；便于定位“安全检查失败”的具体原因。
+      if (security) console.error(`[modelCatalog] 安全检查未通过：${error.code}`);
+      else if (known) console.error(`[modelCatalog] 模型配置操作未通过：${error.code}`);
       reply({ error: message, ...(known || security ? { code: error.code } : blocked ? { code: modelExecutionBlockedCode } : {}) });
     } finally { active.delete(id); }
   }
@@ -172,7 +211,7 @@ export function registerModelCatalog(
     active.forEach(controller => controller.abort());
     setLocalModelCatalogHost();
     store?.close();
-    syntheticLoopback.stop();
+    syntheticLoopback?.stop();
   } };
 }
 

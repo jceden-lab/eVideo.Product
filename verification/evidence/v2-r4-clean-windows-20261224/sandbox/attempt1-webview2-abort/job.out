@@ -1,0 +1,51 @@
+﻿23:18:03.421 probe state
+
+  Id Name                          MainWindowTitle StartTime          
+  -- ----                          --------------- ---------          
+4764 eVideo-V2-Setup-2.0.0-Offline eVideo V2       2026/12/24 23:17:59
+5896 explorer                                      2026/12/24 23:13:19
+7448 explorer                                      2026/12/24 23:17:34
+6252 RuntimeBroker                                 2026/12/24 23:13:21
+
+
+
+
+  hwnd  pid visible cls                        title           rect            
+  ----  --- ------- ---                        -----           ----            
+393758 4764    True #32770                     eVideo V2       467,118,1052,619
+ 65752 5896    True Progman                    Program Manager 0,0,1520,786    
+197218 7960    True Windows.UI.Core.CoreWindow Windows 输入体验    0,0,1520,786    
+
+
+
+--- temp install logs
+--- motw on local copy
+:$DATA 445668301
+--- installed dir
+False
+--- explorer cmdlines
+
+
+ProcessId       : 5896
+ParentProcessId : 5872
+CommandLine     : C:\Windows\Explorer.EXE
+
+ProcessId       : 7448
+ParentProcessId : 984
+CommandLine     : C:\Windows\explorer.exe /factory,{75dff2b7-6936-4c06-a8bb-676a7b00b24b} -Embedding
+
+
+
+
+--- all non-system procs started after 23:17
+
+ProcessId ParentProcessId Name                              CommandLine                                                                       
+--------- --------------- ----                              -----------                                                                       
+     7504            1292 wermgr.exe                        "C:\Windows\system32\wermgr.exe" -upload                                          
+     7448             984 explorer.exe                      C:\Windows\explorer.exe /factory,{75dff2b7-6936-4c06-a8bb-676a7b00b24b} -Embedding
+     4764            7448 eVideo-V2-Setup-2.0.0-Offline.exe "C:\EVWork\eVideo-V2-Setup-2.0.0-Offline.exe"                                     
+     6308             984 WmiPrvSE.exe                      C:\Windows\system32\wbem\wmiprvse.exe                                             
+
+
+
+

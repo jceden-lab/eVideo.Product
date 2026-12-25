@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T10:56:39.589Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 658,
+      "sha256": "51dc03b53b6f8ad9dc25b2f734208c624a8d08aa7a5541dbdef831e96cbdecb0"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 1440,
+      "sha256": "fb596377dc2f4ceb6147b58b66f0ec7887659c8b663796c8035e1958e57f296a"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 495,
+      "sha256": "62da23712d75c1924f91547077d2820b3355e15f67c82402ed6dfb5c2d781a37"
+    },
+    {
+      "path": "logs/01-m3ProjectContentWorkspace.txt",
+      "bytes": 3835,
+      "sha256": "5cc0633b0540b6f48c9559582997998b9494165312fd4ac50ee89d467e2672f9"
+    },
+    {
+      "path": "logs/02-m2PlanCardProductization.txt",
+      "bytes": 694,
+      "sha256": "20669662e246c5cdf884f0b4fa7140c6a65f95634f079f7cda7abe0ff551449f"
+    },
+    {
+      "path": "logs/03-projectModel.txt",
+      "bytes": 764,
+      "sha256": "3625c549dede909bdf760dc07a54d7fbe656d91b24aefd1b74b687587cd8dca4"
+    },
+    {
+      "path": "logs/04-m1RealChatAgent.txt",
+      "bytes": 855,
+      "sha256": "448c0de614c31b1b381a7b4e5abe92f77908333d861e92c0995412e4a5bf96a7"
+    },
+    {
+      "path": "logs/05-typecheck-web.txt",
+      "bytes": 45,
+      "sha256": "38bc84987c9c62dc034ac0dd3703c48096097372294cc90763ed2f61c0fa8412"
+    },
+    {
+      "path": "logs/06-web-build-isolated.txt",
+      "bytes": 4141,
+      "sha256": "78b76dcf125e8a3a34267840eaf5b1c67c113d9110e63519684ff96ffc71e9d5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3789,
+      "sha256": "573c710735d7a072305764f9fda7fd6ca4680f33020c7dcb176bcbc635944220"
+    }
+  ]
+}

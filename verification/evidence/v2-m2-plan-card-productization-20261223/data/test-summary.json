@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-23",
+  "runner": "bun test --tsconfig toonflow/apps/server/tsconfig.json（逐文件独立进程）；node --test 仅 creativePolicy",
+  "tests": [
+    { "file": "verification/m2PlanCardProductization.test.ts", "kind": "new", "pass": 5, "fail": 0, "log": "logs/01-m2PlanCardProductization.txt" },
+    { "file": "verification/m1RealChatAgent.test.ts", "kind": "extended", "pass": 6, "fail": 0, "log": "logs/02-m1RealChatAgent.txt" },
+    { "file": "verification/creativePlanV2.test.ts", "kind": "regression", "pass": 20, "fail": 0, "log": "logs/03-creativePlanV2.txt" },
+    { "file": "verification/creativeRuns.test.ts", "kind": "regression", "pass": 21, "fail": 0, "log": "logs/04-creativeRuns.txt" },
+    { "file": "verification/controlledModelSafety.test.ts", "kind": "regression", "pass": 13, "fail": 0, "log": "logs/05-controlledModelSafety.txt" },
+    { "file": "verification/projectModel.test.ts", "kind": "regression", "pass": 7, "fail": 0, "log": "logs/06-projectModel.txt" },
+    { "file": "verification/m0Migration.test.ts", "kind": "regression", "pass": 6, "fail": 0, "log": "logs/07-m0Migration.txt" },
+    { "file": "node --test verification/creativePolicy.test.ts", "kind": "regression", "pass": 6, "fail": 0, "log": "logs/11-creativePolicy-node.txt" }
+  ],
+  "typecheck": [
+    { "workspace": "@toonflow/server", "exit": 0, "log": "logs/08-typecheck-server.txt" },
+    { "workspace": "@toonflow/web", "exit": 0, "log": "logs/09-typecheck-web.txt" },
+    { "workspace": "@toonflow/desktop", "exit": 0, "log": "logs/10-typecheck-desktop.txt" }
+  ],
+  "notExecuted": [
+    "真实桌面 UI 走查（需负责人桌面验收：计划卡展示、确认后的系统提示、版本表达、Image/Video 默认模型展示、模型按钮窄窗口）",
+    "正式安装包构建、安装与干净机验收（M5/R4）",
+    "真实模型调用（本轮不需要；M1 已验收）",
+    "完整 U2–U4 验收矩阵（按要求只做定向回归）"
+  ]
+}

@@ -1,0 +1,20 @@
+$ (cwd: toonflow/tests/modelCatalogV2) bun test modelCatalogV2.test.ts
+bun test v1.4.4 (38afee6c8)
+
+modelCatalogV2.test.ts:
+(pass) v2 model catalog store > persists Connection, Model, credential, and default changes with revision checks [23.91ms]
+(pass) v2 model catalog store > projects synthetic image and video adapters only in the test build scope [9.94ms]
+(pass) file-backed migration and recovery > backs up v1 before migration and restores the original row from the backup [19.10ms]
+(pass) file-backed migration and recovery > keeps the source v1 row and a verified backup when migration is aborted [17.55ms]
+(pass) single authoritative catalog selection > uses a valid formal catalog even when it is empty or legacy has data [0.09ms]
+(pass) single authoritative catalog selection > migrates only when the formal catalog is missing and legacy has data [0.03ms]
+(pass) single authoritative catalog selection > never falls back when the formal catalog is invalid [0.02ms]
+(pass) single authoritative catalog selection > classifies missing, empty, configured, legacy, and corrupt databases [23.57ms]
+(pass) single authoritative catalog selection > serializes two processes acquiring the same migration mutex [1371.68ms]
+(pass) synthetic provider verification > exercises the loopback OpenAI-compatible provider without external network access [41.61ms]
+
+ 10 pass
+ 0 fail
+ 52 expect() calls
+Ran 10 tests across 1 file. [1.57s]
+

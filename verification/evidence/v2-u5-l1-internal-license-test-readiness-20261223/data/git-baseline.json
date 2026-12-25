@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2026-12-23 start of task (before writes)",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "staged": 0,
+  "stash": 0,
+  "mergeRebaseCherryPickInProgress": false,
+  "preExistingWorktree": "U2-U5 uncommitted/untracked work was already present (U5-2 evidence recorded 67 tracked modifications and 46 untracked entries); this task only made incremental additions and did not reset, clean, restore, checkout, commit or push."
+}

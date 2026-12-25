@@ -1,0 +1,130 @@
+{
+  "startedAt": "2026-12-24T14:34:25.2757826+08:00",
+  "lifecycleHost": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "lifecycleHostVersion": "5.1.26100.9818",
+  "steps": {
+    "preflight": {
+      "dataDirectoryExists": false,
+      "portFree": true,
+      "protectedProcessPresent": true,
+      "protectedProcessCreationDate": "2026-12-23T15:34:14.4412330+08:00"
+    },
+    "start": {
+      "exitCode": 0,
+      "pid": 18244,
+      "mode": "https",
+      "tls": true,
+      "host": "127.0.0.1",
+      "port": 8443
+    },
+    "afterStartListeners": [
+      {
+        "localAddress": "127.0.0.1",
+        "localPort": 8443,
+        "owningProcess": 18244
+      },
+      {
+        "localAddress": "127.0.0.1",
+        "localPort": 8092,
+        "owningProcess": 9544
+      }
+    ],
+    "newProcess": {
+      "processId": 18244,
+      "name": "bun.exe",
+      "creationDate": "2026-12-24T14:34:26.9261670+08:00",
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" "
+    },
+    "status": {
+      "exitCode": 0,
+      "stdout": "{\r\n    \"action\":  \"status\",\r\n    \"ok\":  true,\r\n    \"running\":  true,\r\n    \"health\":  true,\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true,\r\n    \"listenAddress\":  \"127.0.0.1\",\r\n    \"listenPort\":  8443,\r\n    \"listenerAddresses\":  [\r\n                              \"127.0.0.1\"\r\n                          ],\r\n    \"listenerMatchesExpected\":  true,\r\n    \"loopbackOnly\":  true,\r\n    \"dataDirectory\":  \"C:\\\\ProgramData\\\\eVideo\\\\LicenseInternalTest\",\r\n    \"pidFilePresent\":  true\r\n}"
+    },
+    "healthWithCa": {
+      "exitCode": 0,
+      "stdout": "{\r\n    \"action\":  \"health\",\r\n    \"ok\":  true,\r\n    \"url\":  \"https://127.0.0.1:8443/api/license/health\",\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true\r\n}"
+    },
+    "healthSystemStore": {
+      "exitCode": 1,
+      "stdout": "{\r\n    \"action\":  \"health\",\r\n    \"ok\":  false,\r\n    \"url\":  \"https://127.0.0.1:8443/api/license/health\",\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true\r\n}"
+    },
+    "healthWrongCa": {
+      "exitCode": 1,
+      "stdout": "{\r\n    \"action\":  \"health\",\r\n    \"ok\":  false,\r\n    \"url\":  \"https://127.0.0.1:8443/api/license/health\",\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true\r\n}"
+    },
+    "tlsAndApiProbe": {
+      "exitCode": 0,
+      "outputFile": "logs/12-tls-and-api-probe.json",
+      "stderr": ""
+    },
+    "curlProbes": "logs/13-curl-probes.txt",
+    "opensslProbes": "logs/14-openssl-probes.txt",
+    "stop": {
+      "exitCode": 0,
+      "stdout": "{\r\n    \"action\":  \"stop\",\r\n    \"running\":  false,\r\n    \"result\":  {\r\n                   \"stalePidFileRemoved\":  false,\r\n                   \"stopped\":  true\r\n               }\r\n}",
+      "stderr": ""
+    },
+    "afterStopListeners": {
+      "localAddress": "127.0.0.1",
+      "localPort": 8092,
+      "owningProcess": 9544
+    },
+    "statusAfterStop": {
+      "exitCode": 1,
+      "stdout": "{\r\n    \"action\":  \"status\",\r\n    \"ok\":  false,\r\n    \"running\":  false,\r\n    \"health\":  false,\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true,\r\n    \"listenAddress\":  \"127.0.0.1\",\r\n    \"listenPort\":  8443,\r\n    \"listenerAddresses\":  [\r\n\r\n                          ],\r\n    \"listenerMatchesExpected\":  false,\r\n    \"loopbackOnly\":  false,\r\n    \"dataDirectory\":  \"C:\\\\ProgramData\\\\eVideo\\\\LicenseInternalTest\",\r\n    \"pidFilePresent\":  false\r\n}"
+    },
+    "healthAfterStop": {
+      "exitCode": 1,
+      "stdout": "{\r\n    \"action\":  \"health\",\r\n    \"ok\":  false,\r\n    \"url\":  \"https://127.0.0.1:8443/api/license/health\",\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true\r\n}"
+    },
+    "protectedInstanceAfter": {
+      "processId": 9544,
+      "creationDate": "2026-12-23T15:34:14.4412330+08:00",
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+      "listeners": {
+        "localAddress": "127.0.0.1",
+        "localPort": 8092,
+        "owningProcess": 9544
+      },
+      "health": {
+        "ok": true,
+        "statusCode": 200,
+        "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}"
+      }
+    },
+    "databaseInspection": {
+      "exitCode": 0,
+      "stderr": "",
+      "outputFile": "logs/18-database-inspection.json"
+    },
+    "dataAclCheck": {
+      "exitCode": 0,
+      "outputFile": "logs/19-data-acl-check.json"
+    },
+    "icaclsDataDirectory": "logs/20-icacls-data-directory.txt"
+  },
+  "checks": {
+    "serverLogContainsAdminToken": false,
+    "serverLogContainsPrivateKeyMarker": false,
+    "serverLogContainsCertificatePath": false,
+    "pidFileContainsCertificatePath": false,
+    "pidFileContainsAdminToken": false,
+    "newPidDiffersFromProtected": true,
+    "newProcessCommandLineHasNoCertificatePath": true,
+    "newProcessGoneAfterStop": true,
+    "pidFileRemovedAfterStop": true,
+    "portFreeAfterStop": true,
+    "protectedProcessStillPresent": true,
+    "protectedCreationDateUnchanged": true,
+    "protectedCommandLineUnchanged": true,
+    "protectedHealthOk": true,
+    "dataDirectoryEntries": [
+      "logs",
+      "license.sqlite",
+      "license.sqlite-shm",
+      "license.sqlite-wal",
+      "logs\\server-20261224-143426.stderr.log",
+      "logs\\server-20261224-143426.stdout.log"
+    ]
+  },
+  "finishedAt": "2026-12-24T14:35:01.4133554+08:00"
+}

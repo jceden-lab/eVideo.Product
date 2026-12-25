@@ -6,6 +6,7 @@ import {
   initialCatalogWriteEpoch,
   inspectCapabilityCompatibility,
   modelCatalogSchemaVersion,
+  repairLegacyCatalogProfiles,
   validateCatalogV2,
   type CatalogSnapshotV2,
   type CatalogLookupPurpose,
@@ -171,7 +172,9 @@ function validateLegacyProvider(provider: unknown): asserts provider is LegacyCa
 }
 
 function profileForLegacyAdapter(adapter: string | undefined, capabilityId: CapabilityId): ProfileId | undefined {
-  if (adapter === "kling-video-omni" && capabilityId === "video") return "klingVideoOmni";
+  // V1 的 `kling-video-omni` 适配器没有可执行的静态 Profile；迁移到真实存在的 Kling 4.0 视频 Profile，
+  // 由 buildVideoRequest 依据迁移保留的远端模型 ID（kling-video-omni-4.0）选择 omni 入口。
+  if (adapter === "kling-video-omni" && capabilityId === "video") return "klingVideo4";
   if (adapter === "loopback-image" && capabilityId === "image") return "loopbackImage";
   if (adapter === "loopback-video" && capabilityId === "video") return "loopbackVideo";
   return undefined;
@@ -421,7 +424,7 @@ export function readCatalogV2(db: Database, buildScope: BuildScope = "production
   }
   const config = parseObject(row.config, "Catalog config");
   const keys = parseKeys(row.keys);
-  const catalog = validateCatalogV2(config, keys, buildScope);
+  const catalog = validateCatalogV2(repairLegacyCatalogProfiles(config), keys, buildScope);
   const compatibility = inspectCapabilityCompatibility(catalog);
   return {
     revision: row.revision,

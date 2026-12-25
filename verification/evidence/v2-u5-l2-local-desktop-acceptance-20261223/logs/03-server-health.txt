@@ -1,0 +1,5 @@
+{
+    "action":  "health",
+    "ok":  true,
+    "url":  "http://127.0.0.1:8092/api/license/health"
+}

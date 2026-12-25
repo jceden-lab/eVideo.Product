@@ -1,0 +1,41 @@
+EVIDEO-V2-U5-L3-T0 观察记录：生命周期脚本在 PowerShell 7.5+ 宿主下的日期反序列化不兼容（未修改产品代码）
+capturedAt: 2026-12-24 (Asia/Shanghai)
+
+背景
+----
+权威操作文档 docs/eVideoV2U5L1InternalTestLicenseOperations.md 与 U5-L3A 生命周期测试
+(verification/licenseLifecycleTls.test.ts) 都用 Windows PowerShell 5.1 (powershell.exe) 调用
+toonflow/apps/licenseServer/deploy/internal-test/Manage-InternalTestLicenseServer.ps1。
+本次 T0 第一次尝试误用 PowerShell 7.7.0 (pwsh.exe) 作为宿主，观察到如下行为：
+
+观察 1（Start 成功）
+- Start 返回 exitCode 0，新实例 PID 46148，127.0.0.1:8443，mode=https，tls=true。
+- server.pid.json 写入正常（schemaVersion 2，startedAtUtc="2026-12-24T06:30:42.6568854Z"）。
+
+观察 2（Stop 未能识别运行中的实例）
+- 同一宿主执行 -Action Stop 返回：
+  {"action":"stop","running":false,"result":{"stopped":false,"stalePidFileRemoved":true}}
+- PID 46148 仍存活并继续监听 127.0.0.1:8443；server.pid.json 被当作“陈旧文件”删除。
+- 受保护实例 PID 9544 / 127.0.0.1:8092 未受影响。
+
+根因（只读复算）
+- PowerShell 7.5+ 的 ConvertFrom-Json 默认把 ISO-8601 字符串自动转成 [datetime]。
+- Get-ServerProcess 里 [string]$record.startedAtUtc 因此变成 "12/24/2026 06:30:42"（丢失 Z 与时区），
+  [DateTime]::Parse(..., RoundtripKind).ToUniversalTime() 按本地时间解释，比真实启动时间早 8 小时：
+  实测 [Math]::Abs(($actualStart - $recordedStart).TotalSeconds) = 28800.6568854 > 2 秒阈值，
+  于是 Get-ServerProcess 返回 $null，Stop 走“陈旧 PID 文件”分支，Status 也会报告 running=false。
+
+同一 PID 文件在 Windows PowerShell 5.1 宿主下被正确接受
+- powershell.exe -NoProfile -ExecutionPolicy Bypass -File Manage-InternalTestLicenseServer.ps1 -Action Stop
+  返回 {"stopped":true,"stalePidFileRemoved":false}；PID 46148 被终止，8443 释放，PID 9544 未受影响。
+
+处置
+- 未修改任何产品代码（T0 只做部署预检）。
+- 用 5.1 宿主正常 Stop 后，把本次自建的空数据目录（仅含空库与启动日志）改名隔离为
+  C:\ProgramData\eVideo\LicenseInternalTest.aborted-pwsh7-20261224-143042（本环境策略禁止删除），
+  再按文档宿主（5.1）从全新目录完整重跑 T0。
+
+最小修复建议（留给后续工作包，未在 T0 实施）
+- Get-ServerProcess 中不要依赖 ConvertFrom-Json 的类型推断：改为从原始 JSON 文本用正则取
+  startedAtUtc 字符串，或对已是 [datetime] 的值直接 .ToUniversalTime()。
+- 或在脚本开头声明 #requires -Version 5.1 并在 pwsh 7 下检测并拒绝运行（fail-closed）。

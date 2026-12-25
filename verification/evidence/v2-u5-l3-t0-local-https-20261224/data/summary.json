@@ -1,0 +1,201 @@
+{
+  "task": "EVIDEO-V2-U5-L3-T0-LOCAL-HTTPS-DEPLOYMENT-PREFLIGHT",
+  "finalStatus": "EVIDEO_V2_U5_L3_T0_LOCAL_HTTPS_PREFLIGHT_COMPLETE_PENDING_OWNER_DECISION",
+  "date": "2026-12-24",
+  "host": {
+    "kind": "负责人 Windows 开发机（本机回环预检，非干净机验收）",
+    "computerName": "CCTVNULL",
+    "user": "CCTVNULL\\love_",
+    "elevated": true,
+    "bun": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe (1.4.4，与 toonflow/package.json 锁定一致)",
+    "openssl": "C:\\Program Files\\OpenSSL-Win64\\bin\\openssl.exe (OpenSSL 3.6.0)",
+    "curl": "C:\\Windows\\System32\\curl.exe (curl 8.22.0, Schannel)",
+    "lifecycleHost": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (5.1.26100.9818，权威操作文档与 U5-L3A 测试使用的宿主)"
+  },
+  "scope": {
+    "loopbackOnly": true,
+    "listen": "127.0.0.1:8443",
+    "mode": "internal-test",
+    "tls": true,
+    "minTls": "TLSv1.2",
+    "lanListening": false,
+    "firewallChanged": false,
+    "rootCaInstalled": false,
+    "accountsCreated": false,
+    "installerBuilt": false,
+    "gitWriteOperations": false
+  },
+  "gitBaseline": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "upstream": "origin/V1.0.0.0_dev (ahead 9 / behind 0，未 fetch)",
+    "staged": 0,
+    "worktreeModified": 124,
+    "untracked": 864,
+    "worktrees": 1,
+    "stash": 0,
+    "mergeOrRebaseInProgress": false,
+    "concurrentModificationObserved": false,
+    "note": "开工前工作区即带有前几轮未提交改动；本轮未 reset/clean/restore/checkout/commit/push/stash"
+  },
+  "certificates": {
+    "temporaryCa": {
+      "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+      "serial": "7A0D57706E13E3859383C66001FA59B1C2DB69F9",
+      "notBefore": "2026-12-24T06:29:36Z",
+      "notAfter": "2027-01-23T06:29:36Z",
+      "sha1Fingerprint": "63:65:4F:F4:72:44:75:C9:1A:78:3B:2D:64:F1:10:CB:42:09:05:52",
+      "sha256Fingerprint": "4B:D9:C2:A5:2C:B8:C6:40:1E:95:DA:59:F3:9C:B3:E3:38:8F:89:FE:82:3E:19:44:AB:97:75:BA:23:B7:D2:C4",
+      "basicConstraints": "critical CA:TRUE, pathlen:0",
+      "keyUsage": "critical Certificate Sign, CRL Sign",
+      "isCa": true
+    },
+    "leaf": {
+      "subject": "CN=eVideo U5-L3 T0 Loopback Leaf",
+      "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+      "serial": "37F86132C059E297FAFEA6843E1E5ABD61C54071",
+      "notBefore": "2026-12-24T06:29:36Z",
+      "notAfter": "2027-01-07T06:29:36Z",
+      "san": "IP Address:127.0.0.1",
+      "extendedKeyUsage": "TLS Web Server Authentication (serverAuth)",
+      "basicConstraints": "critical CA:FALSE",
+      "sha1Fingerprint": "E4:26:14:77:51:4F:9F:B2:E6:12:E6:47:06:00:44:A6:E8:C0:B8:26",
+      "sha256Fingerprint": "AA:41:1D:1C:78:BD:B8:D9:38:3E:19:5A:40:E6:24:AF:77:2C:8C:35:80:15:6E:51:AE:47:E5:CB:DE:D0:60:B6",
+      "isCa": false
+    },
+    "untrustedControlCa": {
+      "purpose": "仅用于“错误 CA 必须失败”的负向测试",
+      "subject": "CN=eVideo U5-L3 T0 Untrusted Control CA",
+      "sha1Fingerprint": "0D:50:39:FA:67:3D:2E:16:0B:10:CD:FA:81:08:52:E3:94:4C:42:69"
+    },
+    "relationship": {
+      "leafIssuedByTemporaryCa": true,
+      "opensslVerifyWithCa": "OK (exit 0)",
+      "opensslVerifyWithUntrustedCa": "verification failed, error 20 unable to get local issuer certificate (exit 2)",
+      "leafKeyMatchesCertificate": true,
+      "caIsSelfSignedRoot": true,
+      "leafIsNotACaCertificate": true
+    },
+    "storage": {
+      "outsideRepository": true,
+      "aclRestricted": true,
+      "aclPrincipals": ["CCTVNULL\\love_ (S-1-5-21-3736223876-3929745796-2067958808-1001)", "NT AUTHORITY\\SYSTEM (S-1-5-18)", "BUILTIN\\Administrators (S-1-5-32-544)"],
+      "installedIntoAnyWindowsTrustStore": false,
+      "privateKeyPrintedOrCopiedIntoEvidence": false,
+      "repositoryPreflightTool": "Test-InternalTestCertificate.ps1 -ExpectedLanIp 127.0.0.1 -TrustedRootPath <CA> => ok:true（SAN、有效期、serverAuth EKU、私钥 ACL、密钥匹配、链信任全部通过）"
+    }
+  },
+  "dataDirectory": {
+    "path": "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "wasAbsentBeforeRun": true,
+    "createdBy": "Manage-InternalTestLicenseServer.ps1 -Action Start（迁移先于服务启动）",
+    "aclCheckOk": true,
+    "allowedSids": ["S-1-5-21-3736223876-3929745796-2067958808-1001", "S-1-5-18", "S-1-5-32-544"],
+    "database": {
+      "file": "license.sqlite",
+      "bytes": 110592,
+      "sha256": "0548f4d548dc86693a5142bfbf1d66d967c0a5c9d7c33cfa18aaba219bacc549",
+      "tables": ["licenseAccessToken", "licenseAuditLog", "licenseDevice", "licenseEntitlement", "licenseSchemaMigration", "licenseSession", "licenseTenant", "licenseUser"],
+      "rowCounts": {
+        "licenseAccessToken": 0,
+        "licenseAuditLog": 0,
+        "licenseDevice": 0,
+        "licenseEntitlement": 0,
+        "licenseSchemaMigration": 1,
+        "licenseSession": 0,
+        "licenseTenant": 0,
+        "licenseUser": 0
+      },
+      "businessRowsCreated": 0,
+      "historyImported": false,
+      "independentFromU5L2Database": true,
+      "readOnlyInspectionDidNotModifyDatabase": true
+    },
+    "filesAfterStop": ["license.sqlite", "license.sqlite-wal", "license.sqlite-shm", "logs/server-20261224-143426.stdout.log", "logs/server-20261224-143426.stderr.log"]
+  },
+  "lifecycle": {
+    "start": {"exitCode": 0, "pid": 18244, "host": "127.0.0.1", "port": 8443, "mode": "https", "tls": true},
+    "status": {"exitCode": 0, "ok": true, "running": true, "health": true, "mode": "https", "tls": true, "listenAddress": "127.0.0.1", "listenPort": 8443, "listenerAddresses": ["127.0.0.1"], "listenerMatchesExpected": true, "loopbackOnly": true},
+    "healthWithCorrectCa": {"exitCode": 0, "ok": true, "url": "https://127.0.0.1:8443/api/license/health"},
+    "healthWithSystemTrustStoreOnly": {"exitCode": 1, "ok": false, "note": "CA 未安装到系统信任库，完整校验按预期失败；未使用任何跳过校验方式"},
+    "healthWithWrongCa": {"exitCode": 1, "ok": false},
+    "stop": {"exitCode": 0, "stopped": true, "stalePidFileRemoved": false},
+    "afterStop": {"statusExitCode": 1, "running": false, "health": false, "pidFilePresent": false, "port8443Listeners": 0, "newProcessGone": true},
+    "stopDidNotAffectOtherProcesses": true
+  },
+  "tlsVerification": {
+    "httpsWithCorrectCa": {"status": 200, "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}"},
+    "tls12Handshake": {"ok": true, "protocol": "TLSv1.2", "cipher": "ECDHE-RSA-AES128-GCM-SHA256", "authorized": true},
+    "tls13Handshake": {"ok": true, "protocol": "TLSv1.3", "cipher": "TLS_AES_128_GCM_SHA256", "authorized": true},
+    "tls11Rejected": {"ok": true, "evidence": ["Bun node:tls 客户端 TLS1.1 => TLSV1_ALERT_PROTOCOL_VERSION", "openssl s_client -tls1_1 => tlsv1 alert protocol version (alert 70), exit 1"]},
+    "wrongCaRejected": {"ok": true, "evidence": ["curl --cacert untrusted-ca.pem => exit 60 (schannel: the certificate chain is incomplete)", "openssl s_client -CAfile untrusted-ca.pem => verify error 20", "Bun fetch tls.ca=untrusted => TypeError: unable to verify the first certificate"]},
+    "systemTrustStoreRejected": {"ok": true, "evidence": ["curl 无 --cacert => exit 60 SEC_E_UNTRUSTED_ROOT", "openssl s_client 无 CAfile => verify error 20"]},
+    "hostnameMismatchRejected": {"ok": true, "evidence": ["curl https://localhost:8443 => exit 60 CertGetNameString failed to match hostname", "openssl s_client -verify_hostname localhost => verify error 62 hostname mismatch"]},
+    "plainHttpToTlsPortRejected": {"ok": true, "evidence": ["curl http://127.0.0.1:8443 => exit 52 Empty reply from server", "Bun fetch http => ECONNRESET"]},
+    "sanMatchesLoopbackIp": true,
+    "sanMatchesLocalhostName": false,
+    "noInsecureFlagsUsed": true
+  },
+  "adminApiAccessControl": {
+    "loopbackWithoutBearer": {"status": 401},
+    "loopbackWithWrongBearer": {"status": 401},
+    "loopbackSpoofedForwardHeadersWithoutBearer": {"status": 401},
+    "loopbackWithValidBearerReadOnlyProbe": {"status": 404, "note": "只读 GET /api/license/admin/users/devices?userId=t0-probe-nonexistent：通过来源校验与 Bearer 校验后进入业务查询，因该 userId 不存在返回 404；未创建任何记录"},
+    "loopbackWithValidBearerSpoofedForwardHeaders": {"status": 404, "note": "伪造 X-Forwarded-For/Forwarded 不改变来源判定，也不放宽 Bearer 要求"},
+    "nonLocalSourceRejection": {
+      "liveLoopbackNegativeTestPossible": false,
+      "reason": "本实例只监听 127.0.0.1，任何到达该监听的回环连接真实对端都是 127.0.0.1；无法在本机产生非本机来源而不监听 LAN 地址（T0 禁止）",
+      "automatedEvidence": "verification/licenseBuiltInHttps.test.ts 用例 8（LAN 对端 + 有效令牌 => 404，伪造回环转发头仍 404，无副作用）+ 本轮复跑 9 pass / 0 fail（logs/21）"
+    }
+  },
+  "protectedInstance": {
+    "pid": 9544,
+    "untouched": true,
+    "before": {"creationDate": "2026-12-23T15:34:14.4412330+08:00", "listener": "127.0.0.1:8092", "health": 200},
+    "after": {"creationDate": "2026-12-23T15:34:14.4412330+08:00", "listener": "127.0.0.1:8092", "health": 200, "commandLineUnchanged": true},
+    "stoppedRestartedModifiedOrReused": false
+  },
+  "regressionSuites": {
+    "licenseBuiltInHttps.test.ts": "9 pass / 0 fail",
+    "licenseLifecycleTls.test.ts": "4 pass / 0 fail"
+  },
+  "redactionScan": {
+    "evidenceLogsClean": true,
+    "evidenceDataClean": true,
+    "evidenceHarnessNote": "harness/ 脚本含临时 TLS 目录默认参数值；redactionScan.ts 自身含检测用 PEM 标记字面量；均无私钥内容",
+    "repositoryCertificateDirectoryPathHits": ["docs/eVideoV2ReleaseReadinessInventory.md"],
+    "repositoryCertificateDirectoryPathHitExplanation": "§21.9 为负责人记录临时 TLS 目录位置以便清理；属仓库内管理文档，不是服务日志或公开日志",
+    "repositoryPrivateKeyMarkerHits": ["out/toonflowAlphaTools/npmCache/jose@6.2.12@@@1/dist/webapi/key/import.js（第三方 jose 库既有文件，mtime 2026-11-25，仅含 PEM 标记字符串常量，与本轮无关）"],
+    "repositoryPemOrKeyFiles": [],
+    "serviceLogsContainCertificatePathOrToken": false
+  },
+  "findings": [
+    {
+      "id": "T0-F1",
+      "severity": "medium",
+      "summary": "生命周期脚本在 PowerShell 7.5+ 宿主下 Stop/Status 无法识别运行实例（ConvertFrom-Json 把 startedAtUtc 自动转成 [datetime]，[string] 转换丢时区后按本地时间解析，启动时间差 28800.66 秒 > 2 秒阈值）",
+      "observed": "pwsh 7.7.0 下 Start 成功（PID 46148），Stop 返回 stopped=false / stalePidFileRemoved=true，PID 文件被当陈旧文件删除，进程继续监听 8443；PID 9544 未受影响",
+      "supportedHost": "Windows PowerShell 5.1（权威操作文档与 U5-L3A 生命周期测试使用的宿主）下同一 PID 文件 Stop 返回 stopped=true 并正常终止",
+      "fixApplied": false,
+      "minimalFixSuggestion": "Get-ServerProcess 改为从原始 JSON 文本取 startedAtUtc 字符串，或对已是 [datetime] 的值直接 ToUniversalTime()；或在脚本入口检测到 pwsh 7 时 fail-closed 提示改用 powershell.exe",
+      "evidence": "logs/04-powershell7-host-incompatibility.txt"
+    }
+  ],
+  "knownLimitations": [
+    "非本机来源访问管理 API 的 404 拒绝无法在只监听 127.0.0.1 的实例上现场复现，依赖 U5-L3A 自动化测试（本轮复跑通过）",
+    "临时 CA 与叶证书有效期分别为 30 天 / 14 天，仅用于本次 T0 预检；未安装到任何信任存储，Bun 1.4.4 是否读取 Windows 根存储仍未验证（属 T1）",
+    "本机 Schannel curl 不支持 TLS 1.1（客户端侧 SEC_E_UNSUPPORTED_FUNCTION），故 TLS 1.1 被服务端拒绝由 Bun node:tls 与 openssl s_client 两条证据给出",
+    "首次误用 pwsh 7 宿主产生的空数据目录（仅空库 + 启动日志）已改名隔离为 C:\\ProgramData\\eVideo\\LicenseInternalTest.aborted-pwsh7-20261224-143042（本环境策略禁止删除），未删除、未复用",
+    "临时 TLS 目录与数据目录位于 C:\\ProgramData\\eVideo 下，需负责人决定保留或清理"
+  ],
+  "notDone": [
+    "未进入 T1（未安装 CA 到 Windows 根证书信任库、未验证 Bun Desktop 信任）",
+    "未进入 T1b（未验证 NODE_EXTRA_CA_CERTS 方案）",
+    "未进入 T2（未在另一台 Windows 电脑做 LAN HTTPS 验证）",
+    "未监听任何 LAN 地址、未修改 Windows 防火墙",
+    "未创建正式内测账号/租户/设备（RR-31 未做）、未导入历史数据",
+    "未构建 U5-L4 internal-test 安装包、未做 R4 干净机验收、未调用真实模型",
+    "未执行任何 Git 写操作"
+  ],
+  "nextStep": "T0 通过。建议负责人决策后进入 T1（Windows 系统根证书信任 + Bun Desktop 信任验证）；D-RR-24 的证书来源与测试机信任方式仍待负责人定案。"
+}

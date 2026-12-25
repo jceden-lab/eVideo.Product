@@ -1,0 +1,13 @@
+{
+    "schemaVersion":  2,
+    "pid":  18244,
+    "startedAtUtc":  "2026-12-24T06:34:26.9261671Z",
+    "indexPath":  "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts",
+    "dataDirectory":  "C:\\ProgramData\\eVideo\\LicenseInternalTest",
+    "host":  "127.0.0.1",
+    "port":  8443,
+    "mode":  "https",
+    "tls":  true,
+    "stdoutLog":  "C:\\ProgramData\\eVideo\\LicenseInternalTest\\logs\\server-20261224-143426.stdout.log",
+    "stderrLog":  "C:\\ProgramData\\eVideo\\LicenseInternalTest\\logs\\server-20261224-143426.stderr.log"
+}

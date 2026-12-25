@@ -1,0 +1,27 @@
+# Excerpt of the console output emitted by the real built Desktop dev launcher during the
+# run recorded in 14-desktop-startup-observation.json (2026-12-24 16:10:41 +08:00).
+# The launcher inherits the console of the harness process; no product code or build output was modified.
+# Sensitive values are not present in this excerpt.
+
+Launcher starting on windows...
+Current directory: <DEV_APP>\bin
+Spawning: <DEV_APP>\bin\bun.exe <DEV_APP>\bin\..\Resources\main.js
+Dev build detected - console output enabled
+Attached to parent console
+Child process spawned with PID 31968
+[electrobun:process] {"event":"spawn","launcherPid":46228,"pid":31968,...}
+[LAUNCHER] Loaded identifier: local.evideo.desktop.v2, name: eVideo V2-dev, channel: dev
+[LAUNCHER] Loading app code from flat files
+桌面进程启动： win32 x64 1.4.4
+WebView2: Loaded 2 auto-grant permission(s) from build.json
+桌面服务：http://127.0.0.1:50138
+授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING
+授权状态：AUTHENTICATING/RESTORING -> UNAUTHENTICATED/SESSION_INVALID
+
+# Interpretation (see toonflow/apps/desktop/src/license/licenseController.ts):
+# - The Desktop process started normally: window title "eVideo V2", bundled local server listening on 127.0.0.1:50138.
+# - restore() found a previously stored refresh credential, moved to AUTHENTICATING/RESTORING and called
+#   refreshSession() through the real global fetch against https://127.0.0.1:8443.
+# - The final state UNAUTHENTICATED/SESSION_INVALID is only reachable from an HTTP-level 401 business error
+#   (a TLS/network failure would have produced RESTRICTED/NETWORK_UNAVAILABLE instead), i.e. the HTTPS
+#   request completed with normal certificate validation and the service answered at the application layer.

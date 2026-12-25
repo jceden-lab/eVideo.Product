@@ -1,0 +1,50 @@
+### trusted-ca-health
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke --cacert <TLS_DIR>\ca.pem -w "\n[curl] http=%{http_code} ssl_verify_result=%{ssl_verify_result} scheme=%{scheme}" https://127.0.0.1:8443/api/license/health
+exitCode: 0
+stdout: {"code":200,"data":{"status":"ok"},"message":"成功"}
+[curl] http=200 ssl_verify_result=0 scheme=https
+
+### system-store-no-ca
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke https://127.0.0.1:8443/api/license/health
+exitCode: 60
+stderr: curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - ֤�������ɲ������εİ䷢�����䷢�ġ�
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+
+### wrong-ca
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke --cacert <TLS_DIR>\untrusted-ca.pem https://127.0.0.1:8443/api/license/health
+exitCode: 60
+stderr: curl: (60) schannel: the certificate chain is incomplete
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+
+### hostname-localhost-not-in-san
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke --cacert <TLS_DIR>\ca.pem https://localhost:8443/api/license/health
+exitCode: 60
+stderr: curl: (60) schannel: CertGetNameString() failed to match connection hostname (localhost) against server certificate names
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+
+### tls12-only
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke --tlsv1.2 --tls-max 1.2 --cacert <TLS_DIR>\ca.pem https://127.0.0.1:8443/api/license/health
+exitCode: 0
+stdout: {"code":200,"data":{"status":"ok"},"message":"成功"}
+
+### tls11-only
+command: curl.exe -sS --fail --max-time 5 --ssl-no-revoke --tlsv1.1 --tls-max 1.1 --cacert <TLS_DIR>\ca.pem https://127.0.0.1:8443/api/license/health
+exitCode: 35
+stderr: curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_UNSUPPORTED_FUNCTION (0x80090302) - Ҫ��ĺ�������֧��
+
+### plain-http-to-tls-port
+command: curl.exe -sS --fail --max-time 5 http://127.0.0.1:8443/api/license/health
+exitCode: 52
+stderr: curl: (52) Empty reply from server

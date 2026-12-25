@@ -1,0 +1,7 @@
+outdir=C:\Users\love_\AppData\Local\Temp\evideo-u4-server-build-check
+Bundled 3684 modules in 586ms
+
+  index.js                             40.25 MB  (entry point)
+  anydoc.win32-x64-msvc-6191m1jd.node  8.28 MB   (asset)
+
+

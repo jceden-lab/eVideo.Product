@@ -1,0 +1,14 @@
+$ bun test verification/modelCatalogAclDefaultRoot.test.ts
+EXIT=0
+bun test v1.4.4 (38afee6c8)
+
+verification\modelCatalogAclDefaultRoot.test.ts:
+(pass) 已登录用户的真实数据根（含 license 目录）可以正常通过模型目录安全检查 [383.15ms]
+(pass) 未知兄弟条目不再阻塞模型目录（含目录与文件），且不会被助手误改 [130.00ms]
+(pass) 模型目录自身的专用性仍严格：目录内出现未知文件时拒绝 [261.70ms]
+(pass) 兄弟路径是重解析点时仍拒绝（防 junction 替换） [147.73ms]
+
+ 4 pass
+ 0 fail
+Ran 4 tests across 1 file. [1.96s]
+

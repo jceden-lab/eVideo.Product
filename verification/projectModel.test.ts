@@ -1,4 +1,5 @@
 import { afterAll, test } from "bun:test";
+import { authorizedLicenseAuthority, cleanupServerLicenseEnforcement } from "./serverLicenseTestKit.ts";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -17,6 +18,7 @@ const workspaceFiles = await import("../toonflow/apps/server/src/utils/workspace
 const { localAlphaRouteDisposition } = await import("../toonflow/apps/desktop/src/localGatewayPolicy.ts");
 
 afterAll(async () => {
+  cleanupServerLicenseEnforcement();
   if (!resolve(root).startsWith(`${resolve(tmpdir())}\\`)) throw new Error("测试清理路径越界");
   await rm(root, { recursive: true, force: true });
 });
@@ -314,7 +316,8 @@ test("真实 HTTP 路由完成初始化、保存、原始素材保护和 ZIP 导
   const { unzipSync } = await import("../toonflow/apps/server/node_modules/fflate/esm/index.mjs");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
-  const app = await createApp({ webRoot, dataDirectory });
+  // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，继续验证既有业务行为。
+  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../toonflow/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
   const server = app.listen(0, "127.0.0.1") as any;
   await new Promise<void>((resolve, reject) => {
     server.once("listening", resolve);

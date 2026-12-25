@@ -16,6 +16,7 @@ import { browserRuntime } from "@/utils/browser";
 import conf from "@/utils/conf";
 import type { ThinkingLevel } from "@/lib/modelReasoning";
 import type { SingleAgentEvent, SingleAgentResult, SingleAgentStatus, SingleAgentToolDescriptor, SingleAgentToolReference, SingleAgentToolResult } from "./types";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 type ClientCall = {
   finish(result: SingleAgentToolResult | Error): void;
@@ -111,6 +112,8 @@ export async function create(options: {
   directory?: string;
   systemPrompt?: string;
 }, signal?: AbortSignal) {
+  // U4：Single Agent 会话创建会加载插件工具并可能启动浏览器会话，属于受保护入口。
+  await requireServerProtectedOperation("singleAgent.create");
   signal?.throwIfAborted();
   const id = crypto.randomUUID();
   const cwd = options.directory ?? join(dirname(conf.path), "singleAgent", id);
@@ -181,6 +184,8 @@ export async function run(options: {
   /** 单轮内工具调用很多的调用方可以打开：接近模型上下文上限时由 SDK 自动压缩较早的内容，默认关闭。 */
   compaction?: boolean;
 }, send: (event: SingleAgentEvent) => void, signal?: AbortSignal, onStart?: () => void) {
+  // U4：Single Agent 运行入口的授权边界；未授权时不进入模型调用或工具执行。
+  await requireServerProtectedOperation("singleAgent.run");
   const state = getSession(options.sessionId);
   if (state.active) throw Object.assign(new Error("此对话正在运行，请等待当前回复完成"), { status: 409 });
   const active: RunState = {

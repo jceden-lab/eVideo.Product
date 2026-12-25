@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-25T10:09:51.4823423+08:00",
+  "formalServices": [
+    {
+      "pid": 9544,
+      "listener": "127.0.0.1:8092",
+      "startTime": "2026-12-23T15:34:14.441233+08:00",
+      "health": 200
+    },
+    {
+      "pid": 46032,
+      "listener": "192.168.2.90:8443",
+      "startTime": "2026-12-24T16:12:17.899259+08:00",
+      "health": 200
+    }
+  ],
+  "isolatedPort18092Listening": false,
+  "roundProcessesRemaining": 0,
+  "roundRuntimeRootRemoved": true,
+  "formalAccountsTouched": [],
+  "formalDeviceSlotsChanged": false,
+  "syntheticAccount": "r4fix-local-user",
+  "syntheticDatabaseRemoved": true,
+  "acceptanceProject": "C:\\EVProjects\\r4-demo-project",
+  "acceptanceProjectRetained": true
+}

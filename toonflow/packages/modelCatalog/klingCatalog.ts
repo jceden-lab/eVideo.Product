@@ -16,7 +16,8 @@ export const klingVideoProfileIds = [
 ] as const;
 
 export type KlingVideoProfileId = typeof klingVideoProfileIds[number];
-export type KlingCatalogProfileId = KlingImageProfileId | KlingVideoProfileId | "klingVideoOmni";
+// klingVideoOmni 没有可执行的目录定义与真实适配器，已从适配器注册表移除；目录只描述真实可执行的 Profile。
+export type KlingCatalogProfileId = KlingImageProfileId | KlingVideoProfileId;
 export type KlingCatalogCapability = "image" | "video";
 export type KlingCatalogStatus = "ready" | "documented";
 export type KlingTaskMode = "text" | "image" | "omni" | "imageGeneration";

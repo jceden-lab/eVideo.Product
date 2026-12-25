@@ -11,6 +11,7 @@ import { probeOutputFile } from "./mediaProbe";
 import { prepareEditingFfmpeg } from "./ffmpegPolicy";
 import { describeEditPlan, type EditPlanView } from "./schema";
 import { findEditPlan, loadProject, retryOnConflict, verifyApprovedPlanInputs } from "./service";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 export const renderJobStatuses = ["queued", "running", "interrupted", "finalizing", "succeeded", "failed", "cancelled"] as const;
 export type RenderJobStatus = (typeof renderJobStatuses)[number];
@@ -282,6 +283,8 @@ async function publishStagingFile(directory: string, job: RenderJobRecord) {
  * 可重复调用（应用重启、登记失败后显式重试），不会重新渲染，也不会重复登记素材。
  */
 export async function finalizeRenderJob(directory: string, jobId: string): Promise<RenderJobRecord> {
+  // U4：收尾续跑（应用重启后的自动继续、显式重试）属于任务恢复，执行前必须重新检查授权。
+  await requireServerProtectedOperation("editing.render.finalize");
   const key = jobKey(directory, jobId);
   const existing = finalizingJobs.get(key);
   if (existing) { await existing; return (await readRenderJob(directory, jobId))!; }
@@ -439,6 +442,8 @@ async function runJob(directory: string, jobId: string) {
   try {
     const initial = await readRenderJob(directory, jobId);
     if (!initial || initial.status !== "queued") return;
+    // U4：排队任务在实际开始执行前再次检查授权（入队时已检查过一次，授权失效后不得继续执行）。
+    await requireServerProtectedOperation("editing.render.run");
     // 排队期间用户可能已取消：只有磁盘上仍为 queued 时才允许进入 running，避免复活已取消任务。
     const started = await mutateJob(directory, jobId, current => current.status === "queued" ? ({
       ...current,
@@ -827,13 +832,29 @@ export async function resolveFinalizing(directory: string, jobId: string) {
  * finalizing -> 自动继续文件验收、Asset 登记和工程提交（不重新渲染）。
  */
 export async function reconcileRenderJobs(directory: string) {
+  const jobs: RenderJobRecord[] = [];
   for (const file of await listJobFiles(directory)) {
-    let job: RenderJobRecord;
     try {
-      job = renderJobSchema.parse(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(file))));
+      jobs.push(renderJobSchema.parse(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(file)))));
     } catch {
       continue;
     }
+  }
+  // U4：惰性对账会写回（中断标记）并可能自动续跑收尾，因此只在确有写回工作且授权有效时执行；
+  // 受限状态下保持只读，直接返回持久化的任务列表（历史任务与结果仍可查看）。
+  const needsWrite = jobs.some(job => {
+    const key = jobKey(directory, job.renderJobId);
+    if (job.status === "queued" || job.status === "running") return !isTrackedInMemory(directory, job.renderJobId);
+    return job.status === "finalizing" && !finalizingJobs.has(key);
+  });
+  if (needsWrite) {
+    try {
+      await requireServerProtectedOperation("editing.render.reconcile");
+    } catch {
+      return listRenderJobs(directory);
+    }
+  }
+  for (const job of jobs) {
     const key = jobKey(directory, job.renderJobId);
     if (job.status === "queued" || job.status === "running") {
       if (isTrackedInMemory(directory, job.renderJobId)) continue;

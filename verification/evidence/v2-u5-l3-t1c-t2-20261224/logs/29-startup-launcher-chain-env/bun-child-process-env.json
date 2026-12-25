@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-24T16:13:30.4479749+08:00",
+  "pid": 46624,
+  "totalVariableCount": 62,
+  "selected": {
+    "NODE_USE_SYSTEM_CA": "1",
+    "NODE_EXTRA_CA_CERTS": null,
+    "NODE_TLS_REJECT_UNAUTHORIZED": null,
+    "SSL_CERT_FILE": null,
+    "EV_LICENSE_SERVICE_URL": "https://192.168.2.90:8443",
+    "TOONFLOW_STARTUP_PID": "30416",
+    "TOONFLOW_DATA_DIR": null,
+    "APPDATA": null,
+    "LOCALAPPDATA": null,
+    "TEMP": "C:\\Users\\love_\\AppData\\Local\\Temp"
+  }
+}

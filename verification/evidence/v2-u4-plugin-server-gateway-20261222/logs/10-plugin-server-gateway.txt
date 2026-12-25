@@ -1,0 +1,12 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicensePluginServerGateway.test.ts:
+(pass) 未授权时 pluginServer 控制面入口被 Local Server 授权边界拒绝，不建立连接、不注册服务、不打开网关 [43.72ms]
+(pass) pluginServer 网关只暴露已注册插件服务的已注册路由：无凭据/错凭据/未注册路径一律 404，且不触达业务模块 [47.61ms]
+(pass) 未授权经 pluginServer 触发项目修改、媒体任务、Agent 工具、渲染与 Creative Plan：全部被 U4 边界拒绝且无副作用 [93.79ms]
+(pass) 已授权时 pluginServer 全链路正常工作，授权失效后同一链路立即被拒绝且不再产生副作用 [67.34ms]
+(pass) pluginServer 侧不存在绕过统一授权策略的直接调用路径（策略分类 + 源码结构守卫） [3.61ms]
+
+ 5 pass
+ 0 fail
+Ran 5 tests across 1 file. [3.19s]

@@ -1,0 +1,130 @@
+{
+  "capturedAt": "2026-12-23T09:34:04+08:00",
+  "capturePhase": "before-first-write",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "behind": 0,
+  "stagedCount": 0,
+  "trackedModifiedCount": 67,
+  "untrackedEntries": 46,
+  "untrackedFilesMeasured": 376,
+  "statusLinesAtBaseline": 113,
+  "stashCount": 0,
+  "worktreeCount": 1,
+  "mergeInProgress": false,
+  "rebaseInProgress": false,
+  "cherryPickInProgress": false,
+  "indexLockExists": false,
+  "recentConcurrentWritesObserved": false,
+  "protectedReports": [
+    {
+      "path": "docs/eVideoV2U2LicenseServiceImplementationReport.md",
+      "exists": true
+    },
+    {
+      "path": "docs/eVideoV2U3DesktopLicenseIntegrationReport.md",
+      "exists": true
+    },
+    {
+      "path": "docs/eVideoV2U4LocalServerLicenseEnforcementReport.md",
+      "exists": true
+    },
+    {
+      "path": "docs/eVideoV2U5DeploymentReadinessReport.md",
+      "exists": true
+    }
+  ],
+  "u2u4EvidenceDirectories": [
+    {
+      "path": "verification/evidence/v2-u2-license-service-20261222",
+      "exists": true
+    },
+    {
+      "path": "verification/evidence/v2-u3-desktop-license-20261222",
+      "exists": true
+    },
+    {
+      "path": "verification/evidence/v2-u3-desktop-license-acceptance-20261222",
+      "exists": true
+    },
+    {
+      "path": "verification/evidence/v2-u4-local-server-license-20261222",
+      "exists": true
+    },
+    {
+      "path": "verification/evidence/v2-u4-plugin-server-gateway-20261222",
+      "exists": true
+    }
+  ],
+  "trackedModifiedFiles": [
+    "docs/eVideoV2ImplementationPlan.md",
+    "docs/eVideoV2ProductStrategyAndRoadmap.md",
+    "toonflow/apps/desktop/installer/initializeInstall.ts",
+    "toonflow/apps/desktop/installer/installer.nsi",
+    "toonflow/apps/desktop/installer/prepareWindowsEnvironment.ps1",
+    "toonflow/apps/desktop/native/modelCatalogAcl.cs",
+    "toonflow/apps/desktop/native/runtimeDownloader.cs",
+    "toonflow/apps/desktop/scripts/build.ts",
+    "toonflow/apps/desktop/scripts/packageWindows.ts",
+    "toonflow/apps/desktop/src/connection.ts",
+    "toonflow/apps/desktop/src/globals.d.ts",
+    "toonflow/apps/desktop/src/index.ts",
+    "toonflow/apps/desktop/src/localGatewayPolicy.ts",
+    "toonflow/apps/desktop/src/modelCatalogAcl.ts",
+    "toonflow/apps/desktop/src/modelCatalogBridge.ts",
+    "toonflow/apps/desktop/src/modelCatalogDataMigration.ts",
+    "toonflow/apps/desktop/src/modelCatalogStore.ts",
+    "toonflow/apps/mobile/src/server.ts",
+    "toonflow/apps/server/package.json",
+    "toonflow/apps/server/src/agent/a2a/index.ts",
+    "toonflow/apps/server/src/agent/runtime/index.ts",
+    "toonflow/apps/server/src/agent/tools/index.ts",
+    "toonflow/apps/server/src/app.ts",
+    "toonflow/apps/server/src/index.ts",
+    "toonflow/apps/server/src/router.ts",
+    "toonflow/apps/server/src/utils/creativeRuns.ts",
+    "toonflow/apps/server/src/utils/editing/renderJobs.ts",
+    "toonflow/apps/server/src/utils/ffmpeg/index.ts",
+    "toonflow/apps/server/src/utils/mcp/tools.ts",
+    "toonflow/apps/server/src/utils/media/generation.ts",
+    "toonflow/apps/server/src/utils/media/preview.ts",
+    "toonflow/apps/server/src/utils/media/syntheticMedia.ts",
+    "toonflow/apps/server/src/utils/media/tasks.ts",
+    "toonflow/apps/server/src/utils/project/index.ts",
+    "toonflow/apps/server/src/utils/singleAgent/index.ts",
+    "toonflow/apps/web/src/App.vue",
+    "toonflow/apps/web/src/components/agent/conversation/messageList.vue",
+    "toonflow/apps/web/src/components/settings/index.vue",
+    "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue",
+    "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts",
+    "toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue",
+    "toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue",
+    "toonflow/apps/web/src/components/studio/draftComposer.vue",
+    "toonflow/apps/web/src/components/studio/guideBook.vue",
+    "toonflow/apps/web/src/components/studio/homeComposer.vue",
+    "toonflow/apps/web/src/components/studio/paperBoatStudy.ts",
+    "toonflow/apps/web/src/components/studio/storyPreview.vue",
+    "toonflow/apps/web/src/components/studio/studioNav.vue",
+    "toonflow/apps/web/src/components/studio/workbenchUserCard.vue",
+    "toonflow/apps/web/src/globals.d.ts",
+    "toonflow/apps/web/src/main.ts",
+    "toonflow/apps/web/src/pages/hello/index.vue",
+    "toonflow/apps/web/src/pages/home/index.vue",
+    "toonflow/apps/web/src/pages/workspace/components/floatingAgent.vue",
+    "toonflow/apps/web/src/pages/workspace/index.vue",
+    "toonflow/apps/web/src/pages/workspace/panels/canvas/components/canvasEmpty.vue",
+    "toonflow/apps/web/vite.config.ts",
+    "toonflow/bun.lock",
+    "toonflow/electrobun.config.ts",
+    "toonflow/packages/assets/package.json",
+    "toonflow/packages/assets/productBrand.ts",
+    "verification/README.md",
+    "verification/desktopSandbox.ts",
+    "verification/editing.test.ts",
+    "verification/editingC3.test.ts",
+    "verification/m0Migration.test.ts",
+    "verification/projectModel.test.ts"
+  ]
+}

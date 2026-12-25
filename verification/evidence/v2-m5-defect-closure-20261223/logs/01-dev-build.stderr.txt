@@ -1,0 +1,36 @@
+$ NODE_ENV=dev bun run --filter './packages/tools/*' --filter './packages/nodes/*' --filter './packages/ext/*' build
+$ vite build
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./.hutch/devkit/api/config/ElectrobunConfig" without a file extension (../../electrobun.config.ts:1:39). Add the file extension
+  - import "./apps/desktop/scripts/releaseIdentity" without a file extension (../../electrobun.config.ts:3:80). Add the file extension
+  - import "./packages/assets/productProfile" without a file extension (../../electrobun.config.ts:4:97). Add the file extension
+  - import "./packages/assets/licenseServiceConfig" without a file extension (../../electrobun.config.ts:5:51). Add the file extension
+  - ESM syntax in a file loaded as CommonJS (../../packages/assets/licenseServiceConfig.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+  - ESM syntax in a file loaded as CommonJS (../../packages/assets/productProfile.ts:4:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+  - import "../../../packages/assets/productProfile" without a file extension (../desktop/scripts/releaseIdentity.ts:10:8). Add the file extension
+  - import "../../../packages/assets/releaseIdentityCore" without a file extension (../desktop/scripts/releaseIdentity.ts:11:89). Add the file extension
+  - ESM syntax in a file loaded as CommonJS (../../packages/assets/releaseIdentityCore.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+$ bun scripts/build.ts
+Launcher starting on windows...
+Current directory: E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\build\desktop\products\v2\app\dev-win-x64\eVideoV2-dev\bin
+Spawning: E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\build\desktop\products\v2\app\dev-win-x64\eVideoV2-dev\bin\bun.exe E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\build\desktop\products\v2\app\dev-win-x64\eVideoV2-dev\bin\..\Resources\main.js
+Dev build detected - console output enabled
+Attached to parent console
+Child process spawned with PID 25812
+[electrobun:process] {"event":"spawn","launcherPid":37984,"pid":25812,"createdFiletime":"134425079789410529","observedFiletime":"134425079789434670"}
+error: RunFailed
+ShellError: Failed with exit code 1
+ exitCode: 1,
+   stdout: "embedded Windows icon in launcher.exe\nembedded Windows icon in bun.exe\n已恢复官方 Bun 运行时：E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe\nelectrobun build complete: E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build/desktop/products/v2/app\\dev-win-x64\n[LAUNCHER] Loaded identifier: local.evideo.desktop.v2, name: eVideo V2-dev, channel: dev\n[LAUNCHER] Loading app code from flat files\n",
+   stderr: "Launcher starting on windows...\nCurrent directory: E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\nSpawning: E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\..\\Resources\\main.js\nDev build detected - console output enabled\nAttached to parent console\nChild process spawned with PID 25812\n[electrobun:process] {\"event\":\"spawn\",\"launcherPid\":37984,\"pid\":25812,\"createdFiletime\":\"134425079789410529\",\"observedFiletime\":\"134425079789434670\"}\nerror: RunFailed\n",
+
+      at new ShellPromise (native:75:16)
+      at BunShell (native:194:35)
+
+Bun v1.4.4 (Windows x64)

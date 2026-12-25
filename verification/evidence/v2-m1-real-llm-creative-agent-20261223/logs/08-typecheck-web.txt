@@ -1,0 +1,4 @@
+$ bun run typecheck (toonflow/apps/web)
+EXIT=0
+$ vue-tsc
+

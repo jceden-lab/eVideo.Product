@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T04:33:33.221Z",
+  "files": [
+    {
+      "path": "data/cleanup-inventory.json",
+      "bytes": 4066,
+      "sha256": "2de64427b61009a1e860631069ab8bf21863b28318095b23ecf7036222cd2f8e"
+    },
+    {
+      "path": "data/credential-regression.json",
+      "bytes": 2752,
+      "sha256": "19e6378ece1c43333b3887dcf53498a19fda2177afbe01f47b82938dcc7246c4"
+    },
+    {
+      "path": "data/desktop-default-catalog.json",
+      "bytes": 247,
+      "sha256": "99a8ba458045e943490514a7f4b3c04e84d32c9d3840fdd851c7719eb0aaa2ae"
+    },
+    {
+      "path": "data/desktop-stop-summary.json",
+      "bytes": 57,
+      "sha256": "383f6fa84d151178791f473c87f8c27f792511d233f9b1975ab1c007ed5d246d"
+    },
+    {
+      "path": "data/dev-build-summary.json",
+      "bytes": 677,
+      "sha256": "13d7a4c37aa7d6dc4305aed87c03b2cc231a3b5e8921e637c0ae068955887886"
+    },
+    {
+      "path": "data/environment.json",
+      "bytes": 679,
+      "sha256": "af4a02b9fada4f9c69baa7e7a87bd57abd2c99c6ca0f4ceafa2fe6ba0b00576f"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 1060,
+      "sha256": "f6a5766fe11a37b1cbf87cae0a94d9778a57fb3b25b75742cff7a4c1cc16699e"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 2220,
+      "sha256": "3db5a02c64c31f2508df48039518a754a4999d1155db235f0271b30f9c6221d8"
+    },
+    {
+      "path": "harness/inspectDefaultCatalog.mjs",
+      "bytes": 2101,
+      "sha256": "506497dd70f007909584585b9203cecf005ca16a5ea0ece350670aee2e5c0349"
+    },
+    {
+      "path": "harness/runDevBuild.ps1",
+      "bytes": 3748,
+      "sha256": "7cd7a8ec663de5e2efe64abeaf4df88b6f2f752425a2a2de247267b91ffa1f0e"
+    },
+    {
+      "path": "harness/startIsolatedDesktop.ps1",
+      "bytes": 1423,
+      "sha256": "d59caf481601549edee950f2f35b53fda75b1d2f7305559d54e601bc442168ba"
+    },
+    {
+      "path": "harness/stopIsolatedDesktop.ps1",
+      "bytes": 1629,
+      "sha256": "fa9c9ef396b476e50a9c74c6fdfd770f32f5f370699844209d8a9d64586b522b"
+    },
+    {
+      "path": "logs/00-dev-build.stderr.txt",
+      "bytes": 2730,
+      "sha256": "35c1bbc3eead602c88c457e7b8951996eec18a91b772df40d0c2314872e786d6"
+    },
+    {
+      "path": "logs/00-dev-build.stdout.txt",
+      "bytes": 124604,
+      "sha256": "84c13dad41538c4731491c27e0a80d0e3a263bdd9533a0fdc9c9d2d0ef00c2b9"
+    },
+    {
+      "path": "logs/01-rr30-rr32.txt",
+      "bytes": 842,
+      "sha256": "0a9c4d68488c6b2ccadc33387e3a50a30c4790640fa7ec2997f8e7c5ffd32adb"
+    },
+    {
+      "path": "logs/02-rr33.txt",
+      "bytes": 1350,
+      "sha256": "e06c1e62e9e873ce314b45d5bb91c1cd15159110329a77d4a65337fa2f17af6e"
+    },
+    {
+      "path": "logs/03-controlledModelSafety.txt",
+      "bytes": 1556,
+      "sha256": "d1f0a4215933571ff8cd337f4ea679a0df980aab05585d5eacb25fa47a186cf3"
+    },
+    {
+      "path": "logs/04-rr14RealCapabilityClosure.txt",
+      "bytes": 1103,
+      "sha256": "a26e44ec0d95383382718222c1012ede7706e95a140661bfeac6cfbd4ce9af39"
+    },
+    {
+      "path": "logs/05-happywanVideo.txt",
+      "bytes": 1319,
+      "sha256": "5f37af3743093053bba5bc84a8285786d3d559aabc88a3bc7d95dc1f865ea433"
+    },
+    {
+      "path": "logs/06-klingVideo45.txt",
+      "bytes": 906,
+      "sha256": "32ed4a6ce6baa24e5969820f4f2c9a018922f2a42f8aab46d0c5a6a9f2c60dcb"
+    },
+    {
+      "path": "logs/07-m1RealChatAgent.txt",
+      "bytes": 874,
+      "sha256": "a9a4812cf65673f69cb8776ae826b9b66ccede2dd306dd1f076a0a9936965dd5"
+    },
+    {
+      "path": "logs/08-m2PlanCardProductization.txt",
+      "bytes": 723,
+      "sha256": "fba38b6d4756526acc659443aa520e18b155a0a5cb42c499d079e3db1c904ce1"
+    },
+    {
+      "path": "logs/09-m3ProjectContentWorkspace.txt",
+      "bytes": 4491,
+      "sha256": "8ccc6af67b4a1568f48cfae0707060586f635f1dbd2566b6b2a06aa8def977c7"
+    },
+    {
+      "path": "logs/10-m4BrandCopyI18n.txt",
+      "bytes": 599,
+      "sha256": "2d3ad4233c61a2783a8229a5bc6c2765fc83bdfc97ffcb0945b25b02854075f5"
+    },
+    {
+      "path": "logs/11-modelCatalogA1.txt",
+      "bytes": 2913,
+      "sha256": "6c28edc514c4a57e935f1304064e41dc6c272780676cc05adc7bcb1a7721d754"
+    },
+    {
+      "path": "logs/12-modelCatalogV2.txt",
+      "bytes": 1409,
+      "sha256": "186c08cdaf01c53a48bf748017e97b13b31424f524671ffa3a1671a5fc3006d1"
+    },
+    {
+      "path": "logs/13-realModelAcceptance04-chatV2.txt",
+      "bytes": 1019,
+      "sha256": "7d1e6ba0cf1a6c9c4494b805f9a0c5b43d092b892c62541e692696e47b43bed7"
+    },
+    {
+      "path": "logs/14-r3aProductIdentity.txt",
+      "bytes": 1454,
+      "sha256": "051b452224bda1f4bf7ea59bda70e62c676284b2decfaa1c30c4ec7db5307922"
+    },
+    {
+      "path": "logs/15-licenseBuildConfig.txt",
+      "bytes": 1091,
+      "sha256": "3760530a93a7f7bdb43ff175ee8c96e932a8128c7f511bc1917c8881bd926e78"
+    },
+    {
+      "path": "logs/16-licenseInternalTestReadiness.txt",
+      "bytes": 1172,
+      "sha256": "4cb9593eb87f6dc2261919856a53b18c1d5277e6f64d9fcb0f0c38b3f93d00f9"
+    },
+    {
+      "path": "logs/17-node-policy-tests.txt",
+      "bytes": 1340,
+      "sha256": "27d8e5cc5b41b70fb68b604b238873f8a42b8fd061d5fdb451250fee61f49358"
+    },
+    {
+      "path": "logs/20-web-build-isolated.txt",
+      "bytes": 170167,
+      "sha256": "e6fb71dfe44d4ffb35010401779805a83075ebbb218bff92a7325b9d0bd6fe30"
+    },
+    {
+      "path": "logs/21-typecheck-server.txt",
+      "bytes": 17,
+      "sha256": "a93128df19fcf5fd599d02ed157409a0a705799293eea4c36665dca221d56188"
+    },
+    {
+      "path": "logs/22-typecheck-desktop.txt",
+      "bytes": 44,
+      "sha256": "2b076f7c6bf65ee39f799ed6d7ffe5a698cb35870f4d15b0b359656421799d53"
+    },
+    {
+      "path": "logs/23-typecheck-web.txt",
+      "bytes": 21,
+      "sha256": "f2eef4b8ea0bc04e8f07acf3ee99f760b08824ac57287d4e3bc6ba28de2b9905"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4794,
+      "sha256": "831a3a8ca237e57421a0a21bc41a81532dbdf736693bdf3fece634c409eab8e7"
+    }
+  ]
+}

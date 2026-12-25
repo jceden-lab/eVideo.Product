@@ -1,0 +1,29 @@
+{
+  "toolchain": "bun 1.4.4（逐文件独立进程，未联网、未调用真实模型）",
+  "tests": [
+    { "file": "verification/m5DefectClosure.test.ts", "pass": 8, "fail": 0, "covers": "D-01 写入边界与并发/失败、D-02 设备级持久化与迁移、D-03 首页双原因、D-04 计划替代刷新、D-05 停止语义、D-07 待送达需求暂缓导览" },
+    { "file": "verification/m5ProductMaturity.test.ts", "pass": 15, "fail": 0 },
+    { "file": "verification/m2PlanCardProductization.test.ts", "pass": 5, "fail": 0 },
+    { "file": "verification/m4BrandCopyI18n.test.ts", "pass": 4, "fail": 0 },
+    { "file": "verification/m3ProjectContentWorkspace.test.ts", "pass": 9, "fail": 0 },
+    { "file": "verification/m1RealChatAgent.test.ts", "pass": 6, "fail": 0 },
+    { "file": "verification/projectModel.test.ts", "pass": 7, "fail": 0 },
+    { "file": "verification/m0Migration.test.ts", "pass": 6, "fail": 0 },
+    { "file": "verification/editing.test.ts", "pass": 12, "fail": 0 },
+    { "file": "verification/editingC3.test.ts", "pass": 4, "fail": 0, "note": "第一次批量运行 3 pass / 1 fail（C3 进度轮询用例在机器负载下未观察到中间进度，属既有时间敏感用例）；单独重跑 4 pass / 0 fail，见 logs/test-editingC3-rerun.log" },
+    { "file": "verification/creativePlanV2.test.ts", "pass": 20, "fail": 0 },
+    { "file": "verification/creativeRuns.test.ts", "pass": 21, "fail": 0 }
+  ],
+  "typecheck": [
+    { "command": "bun run --cwd toonflow/apps/server typecheck", "exit": 0 },
+    { "command": "bun run --cwd toonflow/apps/web typecheck", "exit": 0 },
+    { "command": "bun run --cwd toonflow/apps/desktop typecheck", "exit": 0 },
+    { "command": "bun run --cwd toonflow/packages/i18n typecheck", "exit": 0 }
+  ],
+  "webBuildSmoke": { "command": "bun run --cwd toonflow/apps/web build -- --outDir <系统临时目录> --emptyOutDir", "exit": 0, "files": 1152, "bytes": 36375426, "note": "隔离临时输出，未覆盖 toonflow/build/web" },
+  "i18n": { "extract": "5856 条消息（新增 2 条服务端写入边界错误文案，已补英文）", "enKeys": 4920 },
+  "d05Probe": {
+    "stopEndpoint": { "stopStatus": 200, "streamEndedAfterMs": 657, "assistantStopReason": "aborted", "assistantContent": "[]" },
+    "clientAbort": { "streamEndedAfterMs": 644, "assistantStopReason": "aborted", "assistantContent": "[]" }
+  }
+}

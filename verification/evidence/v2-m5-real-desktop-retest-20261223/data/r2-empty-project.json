@@ -1,0 +1,42 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "841b3e76-497e-46da-a620-64b74aed0275",
+  "revision": 4,
+  "createdAt": 1798040062396,
+  "updatedAt": 1798040650165,
+  "story": {
+    "title": "",
+    "synopsis": "",
+    "script": ""
+  },
+  "characters": [],
+  "scenes": [],
+  "shots": [],
+  "assets": [
+    {
+      "id": "0eeb4404-fcd1-43d2-bb91-cbb2e7a8b292",
+      "kind": "video",
+      "path": "assets/videos/旅行.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "e3eb27e6658464508ac6db33617d9b9879e1f219b15006e3a63ef6064d3a94ad",
+      "origin": "original"
+    },
+    {
+      "id": "f3019031-e42f-4fa7-a3c0-55c67eb663bd",
+      "kind": "video",
+      "path": "assets/videos/旅行-2.mp4",
+      "mimeType": "video/mp4",
+      "sha256": "e3eb27e6658464508ac6db33617d9b9879e1f219b15006e3a63ef6064d3a94ad",
+      "origin": "original"
+    },
+    {
+      "id": "716d5d3b-b18d-4fde-98ff-fac72ab14585",
+      "kind": "video",
+      "path": "assets/videos/旅行.mov",
+      "mimeType": "video/quicktime",
+      "sha256": "81b3dce0869f07795caa625cb079060a0da52bac00ccf9e30dd41592d9e83ae2",
+      "origin": "original"
+    }
+  ]
+}

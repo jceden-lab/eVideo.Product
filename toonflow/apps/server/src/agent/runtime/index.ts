@@ -7,7 +7,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { CanvasContext, QuestionContext } from "@toonflow/tools-scaffold/runtime";
-import type { AgentEvent, AgentMention, AgentPeerMessage, AgentToolCall } from "@/agent/runtime/types";
+import type { AgentEvent, AgentMention, AgentPeerMessage, AgentToolCall, AgentUserMessageOrigin } from "@/agent/runtime/types";
 import { agentMentionsSchema, mentionPrompt, snapshotMentions, validateMentionTokens } from "@/agent/runtime/mentions";
 import { readAiReferences, referenceContent } from "@/utils/ai";
 import { createAgentTools, governAgentTools } from "@/agent/tools";
@@ -28,12 +28,14 @@ import {
 } from "@/agent/runtime/sessions";
 import { isMemoryEnabled } from "@/utils/personalization";
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
+import { requireServerProtectedOperation } from "@/utils/license";
 import { t } from "@/lib/i18n";
 import { decodeTextFile } from "@/lib/documentFormats";
 import type { ThinkingLevel } from "@/lib/modelReasoning";
 
 type AgentOptions = {
   prompt: string;
+  origin?: AgentUserMessageOrigin;
   attachments?: z.infer<typeof agentAttachmentsSchema>;
   mentions?: AgentMention[];
   cwd: string;
@@ -55,6 +57,7 @@ type AgentOptions = {
 export async function run(
   {
     prompt,
+    origin,
     attachments = [],
     mentions = [],
     cwd,
@@ -76,6 +79,9 @@ export async function run(
   peerMessage?: AgentPeerMessage,
   onFinish?: (entries: SessionEntry[]) => void,
 ) {
+  // U4：Agent 运行的统一授权边界（HTTP 对话、子 Agent、团队委派都经过这里）。
+  // 未授权时不读取附件、不创建会话、不调用模型，也不注册运行中的任务。
+  await requireServerProtectedOperation("agent.run");
   attachments = agentAttachmentsSchema.parse(attachments);
   mentions = agentMentionsSchema.parse(mentions);
   validateMentionTokens(prompt, mentions);
@@ -253,6 +259,7 @@ export async function run(
     configureAgentRequests(session, undefined, signal, replyTo => send({ type: "retry", blockPrefix: `${messageIndex}:`, replyTo }));
     const delivery = configureAgentDelivery(session, peerMessage ? undefined : {
       content: prompt.trim(), attachments, mentions, delivery: originalMessage?.delivery,
+      ...(origin ? { origin } : {}),
     }, peerMessage?.id);
     active.forgetQueuedMessage = delivery.forgetQueuedMessage;
     active.session = session;
@@ -305,6 +312,14 @@ export async function run(
         }
       }
       if (!mediaMessages.size) return body;
+      // Vision 能力声明与执行门控一致：模型未声明 `vision` 能力时不发送任何图片内容块，并明确说明原因。
+      if (!createdModel.supportsVision) {
+        const attachesImage = [...mediaMessages.values()].some(item => item.references.some(reference => reference.dataType === "IMAGE"))
+          || imageReferences.size > 0;
+        if (attachesImage) {
+          throw Object.assign(new Error("当前对话模型未声明识图能力，已阻止发送图片内容；请在模型设置中为该模型启用识图能力，或改用支持识图的模型。"), { status: 400 });
+        }
+      }
       const field = provider.protocol === "openai-responses" ? "input" : "messages";
       const textType = provider.protocol === "openai-responses" ? "input_text" : "text";
       const messages = body[field] as { role?: string; content?: string | { type: string; text?: string }[] }[];
@@ -354,7 +369,7 @@ export async function run(
       }
       const original = getAgentUserMessage(history, entry.id);
       const content = entry.type === "message" && entry.message.role === "user" ? entry.message.content : "";
-      send({ type: "userMessage", id: entry.id, queueId: original?.queueId, content: original?.content ?? (typeof content === "string" ? content : getToolResultText(content)), attachments: original?.attachments, mentions: original?.mentions, delivery: original?.delivery });
+      send({ type: "userMessage", id: entry.id, queueId: original?.queueId, content: original?.content ?? (typeof content === "string" ? content : getToolResultText(content)), attachments: original?.attachments, mentions: original?.mentions, delivery: original?.delivery, ...(original?.origin ? { origin: original.origin } : {}) });
     }
     session.agent.subscribe(event => {
       if (event.type === "message_end" && event.message.role === "user") sendUserMessage();

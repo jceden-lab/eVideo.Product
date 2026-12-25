@@ -1,0 +1,138 @@
+{
+  "capturedAt": "2026-12-25T10:20:58.0388730+08:00",
+  "host": {
+    "computer": "CCTVNULL",
+    "user": "love_",
+    "os": "Microsoft Windows NT 10.0.26300.0"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "porcelainLines": 254,
+    "trackedModified": 124,
+    "untracked": 130,
+    "staged": 0
+  },
+  "licenseServices": [
+    {
+      "pid": 9544,
+      "alive": true,
+      "startTime": "2026-12-23T15:34:14.4412330+08:00",
+      "executable": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "listener": "127.0.0.1:8092"
+    },
+    {
+      "pid": 46032,
+      "alive": true,
+      "startTime": "2026-12-24T16:12:17.8992590+08:00",
+      "executable": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "listener": "192.168.2.90:8443"
+    }
+  ],
+  "licenseHealth": {
+    "https8443": 200,
+    "loopback8092": 200
+  },
+  "originalInstaller": {
+    "path": "out/u5l4FinalBuild/run-20261224-165922/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "lastWriteTime": "2026-12-24T17:39:26.4538835+08:00"
+  },
+  "sandbox": {
+    "featureState": "Enabled",
+    "exeExists": true
+  },
+  "hypervVms": [
+    {
+      "name": "eVideoA2Offline-20261208",
+      "state": "Off"
+    }
+  ],
+  "network": {
+    "defaultRoutes": [
+      "192.168.2.1|7|0"
+    ],
+    "dnsServers": [
+      "14=192.168.6.209,119.29.29.29",
+      "7=192.168.6.209,119.29.29.29"
+    ],
+    "hostsSha256": "cf386cbe17b349a46af2c3d2ecbfcb156b3d0e2c8fe3dfe780a4015bd91dbcda"
+  },
+  "firewallProfiles": [
+    {
+      "name": "Domain",
+      "enabled": "False"
+    },
+    {
+      "name": "Private",
+      "enabled": "False"
+    },
+    {
+      "name": "Public",
+      "enabled": "False"
+    }
+  ],
+  "certificates": {
+    "currentUserRoot": 62,
+    "localMachineRoot": 55,
+    "currentUserMy": 42,
+    "localMachineMy": 1
+  },
+  "environment": {
+    "machineHash": "db3807f8b3fbb34fc41e94c6bf73df5d4f3ea9fb7a0fb2f3a5aec56d1e63d0a5",
+    "userHash": "e6c4d423f990543c4b52509286a06e38697f23cb2ff8f98f06e9263c9ac342a4",
+    "machineCount": 41,
+    "userCount": 19
+  },
+  "eVideosDataDirectory": {
+    "path": "C:\\Users\\love_\\AppData\\Local\\eVideoV2",
+    "fileCount": 6,
+    "files": [
+      {
+        "path": "data\\user-profile.json",
+        "bytes": 237,
+        "sha256": "3f52030ede3506848950cd6d2fa9423a0c339b69d00d8056c10bea19c0a5a13c"
+      },
+      {
+        "path": "data\\license\\licenseCredentials.json",
+        "bytes": 442,
+        "sha256": "21aafa6846e896763573d561b8f3d9a69488b1eee44158efb558b4bf8af5bcf5"
+      },
+      {
+        "path": "data\\localModelCatalog\\modelCatalog.sqlite",
+        "bytes": 4096,
+        "sha256": "97e8d54f8a7255106f66cf1b213c4a4d7b558d21310b1c2bfedc3d0d526dddda"
+      },
+      {
+        "path": "data\\localModelCatalog\\modelCatalog.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "f4ec2856977def95d0fd463c3ea6e407b0031c4de8b75f0212c50c669d1e5ce7"
+      },
+      {
+        "path": "data\\localModelCatalog\\modelCatalog.sqlite-wal",
+        "bytes": 82432,
+        "sha256": "259f89a50cd9aaa5ca0547812029555ae66884e264f781c5564ab2fc10590946"
+      },
+      {
+        "path": "Delivery\\eVideo-User-Account-Handover.md",
+        "bytes": 3146,
+        "sha256": "d7f27b4484cc19b8f9ece03ee370ca52dbbf4d9e5d92ea39c8258aed88d3d495"
+      }
+    ]
+  },
+  "v2InstallDirectory": {
+    "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2",
+    "exists": true
+  },
+  "processCounts": {
+    "eVideoV2": 0,
+    "eVideo": 0,
+    "electrobun": 0,
+    "msedgewebview2": 25,
+    "vmwp": 0,
+    "bun": 2,
+    "makensis": 0,
+    "WindowsSandbox": 0
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "task": "EVIDEO-V2-RR30",
+  "conclusion": "普通用户默认模型目录不再种入合成连接/模型/默认值；模型配置页不再提供假预览发现或假连接成功；测试夹具与隐藏开发面板按边界保留。",
+  "cleaned": [
+    {
+      "item": "桌面宿主无条件启动回环并 seedSyntheticLoopbackCatalog",
+      "path": "toonflow/apps/desktop/src/modelCatalogBridge.ts",
+      "action": "改为仅在 EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS=1 的测试构建启用；默认不启动、不种子化",
+      "result": "隔离 V2 dev 宿主默认目录 0 连接 / 0 模型 / 0 默认项 / 0 凭据状态"
+    },
+    {
+      "item": "模型配置非桌面回退返回 demo 模型与 synthetic 成功",
+      "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts",
+      "action": "删除 demo/synthetic 预览成功分支；无桌面桥时明确报错",
+      "result": "不再把配置预览包装成真实发现或连接成功"
+    },
+    {
+      "item": "测试域名占位",
+      "path": "toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue",
+      "action": "example.test 改为 example.com 示例占位",
+      "result": "保留输入提示，不再使用保留测试 TLD"
+    },
+    {
+      "item": "对话协议 testStrategy 仍标注 syntheticLoopback",
+      "path": "toonflow/packages/modelCatalog/protocolRegistryA1.ts",
+      "action": "三种对话协议改为 credentialCheck",
+      "result": "与真实 GET /models 连接测试/模型发现一致"
+    },
+    {
+      "item": "安装器诊断日志/临时目录名称含旧开源品牌",
+      "path": "toonflow/apps/desktop/installer/{webview2.nsh,checkWebView2.cs}",
+      "action": "改为 eVideoWebView2Check.log / eVideoWebView2-*",
+      "result": "安装诊断路径不再暴露 Toonflow 名称"
+    },
+    {
+      "item": "新增非桌面连接测试错误文案缺英文",
+      "path": "toonflow/packages/i18n/src/{locales/en.json,locales/zhCn.json,messageSources.json}",
+      "action": "补齐词条与来源",
+      "result": "主要 V2 界面英文覆盖测试保持通过"
+    }
+  ],
+  "retainedInternalTestOnly": [
+    {
+      "item": "simulatedModels / inspectLoopbackModels",
+      "paths": [
+        "toonflow/packages/modelCatalog/catalog.ts",
+        "toonflow/apps/desktop/src/modelCatalogLoopback.ts"
+      ],
+      "reason": "仅 verification 的模型目录夹具调用；产品源码扫描无其他调用方",
+      "testEvidence": "rr30PreReleaseProductClosure + modelCatalogV2 10/0"
+    },
+    {
+      "item": "seedSyntheticLoopbackCatalog / startSyntheticLoopbackServer",
+      "path": "toonflow/apps/desktop/src/syntheticLoopback.ts",
+      "reason": "verification 与显式测试构建保留合成能力；正式宿主默认不调用",
+      "testEvidence": "controlledModelSafety 13/0 + rr30 显式种子化用例"
+    },
+    {
+      "item": "隐藏开发面板与设计评审组件中的模拟文案",
+      "paths": [
+        "toonflow/apps/web/src/components/settings/panels/developer",
+        "toonflow/apps/web/src/components/studio/reviewIdentity.vue"
+      ],
+      "reason": "Windows 内测 localPanels 不包含 developer；studioExtrasEnabled=false，路由不可达；属开发诊断/设计评审资料",
+      "userReachability": "not reachable in Windows internal beta"
+    }
+  ],
+  "protected": [
+    "toonflow/LICENSE (MIT, Copyright (c) 2026 HBAI-Ltd)",
+    "关于页 Toonflow-app 归属、Toonflow MIT 许可证与启动动画组件声明",
+    "FFmpeg / Bun / WebView2 许可与 NOTICE/归属文件",
+    "内部包名 @toonflow/*、x-toonflow-* 请求头、TOONFLOW_* 环境变量等技术标识"
+  ],
+  "knownLimitations": [
+    "未执行数据库迁移；此前开发/验收数据中可能存在的内置合成连接/模型仍保留并继续以“本机合成（仅测试）”标识，不进入新安装默认目录。",
+    "未重跑 RR14-B 的 39 张桌面截图；本轮只补做隔离 dev 宿主默认目录为空与清理影响验证。"
+  ]
+}

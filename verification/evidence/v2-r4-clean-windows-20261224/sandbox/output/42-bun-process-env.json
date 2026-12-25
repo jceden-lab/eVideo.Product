@@ -1,0 +1,17 @@
+﻿{
+    "capturedAt":  "2026-12-25T00:13:24.9426060+08:00",
+    "pid":  5948,
+    "totalVariableCount":  42,
+    "selected":  {
+                     "NODE_USE_SYSTEM_CA":  "1",
+                     "NODE_EXTRA_CA_CERTS":  null,
+                     "NODE_TLS_REJECT_UNAUTHORIZED":  null,
+                     "SSL_CERT_FILE":  null,
+                     "EV_LICENSE_SERVICE_URL":  null,
+                     "TOONFLOW_STARTUP_PID":  "3284",
+                     "TOONFLOW_DATA_DIR":  null,
+                     "APPDATA":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Roaming",
+                     "LOCALAPPDATA":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local",
+                     "TEMP":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp"
+                 }
+}

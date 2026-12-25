@@ -1,0 +1,40 @@
+{
+  "runtime": {
+    "bun": "1.4.4",
+    "bunPath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+    "bunSha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244",
+    "node": "v24.19.0",
+    "platform": "win32-x64",
+    "doctor": "logs/50-doctor.json (exit 0, bunMatchesLock=true)"
+  },
+  "u4": [
+    { "name": "serverLicensePolicy", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicensePolicy.test.ts", "pass": 7, "fail": 0, "log": "logs/10-u4-policy.txt" },
+    { "name": "serverLicenseHttpBypass", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseHttpBypass.test.ts", "pass": 7, "fail": 0, "log": "logs/11-u4-http-bypass.txt" },
+    { "name": "serverLicenseInternalBypass", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseInternalBypass.test.ts", "pass": 5, "fail": 0, "log": "logs/12-u4-internal-bypass.txt" },
+    { "name": "serverLicenseGatewayHandoff", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseGatewayHandoff.test.ts", "pass": 3, "fail": 0, "log": "logs/13-u4-gateway-handoff.txt" },
+    { "name": "serverLicenseIntegration", "command": "bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/serverLicenseIntegration.test.ts", "pass": 1, "fail": 0, "log": "logs/14-u4-integration.txt" }
+  ],
+  "regression": [
+    { "name": "typecheck-server", "exit": 0, "log": "logs/01-typecheck-server.txt" },
+    { "name": "typecheck-desktop", "exit": 0, "log": "logs/02-typecheck-desktop.txt" },
+    { "name": "typecheck-web", "exit": 0, "log": "logs/03-typecheck-web.txt" },
+    { "name": "server-build-isolated", "exit": 0, "log": "logs/04-server-build-isolated.txt" },
+    { "name": "u2-licenseService", "pass": 23, "fail": 0, "log": "logs/20-u2-licenseService.txt" },
+    { "name": "u2-smoke", "exit": 0, "log": "logs/40-u2-smoke.txt" },
+    { "name": "u3-desktopLicense", "pass": 28, "fail": 0, "log": "logs/21-u3-desktopLicense.txt" },
+    { "name": "u3-desktopLicenseAcceptance", "pass": 8, "fail": 0, "log": "logs/22-u3-desktopLicenseAcceptance.txt" },
+    { "name": "u3-desktopLicenseGateway", "pass": 2, "fail": 0, "log": "logs/23-u3-desktopLicenseGateway.txt" },
+    { "name": "r2-controlledModelSafety", "pass": 11, "fail": 0, "log": "logs/24-r2-controlledModelSafety.txt" },
+    { "name": "node-policy-tests", "pass": 13, "fail": 0, "log": "logs/41-node-policy.txt" },
+    { "name": "local-server-editing", "pass": 12, "fail": 0, "log": "logs/30-regression-editing.txt" },
+    { "name": "local-server-editingC3", "pass": 4, "fail": 0, "log": "logs/30-regression-editingC3.txt" },
+    { "name": "local-server-projectModel", "pass": 7, "fail": 0, "log": "logs/30-regression-projectModel.txt" },
+    { "name": "local-server-creativePlanV2", "pass": 20, "fail": 0, "log": "logs/30-regression-creativePlanV2.txt" },
+    { "name": "local-server-creativeRuns", "pass": 21, "fail": 0, "log": "logs/30-regression-creativeRuns.txt" },
+    { "name": "local-server-klingVideo45", "pass": 8, "fail": 0, "log": "logs/30-regression-klingVideo45.txt" },
+    { "name": "local-server-m0Migration", "pass": 6, "fail": 0, "log": "logs/30-regression-m0Migration.txt" },
+    { "name": "local-server-r3MinimalIsolation", "pass": 12, "fail": 0, "log": "logs/30-regression-r3MinimalIsolation.txt" },
+    { "name": "local-server-r3aProductIdentity", "pass": 15, "fail": 0, "log": "logs/30-regression-r3aProductIdentity.txt" },
+    { "name": "local-server-verificationTools", "pass": 4, "fail": 0, "log": "logs/30-regression-verificationTools.txt" }
+  ]
+}

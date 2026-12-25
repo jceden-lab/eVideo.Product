@@ -1,0 +1,22 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\r3aProductIdentity.test.ts:
+(pass) V1 Profile 逐字段保持当前实际行为 [0.12ms]
+(pass) V2 Profile 使用负责人批准的固定值 [0.04ms]
+(pass) V1 无参数构建默认选择 V1 且版本保持既有行为 [0.15ms]
+(pass) 环境变量不能推断 Profile，V2 无显式 Profile 时拒绝 [0.31ms]
+(pass) V2 只能显式 --profile v2 且只能生成 2.0.0 [0.19ms]
+(pass) 未知 Profile、非法版本、错误 identifier、错误 hash 全部拒绝 [0.34ms]
+(pass) 快照独占创建且只能被快照消费者读取，缺失或篡改拒绝 [6.44ms]
+(pass) 构建后身份不一致时直接中止（不允许静默回退 V1） [4.30ms]
+(pass) Desktop 身份校验：匹配通过，任一字段或快照不一致 fail-closed [5.15ms]
+(pass) Desktop 启动中身份检查位于读取用户资料、Model Catalog 与数据目录之前 [0.34ms]
+(pass) Web 身份校验：不一致或缺失时抛出启动错误，且校验早于业务 UI 初始化 [1.10ms]
+(pass) Local Gateway 只精确放行 GET /api/product/identity [0.25ms]
+(pass) Server createApp 暴露冻结身份，GET /api/product/identity 返回脱敏身份 [1072.78ms]
+(pass) Windows 构建配置只从冻结快照读取身份，V2 无回退 [113.48ms]
+(pass) NSIS/离线准备脚本只消费 Profile 宏，不保留第二份产品身份默认值 [0.59ms]
+
+ 15 pass
+ 0 fail
+Ran 15 tests across 1 file. [2.15s]

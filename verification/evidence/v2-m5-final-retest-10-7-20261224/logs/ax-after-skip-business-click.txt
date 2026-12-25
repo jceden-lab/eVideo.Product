@@ -1,0 +1,112 @@
+Window: "eVideo V2", App: bun.exe.
+	0 window (窗口) eVideo V2 Secondary Actions: Raise
+		1 pane (窗格)
+			2 pane (窗格)
+			3 pane (窗格)
+			4 pane (窗格)
+			5 pane (窗格)
+			6 pane (窗格) eVideo V2
+				7 pane (窗格) (disabled)
+				8 pane (区域) eVideo V2 - Web 内容
+					9 pane (区域)
+						10 pane (区域)
+						11 pane (区域)
+							12 pane (区域)
+								13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+									32 group (标题) 窗口顶栏
+										33 image (图形) eVideo
+										34 button (按钮) 收起侧栏 Description: 收起侧栏
+											35 image (图形)
+										36 button (按钮) 最小化 Description: 最小化
+											37 image (图形)
+										38 button (按钮) 最大化 Description: 最大化
+											39 image (图形)
+										40 button (按钮) 关闭窗口 Description: 关闭窗口
+											41 image (图形)
+									42 group (补充) 侧栏
+										43 group (章节标题)
+											44 text (文本) eVideo V2
+											45 text (文本) v2.0.0
+											46 button (按钮) 搜索会话和项目 Description: 搜索会话和项目
+												47 image (图形)
+										48 group (导航) 主要功能
+											49 button (按钮) 首页 Description: 首页
+												50 image (图形)
+											51 button (按钮) 项目 Description: 项目
+												52 image (图形)
+											53 button (按钮) 素材 Description: 素材
+												54 image (图形)
+										55 button (按钮) 最近项目 (0) Description: 最近项目 (0)
+											56 image (图形)
+										57 button (按钮) 新建项目 Description: 新建项目
+											58 image (图形)
+										59 group (章节页脚)
+											60 button (按钮) [redacted-user]，用户 Description: [redacted-user]
+												61 image (图形)
+									90 group (区域) 项目
+										91 text (标题) 项目 ID: projectListTitle
+										92 button (按钮) 新建项目 或打开已有项目 Description: 选择空文件夹新建，或打开已有项目
+								25 pane (区域)
+		26 title bar (标题栏) (settable, string) Value: eVideo V2
+			27 menu bar (菜单栏) 系统 ID: MenuBar
+				28 menu item (菜单项) 系统
+			29 button (按钮) 最小化
+			30 button (按钮) 最大化
+			31 button (按钮) 关闭
+
+Document text: ```
+￼
+￼
+￼
+￼
+￼
+eVideo V2
+v2.0.0
+￼
+￼
+首页
+￼
+项目
+￼
+素材
+最近项目 (0)
+￼
+￼
+[redacted-user]
+[redacted-email]
+eVideo 测试团队 · 产品体验人员
+￼
+项目
+新建项目
+或打开已有项目
+￼
+```
+
+Focused element: 13 document (文档) eVideo V2 Value: http://127.0.0.1:51488/?desktop=1&v=2.0.0&build=dev#/home ID: RootWebArea
+
+Document text:
+￼
+￼
+￼
+￼
+￼
+eVideo V2
+v2.0.0
+￼
+￼
+首页
+￼
+项目
+￼
+素材
+最近项目 (0)
+￼
+￼
+[redacted-user]
+[redacted-email]
+eVideo 测试团队 · 产品体验人员
+￼
+项目
+新建项目
+或打开已有项目
+￼

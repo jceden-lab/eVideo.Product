@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "inspectedAt": "2026-12-24T15:12:34.908Z",
+  "note": "Read-only copy. No token hashes, password hashes or secrets are selected or written.",
+  "copyFiles": [
+    {
+      "name": "license.sqlite",
+      "bytes": 110592
+    },
+    {
+      "name": "license.sqlite-shm",
+      "bytes": 32768
+    },
+    {
+      "name": "license.sqlite-wal",
+      "bytes": 119512
+    }
+  ],
+  "tableCounts": {
+    "licenseAccessToken": 0,
+    "licenseAuditLog": 4,
+    "licenseDevice": 0,
+    "licenseEntitlement": 3,
+    "licenseSchemaMigration": 1,
+    "licenseSession": 0,
+    "licenseTenant": 1,
+    "licenseUser": 3
+  },
+  "accessTokenRows": 0,
+  "users": [
+    {
+      "userId": "6b433e38-ea94-4a36-b4f9-5a0bb7deab2e",
+      "userName": "evideo-aurora",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 0,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    },
+    {
+      "userId": "a97f23c2-7193-4c00-ae51-a983ac200ff1",
+      "userName": "evideo-harbor",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 0,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    },
+    {
+      "userId": "a8f660ee-bf30-44f0-841a-43bacf3d6489",
+      "userName": "evideo-lumen",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 0,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    }
+  ],
+  "devices": [],
+  "sessionsByUser": [],
+  "auditActionCounts": [
+    {
+      "action": "tenant.create",
+      "c": 1
+    },
+    {
+      "action": "user.create",
+      "c": 3
+    }
+  ],
+  "recentAudit": [
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620773
+    },
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620669
+    },
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620563
+    },
+    {
+      "actorType": "admin",
+      "action": "tenant.create",
+      "targetType": "tenant",
+      "createdAt": 1798102620416
+    }
+  ]
+}

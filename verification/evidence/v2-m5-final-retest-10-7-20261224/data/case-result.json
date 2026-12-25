@@ -1,0 +1,103 @@
+{
+  "id": "10.7",
+  "status": "PASS",
+  "title": "导览在中途异常中断后，重新启动应用恢复到原来的导览步骤",
+  "method": "真实 Windows 桌面 UI（CUA 可访问树 + 截图 + 隔离 settings.json 只读核对）",
+  "campaign": {
+    "id": "home",
+    "revision": 1
+  },
+  "beforeInterrupt": {
+    "capturedAt": "2026-12-24T09:03:36.7933891+08:00",
+    "uiStep": "2 / 4",
+    "title": "先选择项目文件夹",
+    "stepId": "project",
+    "stepIndex": 1,
+    "targetAnchor": "[data-tour=\"home-project-picker\"]",
+    "targetVisible": true,
+    "completedRevision": 0,
+    "skippedRevision": 0,
+    "autoShownRevision": 1,
+    "progressUpdatedAtMs": 1798074207799
+  },
+  "abnormalTermination": {
+    "method": "taskkill.exe /F /T /PID 45596 (abnormal process-tree termination, no tour skip/complete/normal-exit flow)",
+    "startedAt": "2026-12-24T09:03:46.2194805+08:00",
+    "finishedAt": "2026-12-24T09:03:48.3177397+08:00",
+    "taskkillExitCode": 0,
+    "settingsSha256BeforeKill": "6EAE86FBA63B101C8106C8118758771058A26DBC3FA77507CFA46E1C419EEE9C",
+    "settingsSha256AfterKill": "6EAE86FBA63B101C8106C8118758771058A26DBC3FA77507CFA46E1C419EEE9C",
+    "stateUnchangedAcrossKill": true,
+    "completedRevisionAfterKill": 0,
+    "skippedRevisionAfterKill": 0,
+    "progressAfterKill": {
+      "revision": 1,
+      "stepId": "project",
+      "stepIndex": 1,
+      "updatedAt": 1798074207799
+    }
+  },
+  "afterRestart": {
+    "capturedAt": "2026-12-24T09:04:15.9437255+08:00",
+    "port": 51488,
+    "uiStep": "2 / 4",
+    "title": "先选择项目文件夹",
+    "stepId": "project",
+    "stepIndex": 1,
+    "targetVisible": true,
+    "resumedToOriginalStep": true,
+    "completedRevision": 0,
+    "skippedRevision": 0,
+    "autoShownRevision": 1,
+    "progress": {
+      "revision": 1,
+      "stepId": "project",
+      "stepIndex": 1,
+      "updatedAt": 1798074207799
+    },
+    "noWrongCompletionOrSkip": true
+  },
+  "interactionLock": {
+    "establishedBeforeInterrupt": true,
+    "establishedAfterRestart": true,
+    "evidenceWhileLocked": "可访问树仅暴露导览对话框与气泡按钮；高亮项目选择按钮坐标点击 0.9s 后仍停留 2/4，未出现系统文件夹选择窗口",
+    "releasedByUserSkip": true,
+    "evidenceAfterRelease": "跳过本次导览后对话框/遮罩消失，首页完整控件回到可访问树；点击侧栏「项目」进入项目页，再点「首页」返回，均正常",
+    "afterSkip": {
+      "completedRevision": 0,
+      "skippedRevision": 1,
+      "progress": null
+    },
+    "final": {
+      "completedRevision": 0,
+      "skippedRevision": 1,
+      "progress": null
+    }
+  },
+  "fallback": {
+    "triggered": false,
+    "note": "重启后目标锚点可见，按原步骤恢复；未触发目标不可见的安全回退规则"
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-tour-step1.png",
+      "bytes": 251722,
+      "sha256": "9F7EFE3A7D143DD00EE5006EF84C99F6F148DD52B3C997DE770A818986B13D0B"
+    },
+    {
+      "file": "screenshots/02-home-tour-step2-before-kill.png",
+      "bytes": 216841,
+      "sha256": "73C7F7E0189EDA17C166A2322FCC75C1226E4AFC10942C9EC173888F9DDA5843"
+    },
+    {
+      "file": "screenshots/03-home-tour-resumed-step2.png",
+      "bytes": 213605,
+      "sha256": "6B629E6BBAF84C9C2711266A13CE1119E5B987406F3AF706E5EF856F27B4E693"
+    },
+    {
+      "file": "screenshots/04-after-skip-lock-released.png",
+      "bytes": 210290,
+      "sha256": "7E261AE5C64907894580718B0BEFD896DAA72EEE6243C57D4A65B859EF7BD59C"
+    }
+  ]
+}

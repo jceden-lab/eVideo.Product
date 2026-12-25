@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T10:08:21.740Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 478,
+      "sha256": "bf438377f90451f773ca67470ec48d00a4b85c69a2858169fc78ae1d10e6ff44"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 1989,
+      "sha256": "82ed3178ddd720cbf3e6ee5bcb52a0a85253901d00f16f923acc075d63fe5b18"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 345,
+      "sha256": "2adf03880b1dc623364de3f32d5ccd13d89ddc2952c28ebb8165761a72974e4f"
+    },
+    {
+      "path": "logs/01-m2PlanCardProductization.txt",
+      "bytes": 694,
+      "sha256": "7c29cce50cf232c838212e454fcff6c705564684bdebcfee9f8fdb70aa9c068c"
+    },
+    {
+      "path": "logs/02-m1RealChatAgent.txt",
+      "bytes": 855,
+      "sha256": "fb351a2fc92b820c3b4dfc3f5df8624f60a2bcc5e465a6b3fb3289a111d54764"
+    },
+    {
+      "path": "logs/03-creativePlanV2.txt",
+      "bytes": 2252,
+      "sha256": "e1256c02115ba3dc7c2ca0a03934fe9ffd6c28e56c37b1a8e9e005a50fd3d5b0"
+    },
+    {
+      "path": "logs/04-creativeRuns.txt",
+      "bytes": 1958,
+      "sha256": "859830d924a81bae306ce5167a082b0cb9f2ea7433572308a97e56211a6cb3ce"
+    },
+    {
+      "path": "logs/05-controlledModelSafety.txt",
+      "bytes": 1432,
+      "sha256": "99cec7e0872a0d0d21a640c4b04bbdc08d29cacc8b7ce5e090a6404e90eaa06f"
+    },
+    {
+      "path": "logs/06-projectModel.txt",
+      "bytes": 764,
+      "sha256": "6dffbfc1ac264d168807dcf7d1062f2b82b9b70b78027018401fa7ce3d03c471"
+    },
+    {
+      "path": "logs/07-m0Migration.txt",
+      "bytes": 5428,
+      "sha256": "1bb919e1ebff1ca1cc1bd567c3b20342b1a993ef005be42c011d872e9fff225b"
+    },
+    {
+      "path": "logs/08-typecheck-server.txt",
+      "bytes": 48,
+      "sha256": "75d616c647cbe32d1ed4e3474948f455b0e0d52d46799d9cde2bfda38cd02c5e"
+    },
+    {
+      "path": "logs/09-typecheck-web.txt",
+      "bytes": 45,
+      "sha256": "38bc84987c9c62dc034ac0dd3703c48096097372294cc90763ed2f61c0fa8412"
+    },
+    {
+      "path": "logs/10-typecheck-desktop.txt",
+      "bytes": 49,
+      "sha256": "10203d1286a66ef64fe631c15169c35876d7ace87aa0ca115ff975cf16e79345"
+    },
+    {
+      "path": "logs/11-creativePolicy-node.txt",
+      "bytes": 677,
+      "sha256": "aa71cc22682d38df38b69eebf3a2cbc75c8fe7d04c5f94aa96d87263abece996"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3512,
+      "sha256": "2a988d014c19e6e47d6fc65e54f99f974510c59a75c154a27a8cdc1af1152f7d"
+    }
+  ]
+}

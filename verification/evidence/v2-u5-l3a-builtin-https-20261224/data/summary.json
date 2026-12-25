@@ -1,0 +1,43 @@
+{
+  "task": "EVIDEO-V2-U5-L3A-MINIMAL-BUILT-IN-HTTPS-IMPLEMENTATION",
+  "finalStatus": "EVIDEO_V2_U5_L3A_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE",
+  "date": "2026-12-24",
+  "host": "dev-machine（开发机，锁定 bun 1.4.4）",
+  "decision": "D-RR-23 已获负责人批准；D-RR-24 未定案（未安装 CA、未改任何信任配置）",
+  "implementation": {
+    "config": "toonflow/apps/licenseServer/src/config.ts：新增 EV_LICENSE_TLS_CERT_FILE / EV_LICENSE_TLS_KEY_FILE（必须成对、绝对路径、仓库外普通文件、非符号链接/联接、128 KiB 上限）；internal-test 仅在有完整 TLS 配置时允许 127.0.0.1 或 RFC1918 IPv4 与 1024-65535 非 8092 端口；未启用 TLS 时行为不变",
+    "server": "toonflow/apps/licenseServer/src/server.ts：node:https.createServer({ cert, key, minVersion: 'TLSv1.2' }, app)；未启用 TLS 走 node:http；复用同一 Express 应用与中间件",
+    "index": "toonflow/apps/licenseServer/src/index.ts：按配置选择 http/https；日志只输出协议与 TLS 模式，不输出证书/私钥路径",
+    "adminGuard": "toonflow/apps/licenseServer/src/lib/localClient.ts + routes/admin.ts：/api/license/admin/* 先做来源校验（仅 request.socket.remoteAddress，规范化 IPv4 / IPv6 / IPv4-mapped IPv6；回环或本机接口/监听地址放行），非本机一律 404；随后仍校验管理员 Bearer（401）",
+    "lifecycle": "toonflow/apps/licenseServer/deploy/internal-test/Manage-InternalTestLicenseServer.ps1：新增 -ListenAddress / -ListenPort / -CertificatePath / -PrivateKeyPath / -TrustedRootCertificatePath；TLS 模式四参数必须齐全；Status/Health 输出 mode / tls / listenAddress / listenPort / listenerMatchesExpected；Stop 只终止 PID 文件记录且身份（起始时间 + 命令行 + 监听端口）校验通过的进程"
+  },
+  "tests": {
+    "licenseServerSuite7Files": "61 pass / 0 fail",
+    "lifecycleSuite": "4 pass / 0 fail",
+    "desktopLicenseRegression4Files": "39 pass / 0 fail",
+    "rr33CredentialSecurityRegression": "4 pass / 0 fail（单独运行）",
+    "licenseRestrictedWhitelist": "3 pass / 0 fail（单独运行）",
+    "licenseServiceSmoke": "ok=true",
+    "typecheck": "exit 0",
+    "buildCheck": "exit 0（输出只写系统临时目录，未写仓库）",
+    "knownPreExistingNote": "rr33CredentialSecurityRegression 与 licenseRestrictedWhitelist 同进程串联运行时，rr33 的 ZIP 导出用例会因共享全局状态失败；本轮未修改这两个文件及相关模块，属既有跨文件测试隔离问题，单独运行均 0 fail"
+  },
+  "protectedInstance": {
+    "pid": 9544,
+    "listener": "127.0.0.1:8092",
+    "untouched": true,
+    "evidence": "data/protected-9544.json；生命周期测试在正常 Stop 与伪造 PID 文件两个方向之后都比对 PID/启动时间/监听不变"
+  },
+  "notDone": [
+    "未部署授权服务、未监听任何 LAN 地址（所有测试服务只监听 127.0.0.1 的临时高位端口）",
+    "未生成正式内测证书或 CA、未安装根证书、未改 Windows 根证书存储或 NODE_EXTRA_CA_CERTS",
+    "未创建内测账号/租户/设备、未修改任何授权数据库",
+    "未修改防火墙、未构建 internal-test 安装包、未开始 RR-31 / U5-L4、未调用真实模型",
+    "未执行任何 Git 写操作（commit/push/reset/clean/restore/checkout/rebase/merge/stash）"
+  ],
+  "pendingOwnerValidation": [
+    "D-RR-24：证书来源（公司内部 CA 或一次性自建测试 CA）与测试机信任方式（系统根存储 T1 或 NODE_EXTRA_CA_CERTS T1b）",
+    "U5-L3 部署前还需负责人确认 LAN IP / 网段 / Profile / 端口 / 数据目录 / 管理员凭据 / 防火墙执行批准"
+  ],
+  "tempResidue": "测试 afterAll 会清理自己的系统临时目录；早期失败运行遗留的 %TEMP%\\evideo-verify-u5-l3a-lifecycle-* 目录（只含一次性测试材料，不在仓库内）因沙箱禁止递归删除而保留"
+}

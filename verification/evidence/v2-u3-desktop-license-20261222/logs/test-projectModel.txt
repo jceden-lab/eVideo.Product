@@ -1,0 +1,25 @@
+bun test v1.3.13 (bf2e2cec)
+
+verification\projectModel.test.ts:
+(pass) 旧项目没有 project.json 时只读兼容，显式初始化不改原文件 [31.00ms]
+(pass) 工程文件对非法 JSON、未知版本和不符合 schema 的内容给出明确错误且不改写 [16.00ms]
+(pass) 素材登记、稳定 ID、衍生素材引用、revision 冲突和原始素材保护 [78.00ms]
+(pass) 写入失败时保留原有 project.json [5047.00ms]
+(pass) ZIP 工程文件校验素材存在性、哈希和旧项目兼容 [15.00ms]
+15 |   constructor () {
+16 |     if (arguments[0] !== kConstruct) {
+17 |       webidl.illegalConstructor()
+18 |     }
+19 | 
+20 |     webidl.util.markAsUncloneable(this)
+                     ^
+TypeError: webidl.util.markAsUncloneable is not a function. (In 'webidl.util.markAsUncloneable(this)', 'webidl.util.markAsUncloneable' is undefined)
+      at new CacheStorage (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\node_modules\.bun\undici@8.9.0\node_modules\undici\lib\web\cache\cachestorage.js:20:17)
+      at <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\node_modules\.bun\undici@8.9.0\node_modules\undici\index.js:179:25)
+(fail) 真实 HTTP 路由完成初始化、保存、原始素材保护和 ZIP 导出回读 [157.00ms]
+(pass) 本机桌面网关只放行新增工程接口的对应方法
+
+ 6 pass
+ 1 fail
+Ran 7 tests across 1 file. [6.73s]
+

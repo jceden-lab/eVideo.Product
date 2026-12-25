@@ -1,0 +1,12 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\m2PlanCardProductization.test.ts:
+(pass) 用户可见内容版本只随修改计划递增，确认/拒绝/执行只推进内部 revision [141.10ms]
+(pass) 同一对话提交新计划：旧计划取消并留下可读的新旧替代关系 [30.00ms]
+(pass) 已经执行完成的计划不会因为之后提交新计划被描述为未执行 [77.57ms]
+(pass) 受控内测真实图片步骤被策略阻止：标记受限未执行且不产生媒体任务记录 [19.87ms]
+(pass) Image/Video 默认模型候选：桌面渲染进程同步受控内测判定后才包含本机合成默认值 [0.47ms]
+
+ 5 pass
+ 0 fail
+Ran 5 tests across 1 file. [1.95s]

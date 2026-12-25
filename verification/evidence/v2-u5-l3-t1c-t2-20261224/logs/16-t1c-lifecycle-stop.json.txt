@@ -1,0 +1,9 @@
+=== lifecycle Stop (T1c loopback instance) exit=0 ===
+{
+    "action":  "stop",
+    "running":  false,
+    "result":  {
+                   "stalePidFileRemoved":  false,
+                   "stopped":  true
+               }
+}

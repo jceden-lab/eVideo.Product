@@ -1,0 +1,25 @@
+{
+  "task": "EVIDEO-V2-U5-L1-INTERNAL-LICENSE-TEST-READINESS",
+  "status": "EVIDEO_V2_U5_L1_INTERNAL_TEST_LICENSE_READINESS_COMPLETE_PENDING_OWNER_ACCEPTANCE",
+  "notExecuted": [
+    "real host deployment or long-running internal-test service",
+    "real internal-test data directory or SQLite creation",
+    "real administrator credential creation or storage",
+    "nginx installation, live reverse proxy configuration or nginx -t",
+    "real LAN IP binding or 8443 listener",
+    "company CA request, test CA generation, certificate/private-key generation or root certificate installation",
+    "real TLS handshake validation against a live endpoint",
+    "Windows firewall rule creation, modification or removal on the owner host",
+    "final internal-test package build, install, upgrade, uninstall or distribution",
+    "U5-L2 owner local Desktop manual acceptance",
+    "U5-L3 company LAN deployment and cross-machine connection acceptance",
+    "U5-L4 internal-test package delivery",
+    "U5-L5 internal-test feedback closure",
+    "U5-P1 formal deployment resource preparation",
+    "U5-P2 formal pre-production deployment and service acceptance",
+    "U5-P3 formal installer and cross-machine acceptance",
+    "real model provider calls",
+    "connection to formal user data, formal database or formal credentials",
+    "git commit or push"
+  ]
+}

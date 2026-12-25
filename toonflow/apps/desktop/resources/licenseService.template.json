@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "serviceUrl": "",
+  "verifyIntervalSeconds": 300
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "task": "EVIDEO-V2-R4-FIX",
+  "executedDate": "2026-12-25",
+  "finalStatus": "EVIDEO_V2_R4_FIX_COMPLETE_WITH_LIMITATIONS",
+  "environment": {
+    "hostClass": "development-machine",
+    "cleanWindowsImage": false,
+    "desktopBuildKind": "isolated dev-win-x64/eVideoV2-dev",
+    "reusableSandboxAvailable": false,
+    "formalInstallerInstalledThisRound": false
+  },
+  "r4_05": {
+    "status": "FIXED_AND_VERIFIED_WITH_ENDPOINT_OUTAGE_BOUNDARY",
+    "rootCause": [
+      "all license operations share one serialized queue",
+      "license HTTP timeout relied only on cooperative AbortController; a fetch that never settles occupies the queue forever",
+      "authorization requests reused keep-alive connections across network changes",
+      "periodic timer was unref'd and the WebView had no online recovery trigger",
+      "manual retries had no frontend in-flight guard"
+    ],
+    "fixFiles": [
+      "toonflow/apps/desktop/src/license/licenseClient.ts",
+      "toonflow/apps/desktop/src/license/licenseController.ts",
+      "toonflow/apps/web/src/stores/license.ts",
+      "verification/desktopLicenseAcceptance.test.ts"
+    ],
+    "tests": {
+      "desktopLicenseAcceptance": { "pass": 11, "fail": 0, "newRegressionTests": 3 },
+      "desktopLicense": { "pass": 28, "fail": 0 },
+      "desktopLicenseGateway": { "pass": 2, "fail": 0 },
+      "typecheckDesktop": "pass",
+      "typecheckWeb": "pass"
+    },
+    "realDesktop": {
+      "status": "PASS_WITH_LIMITATION",
+      "transport": "isolated loopback synthetic authorization endpoint stop/start; not an OS adapter toggle",
+      "formalAccountUsed": false,
+      "syntheticAccount": "r4fix-local-user",
+      "normalStartup": "AUTHORIZED",
+      "firstRestrictedAt": "2026-12-25T09:48:10.368+08:00",
+      "autoRecoveredAt": "2026-12-25T09:53:10.395+08:00",
+      "secondRestrictedAt": "2026-12-25T09:55:40.371+08:00",
+      "manualRetryRecoveredAt": "2026-12-25T09:56:05.662+08:00",
+      "serverLastSeenAfterAutoRecovery": "2026-12-25T09:53:10.371+08:00",
+      "serverLastSeenAfterManualRecovery": "2026-12-25T09:56:05.642+08:00",
+      "realServerVerificationConfirmed": true,
+      "timerKeptRunningWhileOffline": true
+    }
+  },
+  "r4_07": {
+    "status": "PASS",
+    "targetDirectory": "C:\\EVProjects\\r4-demo-project",
+    "existedBefore": false,
+    "emptyBeforeSelection": true,
+    "nativeFolderPicker": "selected target directory and closed",
+    "projectCreated": true,
+    "enteredWorkspace": true,
+    "savedToDisk": true,
+    "normalExit": true,
+    "reopened": true,
+    "reopenedContentVisible": true,
+    "projectId": "dcdf9caa-0455-4002-aec7-ecf27b9a7aa8",
+    "projectRevision": 1,
+    "canvasNodeCount": 2,
+    "savedSyntheticText": "R4-07 合成保存验证",
+    "projectJsonBytes": 318,
+    "canvasJsonBytes": 1910,
+    "nonBlockingLogNote": "one EEXIST mkdir assets error was logged during paste-node creation; content persisted and reopened"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "ahead": 9,
+    "porcelainLinesBefore": 252,
+    "porcelainLinesAfter": 253,
+    "staged": 0,
+    "commitMade": false,
+    "pushMade": false
+  },
+  "build": {
+    "formalInstallerBuilt": false,
+    "formalInstallerOverwritten": false,
+    "originalInstallerSha256": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "devValidationBuildCommand": "bun apps/desktop/scripts/build.ts dev --profile v2",
+    "devValidationBuildRetained": false,
+    "devValidationBuildSha256": null,
+    "incidentalOldBuildWorkspaceFilesRewritten": 30
+  },
+  "protection": {
+    "formalLicensePids": [9544, 46032],
+    "formalLicenseHealth": "both 200 before and after",
+    "formalAccountsTouched": false,
+    "formalDeviceSlotsChanged": false,
+    "hostNetworkFirewallCertificatesEnvironmentUnchanged": true,
+    "originalR4ManifestOk": true,
+    "originalR4ManifestChecked": 160,
+    "roundProcessesRemaining": 0,
+    "isolatedPort18092Listening": false,
+    "roundRuntimeTreeRemoved": true,
+    "syntheticProjectRetained": "C:\\EVProjects\\r4-demo-project"
+  },
+  "limitations": [
+    "real Desktop outage used an isolated loopback authorization endpoint stop/start, not an OS network adapter toggle",
+    "real Desktop verification used a development build on the development machine, not a freshly installed clean Windows package",
+    "no formal installer was rebuilt; the fixed code is not yet in a distributable package",
+    "an initial isolated build copy followed directory junctions and rewrote 30 generated plugin bundles in the old final-build workspace; installer, artifacts, verify output, original R4 evidence and source were not modified"
+  ],
+  "evidence": {
+    "directory": "verification/evidence/v2-r4-fix-20261225",
+    "redactionScanHits": 0,
+    "manifest": "evidence-manifest.json"
+  }
+}

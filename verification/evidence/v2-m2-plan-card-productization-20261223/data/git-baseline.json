@@ -1,0 +1,9 @@
+{
+  "recordedAt": "2026-12-23",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "worktreeStatusEntriesAtStart": 152,
+  "worktreeStatusEntriesAfter": 162,
+  "concurrentSessionsDetected": false,
+  "note": "开工前重新核实分支与 HEAD；工作区已有大量既有未提交/未跟踪修改（U2–U5-L2、M1 与文档），全部保留。本轮未执行 reset / clean / restore / checkout / stash / rebase / merge / commit / push。"
+}

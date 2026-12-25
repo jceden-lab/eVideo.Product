@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-22",
+  "machine": "开发机（Windows x64，Node v24.19.0，本机 Bun 1.3.13，锁要求 bun@1.4.4）",
+  "status": "EVIDEO_V2_U3_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE_WITH_LIMITATIONS",
+  "isolation": "系统临时目录 + 回环 HTTP + 合成账号/设备/项目数据 + 当前 Windows 用户 DPAPI；未联网、未用正式授权库、未调用真实模型",
+  "commands": [
+    { "name": "u3-desktop-license-tests", "command": "bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/desktopLicense.test.ts", "result": "28 pass / 0 fail", "log": "logs/test-desktopLicense.txt" },
+    { "name": "u3-gateway-tests", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/desktopLicenseGateway.test.ts", "result": "2 pass / 0 fail", "log": "logs/test-desktopLicenseGateway.txt" },
+    { "name": "u2-license-service-tests", "command": "bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseService.test.ts", "result": "23 pass / 0 fail", "log": "logs/test-licenseService.txt" },
+    { "name": "u2-license-service-smoke", "command": "bun verification/licenseServiceSmoke.ts", "result": "exit 0（17 步）", "log": "logs/smoke-licenseService.txt" },
+    { "name": "desktop-typecheck", "command": "bun run --cwd toonflow/apps/desktop typecheck", "result": "exit 0", "log": "logs/typecheck-desktop.txt" },
+    { "name": "server-typecheck", "command": "bun run --cwd toonflow/apps/server typecheck", "result": "exit 0", "log": "logs/typecheck-server.txt" },
+    { "name": "web-typecheck", "command": "bun run --cwd toonflow/apps/web typecheck", "result": "exit 0", "log": "logs/typecheck-web.txt" },
+    { "name": "desktop-bundle-smoke", "command": "Bun.build(toonflow/apps/desktop/src/bootstrap.ts) -> 系统临时目录", "result": "success, 1 output, 31.6MB", "log": "logs/desktop-bundle-smoke.txt" },
+    { "name": "web-build", "command": "bun run --cwd toonflow/apps/web build --outDir <TEMP>/evideo-u3-web-build-2", "result": "exit 0", "log": "logs/web-build.txt" },
+    { "name": "node-policy-tests", "command": "node --test verification/creativePolicy.test.ts verification/localGatewayPolicy.test.ts", "result": "13 pass / 0 fail", "log": "logs/test-node-policy.txt" },
+    { "name": "doctor", "command": "bun verification/evideoVerify.ts doctor --data-dir <TEMP>", "result": "exit 1（bunMatchesLock=false，环境偏差）；productVerificationImports=[]", "log": "logs/doctor.json" },
+    { "name": "r2-gate-regression", "command": "bun test --tsconfig toonflow/apps/server/tsconfig.json verification/controlledModelSafety.test.ts", "result": "环境阻塞：bun 1.3.13 下 undici@8.9.0 初始化失败（0 pass / 1 error）；未修改 R2 闸门代码", "log": "logs/test-controlledModelSafety.txt" }
+  ],
+  "knownEnvironmentDeviation": {
+    "installedBun": "1.3.13",
+    "lockedBun": "1.4.4",
+    "symptom": "bun test 加载完整 Local Server 时 undici@8.9.0 抛出 webidl.util.markAsUncloneable is not a function",
+    "reproducedOnUnmodifiedTests": ["verification/editing.test.ts（真实 HTTP 路由）", "verification/controlledModelSafety.test.ts"],
+    "conclusion": "既有环境问题，非 U3 改动引入；需在 bun 1.4.4 环境补跑受影响回归"
+  }
+}

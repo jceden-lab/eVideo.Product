@@ -1,0 +1,65 @@
+{
+  "desktopKind": "development build from isolated dirty worktree copy",
+  "hostClass": "development machine (not clean Windows image)",
+  "transport": "loopback HTTP 127.0.0.1:18092 owned by this round; outage simulated by stopping/restarting only this isolated synthetic license service (no OS adapter, firewall, route, DNS or host env changes)",
+  "account": "r4fix-local-user (synthetic, isolated DB; not one of the three formal accounts)",
+  "events": [
+    {
+      "phase": "login",
+      "appLogUtc": "2026-12-25T01:45:40.362Z",
+      "serverActivatedAtLocal": "2026-12-25T09:45:39.920+08:00",
+      "serverLastSeenAtLocal": "2026-12-25T09:45:39.920+08:00",
+      "state": "AUTHORIZED/NONE"
+    },
+    {
+      "phase": "outage-1-start",
+      "local": "2026-12-25T09:46:50.175+08:00",
+      "action": "stopped isolated service pid 38176",
+      "portClosed": true
+    },
+    {
+      "phase": "auto-restricted",
+      "appLogUtc": "2026-12-25T01:48:10.368Z",
+      "serverLastSeenUnchanged": true,
+      "state": "RESTRICTED/NETWORK_UNAVAILABLE"
+    },
+    {
+      "phase": "timer-retry-while-offline",
+      "appLogUtc": "2026-12-25T01:50:40.367Z",
+      "detail": "network failure logged; timer remained active"
+    },
+    {
+      "phase": "auto-recovered",
+      "appLogUtc": "2026-12-25T01:53:10.395Z",
+      "serverLastSeenAtLocal": "2026-12-25T09:53:10.371+08:00",
+      "state": "AUTHORIZED/NONE",
+      "manualAction": false
+    },
+    {
+      "phase": "outage-2-start",
+      "local": "2026-12-25T09:53:34.703+08:00",
+      "action": "stopped isolated service pid 13752",
+      "portClosed": true
+    },
+    {
+      "phase": "restricted-again",
+      "appLogUtc": "2026-12-25T01:55:40.371Z",
+      "state": "RESTRICTED/NETWORK_UNAVAILABLE"
+    },
+    {
+      "phase": "manual-retry-recovered",
+      "appLogUtc": "2026-12-25T01:56:05.662Z",
+      "serverLastSeenAtLocal": "2026-12-25T09:56:05.642+08:00",
+      "state": "AUTHORIZED/NONE",
+      "manualAction": true,
+      "guiAction": "clicked visible 重试验证 button"
+    }
+  ],
+  "screenshots": [
+    "02-restricted-network-unavailable.png",
+    "03-auto-recovered-authorized.png",
+    "05-restricted-second-cycle.png",
+    "06-manual-retry-recovered-authorized.png"
+  ],
+  "serverVerificationEvidence": "isolated licenseDevice.lastSeenAt changed from 09:45:39.920 to 09:53:10.371 (auto) and 09:56:05.642 (manual), matching the client transitions 20-24ms later"
+}

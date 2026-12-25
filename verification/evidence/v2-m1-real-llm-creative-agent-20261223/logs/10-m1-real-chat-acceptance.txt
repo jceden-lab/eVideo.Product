@@ -1,0 +1,30 @@
+[progress] 第 1 轮 /api/agent 请求发出
+[progress] 第 1 轮返回，事件 115 个
+PASS 真实对话模型完成第一轮回复 — 文本 208 字，工具 submitCreativePlanV2、submitCreativePlanV2、submitCreativePlanV2
+PASS 第一轮没有绕过确认直接执行 — submitCreativePlanV2、submitCreativePlanV2、submitCreativePlanV2
+PASS 真实 LLM 生成 Creative Plan（Schema 校验通过） — 步骤 5 个
+PASS 真实 LLM 选择多镜头 Creative Plan v2 — 计划版本 v2，动作 writeStory、writeCharacter、writeScene、writeShot、writeShot
+[progress] 第 2 轮（多轮上下文）请求发出
+[progress] 第 2 轮返回，事件 62 个
+PASS 多轮上下文保持在同一会话 — 会话记录 20972 → 28456 字节
+PASS 用户确认创作计划 — HTTP 200
+[progress] 确认后执行请求发出
+[progress] 执行轮返回，事件 59 个
+PASS Agent 调用受控工具执行已批准计划 — executeCreativePlan
+PASS 故事步骤写入成功 — writeStory:succeeded，writeCharacter:succeeded，writeScene:succeeded，writeShot:succeeded，writeShot:succeeded
+PASS 项目数据已持久化（故事/镜头） — 故事「雨夜纸船」，镜头 2 个，素材 0 个
+PASS 媒体步骤按受控能力处理（未开放的真实媒体返回受限状态） — 本轮计划未包含媒体生成步骤
+[progress] 媒体阶段第 1 轮请求发出
+[progress] 媒体阶段第 1 轮返回，事件 31 个
+[debug] 媒体阶段工具：listMediaModels:success:{"models":[{"type":"image","mode":["text","singleImage","multiReference"],"imageSizes":["1K","2K"],"imageRatios":["1:1","16:9","9:16"],"rules":[],"providerId":" | listModelPromptSkills:success:{"modelId":"eVideoSyntheticImage","capability":"image","skills":[]} | listModelPromptSkills:success:{"modelId":"eVideoSyntheticVideo","capability":"video","skills":[]} | submitCreativePlanV2:interrupted:
+[debug] 媒体阶段文本：
+[progress] 媒体阶段追问第 1 次
+PASS 真实 LLM 查询可用媒体模型并生成含媒体步骤的计划 — writeStory、writeCharacter、writeScene、writeShot、generateImage、adoptMedia、generateVideo、adoptMedia
+PASS 媒体步骤只能选用当前可执行的模型（本机合成） — eVideoSyntheticLoopback/eVideoSyntheticImage、eVideoSyntheticLoopback/eVideoSyntheticVideo
+PASS 用户确认含媒体的创作计划 — HTTP 200
+[progress] 媒体阶段执行请求发出
+[progress] 媒体阶段执行返回，事件 130 个
+PASS 合成媒体步骤执行并产出真实文件 — writeStory:succeeded，writeCharacter:succeeded，writeScene:succeeded，writeShot:succeeded，generateImage:succeeded，adoptMedia:succeeded，generateVideo:succeeded，adoptMedia:succeeded；产物 assets/generated/imagee5f47622e663497e99e99986447e5fdd0.png(2203 字节)、assets/generated/videof7a04b02e8e64e6f8c7a90ccaaffd80b0.mp4(24 字节)
+PASS 模型调用失败时返回原因 — 401: {"message":"LiteLLM Virtual Key expected. Received=evid****path, expected to start with 'sk-'.","type":"auth_error"
+
+RESULT: PASSED

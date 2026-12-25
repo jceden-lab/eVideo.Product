@@ -31,6 +31,7 @@ import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
 import { assertProjectPathMutable } from "@/utils/project/protection";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -221,6 +222,9 @@ export function governAgentTools(cwd: string, sessionFile: string, tools: ToolDe
   return tools.map(tool => ({
     ...tool,
     async execute(...args: Parameters<ToolDefinition["execute"]>) {
+      // U4：Agent 工具执行的授权边界。Agent 直接调用内部服务不经过 HTTP 中间件，
+      // 因此在每个受治理工具真正执行前再检查一次授权（含 MCP/插件/节点/创作/剪辑工具）。
+      await requireServerProtectedOperation(`agent.tool.${tool.name}`);
       if (allowsAgentToolExecution({
         creativeSession,
         hasPlan: await hasCreativePlan(cwd, sessionFile),

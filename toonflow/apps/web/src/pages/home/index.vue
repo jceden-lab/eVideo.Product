@@ -9,7 +9,7 @@
     <div v-show="!inWorkspace" class="home" :class="{ workbench: windowsInternalAlpha }">
       <header v-if="!windowsInternalAlpha" class="contextBar">
         <span>本机工作区　/　{{ sectionNames[activeSection] }}</span>
-        <small>●　Windows 内测版</small>
+        <small>●　Windows 桌面版</small>
       </header>
       <homeComposer v-if="windowsInternalAlpha" v-show="activeSection === 'home'" ref="homeInput" :busy="creating || opening" @openProject="openHomeProject" @create="openHomeProject" />
       <el-scrollbar v-if="activeSection !== 'assets' && (!windowsInternalAlpha || activeSection !== 'home')" ref="pageScroll" class="pageScroll">
@@ -89,8 +89,8 @@ let deskTrigger: HTMLElement | null = null;
 const sectionNames: Record<string, string> = {
   home: "创作首页",
   projects: windowsInternalAlpha ? "项目列表" : "项目",
-  assets: windowsInternalAlpha ? "本机素材库" : "素材库",
-  preview: "案例拆解 · 示例数据",
+  assets: "素材库",
+  preview: "案例拆解 · 案例演示",
 
   explore: "探索",
   trumanMap: "白模预演",
@@ -287,7 +287,17 @@ async function createProject(
     if (inWorkspace.value && !await embeddedWorkspace.value?.guardLeave()) return;
     const checked = windowsInternalAlpha ? await checkProjectDirectory(path, pageLifetime.signal) : path;
     const { directory, empty } = await useWorkspaceFiles(checked).list();
-    if (intent === 'new' && !empty) return ElMessage.warning('新建项目需要空文件夹。要打开已有项目，请从「项目」进入。');
+    if (intent === 'new' && !empty) {
+      // WP1：非空目录不是“错误”，但要说清楚原因，并给出唯一可继续的下一步。
+      const folderName = directory.split(/[\\/]/).filter(Boolean).pop() || directory;
+      const openExisting = await ElMessageBox.confirm(
+        `“${folderName}”里已经有文件，新建项目需要空文件夹。要直接打开这个文件夹里的现有项目吗？`,
+        "这个文件夹不是空的",
+        { confirmButtonText: "打开这个文件夹", cancelButtonText: "重新选择文件夹", type: "warning", closeOnClickModal: false },
+      ).then(() => true, () => false);
+      if (!openExisting) return;
+      intent = 'openOrCreate';
+    }
     if (empty) {
       await useWorkspaceFiles(directory).writeJson(
         "画布1.json",
@@ -301,6 +311,7 @@ async function createProject(
       workspaceStore.setPendingAgentMessage({ ...request, directory: workspaceStore.project!.directory });
     }
     await enterWorkspace(selectedDirectory ? 'homeComposer' : 'projects');
+    if (empty) ElMessage.success(`已创建新项目：${workspaceStore.project?.name || directory.split(/[\\/]/).filter(Boolean).pop() || directory}`);
   } catch (err) {
     ElMessage.error(
       axios.isAxiosError<{ message?: string }>(err)

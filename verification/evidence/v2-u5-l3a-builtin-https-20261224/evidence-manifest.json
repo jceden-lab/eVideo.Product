@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T06:18:43.515Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 761,
+      "sha256": "fc966b6815e2e411da60aa8f26715cacbcbdf9a78d9016344587c09e3a598ec8"
+    },
+    {
+      "path": "data/protected-9544.json",
+      "bytes": 440,
+      "sha256": "0efca0ab27cb0f9f07fb2f370e805de6858221377927b1ae2b57e52aecd88f60"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 3979,
+      "sha256": "3c212abd9dd0a9e08e3952f8107bc5956b4bd764dcf25d5047d7578729c19f84"
+    },
+    {
+      "path": "logs/01-license-server-suite.txt",
+      "bytes": 7093,
+      "sha256": "5bd78c6ba0a56abc106235537a0848f0352888bb218cecd18115f6ccedd6aa68"
+    },
+    {
+      "path": "logs/02-lifecycle-suite.txt",
+      "bytes": 637,
+      "sha256": "f3693db13e7c673822b1875cfe945a2240ad7857135ffbf94bbe5a7c1626da90"
+    },
+    {
+      "path": "logs/03-desktop-license-regression.txt",
+      "bytes": 4671,
+      "sha256": "d42a13d08a8476ca7bd5c9849601be04010805744384e47208e74b7cbaa8a246"
+    },
+    {
+      "path": "logs/04-credential-security-regression.txt",
+      "bytes": 1341,
+      "sha256": "bf95c47e695288b15370bc0c128eb9a56d5bfb13c96d4f22282fae5bb7535746"
+    },
+    {
+      "path": "logs/05-restricted-whitelist-regression.txt",
+      "bytes": 515,
+      "sha256": "da4916853aedb9f79926a795e7b7e3eaf78daf1cf38ba33b39a7244bb00b3d0e"
+    },
+    {
+      "path": "logs/06-service-smoke.txt",
+      "bytes": 2231,
+      "sha256": "a6a9dfb6318c186e5af44a60524bef3de4c5841c31c7358e720a50a4bab1cae6"
+    },
+    {
+      "path": "logs/07-typecheck.txt",
+      "bytes": 16,
+      "sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "path": "logs/08-build-check.txt",
+      "bytes": 176,
+      "sha256": "770786abd04281fb6a97b514e17538f43b64afbd423a77c7ee4916ce790e2ad9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2385,
+      "sha256": "b7310401b831fe3570cd2ba46b356b3e228bbe0a612022da844e3267322c070c"
+    }
+  ]
+}

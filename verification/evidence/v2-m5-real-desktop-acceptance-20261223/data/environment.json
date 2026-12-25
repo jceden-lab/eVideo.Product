@@ -1,0 +1,33 @@
+{
+  "task": "EVIDEO-V2-M5-REAL-DESKTOP-ACCEPTANCE",
+  "startedAt": "2026-12-23T20:42:50+08:00",
+  "finishedAt": "2026-12-23T21:30:00+08:00",
+  "machine": "开发机 (developer machine)",
+  "os": "Microsoft Windows 11 专业版 10.0.26300",
+  "repo": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev (ahead 9, not fetched)",
+  "worktreeBefore": { "modifiedOrStaged": 109, "untracked": 635, "total": 744, "stash": 0 },
+  "worktreeAfter": { "modifiedOrStaged": 109, "untracked": 651, "total": 760, "stash": 0, "delta": "only new files under verification/evidence/v2-m5-real-desktop-acceptance-20261223" },
+  "concurrentWriters": "none observed: last repo write before start was 20:35:37 (previous M5 evidence seal)",
+  "toolchain": { "bun": "1.4.4 (D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe, matches packageManager bun@1.4.4)", "node": "not used" },
+  "app": {
+    "build": "dev build produced by `bun apps/desktop/scripts/build.ts dev --profile v2` at 20:45:33–20:46:41 from current working tree",
+    "identity": { "name": "eVideo V2-dev", "identifier": "local.evideo.desktop.v2", "version": "2.0.0", "hash": "dev", "channel": "dev" },
+    "launch": "launcher.exe from build output launched directly with isolated env (WEBVIEW2_USER_DATA_FOLDER, TOONFLOW_DATA_DIR, TMP/TEMP, LOCALAPPDATA, APPDATA) and EV_LICENSE_SERVICE_URL=http://127.0.0.1:8092",
+    "localServerPortsObserved": ["127.0.0.1:61941", "127.0.0.1:56733", "127.0.0.1:58261"],
+    "note": "build.ts dev itself sets TOONFLOW_DATA_DIR=toonflow/data; the auto-launched window was stopped immediately (see data/dev-build-summary.json, repo dev settings.json and creativeRuns unchanged), all acceptance runs used the isolated data root."
+  },
+  "isolation": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-real-desktop-20261223",
+    "appData": "acc\\localappdata (contains eVideoV2\\data: license credentials, model catalog, user-profile)",
+    "serverData": "acc\\serverdata (settings.json, creativeRuns, tools/nodes/ext/skills copies)",
+    "webview2": "acc\\localappdata\\local.evideo.desktop.v2\\dev\\WebView2 (Local Storage leveldb)",
+    "projects": ["acc\\workspaces\\m5-empty (created by the app in this run)", "acc\\workspaces\\m5-nonempty (prepared, not used)"],
+    "media": "acc\\media (synthetic 旅行.mp4 40KB, 旅行.mov 30KB, second\\旅行.mp4 20KB, 新片.mp4 50KB, 空文件.mp4 0B, 说明.txt, 超大.mp4 106MB, trip.mp4 copy)",
+    "license": "existing U5-L2 loopback internal-test service 127.0.0.1:8092, synthetic account from owner-handoff.json (credentials not written to evidence)"
+  },
+  "chatModel": "loopback synthetic chat fixture verification/syntheticAgentServer.ts on 127.0.0.1:18449 (model demo-openai-completions), added through the real 设置 → 模型 UI as connection「M5验收合成对话」; no real model, no billing, no external network",
+  "realUserData": "not opened: the native folder picker initially defaulted to the owner's last folder (E:\\ZhangJC\\...\\project-01); no confirmation was made there and only the isolated path was entered. %LOCALAPPDATA%\\eVideoV2\\data and toonflow\\data were not modified by acceptance runs (hash/mtime checked)."
+}

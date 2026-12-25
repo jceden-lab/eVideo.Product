@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T06:43:08.149Z",
+  "files": [
+    {
+      "path": "data/certificates.json",
+      "bytes": 5739,
+      "sha256": "697b3b7783135cc231c36beee96786c4292936b92f40b4871bd082e34da6669d"
+    },
+    {
+      "path": "data/environment-after.json",
+      "bytes": 8441,
+      "sha256": "95aeae1d77c43a1ed8e0bc293fd8f7f6f270ef0f04a2b6dc091ff670f9f32d1a"
+    },
+    {
+      "path": "data/environment-before.json",
+      "bytes": 7703,
+      "sha256": "6ebbedf26197a9af1446d8bf29dce765f91e5a16c93ce4657c24914dcbbf2603"
+    },
+    {
+      "path": "data/lifecycle-summary.json",
+      "bytes": 5835,
+      "sha256": "cc6af470b278efbde7c844c322e1aa9640bcd25657015002797ea5a5f23d35d1"
+    },
+    {
+      "path": "data/pid-file-record.json",
+      "bytes": 618,
+      "sha256": "976752cadc15bd6bc237c005a5a555df52ee30f5b92412f54ee73b8f36f84ed0"
+    },
+    {
+      "path": "data/redaction-scan.json",
+      "bytes": 2162,
+      "sha256": "d41de1606347eac0223f94d93e9f4949d703c7d7d94a221fbf970259c13506a9"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 13022,
+      "sha256": "5fba529c47de297b5757c45da2ccbc315d0c90b58122cd9938c902e2d32a72d7"
+    },
+    {
+      "path": "harness/captureEnvironment.ps1",
+      "bytes": 7569,
+      "sha256": "861f7148ed15bac88cade8630cc4ee3006f442a4b1e7577c5ebece5e01f26be4"
+    },
+    {
+      "path": "harness/inspectDatabase.ts",
+      "bytes": 1743,
+      "sha256": "fe6a497e3587e0644111e2f1d23258ebd1a898dbb4f28608771b9e7e8ca19f8c"
+    },
+    {
+      "path": "harness/prepareCertificates.ps1",
+      "bytes": 8169,
+      "sha256": "3dccd77907b7d8e939d9ed6f67a6ff9ec9e62624af6b5395e65a31b065284521"
+    },
+    {
+      "path": "harness/probeTls.ts",
+      "bytes": 6134,
+      "sha256": "226376e0958b043460e61174ec5be916d43e53e3770ce2be3b6a5939b8308627"
+    },
+    {
+      "path": "harness/redactionScan.ts",
+      "bytes": 3886,
+      "sha256": "a470a5996c5ffbed7a6522f29e6b57a1232abc4e88601db0d416c6a74ad37808"
+    },
+    {
+      "path": "harness/runLifecycleVerification.ps1",
+      "bytes": 19312,
+      "sha256": "2e288f3d71eaa586d08091ce20461191a03e7a9cf7922a90355a018e09cf58ce"
+    },
+    {
+      "path": "logs/02-trust-store-check-before.txt",
+      "bytes": 421,
+      "sha256": "82c9a5ec6d67efb19127e423342437b7a43c30de75f54a4fe693edd06593777d"
+    },
+    {
+      "path": "logs/03-certificate-preflight.txt",
+      "bytes": 643,
+      "sha256": "b5b528dd9a9804cfd8e116ad1f576b95f36dcca4e400b107c1cd79c71ce377b3"
+    },
+    {
+      "path": "logs/04-powershell7-host-incompatibility.txt",
+      "bytes": 2746,
+      "sha256": "a688e481ba9dcb09c801c33c14275683ba7e586922e2c2e048eb21cc181ae878"
+    },
+    {
+      "path": "logs/05-lifecycle-start.json",
+      "bytes": 1544,
+      "sha256": "8f403f79b60ab256d81c04fda0997f695a6d2b1e949505ed5dcd3f3a10d639ae"
+    },
+    {
+      "path": "logs/06-server-stdout.log",
+      "bytes": 201,
+      "sha256": "61bc1b886c0cbe62a239619c32fb2e85562966fa6b4ce4dc22a4062051b2d9c9"
+    },
+    {
+      "path": "logs/07-server-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/08-lifecycle-status.json",
+      "bytes": 1018,
+      "sha256": "f95326cb26861d3f9193d03fa9e48c24b936d018f463852bd1fc2c9d7c142f24"
+    },
+    {
+      "path": "logs/09-lifecycle-health-with-ca.json",
+      "bytes": 653,
+      "sha256": "747aea770f2b083b4b5067bb39db1eb4ac6af0a6542e8c096c1d3ee7d01379ff"
+    },
+    {
+      "path": "logs/10-lifecycle-health-system-store.json",
+      "bytes": 608,
+      "sha256": "003c09fce9159174109d1e41e239d2b3fe493ae9d01098966a95fa24f97e67f1"
+    },
+    {
+      "path": "logs/11-lifecycle-health-wrong-ca.json",
+      "bytes": 664,
+      "sha256": "c809fb6b0bef5e69f0187dd70bb18945d03f33b84e4861a812f799f09369d5ee"
+    },
+    {
+      "path": "logs/12-tls-and-api-probe.json",
+      "bytes": 2943,
+      "sha256": "3828f3be34b11a4612391237c9c90ec1219ea2560dfe3046b154d096d296907d"
+    },
+    {
+      "path": "logs/13-curl-probes.txt",
+      "bytes": 2746,
+      "sha256": "3a5571d4ba170b66092550fb95125bd275a5c1b510047a90097022810a8c3124"
+    },
+    {
+      "path": "logs/14-openssl-probes.txt",
+      "bytes": 3238,
+      "sha256": "aa44ac152fbe05d4ac0d188a49b23e61f39e5beeb6fa3ad028bf3ee1d049634e"
+    },
+    {
+      "path": "logs/15-lifecycle-stop.json",
+      "bytes": 515,
+      "sha256": "af746e4179c400d59b25e072678d9419bcc4f683669e266b65d942855e233f61"
+    },
+    {
+      "path": "logs/16-lifecycle-status-after-stop.json",
+      "bytes": 981,
+      "sha256": "2aa5c047f87d5c8ff97f1b03f70941308f8839123e26de6890255e6b7046baa5"
+    },
+    {
+      "path": "logs/17-lifecycle-health-after-stop.json",
+      "bytes": 654,
+      "sha256": "24a1aedf9ccfcfd0a4bd99587ecca4d14d505975b4ea2f7ac4aa267f0bc4d49e"
+    },
+    {
+      "path": "logs/18-database-inspection.json",
+      "bytes": 1108,
+      "sha256": "d61018d85158e01fe0aad9967302a03137a2dce0c119422b6a3475ec4a58dd2b"
+    },
+    {
+      "path": "logs/19-data-acl-check.json",
+      "bytes": 3367,
+      "sha256": "4b43a02a4a36069f6e92d218e339101d34571c7aa9b4c399807ce8b3adec8d88"
+    },
+    {
+      "path": "logs/20-icacls-data-directory.txt",
+      "bytes": 1969,
+      "sha256": "616c262f5c02bb2b88e72e4dd9f43a543024407d4340ee13fb75f561b3e2ca00"
+    },
+    {
+      "path": "logs/21-builtin-https-suite.txt",
+      "bytes": 1286,
+      "sha256": "02323b38d7b595299f0ad4a01f7d5f926ae75564447fe8579e5bc754de8e0450"
+    },
+    {
+      "path": "logs/22-lifecycle-tls-suite.txt",
+      "bytes": 637,
+      "sha256": "c8dfc940d7912914f75eaba610fc10399a425313dbec2ee3ce63f30846a6ddcc"
+    },
+    {
+      "path": "logs/23-trust-store-check-after.txt",
+      "bytes": 421,
+      "sha256": "7f311f316bdddb6e0c4af3564749ee683fba9e699b078216a9948889026f7aa2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7617,
+      "sha256": "61bfd9d9cf96b62208214d7d83a345e00d0c9b48df4ae26cfb918e20b62547af"
+    }
+  ]
+}

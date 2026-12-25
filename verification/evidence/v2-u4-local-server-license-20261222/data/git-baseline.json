@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-22",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "ahead": 9,
+  "behind": 0,
+  "staged": 0,
+  "stash": 0,
+  "worktreeAtStart": { "trackedModified": 47, "untrackedEntries": 33 },
+  "worktreeAtEnd": { "trackedModified": 67, "untrackedEntries": 44 },
+  "gitWriteCommandsExecuted": [],
+  "note": "本轮只执行只读 Git 命令（status/log/rev-parse/rev-list/diff）；未 commit、push、reset、clean、restore、checkout、rebase、merge、stash。"
+}
+

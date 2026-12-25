@@ -1,0 +1,13 @@
+capturedAt: 2026-12-21T13:18:32.0654173+08:00
+C:\Windows\System32\WindowsSandbox.exe exists=False
+C:\Windows\System32\WindowsSandboxClient.exe exists=False
+C:\Users\love_\AppData\Local\Microsoft\WindowsSandbox exists=False
+C:\Windows\Containers exists=True
+
+WinSxS client payload dirs (present but not serviced because feature Disabled):
+amd64_disposableclientvm.resources_31bf3856ad364e35_10.0.26100.1_zh-cn_652b4dc1d38531d7  files=2
+amd64_microsoft-windows-c..-disposableclientvm_31bf3856ad364e35_10.0.26100.1591_none_815687268bc7e515  files=5
+amd64_microsoft-windows-c..-disposableclientvm_31bf3856ad364e35_10.0.26100.9549_none_8150dea48bcd1ca2  files=5
+amd64_microsoft-windows-c..-disposableclientvm_31bf3856ad364e35_10.0.26100.9818_none_812d84ca8be80acf  files=5
+
+*.wsb files under %USERPROFILE% and C:\ProgramData (depth 3): none

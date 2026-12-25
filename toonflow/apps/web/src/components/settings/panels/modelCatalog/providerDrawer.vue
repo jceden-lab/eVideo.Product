@@ -8,7 +8,7 @@
 
       <form :id="formId" class="editorBody" @submit.prevent="submit">
         <label>连接名称
-          <el-input ref="nameInput" v-model="draft.name" maxlength="160" autocomplete="off" placeholder="例如：本机模拟 OpenAI" />
+          <el-input ref="nameInput" v-model="draft.name" maxlength="160" autocomplete="off" placeholder="例如：OpenAI 连接配置" />
         </label>
         <label>协议类型
           <select v-model="draft.protocolId" :disabled="!!originalId" @change="protocolChanged">
@@ -30,7 +30,7 @@
             v-else
             v-model="draft.endpoint"
             maxlength="2048"
-            placeholder="https://provider.example.test/v1"
+            placeholder="https://api.example.com/v1"
             autocomplete="off"
             spellcheck="false" />
           <small v-if="draft.protocolId === 'kling-video'">固定使用 Kling 官方北京 Endpoint，页面不提供覆盖入口。</small>
@@ -59,21 +59,21 @@
           <el-button :disabled="busy || !!operation || !draft" @click="inspect('discover')">发现模型</el-button>
           <el-button v-if="operation" @click="resetOperation">取消检查</el-button>
         </div>
-        <p v-if="notice" class="notice" role="status">{{ notice }}</p>
-        <p v-if="error" class="formError" role="alert">{{ error }}</p>
+        <p v-if="notice" ref="noticeEl" class="notice" role="status">{{ notice }}</p>
+        <p v-if="error" ref="errorEl" class="formError" role="alert">{{ error }}</p>
 
         <details class="advanced">
           <summary>请求设置</summary>
           <div class="fieldPair">
             <label>超时（秒）<input v-model.number="draft.timeout" type="number" min="1" max="600" /></label>
-            <label v-if="draft.protocolId !== 'kling-video'">重试次数<input v-model.number="draft.retries" type="number" min="0" max="5" /></label>
-            <small v-else>Kling 不自动重试；不确定结果只查询原任务。</small>
+            <label v-if="draft.protocolId !== 'kling-video' && draft.protocolId !== 'happywan-video'">重试次数<input v-model.number="draft.retries" type="number" min="0" max="5" /></label>
+            <small v-else>{{ draft.protocolId === "kling-video" ? "Kling" : "HappyWan" }} 不自动重试；不确定结果只查询原任务。</small>
           </div>
           <div v-if="draft.protocolId === 'anthropic-messages'" class="fieldPair">
             <label>Anthropic 版本<el-input v-model="draft.anthropicVersion" maxlength="32" /></label>
             <label>Anthropic Beta<el-input v-model="draft.anthropicBeta" maxlength="200" /></label>
           </div>
-          <label v-else-if="draft.protocolId !== 'kling-video'">OpenAI 组织 ID<el-input v-model="draft.organization" maxlength="128" /></label>
+          <label v-else-if="draft.protocolId !== 'kling-video' && draft.protocolId !== 'happywan-video'">OpenAI 组织 ID<el-input v-model="draft.organization" maxlength="128" /></label>
           <div class="headerTitle">
             <b>自定义请求头</b>
             <el-button link :disabled="busy" @click="draft.headers.push({ name: '', value: '' })">
@@ -111,6 +111,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { IconLock, IconPlus, IconTrash, IconX } from "@tabler/icons-vue";
 import {
   canonicalEffectiveEndpoint,
@@ -169,6 +170,8 @@ const secret = ref("");
 const keyAction = ref<"preserve" | "replace" | "clear">("preserve");
 const operation = shallowRef<AbortController>();
 const nameInput = ref<{ focus?: () => void }>();
+const noticeEl = ref<HTMLElement>();
+const errorEl = ref<HTMLElement>();
 const formId = useId();
 
 const endpointPreview = computed(() => {
@@ -182,8 +185,8 @@ const endpointPreview = computed(() => {
 const endpointChanged = computed(() => !!draft.value && !!originalEndpoint.value
   && !endpointSemanticallyEqual(draft.value.protocolId, originalEndpoint.value, draft.value.endpoint));
 const credentialLabel = computed(() => draft.value?.keyStatus === "unavailable"
-  ? "密钥不可解锁，请替换或清除"
-  : draft.value?.keyStatus === "stored" ? "保留已保护的密钥" : "未设置");
+  ? translate("密钥不可解锁，请替换或清除")
+  : draft.value?.keyStatus === "stored" ? translate("保留已保护的密钥") : translate("未设置"));
 
 function headersFromConfig(config: Record<string, JsonValue>) {
   if (!Array.isArray(config.headers)) return [];
@@ -300,13 +303,13 @@ function protocolChanged() {
 function configFromForm(value: ConnectionForm): Record<string, JsonValue> {
   const config: Record<string, JsonValue> = {
     timeout: value.timeout,
-    retries: value.protocolId === "kling-video" ? 0 : value.retries,
+    retries: value.protocolId === "kling-video" || value.protocolId === "happywan-video" ? 0 : value.retries,
     headers: value.headers.map(header => ({ name: header.name, value: header.value })),
   };
   if (value.protocolId === "anthropic-messages") {
     config.anthropicVersion = value.anthropicVersion;
     config.anthropicBeta = value.anthropicBeta;
-  } else if (value.protocolId !== "kling-video") {
+  } else if (value.protocolId !== "kling-video" && value.protocolId !== "happywan-video") {
     config.organization = value.organization;
   }
   return config;
@@ -324,7 +327,7 @@ async function inspect(action: "discover" | "test") {
   if (!draft.value || operation.value) return;
   const owner = operation.value = new AbortController();
   error.value = "";
-  notice.value = action === "test" ? "正在测试连接…" : "正在发现模型…";
+  notice.value = action === "test" ? translate("正在测试连接…") : translate("正在发现模型…");
   if (action === "test") {
     emit("testResult", { connectionId: draft.value.id, result: { state: "testing" } });
   }
@@ -340,11 +343,17 @@ async function inspect(action: "discover" | "test") {
       const existing = new Set([...models.value, ...discoveredModels.value].map(model => `${model.id}:${model.remoteModelId}`));
       const additions = result.models.filter(model => !existing.has(`${model.id}:${model.remoteModelId}`));
       discoveredModels.value.push(...additions.map(model => ({ ...model, selected: true })));
-      const sourceLabel = result.source === "synthetic" ? "本机模拟发现"
-        : result.source === "builtin" ? "内置目录读取" : "发现";
-      notice.value = additions.length ? `${sourceLabel}到 ${additions.length} 个模型，请选择后保存连接。` : "没有新的模型。";
+      notice.value = !additions.length
+        ? translate("没有新的模型。")
+        : result.source === "synthetic"
+          ? translate("配置预览列出 {0} 个模型，请选择后保存连接。", [additions.length])
+          : result.source === "builtin"
+            ? translate("内置目录读取到 {0} 个模型，请选择后保存连接。", [additions.length])
+            : translate("发现 {0} 个模型，请选择后保存连接。", [additions.length]);
+    } else if (action === "test" && result.source === "synthetic" && result.success !== false) {
+      notice.value = nativeCatalog ? translate("配置检查通过，未连接真实服务。") : translate("当前为配置预览，尚未验证真实连接。");
     } else {
-      notice.value = result.message || result.output || "连接检查完成。";
+      notice.value = result.message || result.output || translate("连接检查完成。");
     }
     if (action === "test") {
       emit("testResult", {
@@ -357,7 +366,7 @@ async function inspect(action: "discover" | "test") {
       });
     }
   } catch (cause) {
-    const message = cause instanceof Error ? cause.message : "连接检查失败。";
+    const message = cause instanceof Error ? cause.message : translate("连接检查失败。");
     if (!owner.signal.aborted) {
       error.value = message;
       if (action === "test" && draft.value) {
@@ -366,7 +375,15 @@ async function inspect(action: "discover" | "test") {
     }
   } finally {
     if (operation.value === owner) operation.value = undefined;
+    revealMessage();
   }
+}
+// 测试/发现结果位于抽屉正文末尾；抽屉高度有限时把它滚入可视区，避免用户看不到反馈。
+function revealMessage() {
+  void nextTick(() => {
+    const target = error.value ? errorEl.value : notice.value ? noticeEl.value : undefined;
+    target?.scrollIntoView({ block: "nearest" });
+  });
 }
 function submit() {
   if (!draft.value || busy) return;
@@ -392,112 +409,19 @@ function submit() {
       ...(keyAction.value === "replace" ? { secret: secret.value } : {}),
     });
   } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : "模型连接配置无效。";
+    error.value = cause instanceof Error ? cause.message : translate("模型连接配置无效。");
+    revealMessage();
   }
 }
 function showError(message: string) {
   error.value = message;
+  revealMessage();
 }
 
 onBeforeUnmount(resetOperation);
 defineExpose({ open, reopen, close, showError });
 </script>
 
-<!--
-<template>
-  <transition name="editorSlide">
-    <aside v-if="visible" class="sideEditor connectionEditor" aria-label="模型连接编辑">
-      <header class="editorHead">
-        <div><h4>{{ originalId ? "编辑模型连接" : "新增连接" }}</h4><p>配置连接身份、凭据和请求参数。</p></div>
-        <el-button text circle :disabled="busy" aria-label="关闭连接编辑" @click="close"><icon-x :size="18" /></el-button>
-      </header>
-
-      <form :id="formId" class="editorBody" @submit.prevent="submit">
-        <label>连接名称
-          <el-input ref="nameInput" v-model="draft.name" maxlength="160" autocomplete="off" placeholder="例如：本机模拟 OpenAI" />
-        </label>
-        <label>协议类型
-          <select v-model="draft.protocolId" :disabled="!!originalId" @change="protocolChanged">
-            <option v-for="protocol in protocolOptions" :key="protocol.id" :value="protocol.id">
-              {{ protocol.family }} · {{ protocol.displayName }}
-            </option>
-          </select>
-          <small v-if="originalId">协议身份创建后不可切换；如需更换协议，请新建连接。</small>
-        </label>
-        <label>Endpoint
-          <el-input v-if="draft.protocolId === 'kling-video'" :modelValue="draft.endpoint" readonly aria-label="Kling 固定 Endpoint">
-            <template #suffix><icon-lock :size="15" /></template>
-          </el-input>
-          <el-input v-else v-model="draft.endpoint" maxlength="2048" placeholder="https://provider.example.test/v1" autocomplete="off" spellcheck="false" />
-          <small v-if="draft.protocolId === 'kling-video'">固定使用 Kling 官方北京 Endpoint，页面不提供覆盖入口。</small>
-          <small v-else-if="endpointPreview">有效地址：<code>{{ endpointPreview }}</code></small>
-        </label>
-        <small v-if="originalEndpoint && endpointChanged && keyAction === 'preserve'" class="fieldWarning">
-          Endpoint 的有效语义发生变化，保存时会清除旧 Key。
-        </small>
-
-        <div class="fieldPair">
-          <label>API Key
-            <select v-model="keyAction" :disabled="!nativeCatalog">
-              <option value="preserve">{{ credentialLabel }}</option>
-              <option value="replace">设置新密钥</option>
-              <option value="clear">清除密钥</option>
-            </select>
-          </label>
-          <label v-if="keyAction === 'replace'">新 API Key
-            <input v-model="secret" type="password" maxlength="4096" autocomplete="new-password" spellcheck="false" />
-          </label>
-        </div>
-        <small class="securityHint"><icon-lock :size="14" />密钥不会进入模型配置快照，也不会在页面中重新显示。</small>
-
-        <div class="editorActions">
-          <el-button :disabled="busy || !!operation || !draft" @click="inspect('test')">测试连接</el-button>
-          <el-button :disabled="busy || !!operation || !draft" @click="inspect('discover')">发现模型</el-button>
-          <el-button v-if="operation" @click="resetOperation">取消检查</el-button>
-        </div>
-        <p v-if="notice" class="notice" role="status">{{ notice }}</p>
-        <p v-if="error" class="formError" role="alert">{{ error }}</p>
-
-        <details class="advanced">
-          <summary>请求设置</summary>
-          <div class="fieldPair">
-            <label>超时（秒）<input v-model.number="draft.timeout" type="number" min="1" max="600" /></label>
-            <label v-if="draft.protocolId !== 'kling-video'">重试次数<input v-model.number="draft.retries" type="number" min="0" max="5" /></label>
-            <small v-else>Kling 不自动重试；不确定结果只查询原任务。</small>
-          </div>
-          <div v-if="draft.protocolId === 'anthropic-messages'" class="fieldPair">
-            <label>Anthropic 版本<el-input v-model="draft.anthropicVersion" maxlength="32" /></label>
-            <label>Anthropic Beta<el-input v-model="draft.anthropicBeta" maxlength="200" /></label>
-          </div>
-          <label v-else-if="draft.protocolId !== 'kling-video'">OpenAI 组织 ID<el-input v-model="draft.organization" maxlength="128" /></label>
-          <div class="headerTitle">
-            <b>自定义请求头</b>
-            <el-button link :disabled="busy" @click="draft.headers.push({ name: '', value: '' })"><icon-plus :size="14" />添加</el-button>
-          </div>
-          <div v-for="(header, index) in draft.headers" :key="index" class="headerRow">
-            <el-input v-model="header.name" aria-label="请求头名称" placeholder="名称" />
-            <el-input v-model="header.value" aria-label="请求头值" placeholder="值（不含凭据）" />
-            <el-button text circle :aria-label="`移除请求头 ${index + 1}`" @click="draft.headers.splice(index, 1)">
-              <icon-trash :size="15" />
-            </el-button>
-          </div>
-        </details>
-
-        <div v-if="discoveredModels.length" class="discoveredModels">
-          <b>待加入模型</b>
-          <span v-for="model in discoveredModels" :key="`${model.id}:${model.remoteModelId}`">{{ model.displayName || model.remoteModelId }}</span>
-          <small>保存连接后同步加入模型目录。</small>
-        </div>
-      </form>
-
-      <footer class="editorFooter">
-        <el-button :disabled="busy" @click="close">取消</el-button>
-        <el-button class="primaryAction" type="primary" :disabled="busy" :loading="busy" nativeType="submit" :form="formId">保存连接</el-button>
-      </footer>
-    </aside>
-  </transition>
-</template>
--->
 
 <style scoped lang="scss">
 .sideEditor {
@@ -509,8 +433,7 @@ defineExpose({ open, reopen, close, showError });
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: min(390px, 100%);
-  height: calc(72vh - 170px);
-  min-height: 420px;
+  height: calc(72vh - 118px);
   max-height: 760px;
   min-height: 0;
   border-left: 1px solid var(--el-border-color-lighter);

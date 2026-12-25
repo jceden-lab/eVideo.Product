@@ -1,0 +1,78 @@
+{
+  "task": "EVIDEO-V2-R3-MINIMAL-ISOLATION-IMPLEMENTATION",
+  "capturedAt": "2026-12-21T10:15:00+08:00",
+  "environment": "开发机 (Windows x64, 锁定 Bun 1.4.4, Node v24.19.0)；未在干净机或独立 Windows 环境执行安装/卸载",
+  "gitBaseline": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "upstream": "origin/V1.0.0.0_dev",
+    "aheadBehind": "9/0",
+    "r3aWorkProtected": true,
+    "protectedWebFilesUnchanged": "16/16"
+  },
+  "tests": {
+    "r3MinimalIsolation": 10,
+    "r3aProductIdentity": 15,
+    "controlledModelSafety_R2": 11,
+    "creativePlanV2": 20,
+    "creativeRuns": 21,
+    "klingVideo45AndVerificationTools": 12,
+    "toonflowGatewayPolicy": 9,
+    "nodePolicy": 13,
+    "projectModel": 7,
+    "m0Migration": 6,
+    "editing": 12,
+    "editingC3": 4
+  },
+  "typecheck": {
+    "server": "pass",
+    "web": "pass",
+    "desktop": "pass"
+  },
+  "builds": {
+    "server": "pass",
+    "web": "pass (via desktop build)",
+    "desktopV1": "pass (build/desktop/app)",
+    "desktopV2": "pass (build/desktop/products/v2/app, --profile v2)",
+    "packageV1": {
+      "result": "pass",
+      "installer": "toonflow/build/desktop/artifacts/eVideo-Setup-1.0.0-Offline.exe",
+      "sha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+      "receipt": "receipts/v1-build-receipt.json"
+    },
+    "packageV2": {
+      "result": "pass",
+      "installer": "toonflow/build/desktop/products/v2/artifacts/eVideo-V2-Setup-2.0.0-Offline.exe",
+      "sha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+      "receipt": "receipts/v2-build-receipt.json"
+    }
+  },
+  "packageIdentityFacts": {
+    "v1": {
+      "folder": "eVideo",
+      "metadataName": "eVideo",
+      "versionJsonName": "eVideo",
+      "displayName": "eVideo",
+      "identifier": "local.evideo.desktop",
+      "channel": "stable",
+      "version": "1.0.0",
+      "installerProductName": "eVideo",
+      "installerProductVersion": "1.0.0"
+    },
+    "v2": {
+      "folder": "eVideoV2",
+      "metadataName": "eVideo V2",
+      "versionJsonName": "eVideoV2",
+      "displayName": "eVideo V2",
+      "identifier": "local.evideo.desktop.v2",
+      "channel": "stable",
+      "version": "2.0.0",
+      "installerProductName": "eVideo V2",
+      "installerProductVersion": "2.0.0"
+    }
+  },
+  "limitations": [
+    "未执行真实 Windows 安装、双版本同时安装/启动、卸载及卸载后运行验证：当前开发机没有独立干净的 Windows 验收环境，且本轮未授权在宿主用户配置上运行 NSIS 安装器。已构建并静态/身份校验 V1/V2 离线安装包，未启动安装或卸载。",
+    "windowsUpdater 仍保留上游 local.toonflow.desktop 校验；Windows eVideo 继续使用禁用自动更新的 stub，V2 同样不启用联网更新。"
+  ]
+}

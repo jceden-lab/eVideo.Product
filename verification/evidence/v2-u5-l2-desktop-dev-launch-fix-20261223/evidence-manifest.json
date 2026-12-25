@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T07:28:48.150Z",
+  "files": [
+    {
+      "path": "data/changes.json",
+      "bytes": 748,
+      "sha256": "ea0f0fcc03194c531864b033721261603a123a948b049224a1ea372f6305d11c"
+    },
+    {
+      "path": "data/desktop-launch-state.json",
+      "bytes": 993,
+      "sha256": "20b7a6abe4cb38f02dffde04636921565b9dd9e591837eca461f78f11a559601"
+    },
+    {
+      "path": "data/final-worktree.json",
+      "bytes": 14835,
+      "sha256": "16ed6accc9d250680bfb6f2895ac5d7297c3a384fa232cb620f3331b7c52094b"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 2804,
+      "sha256": "1f5611983282f83d303663c951ab18688a4fce7161934d0b120026b8f01aa205"
+    },
+    {
+      "path": "logs/01-owner-dev-launch-failure-excerpt.txt",
+      "bytes": 1003,
+      "sha256": "5607dae931a9282bee006266da26c73c977578511557d1780a5e73ce4ef81718"
+    },
+    {
+      "path": "logs/02-r3a-product-identity-tests.txt",
+      "bytes": 1444,
+      "sha256": "3bab59442444e26ecd0bd6eb8e225add50113b5b041be73c5015f55b2e8c6483"
+    },
+    {
+      "path": "logs/03-dev-output-identity-check.txt",
+      "bytes": 56,
+      "sha256": "8ca9ef0ad9b5ac9fdccf97670ad3d6122bc56def0a98d67aaf4de2b9611dcead"
+    },
+    {
+      "path": "logs/04-desktop-dev-launch-after-fix-excerpt.txt",
+      "bytes": 778,
+      "sha256": "c2c8227950dd7b2a768774fec566ef6ffc6a1322dbda3f0c616ae3f5819f3a12"
+    }
+  ]
+}

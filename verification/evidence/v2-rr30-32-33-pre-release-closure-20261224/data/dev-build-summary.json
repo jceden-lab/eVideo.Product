@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-24T12:29:47.9411866+08:00",
+  "finishedAt": "2026-12-24T12:30:25.6935404+08:00",
+  "buildComplete": true,
+  "exitCode": 1,
+  "exitNote": "dev build produced output; the harness terminated the auto-launched launcher",
+  "syntheticTestModelsEnabled": false,
+  "killedAutoLaunched": [
+    "28504:launcher.exe",
+    "28504:launcher.exe"
+  ],
+  "repoSettingsUnchanged": true,
+  "repoSettingsSha256Before": "2470C2D423D6B8CFC3D43052273B0CF6316387FD95DE777AA8D33A0C7C446917",
+  "repoSettingsSha256After": "2470C2D423D6B8CFC3D43052273B0CF6316387FD95DE777AA8D33A0C7C446917",
+  "repoCreativeRunsUnchanged": true,
+  "repoCreativeRunsFiles": 4
+}

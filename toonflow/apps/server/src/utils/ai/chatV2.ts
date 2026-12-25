@@ -95,10 +95,28 @@ export function resolveLocalChatModel(
   });
   assertModelExecutionAllowed({
     executionKind: execution.executionKind,
+    capabilityId: execution.capabilityId,
     connectionId: connection.id,
     protocolId: connection.protocolId,
     endpoint: connection.endpoint,
   });
+  // Vision 独立于 Chat：只有模型在目录中显式声明 `vision` 能力（并解析到真实协议适配器）时，
+  // 才向该模型发送图片内容。未声明时由 Agent 运行时明确拒绝图片附件，而不是静默丢弃或误发。
+  if (selected.supportsVision) {
+    const visionExecution = createExecutionSnapshot(snapshot.catalog, {
+      connectionId: providerId,
+      modelId,
+      capabilityId: "vision",
+      buildScope: snapshot.buildScope,
+    });
+    assertModelExecutionAllowed({
+      executionKind: visionExecution.executionKind,
+      capabilityId: visionExecution.capabilityId,
+      connectionId: connection.id,
+      protocolId: connection.protocolId,
+      endpoint: connection.endpoint,
+    });
+  }
   const timeoutSeconds = typeof connection.config.timeout === "number" ? connection.config.timeout : 60;
   const headers = connectionHeaders(snapshot, providerId);
   const modelReference: ChatModelReferenceState = {
@@ -146,5 +164,6 @@ export function resolveLocalChatModel(
     timeoutMs: timeoutSeconds * 1000,
     modelReference,
     adapterId: execution.adapterId,
+    supportsVision: selected.supportsVision,
   };
 }

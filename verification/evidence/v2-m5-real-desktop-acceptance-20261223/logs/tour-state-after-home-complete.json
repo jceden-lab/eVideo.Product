@@ -1,0 +1,91 @@
+[
+  {
+    "file": "000003.log",
+    "mtime": "2026-12-23T12:54:02.224Z",
+    "encoding": "utf8",
+    "state": {
+      "version": 1,
+      "campaigns": {
+        "home": {
+          "id": "home",
+          "revision": 1,
+          "completedRevision": 0,
+          "skippedRevision": 0,
+          "autoShownRevision": 1,
+          "manualReplays": 0,
+          "autoShownAt": 1798030081693
+        }
+      }
+    }
+  },
+  {
+    "file": "000003.log",
+    "mtime": "2026-12-23T12:54:02.224Z",
+    "encoding": "utf8",
+    "state": {
+      "version": 1,
+      "campaigns": {
+        "home": {
+          "id": "home",
+          "revision": 1,
+          "completedRevision": 0,
+          "skippedRevision": 0,
+          "autoShownRevision": 1,
+          "autoShownAt": 1798030081693,
+          "manualReplays": 0,
+          "progress": {
+            "revision": 1,
+            "stepId": "project",
+            "stepIndex": 1,
+            "updatedAt": 1798030423056
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "000003.log",
+    "mtime": "2026-12-23T12:54:02.224Z",
+    "encoding": "utf8",
+    "state": {
+      "version": 1,
+      "campaigns": {
+        "home": {
+          "id": "home",
+          "revision": 1,
+          "completedRevision": 0,
+          "skippedRevision": 0,
+          "autoShownRevision": 1,
+          "autoShownAt": 1798030081693,
+          "manualReplays": 0,
+          "progress": {
+            "revision": 1,
+            "stepId": "canvas",
+            "stepIndex": 3,
+            "updatedAt": 1798030432620
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "000003.log",
+    "mtime": "2026-12-23T12:54:02.224Z",
+    "encoding": "utf8",
+    "state": {
+      "version": 1,
+      "campaigns": {
+        "home": {
+          "id": "home",
+          "revision": 1,
+          "completedRevision": 1,
+          "skippedRevision": 0,
+          "autoShownRevision": 1,
+          "autoShownAt": 1798030081693,
+          "manualReplays": 0,
+          "completedAt": 1798030437217
+        }
+      }
+    }
+  }
+]

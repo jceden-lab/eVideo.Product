@@ -1,0 +1,17 @@
+﻿{
+    "capturedAt":  "2026-12-24T23:40:35.7210215+08:00",
+    "before":  {
+                   "C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\Temp":  false,
+                   "C:\\Windows\\SysWOW64\\config\\systemprofile\\AppData\\Local\\Temp":  false
+               },
+    "after":  {
+                  "C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\Temp":  {
+                                                                                             "acl":  "NT AUTHORITY\\SYSTEM Allow  FullControl | BUILTIN\\Administrators Allow  FullControl",
+                                                                                             "exists":  true
+                                                                                         },
+                  "C:\\Windows\\SysWOW64\\config\\systemprofile\\AppData\\Local\\Temp":  {
+                                                                                             "acl":  "NT AUTHORITY\\SYSTEM Allow  FullControl | BUILTIN\\Administrators Allow  FullControl",
+                                                                                             "exists":  true
+                                                                                         }
+              }
+}

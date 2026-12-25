@@ -1,0 +1,16 @@
+bun test v1.4.4 (38afee6c8)
+
+..\verification\klingVideo45.test.ts:
+(pass) Kling 4.5 Profile、模型投影与参数边界独立于 Video 4.0 [0.85ms]
+(pass) Text to Video 使用 4.5 专用请求结构，480p 不自动转换为最终视频 [31.12ms]
+(pass) Image to Video 将本地首帧映射为 contents，并支持 45 秒 1080p [11.49ms]
+(pass) 4.5 在提交前拒绝 720p、越界时长、不支持比例和非 director 模式 [3.34ms]
+(pass) 首帧校验拒绝过小、异常宽高比、非 JPEG/PNG 和超过 30 MB 的图片 [25.53ms]
+(pass) 查询失败进入 unknown，重启恢复只查询外部任务 ID，不重复 POST [7.97ms]
+(pass) 提交响应丢失保留 external_task_id，重启后按该 ID 查询原任务 [1711.44ms]
+(pass) Kling 结果下载依赖校验域名、公网解析并返回已验证媒体 [1.56ms]
+
+ 8 pass
+ 0 fail
+Ran 8 tests across 1 file. [2.24s]
+[exit=0]

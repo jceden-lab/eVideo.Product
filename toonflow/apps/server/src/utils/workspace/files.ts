@@ -111,9 +111,42 @@ export function isWithin(root: string, path: string) {
   return offset !== ".." && !offset.startsWith(`..${sep}`) && !isAbsolute(offset);
 }
 
-export async function resolveWorkspaceFile(req: Request, directory: string, path: string) {
+export async function resolveWorkspaceFile(req: Request, directory: string, path: string, allowMissingParents = false) {
   const root = await resolveWorkspace(req, directory);
-  return resolveWorkspacePath(root, path);
+  return resolveWorkspacePath(root, path, allowMissingParents);
+}
+
+/**
+ * 新建文件前初始化缺失的目标目录（M5 D-01）。
+ *
+ * 只在工作区根目录内逐级创建缺失目录：任何一级已存在但不是普通目录（符号链接 / 文件）都拒绝，
+ * 创建完成后用 realpath 复核最终目录仍在工作区根目录内，避免经符号链接逃逸。
+ * 不覆盖、不删除任何已有内容；目录已存在时直接返回。
+ */
+export async function ensureWorkspaceDirectory(root: string, path: string) {
+  const parent = dirname(path);
+  if (!isWithin(root, parent)) throw Object.assign(new Error("只能操作当前工作区内的文件"), { status: 403 });
+  const parts = relative(root, parent).split(sep).filter(part => part && part !== ".");
+  let current = root;
+  for (const part of parts) {
+    current = resolve(current, part);
+    const info = await lstat(current).catch((err: NodeJS.ErrnoException) => { if (err.code === "ENOENT") return null; throw err; });
+    if (info) {
+      if (info.isSymbolicLink()) throw Object.assign(new Error("不能通过符号链接操作文件"), { status: 403 });
+      if (!info.isDirectory()) throw Object.assign(new Error("目标路径上已有同名文件，无法在这里新建文件夹"), { status: 409, code: "EPATHBLOCKED" });
+      continue;
+    }
+    try { await mkdir(current); }
+    catch (error) {
+      // ACT: 并发创建同一目录时只接受“另一个请求已建好普通目录”，其余错误原样抛出。
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      const raced = await lstat(current).catch((err: NodeJS.ErrnoException) => { if (err.code === "ENOENT") return null; throw err; });
+      if (!raced || raced.isSymbolicLink() || !raced.isDirectory()) throw Object.assign(new Error("目标目录无法创建"), { status: 409, code: "EPATHBLOCKED" });
+    }
+  }
+  const actual = await realpath(parent);
+  if (!isWithin(root, actual)) throw Object.assign(new Error("只能操作当前工作区内的文件"), { status: 403 });
+  return actual;
 }
 
 export async function resolveWorkspacePath(root: string, path: string, allowMissingParents = false) {

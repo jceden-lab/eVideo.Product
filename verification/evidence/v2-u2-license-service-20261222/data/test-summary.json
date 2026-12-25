@@ -1,0 +1,35 @@
+{
+  "task": "EVIDEO-V2-U2-CENTRAL-LICENSE-SERVICE",
+  "capturedAt": "2026-12-22T12:02:00+08:00",
+  "environment": "开发机 (Windows x64, 锁定 Bun 1.4.4, Node v24.19.0)；隔离临时数据目录 + 回环 HTTP + 合成账号/设备；未做正式公网部署，未做干净机安装",
+  "tests": {
+    "licenseService（U2 新增，23 用例）": "23 pass / 0 fail",
+    "controlledModelSafety（R2 闸门回归）": "11 pass / 0 fail",
+    "verificationTools": "4 pass / 0 fail",
+    "creativePlanV2": "20 pass / 0 fail",
+    "creativeRuns": "21 pass / 0 fail",
+    "klingVideo45": "8 pass / 0 fail",
+    "m0Migration": "6 pass / 0 fail",
+    "projectModel": "7 pass / 0 fail",
+    "r3MinimalIsolation": "12 pass / 0 fail",
+    "r3aProductIdentity": "15 pass / 0 fail",
+    "editing": "12 pass / 0 fail",
+    "editingC3": "4 pass / 0 fail（首次运行 1 项“进度轮询”时序抖动失败，日志保留在 logs/test-editingC3-first-run.txt；单独复跑 4/4 通过，与本轮改动无关）",
+    "node policy（creativePolicy + localGatewayPolicy）": "13 pass / 0 fail"
+  },
+  "typecheck": { "licenseServer": "pass（tsc --noEmit，退出码 0）" },
+  "build": { "licenseServer": "pass（bun build → build/index.js 1.38MB，已被 .gitignore 忽略）" },
+  "smoke": {
+    "tool": "verification/licenseServiceSmoke.ts",
+    "exit": 0,
+    "steps": 17,
+    "listening": "127.0.0.1:<随机回环端口>",
+    "dataDirectoryIsolated": true,
+    "logsSanitized": true
+  },
+  "doctor": { "exit": 0, "bunMatchesLock": true, "productVerificationImports": [] },
+  "notes": [
+    "既有测试按仓库既有方式逐文件独立进程运行；同进程一次运行多个文件会因共享 process.env / 模块状态出现假失败（本轮已复核：单文件运行全部通过）",
+    "本轮未执行 commit、push、打包、安装、公网部署或真实模型调用"
+  ]
+}

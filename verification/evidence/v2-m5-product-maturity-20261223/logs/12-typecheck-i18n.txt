@@ -1,0 +1,4 @@
+$ bun run --cwd toonflow/packages/i18n typecheck
+$ tsc --noEmit
+
+exit=0

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "inspectedAt": "2026-12-24T16:11:07.124Z",
+  "note": "Read-only copy. No token hashes, password hashes or secrets are selected or written.",
+  "copyFiles": [
+    {
+      "name": "license.sqlite",
+      "bytes": 110592
+    },
+    {
+      "name": "license.sqlite-shm",
+      "bytes": 32768
+    },
+    {
+      "name": "license.sqlite-wal",
+      "bytes": 206032
+    }
+  ],
+  "tableCounts": {
+    "licenseAccessToken": 1,
+    "licenseAuditLog": 6,
+    "licenseDevice": 1,
+    "licenseEntitlement": 3,
+    "licenseSchemaMigration": 1,
+    "licenseSession": 1,
+    "licenseTenant": 1,
+    "licenseUser": 3
+  },
+  "accessTokenRows": 1,
+  "users": [
+    {
+      "userId": "6b433e38-ea94-4a36-b4f9-5a0bb7deab2e",
+      "userName": "evideo-aurora",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 1798128629438,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    },
+    {
+      "userId": "a97f23c2-7193-4c00-ae51-a983ac200ff1",
+      "userName": "evideo-harbor",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 0,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    },
+    {
+      "userId": "a8f660ee-bf30-44f0-841a-43bacf3d6489",
+      "userName": "evideo-lumen",
+      "status": "active",
+      "failedAttempts": 0,
+      "lastLoginAt": 0,
+      "expiresAt": 1798707420000,
+      "tenantName": "eVideo 交付用户",
+      "tenantStatus": "active"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "7436a4fd-92f4-4f80-80cb-bc3d2f3ef35d",
+      "userName": "evideo-aurora",
+      "name": "eVideo V2 adee8ce1-758c-4424-8bd9-8dcea5230fec",
+      "platform": "win32-x64",
+      "slot": 1,
+      "status": "active",
+      "activatedAt": 1798128629304,
+      "lastSeenAt": 1798128629304,
+      "revokedAt": 0
+    }
+  ],
+  "sessionsByUser": [
+    {
+      "userName": "evideo-aurora",
+      "total": 1,
+      "active": 1,
+      "latestCreatedAt": 1798128629438,
+      "latestRefreshedAt": 0
+    }
+  ],
+  "auditActionCounts": [
+    {
+      "action": "auth.login",
+      "c": 1
+    },
+    {
+      "action": "device.activate",
+      "c": 1
+    },
+    {
+      "action": "tenant.create",
+      "c": 1
+    },
+    {
+      "action": "user.create",
+      "c": 3
+    }
+  ],
+  "recentAudit": [
+    {
+      "actorType": "user",
+      "action": "device.activate",
+      "targetType": "device",
+      "createdAt": 1798128629443
+    },
+    {
+      "actorType": "user",
+      "action": "auth.login",
+      "targetType": "user",
+      "createdAt": 1798128629442
+    },
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620773
+    },
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620669
+    },
+    {
+      "actorType": "admin",
+      "action": "user.create",
+      "targetType": "user",
+      "createdAt": 1798102620563
+    },
+    {
+      "actorType": "admin",
+      "action": "tenant.create",
+      "targetType": "tenant",
+      "createdAt": 1798102620416
+    }
+  ]
+}

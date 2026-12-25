@@ -1,0 +1,75 @@
+{
+  "comparedAt": "2026-12-25T00:34:31.7176672+08:00",
+  "checks": [
+    {
+      "name": "protectedProcesses",
+      "equal": true,
+      "detail": "9544=9544/12/23/2026 15:34:14 46032=46032/12/24/2026 16:12:17"
+    },
+    {
+      "name": "listeners",
+      "equal": true,
+      "detail": "[{\"localAddress\":\"127.0.0.1\",\"localPort\":8092,\"owningProcess\":9544},{\"localAddress\":\"192.168.2.90\",\"localPort\":8443,\"owningProcess\":46032}]"
+    },
+    {
+      "name": "health",
+      "equal": true,
+      "detail": "https=200 loopback=200"
+    },
+    {
+      "name": "servedLeafCertificate",
+      "equal": true,
+      "detail": "4B3BBD49C3965A8278D3296A08312EDA50EB0093"
+    },
+    {
+      "name": "caPublicCertificate",
+      "equal": true,
+      "detail": "f87b8962c79331967e0e85d34ec3b3815aa43b9d521d77be0905cdc9c8ae2b91"
+    },
+    {
+      "name": "networkIpDhcpRoutes",
+      "equal": true,
+      "detail": "ip=192.168.2.90 leaseExpires=12/25/2026 07:32:37"
+    },
+    {
+      "name": "firewall",
+      "equal": true,
+      "detail": "[{\"name\":\"Domain\",\"enabled\":0},{\"name\":\"Private\",\"enabled\":0},{\"name\":\"Public\",\"enabled\":0}]"
+    },
+    {
+      "name": "environment",
+      "equal": true,
+      "detail": "{\"machineNodeUseSystemCa\":null,\"userNodeTlsRejectUnauthorized\":null,\"userNodeExtraCaCerts\":null,\"userNodeUseSystemCa\":\"1\",\"userEvLicenseServiceUrl\":null}"
+    },
+    {
+      "name": "certificateStores",
+      "equal": true,
+      "detail": "{\"LocalMachine\\\\Root\":{\"count\":55},\"LocalMachine\\\\CA\":{\"count\":19},\"LocalMachine\\\\My\":{\"count\":1},\"CurrentUser\\\\Root\":{\"count\":62},\"CurrentUser\\\\My\":{\"count\":42},\"CurrentUser\\\\CA\":{\"count\":41}}"
+    },
+    {
+      "name": "installer",
+      "equal": true,
+      "detail": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6"
+    },
+    {
+      "name": "hyperV",
+      "equal": true,
+      "detail": "{\"generation\":2,\"name\":\"eVideoA2Offline-20261208\",\"state\":\"Off\"}"
+    },
+    {
+      "name": "hostAppData",
+      "equal": true,
+      "detail": "v2InstallDirExists=False files=5"
+    },
+    {
+      "name": "sandboxProcessesNone",
+      "equal": true,
+      "detail": "after=0"
+    },
+    {
+      "name": "gitHeadUnchanged",
+      "equal": true,
+      "detail": "V1.0.0.0_dev aeab5405adaf485846fe57a980b515734db00d8e porcelain=252->252"
+    }
+  ]
+}

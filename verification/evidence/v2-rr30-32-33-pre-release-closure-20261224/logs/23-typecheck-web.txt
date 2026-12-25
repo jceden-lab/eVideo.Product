@@ -1,0 +1,2 @@
+$ vue-tsc
+[exit=0]

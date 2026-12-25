@@ -1,0 +1,32 @@
+{
+  "task": "EVIDEO-V2-M5-ACCEPTANCE-DEFECT-CLOSURE",
+  "startedAt": "2026-12-23T21:33:00+08:00",
+  "finishedAt": "2026-12-23T22:30:00+08:00",
+  "machine": "开发机 (developer machine)",
+  "os": "Microsoft Windows 11 专业版 10.0.26300",
+  "repo": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev (ahead 9, not fetched)",
+  "worktreeBefore": { "porcelainDefault": 206, "modifiedOrStaged": 109, "untrackedEntries": 97, "staged": 0, "stash": 0 },
+  "worktreeAfter": { "porcelainDefault": 214, "modifiedOrStaged": 112, "untrackedEntries": 102, "untrackedAll": 690, "porcelainAll": 802 },
+  "concurrentWriters": "none observed: 本轮所有改动均来自本任务；未发现其他会话在同一窗口写入",
+  "toolchain": { "bun": "1.4.4 (D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe, matches packageManager bun@1.4.4)", "node": "not used" },
+  "app": {
+    "build": "dev build produced by `bun apps/desktop/scripts/build.ts dev --profile v2` at 21:48:15–21:48:56 and again 21:58:54–21:59:39 from the current working tree (data/dev-build-summary.json)",
+    "launch": "launcher.exe from build output launched directly with isolated env (WEBVIEW2_USER_DATA_FOLDER, TOONFLOW_DATA_DIR, TMP/TEMP, LOCALAPPDATA, APPDATA) and EV_LICENSE_SERVICE_URL=http://127.0.0.1:8092",
+    "localServerPortsObserved": ["127.0.0.1:63378", "127.0.0.1:63801", "127.0.0.1:63510", "127.0.0.1:63603", "127.0.0.1:58808", "127.0.0.1:57568"],
+    "note": "每次启动端口都不同（随机回环端口）；设备级状态在 acc/serverdata/settings.json 的 settings.stores 里跨进程可读"
+  },
+  "isolation": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-defect-closure-20261223",
+    "appData": "acc\\localappdata (license credentials, model catalog, user-profile)",
+    "serverData": "acc\\serverdata (settings.json 含 settings.stores)",
+    "webview2": "acc\\webview2",
+    "workspaces": ["acc\\workspaces\\dc-empty (本轮由应用创建/写入的合成空工程)"],
+    "media": "acc\\media\\旅行.mp4 (合成 40 KB 字节流)",
+    "license": "复用既有的 U5-L2 回环 internal-test 授权服务 127.0.0.1:8092（原本就在运行，本轮未改其数据目录）；设备凭据复用上一轮验收隔离目录里已激活的合成设备槽位（只读复制 licenseCredentials.json 到本轮隔离目录，未修改上一轮隔离目录）",
+    "realUserData": "未打开任何真实用户项目；%LOCALAPPDATA%\\eVideoV2\\data 与仓库 toonflow\\data 未被本轮运行修改（dev-build-summary.json 的哈希/时间戳核对）"
+  },
+  "chatModel": "本轮未配置对话模型：D-01/D-02/D-03 不需要模型；D-04/D-05/D-07 的真实桌面复测留给第二轮验收（自动化测试已覆盖其判定逻辑）"
+}

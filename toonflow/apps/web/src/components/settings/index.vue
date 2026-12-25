@@ -56,6 +56,8 @@ import { currentUser, publicWeb } from "@/stores/multiTenant";
 import http from "@/lib/http";
 import aboutPanel from "./panels/about/index.vue";
 import modelCatalogPanel from "./panels/modelCatalog/catalogPanel.vue";
+import licensePanel from "./panels/license/index.vue";
+import { licenseAvailable } from "@/lib/license";
 import { isMobile } from "@/lib/platform";
 import {
   IconSettings,
@@ -110,13 +112,14 @@ const allSettingsPanels = [
 ];
 const publicAccountPanel = { ...allSettingsPanels[0]!, get label() { return translate("账号"); } };
 const generalPanel = allSettingsPanels.find(p => p.id === "general")!;
-const localPanels = [
-  { ...generalPanel, label: "外观" },
-  { ...generalPanel, id: "canvasPreferences", label: "画布与素材", icon: IconLayoutDashboard },
-  { id: "modelCatalog", label: "模型", icon: IconPlugConnected, component: modelCatalogPanel },
-  { ...allSettingsPanels.find(p => p.id === "about")!, label: "关于" },
-];
-const settingsPanels = computed(() => windowsInternalAlpha ? localPanels : allSettingsPanels.filter(item => {
+const localPanels = computed(() => [
+  { ...generalPanel, label: translate("外观") },
+  ...(licenseAvailable ? [{ id: "license", label: translate("账号与授权"), icon: IconUserCircle, component: licensePanel }] : []),
+  { ...generalPanel, id: "canvasPreferences", label: translate("画布与素材"), icon: IconLayoutDashboard },
+  { id: "modelCatalog", label: translate("模型"), icon: IconPlugConnected, component: modelCatalogPanel },
+  { ...allSettingsPanels.find(p => p.id === "about")!, label: translate("关于") },
+]);
+const settingsPanels = computed(() => windowsInternalAlpha ? localPanels.value : allSettingsPanels.filter(item => {
   if (publicWeb.value && currentUser.value?.role === "user") return ["account", "general", "about"].includes(item.id);
   if (publicWeb.value && ["multiTenant", "deviceLink", "network", "mcp", "developer", "pluginMarket"].includes(item.id)) return false;
   return !multiTenantEnabled.value || !["languageModel", "mediaModel", "developer"].includes(item.id);

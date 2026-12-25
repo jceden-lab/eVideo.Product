@@ -98,6 +98,8 @@ type SyntheticCatalogStore = {
   save(value: unknown): CatalogSnapshotV2;
 };
 
+// 仅限 verification/ 独立验收与显式 EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS=1 的工程测试构建调用；
+// 正式桌面运行路径不得调用，避免合成连接、模型或默认值进入普通用户目录。
 export function seedSyntheticLoopbackCatalog(store: SyntheticCatalogStore, origin: string) {
   const endpoint = `${origin.replace(/\/+$/, "")}/v1`;
   const existing = store.read();
@@ -128,7 +130,6 @@ export function seedSyntheticLoopbackCatalog(store: SyntheticCatalogStore, origi
     }
   }
   const defaults = [
-    ["chat", syntheticLoopbackChatModelId],
     ["image", syntheticLoopbackImageModelId],
     ["video", syntheticLoopbackVideoModelId],
   ] as const;
@@ -142,5 +143,12 @@ export function seedSyntheticLoopbackCatalog(store: SyntheticCatalogStore, origi
       capabilityId,
       model: { connectionId: syntheticLoopbackConnectionId, modelId },
     });
+  }
+  // 对话模型：合成对话只保留为工程测试能力，不再作为正式创作入口的默认模型；
+  // 旧版本默认指向合成对话时清除默认，让用户改用自己在模型设置中配置的真实对话模型。
+  const snapshot = store.read();
+  const chatDefault = snapshot.catalog.defaults.chat;
+  if (chatDefault?.connectionId === syntheticLoopbackConnectionId && chatDefault.modelId === syntheticLoopbackChatModelId) {
+    store.save({ kind: "default", revision: snapshot.revision, capabilityId: "chat", model: null });
   }
 }

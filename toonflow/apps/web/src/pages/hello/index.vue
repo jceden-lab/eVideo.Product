@@ -3,8 +3,9 @@
     <div class="pageLanguage"><languageSelect popover /></div>
     <section class="welcomePanel" aria-labelledby="welcomeTitle">
       <div v-if="windowsInternalAlpha" class="welcomeContent localWelcome">
-        <h1 id="welcomeTitle">欢迎来到 eVideo</h1>
+        <h1 id="welcomeTitle">欢迎来到 {{ productName }}</h1>
         <el-button class="startButton" type="primary" :loading="saving" @click="completeSetup">开始使用</el-button>
+        <p class="boundaryNote">AI 创作生成的内容保存在当前项目中，与画布内容分别独立保存，目前不会自动同步。</p>
       </div>
       <div v-else-if="!multiTenantEnabled && view !== 'welcome'" class="providerContent">
         <header class="providerHeader">
@@ -41,7 +42,7 @@
 
       <footer class="pageFooter">
         <el-button v-if="!windowsInternalAlpha" class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
-        <p v-if="!windowsInternalAlpha">eVideo Windows 内测版 · 本地创作</p>
+        <p v-if="!windowsInternalAlpha">eVideo · 本地创作</p>
       </footer>
     </section>
     <div class="artPanel" :class="{ localArt: windowsInternalAlpha }" aria-hidden="true">
@@ -72,6 +73,7 @@ import frame from "@toonflow/assets/paperBoatFrame.svg";
 import bg from "./bg.vue";
 import languageSelect from "@/components/languageSelect.vue";
 import { mobileConnectionLabel } from "@/lib/mobile";
+import { productDisplayName } from "@/lib/productIdentity";
 
 const accountPanel = defineAsyncComponent(() => import("@/components/settings/panels/account/index.vue"));
 const languageModel = defineAsyncComponent(() => import("@/components/settings/panels/languageModel/index.vue"));
@@ -81,6 +83,7 @@ const view = ref<"welcome" | "custom">("welcome");
 const loggedIn = ref(!!toonflowAccountToken.value);
 const saving = ref(false);
 const router = useRouter();
+const productName = productDisplayName();
 const hello = useHelloStore();
 
 function startWithAccount() {
@@ -114,6 +117,7 @@ async function completeSetup() {
   .welcomeLabel { font: .74rem Consolas, 'Microsoft YaHei', sans-serif; letter-spacing: .15em; color: var(--el-text-color-secondary); }
   h1 { text-align: start; margin-top: 12px; }
   .description { text-align: start; max-width: 29em; }
+  .boundaryNote { margin: 18px 0 0; text-align: start; color: var(--el-text-color-secondary); font-size: 13px; line-height: 1.7; }
 }
 .hello {
   display: grid;

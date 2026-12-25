@@ -1,13 +1,15 @@
 import { crc32, deflateSync } from "node:zlib";
 import type { IsolatedMediaAdapter } from "@/utils/isolatedMediaCatalog";
-import { getStatus } from "@/utils/ffmpeg";
 
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 // ACT: 没有可用本机 FFmpeg 时的占位 MP4（仅 ftyp 容器头，不含可解码帧）；有 FFmpeg 时生成可解码的本地纯色短片。
 const placeholderMp4 = Buffer.from("00000018667479706d703432000000006d70343269736f6d", "hex");
 
 async function localSyntheticVideo(durationSeconds?: number) {
-  const tools = await getStatus().catch(() => undefined);
+  // ACT: FFmpeg 状态依赖 Server conf；仅在生成视频时加载，避免桌面入口在确定数据目录前初始化 conf。
+  const tools = await import("@/utils/ffmpeg")
+    .then(({ getStatus }) => getStatus())
+    .catch(() => undefined);
   const executable = tools?.tools.ffmpeg.path;
   if (!executable || tools?.tools.ffmpeg.error) return undefined;
   const seconds = Math.min(8, Math.max(1, Math.round(durationSeconds ?? 4)));

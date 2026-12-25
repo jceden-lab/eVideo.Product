@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-23T20:44:49.7291106+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "statusBranch": "## V1.0.0.0_dev...origin/V1.0.0.0_dev [ahead 9]",
+  "stagedCount": 0,
+  "modifiedCount": 109,
+  "untrackedCount": 635,
+  "totalEntries": 744,
+  "stashCount": 0,
+  "worktrees": [
+    "worktree E:/Project_ED/AI.Private/eVideo.Workspace/projects/eVideo.Product",
+    "HEAD aeab5405adaf485846fe57a980b515734db00d8e",
+    "branch refs/heads/V1.0.0.0_dev",
+    ""
+  ]
+}

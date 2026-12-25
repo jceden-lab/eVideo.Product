@@ -1,0 +1,12 @@
+{
+    "action":  "status",
+    "ok":  true,
+    "running":  true,
+    "health":  true,
+    "listenerAddresses":  [
+                              "127.0.0.1"
+                          ],
+    "loopbackOnly":  true,
+    "dataDirectory":  "C:\\Users\\love_\\eVideoAcceptance\\u5l2-license-internal-test-20261223",
+    "pidFilePresent":  true
+}

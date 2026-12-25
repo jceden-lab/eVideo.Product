@@ -1,0 +1,2 @@
+{"label":"T1c-system-ca-env1","bunVersion":"1.4.4","bunRevision":"38afee6c84fcf48c0edb2466aa4b27d287a59c30","url":"https://127.0.0.1:8443/api/license/health","env":{"NODE_USE_SYSTEM_CA":"1","NODE_EXTRA_CA_CERTS":"","NODE_TLS_REJECT_UNAUTHORIZED":null,"SSL_CERT_FILE":""},"caCertificateCounts":{"default":258,"system":140,"bundled":118},"caPemPresentInScope":{"default":true,"system":true,"bundled":false},"fetch":{"ok":true,"status":200,"code":200,"dataStatus":"ok"}}
+

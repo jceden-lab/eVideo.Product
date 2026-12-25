@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2026-12-25T10:02:43.4421112+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "aheadBehind": "0\t9",
+  "porcelainLines": 253,
+  "trackedModified": 124,
+  "untracked": 129,
+  "staged": 0,
+  "note": "worktree was already dirty before this round; this is a point-in-time snapshot, not a clean-tree claim"
+}

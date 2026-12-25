@@ -40,7 +40,7 @@ async function readOriginalPaths(root: string) {
 export async function assertProjectPathMutable(root: string, absolutePath: string) {
   const target = relative(resolve(root), resolve(absolutePath)).split(sep).join("/").toLowerCase();
   if (target === projectFileName) {
-    throw projectError("project.json 只能通过统一创作工程接口修改", 409, "PROJECT_FILE_PROTECTED");
+    throw projectError("工程数据请在「项目内容」中修改，不能直接编辑项目文件。", 409, "PROJECT_FILE_PROTECTED");
   }
   if (target === editRenderStagingDirectory || target.startsWith(`${editRenderStagingDirectory}/`)) {
     throw projectError("内部渲染暂存目录只能由剪辑渲染任务管理", 409, "PROJECT_RENDER_STAGING_PROTECTED");

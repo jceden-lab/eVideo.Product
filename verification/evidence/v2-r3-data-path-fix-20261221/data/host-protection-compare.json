@@ -1,0 +1,10 @@
+{
+  "hostV1InstallExists": true,
+  "hostV2InstallExists": true,
+  "hostV1Data": true,
+  "hostV2DataExists": true,
+  "uninstallV1": true,
+  "uninstallV2": true,
+  "gitHeadSame": true,
+  "allIdentical": true
+}

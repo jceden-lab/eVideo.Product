@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-21T13:19:00+08:00",
+  "question": "Can Codex on this machine create the sandbox configuration, launch Windows Sandbox, operate the in-sandbox desktop and collect results?",
+  "shell": {
+    "tool": "exec_command (PowerShell on the host, user CCTVNULL\\love_, elevated token)",
+    "canWriteFiles": true,
+    "canRunWindowsSandboxExe": false,
+    "whyNot": "C:\\Windows\\System32\\WindowsSandbox.exe does not exist; optional feature Containers-DisposableClientVM state = Disabled",
+    "canEnableFeature": "technically yes (administrator token, Enable-WindowsOptionalFeature / dism /Enable-Feature), but NOT authorized in this round and requires a host restart",
+    "canReadMappedOutputDir": true
+  },
+  "desktopControl": {
+    "tool": "mcp__cua_repl__js (cua.getState / native app AX + screenshot + input)",
+    "inventoryAtCheck": {
+      "nativeAppsListed": true,
+      "hostAppsSample": ["Google Chrome", "Microsoft Edge", "Visual Studio Code", "explorer", "Typora", "企业微信"],
+      "windowsSandboxAppPresent": false,
+      "browsers": ["Edge (extension profile)", "ChatGPT in-app browser (iab)", "Codex MCP Apps"]
+    },
+    "assessment": "CUA currently sees only host-native windows. Windows Sandbox is not installed, so there is no sandbox window to bind to and no in-sandbox desktop to operate. Once the feature is enabled and WindowsSandbox.exe is launched, the sandbox client is expected to surface as a host window that CUA could screenshot/click; keyboard capture into the sandbox VM and accessibility-tree visibility are UNVERIFIED and must not be assumed."
+  },
+  "deterministicInSandboxAutomation": {
+    "mechanism": ".wsb <LogonCommand> runs a PowerShell runner inside the sandbox at logon; inputs come from read-only mapped installer folders (C:\\EVInput\\v1, C:\\EVInput\\v2); results are written to the mapped host folder C:\\EVOutput",
+    "status": "designed only; runner script not written, configuration never launched",
+    "wouldCover": ["A install V1+V2", "B simultaneous launch", "C data isolation path probes", "D project lock contention", "E bidirectional uninstall"],
+    "knownLimits": ["GUI-launched eVideo windows still need desktop/screenshot verification via CUA", "sandbox base-image payload staging for the optional feature was not verified; enabling may need Windows Update (outbound network) or an offline source"]
+  },
+  "conclusion": "File preparation, host-side read-only checks, post-run evidence sealing and manifest verification are fully possible with current tools. Real in-sandbox acceptance is impossible until Containers-DisposableClientVM is enabled and the host restarted. No claim of real installation acceptance is made."
+}

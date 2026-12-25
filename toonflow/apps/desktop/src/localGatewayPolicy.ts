@@ -394,6 +394,12 @@ const routeGrants = {
     network: "none",
     hostPolicy: "Local project model read",
   },
+  "GET /api/product/identity": {
+    disposition: "pass",
+    authentication: "localGatewayOrigin",
+    network: "none",
+    hostPolicy: "Read-only frozen product identity projection only",
+  },
   "POST /api/project/initialize": {
     disposition: "pass",
     authentication: "localGatewayOrigin",

@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-25T02:02:02.082Z",
+  "syntheticOnly": true,
+  "devices": [
+    {
+      "userName": "r4fix-local-user",
+      "status": "active",
+      "slot": 1,
+      "activatedAt": 1798163139920,
+      "lastSeenAt": 1798163964704,
+      "revokedAt": 0
+    }
+  ],
+  "sessions": {
+    "total": 1,
+    "active": 1,
+    "lastRefreshedAt": 1798163933170
+  },
+  "auditActions": [
+    {
+      "action": "auth.login",
+      "count": 1
+    },
+    {
+      "action": "device.activate",
+      "count": 1
+    },
+    {
+      "action": "tenant.create",
+      "count": 1
+    },
+    {
+      "action": "user.create",
+      "count": 1
+    }
+  ]
+}

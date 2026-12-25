@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-23T14:15:18.3909283+08:00",
+  "addresses": [
+    "127.0.0.1"
+  ],
+  "loopbackOnly": true,
+  "listeners": [
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 8092,
+      "owningProcess": 35508
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "method": "taskkill.exe /F /T /PID 45596 (abnormal process-tree termination, no tour skip/complete/normal-exit flow)",
+  "startedAt": "2026-12-24T09:03:46.2194805+08:00",
+  "finishedAt": "2026-12-24T09:03:48.3177397+08:00",
+  "launcherPid": 45596,
+  "taskkillExitCode": 0,
+  "taskkillOutput": [
+    "SUCCESS: The process with PID 43268 (child process of PID 20872) has been terminated.",
+    "SUCCESS: The process with PID 44272 (child process of PID 20872) has been terminated.",
+    "SUCCESS: The process with PID 37768 (child process of PID 20872) has been terminated.",
+    "SUCCESS: The process with PID 9776 (child process of PID 20872) has been terminated.",
+    "SUCCESS: The process with PID 42268 (child process of PID 20872) has been terminated.",
+    "SUCCESS: The process with PID 42616 (child process of PID 28564) has been terminated.",
+    "SUCCESS: The process with PID 20872 (child process of PID 28564) has been terminated.",
+    "SUCCESS: The process with PID 28564 (child process of PID 45596) has been terminated.",
+    "SUCCESS: The process with PID 45596 (child process of PID 37120) has been terminated."
+  ],
+  "processesBefore": [
+    {
+      "pid": 45596,
+      "parentPid": 37120,
+      "name": "launcher.exe",
+      "executablePath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\launcher.exe"
+    },
+    {
+      "pid": 28564,
+      "parentPid": 45596,
+      "name": "bun.exe",
+      "executablePath": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe"
+    }
+  ],
+  "processesAfter": []
+}

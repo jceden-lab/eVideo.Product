@@ -1,0 +1,305 @@
+{
+  "capturedAt": "2026-12-21T10:17:17.2105021+08:00",
+  "readOnly": true,
+  "pathProbes": [
+    {
+      "key": "V1_install_default",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-12-10T18:52:26",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "V1_install_dev",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\dev",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-11-25T18:46:46",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "V1_runtime_cache",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\runtime",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-12-03T16:56:32",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "V1_user_data_expected",
+      "path": "C:\\Users\\love_\\AppData\\Local\\eVideo\\data",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-12-09T19:59:33",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "V2_install_default",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2\\stable",
+      "exists": false
+    },
+    {
+      "key": "V2_install_parent",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop.v2",
+      "exists": false
+    },
+    {
+      "key": "V2_user_data_expected",
+      "path": "C:\\Users\\love_\\AppData\\Local\\eVideoV2\\data",
+      "exists": false
+    },
+    {
+      "key": "V2_user_data_parent",
+      "path": "C:\\Users\\love_\\AppData\\Local\\eVideoV2",
+      "exists": false
+    },
+    {
+      "key": "upstream_toonflow_cache",
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.toonflow.desktop",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-11-30T17:11:13",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "upstream_toonflow_install",
+      "path": "E:\\SoftWare\\stable",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-11-30T17:11:11",
+      "attributes": "Directory"
+    },
+    {
+      "key": "roaming_eVideo",
+      "path": "C:\\Users\\love_\\AppData\\Roaming\\eVideo",
+      "exists": false
+    },
+    {
+      "key": "roaming_eVideoV2",
+      "path": "C:\\Users\\love_\\AppData\\Roaming\\eVideoV2",
+      "exists": false
+    },
+    {
+      "key": "program_files_eVideo",
+      "path": "C:\\Program Files\\eVideo",
+      "exists": false
+    },
+    {
+      "key": "program_files_eVideoV2",
+      "path": "C:\\Program Files\\eVideo V2",
+      "exists": false
+    },
+    {
+      "key": "acceptance_sandboxes",
+      "path": "C:\\Users\\love_\\eVideoAcceptance",
+      "exists": true,
+      "itemType": "Directory",
+      "lastWriteTime": "2026-12-18T09:22:58",
+      "attributes": "Directory, Compressed"
+    },
+    {
+      "key": "temp_install_log",
+      "path": "C:\\Users\\love_\\AppData\\Local\\Temp\\eVideoInstall.log",
+      "exists": false
+    }
+  ],
+  "registryUninstall": [
+    {
+      "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.stable",
+      "exists": true,
+      "displayName": "eVideo",
+      "displayVersion": "1.0.0",
+      "publisher": "深圳市伊登软件有限公司",
+      "installLocation": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable",
+      "uninstallString": "\"C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\UninstallNSIS.exe\"",
+      "quietUninstallString": "\"C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\UninstallNSIS.exe\" /S",
+      "displayIcon": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app.ico"
+    },
+    {
+      "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.toonflow.desktop.stable",
+      "exists": true,
+      "displayName": "Toonflow",
+      "displayVersion": "2.0.12",
+      "publisher": null,
+      "installLocation": "E:\\SoftWare\\stable",
+      "uninstallString": "\"E:\\SoftWare\\stable\\UninstallNSIS.exe\"",
+      "quietUninstallString": "\"E:\\SoftWare\\stable\\UninstallNSIS.exe\" /S",
+      "displayIcon": "E:\\SoftWare\\stable\\app\\Resources\\app.ico"
+    }
+  ],
+  "v2UninstallKeyExists": false,
+  "shortcuts": [
+    {
+      "path": "C:\\Users\\love_\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\eVideo.lnk",
+      "exists": true,
+      "targetPath": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe",
+      "workingDirectory": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\bin",
+      "lastWriteTime": "2026-12-10T18:52:26"
+    },
+    {
+      "path": "C:\\Users\\love_\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\eVideo V2.lnk",
+      "exists": false
+    },
+    {
+      "path": "E:\\Desktop\\eVideo.lnk",
+      "exists": true,
+      "targetPath": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe",
+      "workingDirectory": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\bin",
+      "lastWriteTime": "2026-12-10T18:52:26"
+    },
+    {
+      "path": "E:\\Desktop\\eVideo V2.lnk",
+      "exists": false
+    }
+  ],
+  "processesMatchingProductNames": [],
+  "existingV1": {
+    "installRoot": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable",
+    "installTreeBytes": 1053302954.0,
+    "installTreeFiles": 9514,
+    "topLevelEntries": [
+      {
+        "name": "app",
+        "itemType": "Directory",
+        "bytes": null,
+        "lastWriteTime": "2026-12-10T18:51:50"
+      },
+      {
+        "name": "data",
+        "itemType": "Directory",
+        "bytes": null,
+        "lastWriteTime": "2026-12-10T17:09:32"
+      },
+      {
+        "name": "self-extraction",
+        "itemType": "Directory",
+        "bytes": null,
+        "lastWriteTime": "2026-12-10T18:52:24"
+      },
+      {
+        "name": "WebView2",
+        "itemType": "Directory",
+        "bytes": null,
+        "lastWriteTime": "2026-11-25T16:53:12"
+      },
+      {
+        "name": ".electrobun-uninstall.json",
+        "itemType": "File",
+        "bytes": 399,
+        "lastWriteTime": "2026-12-10T18:52:26"
+      },
+      {
+        "name": "闪退请双击我兼容运行.bat",
+        "itemType": "File",
+        "bytes": 116,
+        "lastWriteTime": "2026-12-10T18:52:26"
+      },
+      {
+        "name": "eVideo.ini",
+        "itemType": "File",
+        "bytes": 123,
+        "lastWriteTime": "2026-12-10T18:52:19"
+      },
+      {
+        "name": "uninstall.exe",
+        "itemType": "File",
+        "bytes": 1298432,
+        "lastWriteTime": "2026-12-10T18:38:52"
+      },
+      {
+        "name": "UninstallNSIS.exe",
+        "itemType": "File",
+        "bytes": 59953,
+        "lastWriteTime": "2026-12-10T18:52:26"
+      }
+    ],
+    "manifestIniSha256": "0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87",
+    "electrobunUninstallJson": {
+      "schema_version": 1,
+      "install_nonce": "f5cce44cc04441d68ebb90262800cff4",
+      "identifier": "local.evideo.desktop",
+      "name": "eVideo",
+      "channel": "stable",
+      "desktop_shortcut": "E:\\Desktop\\eVideo.lnk",
+      "start_menu_shortcut": "C:\\Users\\love_\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\eVideo.lnk",
+      "install_root_name": "stable",
+      "data_path_versions": [
+        1
+      ]
+    },
+    "installDataFiles": [
+      {
+        "relativePath": "settings.json",
+        "bytes": 23607,
+        "lastWriteTime": "2026-12-10T17:09:32",
+        "sha256": "8fa05b9702232dfda366351923f89f24cb72bcf804393455a06febdc69afac78"
+      }
+    ],
+    "binariesVsR3Build": [
+      {
+        "file": "startupLauncher.exe",
+        "installedSha256": "3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093",
+        "r3BuildSha256": "03fb5e960391d62e46dd6377b2e0be79d11d22503b99933268ca255141ad3990",
+        "identical": false
+      },
+      {
+        "file": "modelCatalogAcl.exe",
+        "installedSha256": "ddd78956ca6354d2f36fb255cffff891790bd95f5dee1459078c0894b8df68a7",
+        "r3BuildSha256": "3bf94d5358f919dfd36c0206aa7d200850ec632a7ded2a9a273eeb07abcf6df2",
+        "identical": false
+      },
+      {
+        "file": "runtimeDownloader.exe",
+        "installedSha256": "24bf8b4da075b92964c1dd2649e58b8445dfd34b8f29b534f343f09acc6d2663",
+        "r3BuildSha256": "89bc62ff4da53d67539dc3cb733635f898d6665813c90ddce0acc6899858262e",
+        "identical": false
+      },
+      {
+        "file": "updateHelper.exe",
+        "installedSha256": "a21e34741c73e3e68320f698f9e8b44fe0263977741df166074f06de6080661e",
+        "r3BuildSha256": "e443d8eeff351ef9b68a88872356cd72dc6e1102018cbbbc52b0735d7ec92d7e",
+        "identical": false
+      }
+    ],
+    "note": "既有安装是 2026-12-10/12-11 的 V1 构建，其 app/Resources/app 下的协议助手与 R3 新构建不同；新 V1 安装包身份同为 local.evideo.desktop / eVideo / 1.0.0。"
+  },
+  "existingV1UserData": {
+    "root": "C:\\Users\\love_\\AppData\\Local\\eVideo\\data",
+    "files": [
+      {
+        "relativePath": "manual-test-profile.json",
+        "bytes": 321,
+        "lastWriteTime": "2026-12-09T20:10:41",
+        "sha256": "795f0b25d2e93b92f7c8423a92c912c65030337c262f8bc6e0ab191396c7578e"
+      },
+      {
+        "relativePath": "localModelCatalog\\modelCatalog.sqlite",
+        "bytes": 8192,
+        "lastWriteTime": "2026-12-10T11:48:18",
+        "sha256": "51f22341a967931acb3f9be0ed4a489c043a44b5dc258b756c080ecf4085c9e3"
+      },
+      {
+        "relativePath": "localModelCatalog\\modelCatalog.sqlite-shm",
+        "bytes": 32768,
+        "lastWriteTime": "2026-12-17T11:05:27",
+        "sha256": "4f6113547190a2447b215b49e6296edead9ae7fad38e618fc71baf2a4213a3a2"
+      },
+      {
+        "relativePath": "localModelCatalog\\modelCatalog.sqlite-wal",
+        "bytes": 16512,
+        "lastWriteTime": "2026-12-10T15:46:50",
+        "sha256": "d185931bfda4ad425f66dbad59f97be3ef947cf1709b62c38df134191516b7de"
+      }
+    ],
+    "fileCount": 4,
+    "bytes": 57793.0,
+    "note": "仅记录文件名、大小、时间与 SHA-256，未读取或输出任何凭据、模型配置或用户资料内容。"
+  },
+  "previousAcceptanceSandboxes": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance",
+    "subdirectoryCount": 16,
+    "files": 30915,
+    "bytes": 5884448919.0
+  }
+}

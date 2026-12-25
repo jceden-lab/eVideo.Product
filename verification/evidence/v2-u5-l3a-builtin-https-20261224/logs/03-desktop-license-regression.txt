@@ -1,0 +1,52 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\desktopLicense.test.ts:
+(pass) 授权客户端：按 U2 实际契约登录并返回令牌束与授权状态 [291.17ms]
+(pass) 授权客户端：响应格式异常、HTTP 错误码、网络失败与超时被稳定归一化 [41.62ms]
+(pass) 授权客户端：令牌只经 Authorization 头发送，不出现在 URL 或错误信息中 [0.27ms]
+(pass) 授权服务配置：未配置时不硬编码任何默认地址 [0.23ms]
+(pass) 授权服务配置：环境变量与打包配置均可解析，拒绝非回环明文 HTTP [1.34ms]
+(pass) DPAPI 凭据：首次创建 deviceKey 并以 DPAPI 落盘，文件不含明文凭据 [6.01ms]
+(pass) DPAPI 凭据：重启后 deviceKey 稳定且 Refresh Token 可安全读写 [4.79ms]
+(pass) DPAPI 凭据：文件损坏与解密失败安全失败，损坏的 Refresh Token 被丢弃但保留 deviceKey [6.64ms]
+(pass) DPAPI 凭据：退出登录只清理 Refresh Token，deviceKey 与本地项目文件不受影响 [8.90ms]
+(pass) DPAPI 不可用：安全失败并拒绝登录，不降级为明文存储 [11.71ms]
+(pass) DPAPI 写入失败：登录不会把 Refresh Token 明文写入磁盘 [0.98ms]
+(pass) 状态机：五个状态的合法迁移表，未列出的迁移被拒绝 [0.07ms]
+(pass) 权限边界：受限状态允许只读浏览，拒绝项目修改、生成、渲染与 Agent 操作 [1.04ms]
+(pass) 权限边界：未登录/受限状态下网关返回 403 LICENSE_RESTRICTED，且不调用下游处理 [0.84ms]
+(pass) 权限边界：验证时间超过验证周期后拒绝受保护操作并要求重新验证 [0.06ms]
+(pass) 控制器：未登录时受保护操作被拒绝 [2.76ms]
+(pass) 控制器：登录失败按服务端错误码映射，不写入任何凭据 [3.54ms]
+(pass) 控制器：登录成功进入 AUTHORIZED，验证失败与断网立即受限，恢复后重新验证通过 [4.83ms]
+(pass) 控制器：Refresh Token 失效时清理凭据并回到未登录，不保留授权 [5.56ms]
+(pass) 控制器：退出登录清理内存与存储凭据但保留 deviceKey，且不删除本地项目 [6.81ms]
+(pass) 控制器：账号切换不复用上一个账号的令牌，快照与日志不含敏感值 [6.94ms]
+(pass) 真实集成：Desktop 授权客户端登录真实 U2 服务并占用设备槽位 [248.50ms]
+(pass) 真实集成：客户端重启后凭据恢复且不占用新设备槽位 [304.68ms]
+(pass) 真实集成：第二台设备占用第二槽位，第三台被拒 [425.01ms]
+(pass) 真实集成：账号禁用、租户禁用、设备撤销与授权到期在下一次验证时进入受限状态 [2634.95ms]
+(pass) 真实集成：退出登录后本地项目与素材仍然存在，会话在服务端被撤销 [272.97ms]
+(pass) 真实集成：账号切换不会复用上一个账号的会话凭据 [424.11ms]
+(pass) 真实集成：网络不可用时立即受限，恢复后必须重新成功验证才恢复授权 [256.15ms]
+
+verification\desktopLicenseAcceptance.test.ts:
+(pass) 验收 A：验证成功后断网，在 300 秒验证周期到达之前受保护操作必须被拒绝（无离线宽限期） [268.55ms]
+(pass) 验收 B：中央授权服务不可达（连接被拒）时，在验证周期到达之前受保护操作必须被拒绝 [277.67ms]
+(pass) 验收 B2：中央授权服务返回 5xx（暂时不可用）时，在验证周期到达之前受保护操作必须被拒绝 [14.61ms]
+(pass) 验收 C：定期验证发生网络超时 → 受限，受保护操作被拒绝，只读浏览仍可用 [1726.15ms]
+(pass) 验收 D1：刷新时网络失败 → 受限并拒绝受保护操作，本地仍保留 Refresh Token 但不据此授权 [15.88ms]
+(pass) 验收 D2：刷新被服务端拒绝（会话已撤销）→ 清理本机凭据回到未登录并拒绝受保护操作 [275.12ms]
+(pass) 验收 E/F：网络恢复但尚未重新成功验证时仍然受限，重新验证成功后才恢复受保护操作 [271.98ms]
+(pass) 验收 G：只读入口不触发在线确认；受保护入口每次都向中央授权服务确认，并发确认被合并 [378.09ms]
+
+verification\desktopLicenseGateway.test.ts:
+(pass) 本机入口拦截：受限状态拒绝项目写入、生成、渲染与 Agent 操作（无副作用），只读浏览与本机握手仍可用 [11.31ms]
+(pass) Windows 内测网关分流：app 与 pass 入口都经过授权判断，forbidden 路径保持原有拒绝文案 [7.06ms]
+
+verification\serverLicenseIntegration.test.ts:
+(pass) 隔离真实集成：U2 → Desktop 授权控制器 → Local Server 独立授权保护 [345.58ms]
+
+ 39 pass
+ 0 fail
+Ran 39 tests across 4 files. [11.23s]

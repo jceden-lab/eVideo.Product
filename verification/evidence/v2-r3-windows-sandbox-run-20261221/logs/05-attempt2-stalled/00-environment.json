@@ -1,0 +1,28 @@
+﻿{
+    "stage":  "acceptance",
+    "capturedAt":  "2026-12-21T14:09:19.2165035+08:00",
+    "user":  "adee8ce1-758c-4\\wdagutilityaccount",
+    "isAdmin":  true,
+    "computerName":  "ADEE8CE1-758C-4",
+    "os":  {
+               "Caption":  "Microsoft Windows 11 企业版",
+               "Version":  "10.0.26100",
+               "BuildNumber":  "26100",
+               "OSArchitecture":  "64 位",
+               "LastBootUpTime":  "\/Date(1797833306058)\/"
+           },
+    "localAppData":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Local",
+    "userProfile":  "C:\\Users\\WDAGUtilityAccount",
+    "desktop":  "C:\\Users\\WDAGUtilityAccount\\Desktop",
+    "programs":  "C:\\Users\\WDAGUtilityAccount\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs",
+    "v1InstallerSha256":  "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+    "v2InstallerSha256":  "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+    "cleanBaseline":  {
+                          "v1InstallDir":  false,
+                          "v2InstallDir":  false,
+                          "v1DataRoot":  false,
+                          "v2DataRoot":  false,
+                          "v1UninstallKey":  false,
+                          "v2UninstallKey":  false
+                      }
+}

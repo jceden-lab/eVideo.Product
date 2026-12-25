@@ -1,0 +1,3 @@
+bunBuild success true outputs 1
+C:\Users\love_\AppData\Local\Temp\evideo-u3-bundle-243dd88e\bootstrap.js 31637367
+exit=0

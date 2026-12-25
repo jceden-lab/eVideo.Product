@@ -1,0 +1,13 @@
+# 只读复核 R3 实施证据目录（未改动被验目录）
+# 工具: C:\Users\love_\.bun\versions\1.4.4\bun.exe (1.4.4)
+# 命令: bun verification/evideoVerify.ts verify-manifest --dir "verification/evidence/v2-r3-minimal-isolation-20261221"
+# exitCode: 0
+{
+  "directory": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-r3-minimal-isolation-20261221",
+  "manifestName": "evidence-manifest.json",
+  "ok": true,
+  "checked": 28,
+  "missing": [],
+  "mismatched": [],
+  "extra": []
+}

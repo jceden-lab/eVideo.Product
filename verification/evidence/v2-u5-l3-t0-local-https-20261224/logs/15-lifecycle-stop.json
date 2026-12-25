@@ -1,0 +1,6 @@
+{
+  "exitCode": 0,
+  "stdout": "{\r\n    \"action\":  \"stop\",\r\n    \"running\":  false,\r\n    \"result\":  {\r\n                   \"stalePidFileRemoved\":  false,\r\n                   \"stopped\":  true\r\n               }\r\n}",
+  "stderr": "",
+  "command": "Stop E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\deploy\\internal-test\\Manage-InternalTestLicenseServer.ps1 -Action Stop -DataDirectory C:\\ProgramData\\eVideo\\LicenseInternalTest"
+}

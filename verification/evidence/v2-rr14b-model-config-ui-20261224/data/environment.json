@@ -1,0 +1,32 @@
+{
+  "task": "EVIDEO-V2-RR14-B",
+  "date": "2026-12-24 (Asia/Shanghai)",
+  "machine": "开发机 (developer machine), Windows x64",
+  "toolchain": { "bun": "1.4.4 (D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe)", "node": "v24.19.0 (node --test policy tests only)" },
+  "desktopBuild": {
+    "command": "bun apps/desktop/scripts/build.ts dev --profile v2 (cwd toonflow)",
+    "identity": "eVideo V2-dev / local.evideo.desktop.v2 / 2.0.0 / channel dev",
+    "rounds": [
+      "round-1 11:30:49-11:31:36 (RR14-A tree, before UI fixes) -> screenshots 01-30",
+      "round-2 11:55:03-11:55:51 (after first UI fix batch) -> screenshots 31-37",
+      "round-3 11:59:13-11:59:57 (after column-width refinement) -> screenshot 43",
+      "round-4 12:08:57-12:09:42 (final: catalog column widths + tooltip) -> screenshots 60-62"
+    ],
+    "autoLaunchedWindowKilled": true,
+    "repoDevDataUnchanged": "toonflow/data/settings.json sha256 unchanged and toonflow/data/creativeRuns unchanged in every round (data/dev-build-summary.json)"
+  },
+  "isolation": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance\\v2-rr14b-model-config-ui-20261224",
+    "env": "LOCALAPPDATA/APPDATA/TEMP/TMP/WEBVIEW2_USER_DATA_FOLDER/TOONFLOW_DATA_DIR all under the isolation root; EV_LICENSE_SERVICE_URL=http://127.0.0.1:8092",
+    "windowSizes": ["1280x960 (default)", "1000x760 (narrow)"],
+    "windowResize": "harness/resizeWindow.ps1 (Win32 SetWindowPos on the running eVideo V2 window)"
+  },
+  "loopbackStubs": {
+    "harness": "harness/loopbackStubs.ts (127.0.0.1:18451/18452/18453/18454)",
+    "purpose": "controlled GET /v1/models responses so the real connection-test / discovery code path can be exercised offline",
+    "note": "NOT real model services; no external network, no real credential, no billing. The synthetic key 'rr14b-loopback-synthetic-key' is a local test value and is not a real credential."
+  },
+  "license": "existing U5-L2 loopback internal-test service on 127.0.0.1:8092; the synthetic owner account already had two activated devices, so login was refused and the walkthrough continued in the app's own 尚未登录（仅浏览）state. No license account, device slot or database was modified.",
+  "realModelCalls": "none",
+  "realCredentialsUsed": "none"
+}

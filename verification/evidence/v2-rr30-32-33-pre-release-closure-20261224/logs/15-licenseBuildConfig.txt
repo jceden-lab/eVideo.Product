@@ -1,0 +1,17 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseBuildConfig.test.ts:
+(pass) D-12 模板不含地址或秘密，且不能作为有效正式配置直接打包 [1.39ms]
+(pass) D-12 严格校验：缺失、非法 URL、HTTP、回环、错误环境、秘密字段均拒绝 [1.68ms]
+(pass) D-12 正确配置：正式环境仅接受非保留 HTTPS，隔离环境允许非正式测试地址 [0.06ms]
+(pass) D-12 构建参数：显式目标环境与 URL 必填，并生成可复核的包内配置 [2.59ms]
+(pass) D-10 发布策略忽略运行时环境变量覆盖；开发策略继续允许回环注入 [0.79ms]
+(pass) D-10 发布包配置缺失、环境不符或含秘密字段时 fail-closed 为未配置 [1.76ms]
+(pass) D-10 未配置保持既有 SERVICE_NOT_CONFIGURED 受限识别 [0.49ms]
+(pass) D-12 构建资源断言：仅接受与本次构建目标完全一致的实际文件 [185.03ms]
+(pass) D-12 Electrobun 白名单仅在发布构建注入 licenseService.json，目标环境由编译期冻结 [83.44ms]
+
+ 9 pass
+ 0 fail
+Ran 9 tests across 1 file. [1022.00ms]
+[exit=0]

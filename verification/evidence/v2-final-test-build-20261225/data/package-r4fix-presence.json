@@ -1,0 +1,31 @@
+{
+  "scannedFile": "installerPayload.tar",
+  "note": "在最终安装包内嵌 installerPayload.tar 的未压缩字节中检索 R4-05 修复特征（产物经 minify，标识符已压缩，故使用字符串字面量与压缩后片段）",
+  "markers": [
+    {
+      "description": "licenseClient.ts: 授权请求 connection:close（R4-05 避免复用切换前 keep-alive 连接）",
+      "needle": "connection:\"close\"",
+      "occurrences": 1
+    },
+    {
+      "description": "licenseController.ts: verifyNow 单飞入口（R4-05 手动重试合并）",
+      "needle": "verifyNow",
+      "occurrences": 2
+    },
+    {
+      "description": "licenseController.ts: 受限原因 NETWORK_UNAVAILABLE",
+      "needle": "NETWORK_UNAVAILABLE",
+      "occurrences": 4
+    },
+    {
+      "description": "web stores/license.ts: window.addEventListener(`online`, ...) 网络恢复触发真实验证（R4-05）",
+      "needle": "addEventListener(`online`,()=>{",
+      "occurrences": 1
+    },
+    {
+      "description": "web stores/license.ts: 受限且 NETWORK_UNAVAILABLE 时才触发验证（不直接放行）",
+      "needle": "state===`RESTRICTED`&&Q.value.reason===`NETWORK_UNAVAILABLE`",
+      "occurrences": 1
+    }
+  ]
+}

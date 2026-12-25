@@ -1,0 +1,4 @@
+$ bun src/extract.ts
+Extracted 5854 messages
+
+exit=0

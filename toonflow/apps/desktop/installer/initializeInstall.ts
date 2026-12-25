@@ -9,8 +9,9 @@ if (parameters.length !== 5 || parameters.slice(0, 3).some(directory => !isAbsol
 }
 const [installDirectory, desktopDirectory, programsDirectory, expectedVersion, expectedHash] = parameters as [string, string, string, string, string];
 const resourcesDirectory = join(installDirectory, "app", "Resources");
-const { identifier, name, channel, version, hash } = await file(join(resourcesDirectory, "version.json")).json();
-if (typeof identifier !== "string" || typeof name !== "string" || channel !== "stable") {
+const { identifier, name, displayName, channel, version, hash } = await file(join(resourcesDirectory, "version.json")).json();
+if (typeof identifier !== "string" || typeof name !== "string" || channel !== "stable"
+  || displayName !== undefined && (typeof displayName !== "string" || !/^[^\\/:*?"<>|\u0000-\u001f]{1,64}$/.test(displayName))) {
   throw new Error("应用安装信息无效，请重新构建安装包。");
 }
 if (version !== expectedVersion || hash !== expectedHash) {
@@ -19,6 +20,7 @@ if (version !== expectedVersion || hash !== expectedHash) {
 
 // ACT: 系统注册由 NSIS 负责；补齐 Electrobun 的记录，避免首次启动再次调用 PowerShell。
 // 保留真实更新助手和完整 manifest，不用占位文件跳过 SDK 检查。
+const shortcutName = typeof displayName === "string" && displayName ? displayName : name;
 copyFileSync(join(resourcesDirectory, "uninstall"), join(installDirectory, "uninstall.exe"));
 writeAtomicSync(join(installDirectory, ".electrobun-uninstall.json"), JSON.stringify({
   schema_version: 1,
@@ -26,8 +28,8 @@ writeAtomicSync(join(installDirectory, ".electrobun-uninstall.json"), JSON.strin
   identifier,
   name,
   channel,
-  desktop_shortcut: join(desktopDirectory, `${name}.lnk`),
-  start_menu_shortcut: join(programsDirectory, `${name}.lnk`),
+  desktop_shortcut: join(desktopDirectory, `${shortcutName}.lnk`),
+  start_menu_shortcut: join(programsDirectory, `${shortcutName}.lnk`),
   install_root_name: basename(installDirectory),
   data_path_versions: [1],
 }, null, 2));

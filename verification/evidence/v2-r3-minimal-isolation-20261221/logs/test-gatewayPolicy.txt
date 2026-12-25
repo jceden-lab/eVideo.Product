@@ -1,0 +1,21 @@
+bun test v1.4.4 (38afee6c8)
+
+toonflow\tests\realModelAcceptance04\gatewayPolicy.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > opens only the V2 chat catalog and existing Agent control routes [0.49ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps old text supplier and installation surfaces closed [0.15ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps the approved local media routes and unrelated local routes unaffected [0.03ms]
+
+out\setupOfflineBuild\20261211-163722-ecc03f79\workspace\toonflow\tests\realModelAcceptance04\gatewayPolicy.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > opens only the V2 chat catalog and existing Agent control routes [0.12ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps old text supplier and installation surfaces closed [0.04ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps the approved local media routes and unrelated local routes unaffected [0.01ms]
+
+out\setupOfflineBuild\20261211-172104-ecc03f79\workspace\toonflow\tests\realModelAcceptance04\gatewayPolicy.test.ts:
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > opens only the V2 chat catalog and existing Agent control routes [0.06ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps old text supplier and installation surfaces closed [0.25ms]
+(pass) REAL-MODEL-ACCEPTANCE-04 localAlpha gateway policy > keeps the approved local media routes and unrelated local routes unaffected [0.02ms]
+
+ 9 pass
+ 0 fail
+ 60 expect() calls
+Ran 9 tests across 3 files. [871.00ms]

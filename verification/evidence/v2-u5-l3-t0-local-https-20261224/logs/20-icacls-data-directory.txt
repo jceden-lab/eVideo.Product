@@ -1,0 +1,29 @@
+C:\ProgramData\eVideo\LicenseInternalTest BUILTIN\Administrators:(OI)(CI)(F)
+                                          NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                                          CCTVNULL\love_:(OI)(CI)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\license.sqlite BUILTIN\Administrators:(I)(F)
+                                                         NT AUTHORITY\SYSTEM:(I)(F)
+                                                         CCTVNULL\love_:(I)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\license.sqlite-shm BUILTIN\Administrators:(I)(F)
+                                                             NT AUTHORITY\SYSTEM:(I)(F)
+                                                             CCTVNULL\love_:(I)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\license.sqlite-wal BUILTIN\Administrators:(I)(F)
+                                                             NT AUTHORITY\SYSTEM:(I)(F)
+                                                             CCTVNULL\love_:(I)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\logs BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                               NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                               CCTVNULL\love_:(I)(OI)(CI)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\logs\server-20261224-143426.stderr.log BUILTIN\Administrators:(I)(F)
+                                                                                 NT AUTHORITY\SYSTEM:(I)(F)
+                                                                                 CCTVNULL\love_:(I)(F)
+
+C:\ProgramData\eVideo\LicenseInternalTest\logs\server-20261224-143426.stdout.log BUILTIN\Administrators:(I)(F)
+                                                                                 NT AUTHORITY\SYSTEM:(I)(F)
+                                                                                 CCTVNULL\love_:(I)(F)
+
+�ѳɹ����� 7 ���ļ�; ���� 0 ���ļ�ʱʧ��

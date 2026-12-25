@@ -1,0 +1,10 @@
+﻿[17:44:56.835] JOB12 final state: begin
+[17:44:57.044] copied app log v2 bytes=430
+[17:44:57.055] copied 40b-project-r3-copy2-project.json bytes=350
+[17:44:57.062] copied 40c-persist-v1-project.json bytes=349
+[17:44:57.063] copied 40d-persist-v2-project.json bytes=349
+[17:44:57.070] final: v1IdentityOk=False v2IdentityOk=True v1Port= v2Port=62705
+[17:44:57.080] final: v1UninstallKeyExists=False v2UninstallKeyExists=True desktop=[desktop.ini, eVideo V2.lnk, Microsoft Edge.lnk]
+[17:44:57.090] final: v1ProtectedFiles=4 v1InstallDataFiles=73 v2ProtectedFiles=4 v2InstallDataFiles=73 oldNs=False/False
+[17:44:57.095] JOB12 DONE
+

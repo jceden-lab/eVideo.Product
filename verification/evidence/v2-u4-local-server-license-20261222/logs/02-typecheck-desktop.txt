@@ -1,0 +1,2 @@
+$ bun scripts/build.ts typecheck
+

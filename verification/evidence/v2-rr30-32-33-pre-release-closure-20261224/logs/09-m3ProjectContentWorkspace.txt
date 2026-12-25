@@ -1,0 +1,62 @@
+bun test v1.4.4 (38afee6c8)
+
+..\verification\m3ProjectContentWorkspace.test.ts:
+(pass) M3-T01 空工程：导航分类全部为空并给出空状态，引导从对话开始创作故事 [10.42ms]
+(pass) M3-T02~T05/T13 导航分类、数量与顺序来自真实工程数据，且不泄漏内部标识 [4.18ms]
+(pass) M3-T06/T10 镜头详情的关系由现有引用字段派生；缺失的引用不显示任何内容 [2.24ms]
+(pass) M3-03 下一步引导随工程真实状态推进，不重复推荐已完成内容，并如实说明媒体能力限制 [2.49ms]
+(pass) M3-T08 过期响应、项目切换与被删除的选中内容都被丢弃或回退，不串用其他项目数据 [2.17ms]
+(pass) M3-T07 联动触发：只有受控写入工具与运行结束事件会请求刷新项目内容 [1.56ms]
+(pass) M3-T02~T07 真实创作闭环：对话创作与修改后，工程内容视图读到的是已持久化的真实数据 [618.37ms]
+(pass) M3-T08/T09 项目切换：两个工程的内容视图互不串用，切回后恢复各自真实数据 [22.36ms]
+ 9 | 
+10 | const router = Router();
+11 | 
+12 | export default router.get("/", validateFields({ directory: z.string().min(1).max(4096), path: z.string().max(4096), snapshot: z.enum(["true"]).optional(), maxBytes: z.coerce.number().int().positive().max(20 * 1024 * 1024).optional() }, "query"), async (req, res, next) => {
+13 |   const { path } = await u.workspaceFile.resolveWorkspaceFile(req, req.query.directory as string, req.query.path as string);
+14 |   const file = await lstat(path);
+                          ^
+ENOENT: no such file or directory, lstat 'C:\Users\love_\AppData\Local\Temp\evideo-m3-project-content-3jVOy9\data\workspaces\m3-errors-e3a9c752\assets\generated\only-image.png'
+    path: "C:\\Users\\love_\\AppData\\Local\\Temp\\evideo-m3-project-content-3jVOy9\\data\\workspaces\\m3-errors-e3a9c752\\assets\\generated\\only-image.png",
+ syscall: "lstat",
+   errno: -4058,
+    code: "ENOENT"
+
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\workspaces\files\read.ts:14:22)
+
+ 5 | export const projectFileName = "project.json";
+ 6 | export const maxProjectBytes = 16 * 1024 * 1024;
+ 7 | export const editRenderStagingDirectory = ".evideo-render";
+ 8 | 
+ 9 | export function projectError(message: string, status: number, code: string, cause?: unknown) {
+10 |   return Object.assign(new Error(message, cause === undefined ? undefined : { cause }), { status, code });
+                                ^
+error: 工程文件不是有效的 JSON，原文件未修改
+ status: 422,
+   code: "PROJECT_INVALID_JSON"
+
+      at projectError (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\schema.ts:10:28)
+      at parseProjectText (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\schema.ts:344:11)
+      at readProjectRecord (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\index.ts:88:10)
+      at async getProjectState (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\index.ts:92:25)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\project\get.ts:11:69)
+
+337 | }
+338 | 
+339 | export function parseProjectText(text: string): ProjectRecord {
+340 |   let raw: unknown;
+341 |   try {
+342 |     raw = JSON.parse(text);
+                     ^
+SyntaxError: JSON Parse error: Unrecognized token '这'
+      at parseProjectText (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\schema.ts:342:16)
+      at readProjectRecord (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\index.ts:88:10)
+      at async getProjectState (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\index.ts:92:25)
+      at async <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\project\get.ts:11:69)
+
+(pass) M3-T11/T10 异常与缺失有明确反馈：工程文件损坏、素材文件缺失都不会显示虚假产物 [28.11ms]
+
+ 9 pass
+ 0 fail
+Ran 9 tests across 1 file. [1397.00ms]
+[exit=0]

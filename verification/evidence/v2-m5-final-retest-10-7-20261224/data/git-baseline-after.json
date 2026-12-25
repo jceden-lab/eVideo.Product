@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-12-24T09:05:07.3985929+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "stagedCount": 0,
+  "modifiedTrackedCount": 112,
+  "untrackedCount": 734,
+  "repoSettingsSha256": "2470C2D423D6B8CFC3D43052273B0CF6316387FD95DE777AA8D33A0C7C446917",
+  "worktreeStatusLog": "logs/git-status-after.txt"
+}

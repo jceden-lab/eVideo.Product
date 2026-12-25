@@ -1,0 +1,35 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\editing.test.ts:
+(pass) 固定编译器 golden：完整调用数组、滤镜模板与路径原样传递 [5.83ms]
+(pass) 固定编译器拒绝非法输出路径、越界区间、缺失输入与不支持的输出规格 [1.30ms]
+(pass) EditPlan 领域规则：规范化、摘要绑定与状态机不可变 [5.35ms]
+(pass) Editorial FFprobe：真实素材探测、损坏/非视频拒绝、中文与空格路径 [1698.77ms]
+(pass) 真实 FFmpeg 全链路：审批 → 固定编译渲染 → FFprobe 验收 → Asset 登记 → 工程提交 [1562.47ms]
+(pass) 审批后输入变化/删除被拒绝，已批准计划定义不可修改 [288.19ms]
+(pass) 用户主动取消：终止运行中任务、清理暂存并标记计划取消 [674.46ms]
+(pass) 应用重启恢复：queued/running 转 interrupted 不自动重跑，显式重试使用新路径且不覆盖旧输出 [1256.07ms]
+(pass) finalizing 恢复、输出已存在与 Asset 幂等登记、重试登记、损坏输出与提交失败重试 [2353.71ms]
+(pass) EditPlan 随 project.json 持久化、整项目保存不丢失、ZIP 校验往返与旧工程兼容 [15.25ms]
+ 5 | export const projectFileName = "project.json";
+ 6 | export const maxProjectBytes = 16 * 1024 * 1024;
+ 7 | export const editRenderStagingDirectory = ".evideo-render";
+ 8 | 
+ 9 | export function projectError(message: string, status: number, code: string, cause?: unknown) {
+10 |   return Object.assign(new Error(message, cause === undefined ? undefined : { cause }), { status, code });
+                                ^
+error: 输出画幅不在固定白名单内
+ status: 400,
+   code: "EDIT_PLAN_OUTPUT_UNSUPPORTED"
+
+      at projectError (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\project\schema.ts:10:28)
+      at normalizeOutput (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\editing\schema.ts:83:22)
+      at createEditPlan (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\utils\editing\service.ts:92:18)
+      at <anonymous> (E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\apps\server\src\routes\editing\plans\create.ts:19:34)
+
+(pass) 真实 HTTP 路由：创建、读取、批准、渲染、查询状态并拒绝非法输入 [2215.40ms]
+(pass) FFmpeg 来源策略：缺失固定工具时不静默回退到系统 FFmpeg [9.70ms]
+
+ 12 pass
+ 0 fail
+Ran 12 tests across 1 file. [11.46s]

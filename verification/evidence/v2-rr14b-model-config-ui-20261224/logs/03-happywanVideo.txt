@@ -1,0 +1,20 @@
+$ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/happywanVideo.test.ts
+bun test v1.4.4 (38afee6c8)
+
+verification\happywanVideo.test.ts:
+(pass) HappyWan 目录：两个模型、能力与参数边界只来自附件确认的范围 [0.62ms]
+(pass) 文生视频：POST /v1/videos 请求映射与 queued → in_progress → completed 轮询 [42.09ms]
+(pass) 图生视频与首尾帧：media first_frame / last_frame；参考图走 reference_image [10.17ms]
+(pass) 视频编辑/延长：reference_video + seconds -1 + adaptive 比例；不支持 remix 路由 [8.31ms]
+(pass) 提交前参数校验：本地文件、混用素材、越界时长/分辨率/比例、adaptive 误用均被拒绝且不发请求 [1.13ms]
+(pass) 失败与取消状态映射为 MEDIA_TASK_FAILED，并保留 providerTaskId [17.07ms]
+(pass) 完成但无 url 时走 /content 取地址；内容接口 409 视为失败 [9.21ms]
+(pass) 查询失败进入 unknown；恢复只按已保存的任务 ID 查询，绝不重新 POST [10.41ms]
+(pass) 创建响应丢失：进入 unknown 且没有任务 ID，恢复时拒绝重新提交 [5.22ms]
+(pass) 结果下载只允许阿里云 OSS 许可域名并校验公网解析 [1.72ms]
+(pass) 真实连接测试：GET /v1/models 鉴权探测，不创建生成任务；错误信息不回显 API Key [9.19ms]
+
+ 11 pass
+ 0 fail
+Ran 11 tests across 1 file. [1.57s]
+

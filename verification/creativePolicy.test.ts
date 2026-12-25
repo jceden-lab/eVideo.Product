@@ -18,7 +18,7 @@ test("existing governed plan does not turn unrelated tools into approved steps",
 });
 
 test("read-only inspection and plan operations remain available", () => {
-  for (const name of ["read", "ls", "grep", "find", "getCanvas", "getCanvasNodes", "node:getConfig", "askUser", "listModelPromptSkills", "submitCreativePlan", "executeCreativeStep"]) {
+  for (const name of ["read", "ls", "grep", "find", "getCanvas", "getCanvasNodes", "node:getConfig", "askUser", "listModelPromptSkills", "listMediaModels", "submitCreativePlan", "executeCreativeStep"]) {
     assert.equal(allowed(name), true, name);
   }
   assert.equal(allowed("skillOperator", { action: "read" }), true);

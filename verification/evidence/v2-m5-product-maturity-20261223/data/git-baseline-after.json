@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-12-23T20:23:01+08:00",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "worktreeStatusEntriesAfter": 728,
+  "entriesAddedThisSession": 37,
+  "note": "收尾比对：只出现本轮新增/修改的路径；未删除、清理、回滚或覆盖既有未提交工作。"
+}

@@ -23,10 +23,10 @@
       </el-tab-pane>
       <el-tab-pane label="首帧沿用" name="source">
         <div class="detail">
-          <img :src="paperBoatStudy[0].img" alt="沿用的纸船示例首帧" />
+          <img :src="paperBoatStudy[0].img" alt="沿用的纸船案例首帧" />
           <div>
             <h2>A-001 · 河岸首帧</h2>
-            <p>V1 和 V2 引用同一张原始首帧。近景图只表示修订后的构图，并非生成结果。</p>
+            <p>原稿与修订稿引用同一张原始首帧。近景图只表示修订后的构图，并非生成结果。</p>
           </div>
         </div>
       </el-tab-pane>
@@ -36,7 +36,7 @@
           <div>
             <h2>只读送审样单</h2>
             <p>
-              版本：V2 低机位近景
+              构图版本：低机位近景
               <br />
               沿用素材：A-001
               <br />
@@ -46,7 +46,7 @@
         </div>
       </el-tab-pane>
     </el-tabs>
-    <footer>功能预览 · 示例数据　/　不会写入项目，不产生审批、任务或费用。</footer>
+    <footer>预置案例演示　/　不会写入项目，不产生审批、任务或费用。</footer>
   </section>
 </template>
 <script setup lang="ts">

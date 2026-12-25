@@ -4,24 +4,53 @@ import { dirname, resolve } from "node:path";
 import copyDocumentPackages from "../../server/scripts/copyDocumentPackages";
 import copySandboxPackages from "../../server/scripts/copySandboxPackages";
 import signWindows from "./signWindows";
-import desktopConfig from "../../../electrobun.config";
 import prepareRuntime from "./prepareRuntime";
 import prepareMacRuntime from "./prepareMacRuntime";
+import { resolveReleaseIdentity, verifyBuiltWindowsIdentity, windowsProductOutputPrefix, writeReleaseIdentitySnapshot } from "./releaseIdentity";
+import {
+  licenseServiceConfigEnvironmentVariable,
+  resolveLicenseServiceBuildSelection,
+  writeLicenseServiceConfig,
+} from "./licenseServiceBuild";
+import { verifyBuiltLicenseServiceConfig } from "./licenseServicePackageAssertion";
 
 const projectDir = resolve(import.meta.dir, "../../..");
-const mode = process.argv[2];
-if (process.argv.length !== 3 || !["build", "dev", "typecheck", "package"].includes(mode!)) {
-  throw new Error("用法：bun apps/desktop/scripts/build.ts <build|dev|typecheck|package>");
+const [modeArgument, ...rawIdentityArguments] = process.argv.slice(2);
+const mode = modeArgument as "build" | "dev" | "typecheck" | "package" | undefined;
+if (!mode || !["build", "dev", "typecheck", "package"].includes(mode)) {
+  throw new Error("用法：bun apps/desktop/scripts/build.ts <build|dev|typecheck|package> [--profile v1|v2]");
 }
 const isMac = process.platform === "darwin";
 const isWindows = process.platform === "win32";
 // ACT: typecheck 只读取当前源码和已有 SDK 文件，不安装依赖或生成文件。
 if (mode === "typecheck") {
+  if (rawIdentityArguments.length) throw new Error("typecheck 不接受构建身份参数。");
   await $`${process.execPath} run tsc --project apps/desktop/tsconfig.json`.cwd(projectDir);
   process.exit(0);
 }
 if (!["darwin", "win32", "linux"].includes(process.platform) || !["x64", "arm64"].includes(process.arch)) {
   throw new Error("桌面构建需要 Windows、macOS 或 Linux 的 x64/arm64 环境。");
+}
+let releaseIdentity: Awaited<ReturnType<typeof resolveReleaseIdentity>> | undefined;
+let licenseServiceConfig: Awaited<ReturnType<typeof resolveLicenseServiceBuildSelection>>["config"] | undefined;
+if (isWindows) {
+  let identityArguments = rawIdentityArguments;
+  if (mode === "dev") {
+    delete process.env[licenseServiceConfigEnvironmentVariable];
+  } else {
+    const licenseSelection = resolveLicenseServiceBuildSelection(rawIdentityArguments);
+    identityArguments = licenseSelection.remainingArgs;
+    licenseServiceConfig = licenseSelection.config;
+    process.env[licenseServiceConfigEnvironmentVariable] = licenseSelection.config.environment;
+    writeLicenseServiceConfig(projectDir, licenseSelection.config);
+  }
+  releaseIdentity = resolveReleaseIdentity({ args: identityArguments, env: process.env });
+  const snapshot = writeReleaseIdentitySnapshot(releaseIdentity, resolve(projectDir, "build/desktop/releaseIdentity"));
+  // 环境变量只传递快照路径；后续步骤（含子进程）只读该快照。
+  process.env.EVIDEO_RELEASE_IDENTITY_SNAPSHOT = snapshot.file;
+  process.env.EVIDEO_DESKTOP_BUILD_MODE = mode;
+} else if (rawIdentityArguments.length) {
+  throw new Error("当前平台不支持 --profile；eVideo V1/V2 产品 Profile 仅用于 Windows 构建。");
 }
 if (mode === "dev") process.env.TOONFLOW_DATA_DIR = resolve(projectDir, "data");
 if (isMac) {
@@ -66,11 +95,11 @@ if (isWindows && process.arch === "x64") {
   if (!startupBuild.success) throw new AggregateError(startupBuild.logs, "启动动画线程构建失败。");
 }
 if (isWindows) {
-  const protocolDir = resolve(projectDir, "build/desktop/protocol");
+  const protocolDir = resolve(projectDir, "build/desktop", windowsProductOutputPrefix(releaseIdentity!), "protocol");
   const csc = resolve(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
   // ACT: .NET Framework 4.8.1 的 AnyCPU 助手在 ARM64 原生运行，安装器检查该运行时。
   const helperPlatform = `/platform:${process.arch === "arm64" ? "anycpu" : "x64"}`;
-  const version = desktopConfig.app.version;
+  const version = releaseIdentity!.version;
   if (!/^\d+\.\d+\.\d+$/.test(version) || version.split(".").some(part => Number(part) > 65534)) {
     throw new Error("Windows 版本号必须为 X.Y.Z，每段不超过 65534。");
   }
@@ -78,10 +107,10 @@ if (isWindows) {
   const assemblyInfo = resolve(protocolDir, "assemblyInfo.cs");
   writeAtomicSync(assemblyInfo, [
     "using System.Reflection;",
-    `[assembly: AssemblyTitle("${desktopConfig.app.name}")]`,
-    `[assembly: AssemblyProduct("${desktopConfig.app.name}")]`,
+    `[assembly: AssemblyTitle("${releaseIdentity!.productName}")]`,
+    `[assembly: AssemblyProduct("${releaseIdentity!.productName}")]`,
     `[assembly: AssemblyCompany("深圳市伊登软件有限公司")]`,
-    `[assembly: AssemblyDescription("${desktopConfig.app.name} desktop component")]`,
+    `[assembly: AssemblyDescription("${releaseIdentity!.productName} desktop component")]`,
     '[assembly: AssemblyCopyright("Copyright (c) HBAI-Ltd")]',
     `[assembly: AssemblyVersion("${version}.0")]`,
     `[assembly: AssemblyFileVersion("${version}.0")]`,
@@ -134,7 +163,11 @@ if (isMac && mode !== "dev") {
 // ACT: SDK 调用 Windows PowerShell 压缩产物，避免继承 PowerShell 7 的同名模块。
 const buildEnv = { ...process.env };
 if (isWindows && mode !== "dev") buildEnv.PSModulePath = resolve(process.env.WINDIR!, "System32/WindowsPowerShell/v1.0/Modules");
-await $`${process.execPath} ${cli} ${mode === "dev" ? "dev" : "build"} ${mode === "dev" ? [] : ["--env=stable"]}`.cwd(projectDir).env(buildEnv);
+await $`${process.execPath} ${cli} ${mode === "dev" ? "dev" : "build"} ${mode === "dev" ? [] : [`--env=${releaseIdentity!.channel}`]}`.cwd(projectDir).env(buildEnv);
+if (isWindows) verifyBuiltWindowsIdentity(releaseIdentity!, projectDir, mode === "dev" ? "dev" : mode === "package" ? "package" : "build");
+if (isWindows && mode !== "dev") {
+  await verifyBuiltLicenseServiceConfig(releaseIdentity!, projectDir, licenseServiceConfig!);
+}
 if (mode === "package") {
   await $`${process.execPath} ${resolve(import.meta.dir, isMac ? "packageMacPkg.ts" : isWindows ? "packageWindows.ts" : "packageLinux.ts")}`.cwd(projectDir).env(buildEnv);
 }

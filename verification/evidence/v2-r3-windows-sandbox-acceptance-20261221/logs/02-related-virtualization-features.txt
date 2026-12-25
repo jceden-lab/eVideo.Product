@@ -1,0 +1,35 @@
+capturedAt: 2026-12-21T13:18:22.8715029+08:00
+related optional features:
+VirtualMachinePlatform = Enabled
+HypervisorPlatform = Disabled
+Microsoft-Hyper-V-All = Enabled
+Microsoft-Hyper-V-Hypervisor = Enabled
+Containers-DisposableClientVM = Disabled
+Containers = Disabled
+
+bcdedit hypervisorlaunchtype:
+
+
+Windows Boot Loader
+-------------------
+identifier              {current}
+device                  partition=C:
+path                    \WINDOWS\system32\winload.efi
+description             Windows 11
+locale                  zh-CN
+inherit                 {bootloadersettings}
+recoverysequence        {af46254d-ef61-11ef-a9cd-b03cdcf332e2}
+displaymessageoverride  Recovery
+recoveryenabled         Yes
+isolatedcontext         Yes
+flightsigning           No
+allowedinmemorysettings 0x15000075
+osdevice                partition=C:
+systemroot              \WINDOWS
+resumeobject            {c2b70873-f1a0-11ef-afa2-80f76ec8b5c1}
+nx                      OptIn
+bootmenupolicy          Standard
+bootstatuspolicy        DisplayAllFailures
+hypervisorlaunchtype    Auto
+
+

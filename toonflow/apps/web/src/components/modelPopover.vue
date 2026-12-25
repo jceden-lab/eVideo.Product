@@ -10,8 +10,9 @@
       popperClass="agentModelPopover"
       :popperStyle="{ padding: '20px', maxWidth: 'calc(100vw - 24px)' }">
       <template #reference>
-        <el-button class="modelButton" text :disabled="controlsDisabled" aria-label="模型与思考强度设置">
+        <el-button class="modelButton" text :disabled="controlsDisabled" aria-label="模型与思考强度设置" :title="modelButtonTitle">
           <modelIcon v-if="selectedModelChoice" :model="selectedModelChoice.modelId" :size="14" />
+          <span v-if="selectedModelChoice" class="aiBadge" :class="{ synthetic: selectedModelChoice.executionKind === 'synthetic' }">{{ aiBadgeLabel }}</span>
           <modelLabel class="modelName" :label="selectedModelChoice?.label ?? chatCatalogLabel" :providerId="selectedModelChoice?.providerId" />
           <template v-if="reasoningLevels.length">
             ·
@@ -27,6 +28,11 @@
             <template #label="{ label }"><modelLabel :label="label" :providerId="selectedModelChoice?.providerId" /></template>
             <template v-if="!modelChoices.length" #empty>
               <modelLoginGuide v-if="!windowsInternalAlpha && !multiTenantEnabled && !toonflowAccountToken && openSettingsPanel" @login="visible = false" />
+              <div v-else-if="windowsInternalAlpha" class="catalogGuide" role="status">
+                <span>{{ chatCatalogLabel }}</span>
+                <small>请先在「设置 → 模型」中添加对话模型连接并填写 API Key，再回到这里选择模型。</small>
+                <el-button v-if="openSettingsPanel" type="primary" size="small" @click="openModelSettings">前往模型设置</el-button>
+              </div>
               <div v-else class="catalogEmpty">{{ chatCatalogLabel }}</div>
             </template>
             <el-option-group v-for="provider in modelGroups" :key="provider.id" :label="provider.label">
@@ -41,6 +47,7 @@
             </el-option-group>
           </el-select>
         </el-form-item>
+        <p v-if="selectedModelChoice" class="modelScopeHint" role="note">{{ aiScopeHint }}</p>
         <el-form-item v-if="reasoningLevels.length" label="思考强度">
           <div class="reasoningSettings">
             <div class="reasoningGrid" role="radiogroup" aria-label="思考强度" :aria-describedby="`${reasoningId}Hint`" :style="{ gridTemplateColumns: `repeat(${reasoningColumns}, minmax(0, 1fr))` }">
@@ -59,6 +66,7 @@
 
 <script setup lang="ts">
 import { computed, inject, ref, useId, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { IconChevronDown, IconChevronUp } from "@tabler/icons-vue";
 import { modelIcon } from "@toonflow/model-icons";
 import { useNodeModelSelection } from "@toonflow/nodes-scaffold/nodeAi";
@@ -75,7 +83,10 @@ const visible = ref(false);
 const controlsDisabled = computed(() => props.disabled || chatCatalogLoading.value);
 const openSettingsPanel = inject<(id: string) => void>("openSettingsPanel");
 const reasoningId = useId();
-const reasoningLabels: Record<ThinkingLevel, string> = { off: "关闭", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
+const reasoningLabels = computed<Record<ThinkingLevel, string>>(() => ({
+  off: translate("关闭"), minimal: translate("最小"), low: translate("低"), medium: translate("中"),
+  high: translate("高"), xhigh: translate("极高"), max: translate("最高"),
+}));
 const selectedModelChoice = useNodeModelSelection(modelChoices, selectedModel);
 const modelGroups = computed(() => {
   const groups = new Map<string, { id: string; label: string; models: Array<(typeof modelChoices.value)[number]> }>();
@@ -87,9 +98,22 @@ const modelGroups = computed(() => {
   return [...groups.values()];
 });
 const reasoningLevels = computed(() => selectedModelChoice.value?.reasoningLevels ?? []);
-const reasoningOptions = computed(() => [{ label: "默认", value: "" }, ...reasoningLevels.value.map(value => ({ label: reasoningLabels[value], value }))]);
+const aiBadgeLabel = computed(() => selectedModelChoice.value?.executionKind === "synthetic" ? translate("本机合成") : translate("真实 AI"));
+// 按钮较窄时名称会被省略号截断，悬停提示给出完整名称与来源，不增加布局宽度。
+const modelButtonTitle = computed(() => {
+  const choice = selectedModelChoice.value;
+  return choice ? `${choice.label} · ${aiBadgeLabel.value}` : chatCatalogLabel.value;
+});
+const aiScopeHint = computed(() => selectedModelChoice.value?.executionKind === "synthetic"
+  ? translate("当前使用本机合成模型：只用于工程测试，不会连接任何外部模型服务。")
+  : translate("当前使用真实 AI 对话：消息会发送到你在「设置 → 模型」中配置的模型服务。"));
+function openModelSettings() {
+  visible.value = false;
+  openSettingsPanel?.("modelCatalog");
+}
+const reasoningOptions = computed(() => [{ label: translate("默认"), value: "" }, ...reasoningLevels.value.map(value => ({ label: reasoningLabels.value[value], value }))]);
 const reasoningColumns = computed(() => Math.min(4, reasoningOptions.value.length > 4 ? Math.ceil(reasoningOptions.value.length / 2) : reasoningOptions.value.length));
-const reasoningLabel = computed(() => reasoningOptions.value.find(item => item.value === reasoningEffort.value)?.label ?? "默认");
+const reasoningLabel = computed(() => reasoningOptions.value.find(item => item.value === reasoningEffort.value)?.label ?? translate("默认"));
 
 watch(modelChoices, items => {
   if (selectedModelChoice.value) return;
@@ -114,6 +138,7 @@ watch(visible, value => { if (value) void refreshModelChoices().catch(() => {});
   .modelButton {
     max-width: 100%;
     min-width: 0;
+    overflow: hidden;
     height: 28px;
     padding: 0 8px;
     color: var(--el-text-color-regular);
@@ -134,12 +159,32 @@ watch(visible, value => { if (value) void refreshModelChoices().catch(() => {});
     }
 
     .modelName {
+      min-width: 64px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       text-align: left;
     }
+
+    .aiBadge {
+      flex-shrink: 0;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: var(--el-color-primary-light-9);
+      color: var(--el-color-primary);
+      font-size: 11px;
+      line-height: 18px;
+
+      &.synthetic {
+        background: var(--el-fill-color-light);
+        color: var(--el-text-color-secondary);
+      }
+    }
   }
+}
+
+@media (max-width: 640px) {
+  .modelPopover .modelButton .modelName { min-width: 0; }
 }
 
 .agentModelPopover {
@@ -245,5 +290,29 @@ watch(visible, value => { if (value) void refreshModelChoices().catch(() => {});
   color: var(--el-text-color-secondary);
   font-size: 12px;
   text-align: center;
+}
+
+.catalogGuide {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  white-space: normal;
+
+  small {
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+  }
+}
+
+.modelScopeHint {
+  margin: -6px 0 16px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.6;
 }
 </style>

@@ -1,0 +1,6 @@
+capturedAt: 2026-12-21T13:18:32.1738898+08:00
+source: mcp__cua_repl__js -> cua.getState()
+result: desktop control surface answered; inventory contains host apps only
+sample apps: Google Chrome, Microsoft Edge (tabs), Visual Studio Code, explorer, Typora, 企业微信, WeMail
+Windows Sandbox app/window in inventory: none (program not installed on host)
+in-app browser tabs: none; MCP Apps tabs: none

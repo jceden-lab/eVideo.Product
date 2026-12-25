@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicenseGatewayHandoff.test.ts:
+(pass) 经 Desktop 网关的受保护请求只在线确认一次（进程内标记，不重复往返） [54.15ms]
+(pass) 绕过网关直接请求 Local Server 时由 Local Server 自己确认 [6.85ms]
+(pass) 网关分类较宽松（U3 视为只读/预览）时 Local Server 仍按自己的策略独立确认并拒绝 [6.50ms]
+
+ 3 pass
+ 0 fail
+Ran 3 tests across 1 file. [1.69s]

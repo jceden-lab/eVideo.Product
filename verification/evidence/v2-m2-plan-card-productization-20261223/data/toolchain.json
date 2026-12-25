@@ -1,0 +1,6 @@
+{
+  "recordedAt": "2026-12-23",
+  "bun": { "path": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe", "version": "1.4.4", "sha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244" },
+  "node": "v24.19.0",
+  "note": "Bun 与 toonflow/package.json 的 packageManager=bun@1.4.4 一致；Node 仅用于既有 Node 策略测试。"
+}

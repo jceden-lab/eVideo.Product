@@ -1,0 +1,10 @@
+{"at":"2026-12-23T13:00:28.600Z","messages":2,"lastRole":"user","decision":"tool:submitCreativePlan"}
+{"at":"2026-12-23T13:00:28.936Z","messages":4,"lastRole":"tool","decision":"text"}
+{"at":"2026-12-23T13:01:24.384Z","messages":6,"lastRole":"user","decision":"tool:submitCreativePlan"}
+{"at":"2026-12-23T13:01:24.551Z","messages":8,"lastRole":"tool","decision":"text"}
+{"at":"2026-12-23T13:10:49.193Z","messages":10,"lastRole":"user","decision":"tool:submitCreativePlan"}
+{"at":"2026-12-23T13:10:57.371Z","messages":12,"lastRole":"tool","decision":"text"}
+{"at":"2026-12-23T13:11:32.167Z","messages":14,"lastRole":"user","decision":"tool:submitCreativePlan"}
+{"at":"2026-12-23T13:11:40.339Z","messages":16,"lastRole":"tool","decision":"text"}
+{"at":"2026-12-23T13:17:26.544Z","messages":18,"lastRole":"user","decision":"tool:submitCreativePlan"}
+{"at":"2026-12-23T13:17:34.875Z","messages":20,"lastRole":"tool","decision":"text"}

@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-23T02:01:08.715Z",
+  "isolation": {
+    "runRoot": "out/u5-2MechanismBuild/run-20261223-093849",
+    "stagingProject": "out/u5-2MechanismBuild/run-20261223-093849/workspace/toonflow",
+    "stagingWasNewlyCreated": true,
+    "stagingNodeModulesIsLink": false,
+    "stagingWorkspacePackageLinkTarget": "..\\..\\packages\\file",
+    "offlineOnly": true,
+    "installed": false,
+    "movedToDeliveryDirectory": false
+  },
+  "installer": {
+    "path": "out/u5-2MechanismBuild/run-20261223-093849/workspace/toonflow/build/desktop/products/v2/artifacts/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445594713,
+    "sha256": "9acc04358f2612d52ba485b270b1bbacf9b00d2edb67fe4e0d311ac53198a655",
+    "buildRecord": {
+      "schemaVersion": 1,
+      "builtAt": "2026-12-23T01:49:25.579Z",
+      "profileId": "v2",
+      "productName": "eVideo V2",
+      "installIdentifier": "local.evideo.desktop.v2",
+      "channel": "stable",
+      "version": "2.0.0",
+      "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+      "git": {
+        "commit": "aeab5405adaf485846fe57a980b515734db00d8e",
+        "dirty": true,
+        "dirtyCount": 125
+      },
+      "tools": {
+        "bun": "1.4.4",
+        "bunRuntime": "1.4.4",
+        "electrobun": "2.0.5",
+        "nsis": "v3.13"
+      },
+      "artifacts": [
+        {
+          "file": "eVideo-V2-Setup-2.0.0-Offline.exe",
+          "bytes": 445594713,
+          "sha256": "9acc04358f2612d52ba485b270b1bbacf9b00d2edb67fe4e0d311ac53198a655"
+        }
+      ]
+    }
+  },
+  "packageContents": {
+    "embeddedTarBytes": 140765184,
+    "memberCount": 1821,
+    "expectedMember": "eVideoV2/Resources/app/resources/licenseService.json",
+    "configMembers": [
+      "eVideoV2/Resources/app/resources/licenseService.json"
+    ],
+    "licenseServerMemberCount": 0,
+    "licenseSqliteMemberCount": 0,
+    "extractedConfig": {
+      "schemaVersion": 1,
+      "environment": "isolated",
+      "serviceUrl": "https://license.u5-2.invalid",
+      "verifyIntervalSeconds": 300
+    },
+    "expectedConfig": {
+      "schemaVersion": 1,
+      "environment": "isolated",
+      "serviceUrl": "https://license.u5-2.invalid",
+      "verifyIntervalSeconds": 300
+    },
+    "configMatchesBuildInput": true,
+    "noSecrets": true
+  },
+  "protectedR3Artifacts": [
+    {
+      "path": "out/r3DataPathFixArtifacts/20261221-154000/v1/eVideo-Setup-1.0.0-Offline.exe",
+      "bytes": 445588629,
+      "sha256": "73ad915a94e7579bde574c3e26a2118085a927573b9a15b899c02e9f4f2cabbf"
+    },
+    {
+      "path": "out/r3DataPathFixArtifacts/20261221-154000/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445582616,
+      "sha256": "613917bd3ff4a7c3d76f30c4a89a250b3223bc0bb9236d0d8049e944ae1642f3"
+    }
+  ],
+  "mainWorkspaceLicenseArtifactsUntouched": {
+    "r3DirectoryExists": true
+  }
+}

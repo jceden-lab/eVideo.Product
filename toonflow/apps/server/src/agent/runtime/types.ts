@@ -22,6 +22,9 @@ export type AgentContext = { tokens: number | null; contextWindow: number; perce
 
 export type AgentQueuedMessage = { id: string; content: string };
 export type AgentMessageDelivery = { mode: "steer" | "followUp"; taskMessageId: string };
+// 用户消息来源：普通用户输入不标记；planConfirmation 表示由计划卡「确认/继续执行」触发的内部执行指令，
+// 它仍作为用户消息进入模型上下文，但界面只显示一行系统提示，不把它当作普通用户发言展示。
+export type AgentUserMessageOrigin = "planConfirmation";
 export type AgentQueue = {
   runId: string;
   revision: number;
@@ -61,7 +64,7 @@ export type AgentEvent =
   | ({ type: "question"; callId: string; toolCallId: string } & QuestionRequest)
   | { type: "error"; message: string }
   | { type: "session"; file: string; runId: string }
-  | { type: "userMessage"; id: string; queueId?: string; content?: string; attachments?: { name: string; path: string; mimeType: string }[]; mentions?: AgentMention[]; delivery?: AgentMessageDelivery }
+  | { type: "userMessage"; id: string; queueId?: string; content?: string; attachments?: { name: string; path: string; mimeType: string }[]; mentions?: AgentMention[]; delivery?: AgentMessageDelivery; origin?: AgentUserMessageOrigin }
   | { type: "subAgent"; agent: AgentSubAgent }
   | { type: "subAgentEvent"; file: string; runId: string; event: AgentEvent }
   | { type: "report"; parentFile: string; file: string; name: string; content: string; id: string }

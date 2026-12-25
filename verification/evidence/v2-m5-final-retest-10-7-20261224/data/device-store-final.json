@@ -1,0 +1,25 @@
+{
+  "phase": "final",
+  "capturedAt": "2026-12-24T09:04:58.3637712+08:00",
+  "settingsPath": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-final-retest-10-7-20261224\\acc\\serverdata\\settings.json",
+  "settingsExists": true,
+  "settingsSha256": "4BD5C804A1B492731675D5B705E9840384493B0C762B1670406E5653C0698A36",
+  "tourStateRaw": "{\"version\":1,\"campaigns\":{\"home\":{\"id\":\"home\",\"revision\":1,\"completedRevision\":0,\"skippedRevision\":1,\"autoShownRevision\":1,\"autoShownAt\":1798074246248,\"manualReplays\":0,\"skippedAt\":1798074264608}}}",
+  "tourState": {
+    "version": 1,
+    "campaigns": {
+      "home": {
+        "id": "home",
+        "revision": 1,
+        "completedRevision": 0,
+        "skippedRevision": 1,
+        "autoShownRevision": 1,
+        "autoShownAt": 1798074246248,
+        "manualReplays": 0,
+        "skippedAt": 1798074264608
+      }
+    }
+  },
+  "homeDirectoryRaw": null,
+  "projectListRaw": null
+}

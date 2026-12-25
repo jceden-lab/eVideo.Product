@@ -1,0 +1,164 @@
+[
+  {
+    "id": "A",
+    "title": "登录并成功验证 → 断开网络 → 在 300 秒验证周期到达之前尝试受保护操作",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED",
+      "verifiedAt": "上次成功验证时刻（周期内，断网后约 1 秒）",
+      "gate": "allowed=true（仅比较 verifiedAt 与 300 秒周期）",
+      "http": "200 OK（PUT /api/project/save 与 POST /api/ai/media/generate 均被放行）",
+      "executed": true,
+      "verdict": "产品规则偏差：无法确认授权状态时受保护操作仍然执行"
+    },
+    "observedAfterFix": {
+      "state": "确认请求失败后立即 RESTRICTED",
+      "verifiedAt": "保持上次成功验证时刻，拒绝路径不刷新",
+      "gate": "confirmProtectedOperation 失败 → allowed=false",
+      "http": "403 { code:403, errorCode:'LICENSE_RESTRICTED', state:'RESTRICTED', reason:'NETWORK_UNAVAILABLE' }",
+      "executed": false,
+      "readonly": "GET /api/project/get 200",
+      "recovery": "网络恢复后仍为 RESTRICTED，直到 verifyNow 成功才回到 AUTHORIZED"
+    },
+    "log": "logs/round2-03-after-fix-desktopLicenseAcceptance.txt"
+  },
+  {
+    "id": "B",
+    "title": "登录并成功验证 → 中央授权服务不可达（连接被拒）→ 在验证周期到达之前尝试受保护操作",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true,
+      "verdict": "产品规则偏差"
+    },
+    "observedAfterFix": {
+      "state": "RESTRICTED",
+      "verifiedAt": "保持上次成功验证时刻",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED / state RESTRICTED / reason NETWORK_UNAVAILABLE",
+      "executed": false,
+      "readonly": "200",
+      "recovery": "服务恢复后必须重新成功验证"
+    }
+  },
+  {
+    "id": "B2",
+    "title": "登录并成功验证 → 中央授权服务返回 503 → 在验证周期到达之前尝试受保护操作",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true,
+      "verdict": "产品规则偏差"
+    },
+    "observedAfterFix": {
+      "state": "RESTRICTED",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED / state RESTRICTED / reason SERVICE_UNAVAILABLE",
+      "executed": false,
+      "readonly": "200"
+    }
+  },
+  {
+    "id": "C",
+    "title": "定期验证发生网络超时（验证周期 2 秒、请求超时 400 毫秒，由真实定时器触发）",
+    "observedBeforeFix": {
+      "state": "RESTRICTED / NETWORK_UNAVAILABLE（定时验证超时后）",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED",
+      "executed": false,
+      "readonly": "200",
+      "verdict": "修复前后一致，符合规则"
+    },
+    "observedAfterFix": {
+      "state": "RESTRICTED / NETWORK_UNAVAILABLE",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED / reason NETWORK_UNAVAILABLE",
+      "executed": false,
+      "readonly": "200"
+    }
+  },
+  {
+    "id": "D1",
+    "title": "Refresh Token 刷新时网络失败",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED（刷新失败前）",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true,
+      "verdict": "产品规则偏差"
+    },
+    "observedAfterFix": {
+      "state": "RESTRICTED / NETWORK_UNAVAILABLE",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED / reason NETWORK_UNAVAILABLE",
+      "executed": false,
+      "readonly": "200",
+      "note": "本地仍保存 Refresh Token，但不据此授权；下次验证成功才恢复"
+    }
+  },
+  {
+    "id": "D2",
+    "title": "Refresh Token 被服务端拒绝（会话已撤销）",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED（尚未察觉会话已撤销）",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true,
+      "verdict": "产品规则偏差"
+    },
+    "observedAfterFix": {
+      "state": "UNAUTHENTICATED / SESSION_INVALID",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED / state UNAUTHENTICATED / reason NOT_AUTHENTICATED",
+      "executed": false,
+      "readonly": "200",
+      "note": "本机 Refresh Token 凭据被清除，需重新登录"
+    }
+  },
+  {
+    "id": "E",
+    "title": "网络恢复但尚未重新成功验证",
+    "observedBeforeFix": {
+      "state": "RESTRICTED / NETWORK_UNAVAILABLE",
+      "gate": "allowed=false",
+      "http": "403 LICENSE_RESTRICTED",
+      "executed": false,
+      "readonly": "200"
+    },
+    "observedAfterFix": {
+      "state": "RESTRICTED / NETWORK_UNAVAILABLE（不因网络恢复自动放行）",
+      "gate": "allowed=false（受限状态不发起在线确认）",
+      "http": "403 LICENSE_RESTRICTED / reason NETWORK_UNAVAILABLE",
+      "executed": false,
+      "readonly": "200"
+    }
+  },
+  {
+    "id": "F",
+    "title": "网络恢复并成功验证",
+    "observedBeforeFix": {
+      "state": "AUTHORIZED",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true
+    },
+    "observedAfterFix": {
+      "state": "AUTHORIZED",
+      "verifiedAt": "重新成功验证后刷新",
+      "gate": "allowed=true",
+      "http": "200 OK",
+      "executed": true,
+      "note": "重新验证成功后才恢复，随后受保护操作再次在线确认并执行"
+    }
+  },
+  {
+    "id": "G",
+    "title": "授权门在线确认行为（桩客户端计数）",
+    "observedAfterFix": {
+      "readonlyConfirmCalls": "3 次只读 GET 触发 verify 调用 0 次",
+      "protectedConfirmCalls": "2 次受保护操作各触发 1 次 verify 调用",
+      "concurrent": "3 个并发受保护操作合并为 1 次 verify 调用，全部 200"
+    }
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-24T14:29:37.2203444+08:00",
+  "directory": "<TLS_DIR>",
+  "opensslVersion": "OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025)",
+  "ca": {
+    "path": "<TLS_DIR>\\ca.pem",
+    "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "serial": "7A0D57706E13E3859383C66001FA59B1C2DB69F9",
+    "notBefore": "Dec 24 06:29:36 2026 GMT",
+    "notAfter": "Jan 23 06:29:36 2027 GMT",
+    "sha1Fingerprint": "63:65:4F:F4:72:44:75:C9:1A:78:3B:2D:64:F1:10:CB:42:09:05:52",
+    "sha256Fingerprint": "4B:D9:C2:A5:2C:B8:C6:40:1E:95:DA:59:F3:9C:B3:E3:38:8F:89:FE:82:3E:19:44:AB:97:75:BA:23:B7:D2:C4",
+    "san": [],
+    "basicConstraints": "critical\r\n    CA:TRUE, pathlen:0",
+    "keyUsage": "critical\r\n    Certificate Sign, CRL Sign",
+    "extendedKeyUsage": "No extensions in certificate",
+    "signatureAlgorithm": "Signature Algorithm: sha256WithRSAEncryption",
+    "publicKeyInfo": [
+      "Public Key Algorithm: rsaEncryption",
+      "Public-Key: (2048 bit)"
+    ]
+  },
+  "leaf": {
+    "path": "<TLS_DIR>\\leaf.pem",
+    "subject": "CN=eVideo U5-L3 T0 Loopback Leaf",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "serial": "37F86132C059E297FAFEA6843E1E5ABD61C54071",
+    "notBefore": "Dec 24 06:29:36 2026 GMT",
+    "notAfter": "Jan  7 06:29:36 2027 GMT",
+    "sha1Fingerprint": "E4:26:14:77:51:4F:9F:B2:E6:12:E6:47:06:00:44:A6:E8:C0:B8:26",
+    "sha256Fingerprint": "AA:41:1D:1C:78:BD:B8:D9:38:3E:19:5A:40:E6:24:AF:77:2C:8C:35:80:15:6E:51:AE:47:E5:CB:DE:D0:60:B6",
+    "san": [
+      "IP Address:127.0.0.1"
+    ],
+    "basicConstraints": "critical\r\n    CA:FALSE",
+    "keyUsage": "critical\r\n    Digital Signature, Key Encipherment",
+    "extendedKeyUsage": "TLS Web Server Authentication",
+    "signatureAlgorithm": "Signature Algorithm: sha256WithRSAEncryption",
+    "publicKeyInfo": [
+      "Public Key Algorithm: rsaEncryption",
+      "Public-Key: (2048 bit)"
+    ]
+  },
+  "untrustedControlCa": {
+    "path": "<TLS_DIR>\\untrusted-ca.pem",
+    "subject": "CN=eVideo U5-L3 T0 Untrusted Control CA",
+    "issuer": "CN=eVideo U5-L3 T0 Untrusted Control CA",
+    "serial": "6B3BE1ED5C07BAE3DC0A8C338EB2DE84022ABCB0",
+    "notBefore": "Dec 24 06:29:36 2026 GMT",
+    "notAfter": "Jan 23 06:29:36 2027 GMT",
+    "sha1Fingerprint": "0D:50:39:FA:67:3D:2E:16:0B:10:CD:FA:81:08:52:E3:94:4C:42:69",
+    "sha256Fingerprint": "3E:23:28:AF:94:74:1B:F6:B9:80:6B:EE:86:CE:F7:CA:EB:FB:AA:B1:59:F7:87:D7:67:95:0E:E6:A8:65:E7:26",
+    "san": [],
+    "basicConstraints": "critical\r\n    CA:TRUE, pathlen:0",
+    "keyUsage": "critical\r\n    Certificate Sign, CRL Sign",
+    "extendedKeyUsage": "No extensions in certificate",
+    "signatureAlgorithm": "Signature Algorithm: sha256WithRSAEncryption",
+    "publicKeyInfo": [
+      "Public Key Algorithm: rsaEncryption",
+      "Public-Key: (2048 bit)"
+    ]
+  },
+  "chain": {
+    "leafIssuerEqualsCaSubject": true,
+    "opensslVerifyWithCaExitCode": 0,
+    "opensslVerifyWithCa": "<TLS_DIR>\\leaf.pem: OK",
+    "opensslVerifyWithUntrustedCaExitCode": 2,
+    "opensslVerifyWithUntrustedCa": "CN=eVideo U5-L3 T0 Loopback Leaf\r\nerror 20 at 0 depth lookup: unable to get local issuer certificate\r\nerror <TLS_DIR>\\leaf.pem: verification failed",
+    "caSelfVerify": "<TLS_DIR>\\ca.pem: OK",
+    "leafKeyMatchesCertificate": true,
+    "leafIsCa": false,
+    "caIsCa": true
+  },
+  "acl": {
+    "userSid": "S-1-5-21-3736223876-3929745796-2067958808-1001",
+    "directory": "<TLS_DIR> BUILTIN\\Administrators:(OI)(CI)(F)\r\n                                                   NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\r\n                                                   CCTVNULL\\love_:(OI)(CI)(F)\r\n\r\nSuccessfully processed 1 files; Failed processing 0 files",
+    "files": {
+      "ca.key": "<TLS_DIR>\\ca.key BUILTIN\\Administrators:(F)\r\n                                                          NT AUTHORITY\\SYSTEM:(F)\r\n                                                          CCTVNULL\\love_:(F)\r\n\r\nSuccessfully processed 1 files; Failed processing 0 files",
+      "leaf.key": "<TLS_DIR>\\leaf.key BUILTIN\\Administrators:(F)\r\n                                                            NT AUTHORITY\\SYSTEM:(F)\r\n                                                            CCTVNULL\\love_:(F)\r\n\r\nSuccessfully processed 1 files; Failed processing 0 files",
+      "ca.pem": "<TLS_DIR>\\ca.pem BUILTIN\\Administrators:(F)\r\n                                                          NT AUTHORITY\\SYSTEM:(F)\r\n                                                          CCTVNULL\\love_:(F)\r\n\r\nSuccessfully processed 1 files; Failed processing 0 files",
+      "leaf.pem": "<TLS_DIR>\\leaf.pem BUILTIN\\Administrators:(F)\r\n                                                            NT AUTHORITY\\SYSTEM:(F)\r\n                                                            CCTVNULL\\love_:(F)\r\n\r\nSuccessfully processed 1 files; Failed processing 0 files"
+    }
+  },
+  "files": [
+    {
+      "name": "ca.key",
+      "bytes": 1736
+    },
+    {
+      "name": "ca.pem",
+      "bytes": 1224
+    },
+    {
+      "name": "ca.srl",
+      "bytes": 42
+    },
+    {
+      "name": "leaf-ext.cnf",
+      "bytes": 203
+    },
+    {
+      "name": "leaf.csr",
+      "bytes": 936
+    },
+    {
+      "name": "leaf.key",
+      "bytes": 1732
+    },
+    {
+      "name": "leaf.pem",
+      "bytes": 1266
+    },
+    {
+      "name": "untrusted-ca.key",
+      "bytes": 1732
+    },
+    {
+      "name": "untrusted-ca.pem",
+      "bytes": 1232
+    }
+  ],
+  "privateKeyMaterialIncluded": false
+}

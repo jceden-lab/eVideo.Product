@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T09:18:24.587Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 121,
+      "sha256": "6669f52eead1b10295178f1bec9ac1a0d514ed8ed02183e8ecd4ad046cb7c624"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 288,
+      "sha256": "29ff9413608e750ec81a0ecbfa03738bd974e4127bc16b02ec1cb0c0d7c2afa9"
+    },
+    {
+      "path": "logs/01-modelCatalogAclDefaultRoot.txt",
+      "bytes": 619,
+      "sha256": "5d2719083ddd33cbf95238c1a726a32392c02f7becc0532a9826c912f6dc8c0b"
+    },
+    {
+      "path": "logs/02-r3MinimalIsolation-acl.txt",
+      "bytes": 338,
+      "sha256": "0250e1e8ac7639cafb18e003be95627ce62290a3c91b1d2a3be380ae8dfd676d"
+    },
+    {
+      "path": "logs/03-real-data-root-ensure.txt",
+      "bytes": 233,
+      "sha256": "566d6538e5815dec19f27258f7dc05c7a1c825591a91b4151c5f3ebf75155033"
+    },
+    {
+      "path": "logs/04-typecheck-web.txt",
+      "bytes": 60,
+      "sha256": "ea3e345a73ad49bebac8cd23b76c16db1f5b509018291d4ff2debf18c3913f7c"
+    },
+    {
+      "path": "logs/05-typecheck-desktop.txt",
+      "bytes": 87,
+      "sha256": "804c3118be26e32dde12e3ee6d8d03ea34ae4dd2663287e0aca4d278d5f961be"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1522,
+      "sha256": "ec367281367b131b73aa0db962176578011671ee24700521c47d94086d4b0350"
+    }
+  ]
+}

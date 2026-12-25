@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T09:45:51.541Z",
+  "files": [
+    {
+      "path": "data/build-and-test-summary.json",
+      "bytes": 5596,
+      "sha256": "651d0f6fb1121f9fca333f1a7a34e536b1df17223c9bac281244f1589d55a661"
+    },
+    {
+      "path": "data/host-protection-after.json",
+      "bytes": 9718,
+      "sha256": "3374c25a60e5cbadb7c5767817a0e0462b67bb012ecd269b8100cce78740fcf1"
+    },
+    {
+      "path": "data/host-protection-before.json",
+      "bytes": 9718,
+      "sha256": "b6ae9e88ecff31a1de02edcc24d1696c6538065177036fa44cb4f9601c153b52"
+    },
+    {
+      "path": "data/host-protection-compare.json",
+      "bytes": 216,
+      "sha256": "f6de4e2d61dc2a4b52d8aed8f2473fd744de7124a1d3ba71860959dde4293d0f"
+    },
+    {
+      "path": "data/v1-build.json",
+      "bytes": 709,
+      "sha256": "4010a1d3ac91e09c489d1280aceba42008518cb5f4f75978307e802436f55609"
+    },
+    {
+      "path": "data/v2-build.json",
+      "bytes": 718,
+      "sha256": "b69118b1aa05bb55ad13e0fd2bdc977cd8c0b1dfcd52bae1b0d2c232932e601a"
+    },
+    {
+      "path": "report.md",
+      "bytes": 6124,
+      "sha256": "bfdf70f8271d0829b6a61054a84f303115fadb98f8996346cdc909e8b2432141"
+    },
+    {
+      "path": "sandbox/control/job.ps1",
+      "bytes": 3762,
+      "sha256": "210eb60a8492e85d907cb8d03d82da08268432b25a7fe2a64e5a4526e4145813"
+    },
+    {
+      "path": "sandbox/control/lib.ps1",
+      "bytes": 15528,
+      "sha256": "0452f28c013d47109c2d18da8ac72b854e437a83c9130d4751a42b05d27e3b26"
+    },
+    {
+      "path": "sandbox/eVideo-R3-DataPathFix-Acceptance.wsb",
+      "bytes": 1827,
+      "sha256": "3aefe7b213245b2ca58e28a7b20d7395a453c81202046c5b937d868d7d3e7ffa"
+    },
+    {
+      "path": "sandbox/input/scripts/agent-loop.ps1",
+      "bytes": 1469,
+      "sha256": "0b4589e5eaef0621caa61f71c92bf35dcb7f71b9a759d02947b4787b9bfc3cf5"
+    },
+    {
+      "path": "sandbox/input/scripts/runner.ps1",
+      "bytes": 2349,
+      "sha256": "b2e60a9cf5d48acb2a1b9ad0fc4a1e2a7216b2dd04dc77ab1409e5fcb692552d"
+    },
+    {
+      "path": "sandbox/jobs/job01.ps1",
+      "bytes": 1153,
+      "sha256": "f3058ac4e7b6780ea7ab62c27d3ad28f3c50e5961f71e31faa101a19408d150e"
+    },
+    {
+      "path": "sandbox/jobs/job02.ps1",
+      "bytes": 2540,
+      "sha256": "61484405efdfb40c3af4c1db82ded4a5a3979b304ad4995813cfea597956ff5e"
+    },
+    {
+      "path": "sandbox/jobs/job03b.ps1",
+      "bytes": 4028,
+      "sha256": "dc4bfd27afde6434df8704a4b73da71fa0988be4fdae9a21f102dba632aa821f"
+    },
+    {
+      "path": "sandbox/jobs/job04.ps1",
+      "bytes": 5645,
+      "sha256": "c03209c7003d704eae6f38b92c115f3cd02729d41796f493f0a7d1a105404a09"
+    },
+    {
+      "path": "sandbox/jobs/job05a-find-data.ps1",
+      "bytes": 1800,
+      "sha256": "dea6e774db334df508bf80dd2f3d477d952ed5af2b3ec9f096d9df4ae1f807ce"
+    },
+    {
+      "path": "sandbox/jobs/job06-persist.ps1",
+      "bytes": 6409,
+      "sha256": "55e0f04148900eeb4ccd5b8763f53407535613a1f0ffefda04d21d8fb55b1b8f"
+    },
+    {
+      "path": "sandbox/jobs/job07-project-concurrency.ps1",
+      "bytes": 6716,
+      "sha256": "2d8a9312843e7417b13e65e34dc8fd51643c29c60e9d2b6a75779b9d5963b8ab"
+    },
+    {
+      "path": "sandbox/jobs/job08-project-concurrency-final.ps1",
+      "bytes": 6952,
+      "sha256": "6267f6a5a7954d56b1a21e8860952c9b42b70edeb71f88577121e86b3d215664"
+    },
+    {
+      "path": "sandbox/jobs/job09-E1-uninstall-v2.ps1",
+      "bytes": 5159,
+      "sha256": "844e7604419ac58b41bed8586abe4b8dfa357600818a2150481b07ca6bfdc63f"
+    },
+    {
+      "path": "sandbox/jobs/job10-E2-reinstall-v2.ps1",
+      "bytes": 3565,
+      "sha256": "f908fb052f06d6ebc39c9912fa6f433a80d4c74c6369f8f5d39f238c6f86647c"
+    },
+    {
+      "path": "sandbox/jobs/job11-E3-uninstall-v1.ps1",
+      "bytes": 6724,
+      "sha256": "fe31f9bb19dd86aa35afa67976a29b919a8c2aec961920050c8f55bb845f2687"
+    },
+    {
+      "path": "sandbox/jobs/job12-final-state.ps1",
+      "bytes": 3762,
+      "sha256": "210eb60a8492e85d907cb8d03d82da08268432b25a7fe2a64e5a4526e4145813"
+    },
+    {
+      "path": "sandbox/out/00-smoke-environment.json",
+      "bytes": 2710,
+      "sha256": "d2bc5e597867e70098d0102345f9863839ada62e5ee48163ae0cf6333a76edad"
+    },
+    {
+      "path": "sandbox/out/05a-runtime-data-locations.json",
+      "bytes": 2494,
+      "sha256": "80b32b3eae3c96f209f4b664f95a0cbaa3981fde7bcf1dfdfe6fffce8e93a09d"
+    },
+    {
+      "path": "sandbox/out/10-A1-v1-install.json",
+      "bytes": 6686,
+      "sha256": "c780153f88c92102054e03c313e7009925b1fb19eef267790d99b95a6d9ac2f9"
+    },
+    {
+      "path": "sandbox/out/11-A2-v2-install.json",
+      "bytes": 13786,
+      "sha256": "bd7634a66815263eef9b57a9e812ad0afa0c1ba35acf1200dce02b3e8563807d"
+    },
+    {
+      "path": "sandbox/out/20-B1-both-running.json",
+      "bytes": 5420,
+      "sha256": "17bb64fd03f6e51a4a689415557aeeadd504d9e9655641530aef2d991e6748d3"
+    },
+    {
+      "path": "sandbox/out/21-B2-restart-sequence.json",
+      "bytes": 8818,
+      "sha256": "b4a1aff0b5bf93c5e5434760062699a2bf75afc335126117d3a80b6da9699a50"
+    },
+    {
+      "path": "sandbox/out/31-C-data-isolation.json",
+      "bytes": 39328,
+      "sha256": "1f408220f1f2fb589c93b766beb7499a1a0a41743328d107955470e7060d775e"
+    },
+    {
+      "path": "sandbox/out/32-C-data-hashes-apps-closed.json",
+      "bytes": 38350,
+      "sha256": "16ac0a0e34251f765b683c27349693ebc8e7703186566fe74844122567dd5da3"
+    },
+    {
+      "path": "sandbox/out/33-D-runtime.json",
+      "bytes": 1534,
+      "sha256": "7512ecaceddae2b6737fe45a7481192523639e66fcdf9952160a64bc12ea3290"
+    },
+    {
+      "path": "sandbox/out/34-C-persistence-after-restart.json",
+      "bytes": 13950,
+      "sha256": "1425a36d87b76f2bfe89830f39d27672b06fd5f6d43c489bcbbc2e0772680cdc"
+    },
+    {
+      "path": "sandbox/out/40-D-project-concurrency.json",
+      "bytes": 8874,
+      "sha256": "e8d778aaf0e6d0f87e066fcd8a8eeabe9643e33c909398595f058b47a9b49dc5"
+    },
+    {
+      "path": "sandbox/out/40b-project-r3-copy2-project.json",
+      "bytes": 350,
+      "sha256": "6721c23987c7941c5362bf18368934a99fc8b61afc3502f3f54dba50aad0f478"
+    },
+    {
+      "path": "sandbox/out/40c-persist-v1-project.json",
+      "bytes": 349,
+      "sha256": "5e736d026713f7533e39a996b8a1b92bd2ee44257d7c9d351ad88dece7524fca"
+    },
+    {
+      "path": "sandbox/out/40d-persist-v2-project.json",
+      "bytes": 349,
+      "sha256": "80ae628f8c437fc8ee32ddf1f2736d5e9bf36b052eebe90704542b9169a3ff4a"
+    },
+    {
+      "path": "sandbox/out/50-E1-uninstall-v2.json",
+      "bytes": 107765,
+      "sha256": "24d8386ceed104e77c52049ba104fe766ba1fcf21299b3d4a19e8186a74e8f04"
+    },
+    {
+      "path": "sandbox/out/51-E2-reinstall-v2.json",
+      "bytes": 25702,
+      "sha256": "43207d191b89e38321cdfa63923df0bd10212074aa927059a3a02315e9970353"
+    },
+    {
+      "path": "sandbox/out/52-E3-uninstall-v1.json",
+      "bytes": 119039,
+      "sha256": "6a8f9031ad63bcb0953a95e72708551bcbc3d965ca2fdac8f63bf8804f90d30c"
+    },
+    {
+      "path": "sandbox/out/90-applog-v2.txt",
+      "bytes": 478,
+      "sha256": "cbf3129ecffa1685470ef166da8caa0711348c93647d693ad850e1c4d27ca16c"
+    },
+    {
+      "path": "sandbox/out/99-final-state.json",
+      "bytes": 11118,
+      "sha256": "23de44709fd257a79e658ca955a0559f245fb8147a769f118bb536b6609907ee"
+    },
+    {
+      "path": "sandbox/out/agent-status.txt",
+      "bytes": 3231,
+      "sha256": "51eab0cef9f0d9fd2604d20c0c679016b3b3f771d6eeadd8fe7340a210077b47"
+    },
+    {
+      "path": "sandbox/out/job.out",
+      "bytes": 643,
+      "sha256": "6cb30ab78d3e6e80076ba9f9198f85442a1d1c0c17bb038534292dee1d837f52"
+    },
+    {
+      "path": "sandbox/out/progress.log",
+      "bytes": 26451,
+      "sha256": "4d9ce318e349ef8ca521b3adfa9e1566db514413d7b39a295409f617b21ba157"
+    },
+    {
+      "path": "sandbox/out/runner.log",
+      "bytes": 75,
+      "sha256": "0d5f10fa03f93f2076e8744628b7c6601086df2fcd0fe1828d8f508f478b7d90"
+    }
+  ]
+}

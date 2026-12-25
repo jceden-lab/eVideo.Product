@@ -1,4 +1,4 @@
-import type { AgentToolCall, AgentStats, AgentContext, AgentSubAgent, AgentMention, AgentQueue, AgentMessageDelivery } from "@toonflow/server/agent/types";
+import type { AgentToolCall, AgentStats, AgentContext, AgentSubAgent, AgentMention, AgentQueue, AgentMessageDelivery, AgentUserMessageOrigin } from "@toonflow/server/agent/types";
 
 export type AgentAttachment = { name: string; path: string; mimeType: string; file?: File };
 
@@ -13,6 +13,8 @@ export type AgentMessage = {
   queueId?: string;
   replyTo?: string;
   delivery?: AgentMessageDelivery;
+  /** planConfirmation：由计划卡确认触发的内部执行指令，界面只显示一行系统提示。 */
+  origin?: AgentUserMessageOrigin;
   role: "user" | "assistant";
   content: string;
   attachments?: AgentAttachment[];
@@ -20,6 +22,8 @@ export type AgentMessage = {
   parts?: AgentMessagePart[];
   streaming?: boolean;
   error?: string;
+  /** 用户主动停止不是失败：界面使用中性状态展示。 */
+  stopped?: boolean;
   report?: { file: string; name: string };
   agentMessage?: { fromFile: string; fromName: string; toFile: string; toName: string; startsTurn?: boolean };
 };

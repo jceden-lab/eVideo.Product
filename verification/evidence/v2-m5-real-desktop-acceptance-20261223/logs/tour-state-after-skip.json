@@ -1,0 +1,1 @@
+{"note":"the simple parser only captured the first record (auto-shown, skippedRevision=0). The real state after skipping is in logs/09-tour-state-leveldb-raw.txt: {\"home\":{\"completedRevision\":0,\"skippedRevision\":1,\"autoShownRevision\":1,\"skippedAt\":1798032024818}}","skippedRevision":1,"skippedAt":1798032024818,"completedRevision":0}

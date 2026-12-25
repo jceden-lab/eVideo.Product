@@ -8,6 +8,7 @@ export type ModelCatalogSecurityOptions = {
   scope: ModelCatalogAclScope;
   userDataRoot: string;
   localAppDataRoot: string;
+  userDataDirectoryName: string;
   catalogDirectory: string;
   backupDirectory: string;
 };
@@ -65,6 +66,7 @@ export function ensurePrivateModelCatalogRoot(
     scope: options.scope,
     userDataRoot: options.userDataRoot,
     localAppDataRoot: options.localAppDataRoot,
+    userDataDirectoryName: options.userDataDirectoryName,
     catalogDirectory: options.catalogDirectory,
     backupDirectory: options.backupDirectory,
   });

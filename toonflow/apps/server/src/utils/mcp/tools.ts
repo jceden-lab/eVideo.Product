@@ -20,6 +20,7 @@ import { isWithin, lockWorkspaceFiles, protectWorkspaceRoot, renameWorkspaceFile
 import { assertProjectPathMutable } from "@/utils/project/protection";
 import { getRuntimePlatform } from "@/lib/platform";
 import { thinkingLevels } from "@/lib/modelReasoning";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 const targetSchema = z.strictObject({ connectionId: z.uuid().optional(), directory: z.string().min(1).max(4096).optional(), canvasId: z.string().min(1).max(256).optional() });
 const requestSchema = z.strictObject({ target: targetSchema.optional(), args: z.record(z.string(), z.unknown()) });
@@ -91,6 +92,8 @@ function wrapTool(name: string, description: string, schema: object, execute: (a
     name, description,
     inputSchema: { type: "object", properties: { target: z.toJSONSchema(targetSchema), args: argsSchema }, required: ["args"], additionalProperties: false },
     async execute(input, signal) {
+      // U4：MCP 工具执行不经过 HTTP 路由中间件，执行前单独检查授权。
+      await requireServerProtectedOperation(`mcp.tool.${name}`);
       const { args, target = {} } = requestSchema.parse(input);
       return execute(args, target, signal);
     },

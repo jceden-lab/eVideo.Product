@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-23",
+  "runner": "bun test --tsconfig toonflow/apps/server/tsconfig.json（逐文件独立进程）",
+  "tests": [
+    { "file": "verification/m3ProjectContentWorkspace.test.ts", "kind": "new", "pass": 9, "fail": 0, "log": "logs/01-m3ProjectContentWorkspace.txt" },
+    { "file": "verification/m2PlanCardProductization.test.ts", "kind": "regression", "pass": 5, "fail": 0, "log": "logs/02-m2PlanCardProductization.txt" },
+    { "file": "verification/projectModel.test.ts", "kind": "regression", "pass": 7, "fail": 0, "log": "logs/03-projectModel.txt" },
+    { "file": "verification/m1RealChatAgent.test.ts", "kind": "regression", "pass": 6, "fail": 0, "log": "logs/04-m1RealChatAgent.txt" }
+  ],
+  "typecheck": [
+    { "workspace": "@toonflow/web", "exit": 0, "log": "logs/05-typecheck-web.txt" }
+  ],
+  "build": [
+    { "what": "apps/web 生产构建冒烟（隔离输出目录）", "exit": 0, "log": "logs/06-web-build-isolated.txt" }
+  ],
+  "notExecuted": [
+    "真实桌面 UI 走查（M3-T12 窄窗口布局、选中态、滚动、素材预览、视觉层级）：需负责人在真实桌面环境验收",
+    "正式安装包构建、安装与干净机验收（M5/R4）",
+    "真实模型调用（本轮不需要；M1 已验收）",
+    "完整 U2–U4 验收矩阵（按要求只做定向回归）",
+    "@toonflow/server 与 @toonflow/desktop 类型检查（本轮未改动这两个工作区）"
+  ]
+}

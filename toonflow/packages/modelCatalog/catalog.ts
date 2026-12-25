@@ -61,6 +61,7 @@ export function newModel(api: InterfaceId = "openai-completions"): CatalogModel 
   if (api === "kling-video") return { id: "kling-video-omni-4.0", name: "Kling Video Omni 4.0", enabled: true, capabilities: ["video"], adapter: "kling-video-omni" };
   return { id: "", name: "", enabled: true, capabilities: ["chat"] };
 }
+// 仅限 verification/ 的模型目录夹具调用；正式桌面运行路径不得使用这些合成模型。
 export function simulatedModels(api: InterfaceId, includeMedia = true): CatalogModel[] {
   if (api === "kling-video") return [{ id: "kling-video-omni-4.0", name: "Kling Video Omni 4.0", enabled: true, capabilities: ["video"], adapter: "kling-video-omni" }];
   const rows: CatalogModel[] = [{ id: `demo-${api}`, name: `模拟 ${interfaces[api].label}`, enabled: true, capabilities: ["chat", "vision"], contextWindow: 32768, maxOutput: 4096 }];

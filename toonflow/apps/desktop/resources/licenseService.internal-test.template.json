@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "environment": "internal-test",
+  "serviceUrl": "",
+  "verifyIntervalSeconds": 300
+}

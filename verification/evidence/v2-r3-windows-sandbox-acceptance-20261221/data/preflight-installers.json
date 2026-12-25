@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-21T13:18:02.3693709+08:00",
+  "note": "Read-only Get-FileHash verification of the offline installers; installers were NOT executed on the host",
+  "installers": [
+    {
+      "path": "toonflow\\build\\desktop\\artifacts\\eVideo-Setup-1.0.0-Offline.exe",
+      "fileName": "eVideo-Setup-1.0.0-Offline.exe",
+      "bytes": 445587379,
+      "sha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+      "lastWriteTime": "2026-12-21T10:00:32.2406273+08:00",
+      "r3ReportExpectedBytes": 445587379,
+      "r3ReportExpectedSha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+      "bytesMatchR3Report": true,
+      "sha256MatchR3Report": true
+    },
+    {
+      "path": "toonflow\\build\\desktop\\products\\v2\\artifacts\\eVideo-V2-Setup-2.0.0-Offline.exe",
+      "fileName": "eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445595278,
+      "sha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+      "lastWriteTime": "2026-12-21T10:08:43.1559625+08:00",
+      "r3ReportExpectedBytes": 445595278,
+      "r3ReportExpectedSha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+      "bytesMatchR3Report": true,
+      "sha256MatchR3Report": true
+    }
+  ]
+}

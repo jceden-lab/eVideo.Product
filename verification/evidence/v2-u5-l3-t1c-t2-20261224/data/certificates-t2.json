@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-24T16:12:04.9913930+08:00",
+  "tlsDirectory": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+  "existingCaDirectory": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+  "opensslVersion": "OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025)",
+  "newCaCreated": false,
+  "caPrivateKeyCopied": false,
+  "existingCaFilesUnchanged": true,
+  "existingCaHashesBefore": {
+    "untrusted-ca.key": "D2014130DEA4E1F3E7EA333C751201892611145BE952C1F61454F8534AF12D38",
+    "leaf.pem": "95E5DD4495324F6C617C6CBB5E8721D089E8F75D6838721D7D21D598BDC917D4",
+    "ca.key": "9648856684E7114C54C453FD75F822EF528F33B96A5EDC4576BA89C063495219",
+    "ca.pem": "F87B8962C79331967E0E85D34EC3B3815AA43B9D521D77BE0905CDC9C8AE2B91",
+    "ca.srl": "C0E79DA62F7B5197664A56557D8438EAC296B42886A51CEA3EDD0733FD4E761F",
+    "untrusted-ca.pem": "CD513AB9ADEF89BC9AA2B06A0F3F89B0608E6A3ED4EF4C2C57CDADFD92FEDBBE",
+    "leaf.key": "E90583F26B27683B4A9A3C9B817FA90803AEF56050B72741751278FF5C43DB99"
+  },
+  "existingCaHashesAfter": {
+    "leaf.pem": "95E5DD4495324F6C617C6CBB5E8721D089E8F75D6838721D7D21D598BDC917D4",
+    "untrusted-ca.key": "D2014130DEA4E1F3E7EA333C751201892611145BE952C1F61454F8534AF12D38",
+    "ca.key": "9648856684E7114C54C453FD75F822EF528F33B96A5EDC4576BA89C063495219",
+    "ca.pem": "F87B8962C79331967E0E85D34EC3B3815AA43B9D521D77BE0905CDC9C8AE2B91",
+    "ca.srl": "C0E79DA62F7B5197664A56557D8438EAC296B42886A51CEA3EDD0733FD4E761F",
+    "untrusted-ca.pem": "CD513AB9ADEF89BC9AA2B06A0F3F89B0608E6A3ED4EF4C2C57CDADFD92FEDBBE",
+    "leaf.key": "E90583F26B27683B4A9A3C9B817FA90803AEF56050B72741751278FF5C43DB99"
+  },
+  "ca": {
+    "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "serial": "7A0D57706E13E3859383C66001FA59B1C2DB69F9",
+    "notBefore": "Dec 24 06:29:36 2026 GMT",
+    "notAfter": "Jan 23 06:29:36 2027 GMT",
+    "sha1Fingerprint": "63:65:4F:F4:72:44:75:C9:1A:78:3B:2D:64:F1:10:CB:42:09:05:52",
+    "sha256Fingerprint": "4B:D9:C2:A5:2C:B8:C6:40:1E:95:DA:59:F3:9C:B3:E3:38:8F:89:FE:82:3E:19:44:AB:97:75:BA:23:B7:D2:C4",
+    "san": [],
+    "basicConstraints": "CA:TRUE, pathlen:0",
+    "keyUsage": "Certificate Sign, CRL Sign",
+    "extendedKeyUsage": "No extensions in certificate",
+    "authorityKeyIdentifier": "B5:14:12:49:D0:00:FF:42:B4:F6:60:E7:F0:69:C6:99:CF:DB:FD:82",
+    "signatureAlgorithm": "Signature Algorithm: sha256WithRSAEncryption"
+  },
+  "leaf": {
+    "subject": "CN=eVideo U5-L3 T2 Internal Test LAN Leaf",
+    "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+    "serial": "5C5EFBC8D9A4EAEB6ABE104243C1AA4BBD749E97",
+    "notBefore": "Dec 24 08:12:04 2026 GMT",
+    "notAfter": "Jan  7 08:12:04 2027 GMT",
+    "sha1Fingerprint": "4B:3B:BD:49:C3:96:5A:82:78:D3:29:6A:08:31:2E:DA:50:EB:00:93",
+    "sha256Fingerprint": "2B:7B:01:EA:2B:A6:DC:9C:73:F3:E6:32:8A:54:8A:0B:F8:3D:5B:F5:D6:18:CF:1B:66:C3:39:EF:E9:CC:FF:CB",
+    "san": [
+      "IP Address:192.168.2.90, IP Address:127.0.0.1"
+    ],
+    "basicConstraints": "CA:FALSE",
+    "keyUsage": "Digital Signature, Key Encipherment",
+    "extendedKeyUsage": "TLS Web Server Authentication",
+    "authorityKeyIdentifier": "B5:14:12:49:D0:00:FF:42:B4:F6:60:E7:F0:69:C6:99:CF:DB:FD:82",
+    "signatureAlgorithm": "Signature Algorithm: sha256WithRSAEncryption"
+  },
+  "chain": {
+    "leafIssuerEqualsCaSubject": true,
+    "opensslVerifyWithCaExitCode": 0,
+    "opensslVerifyWithCa": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224\\lan-leaf.pem: OK",
+    "leafKeyMatchesCertificate": true,
+    "leafIsCa": false,
+    "leafNotAfterBeforeCaNotAfter": true
+  },
+  "files": [
+    {
+      "name": "ca.srl",
+      "bytes": 42
+    },
+    {
+      "name": "lan-leaf.csr",
+      "bytes": 948
+    },
+    {
+      "name": "lan-leaf.key",
+      "bytes": 1732
+    },
+    {
+      "name": "lan-leaf.pem",
+      "bytes": 1286
+    },
+    {
+      "name": "leaf-ext.cnf",
+      "bytes": 220
+    }
+  ],
+  "privateKeyMaterialIncluded": false
+}

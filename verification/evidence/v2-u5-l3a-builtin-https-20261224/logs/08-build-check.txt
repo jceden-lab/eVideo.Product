@@ -1,0 +1,5 @@
+Bundled 379 modules in 55ms
+
+  index.js  1.0 MB  (entry point)
+
+outdir=C:\Users\love_\AppData\Local\Temp\evideo-u5l3a-buildcheck-13b922d0 (system temp, not in repository)

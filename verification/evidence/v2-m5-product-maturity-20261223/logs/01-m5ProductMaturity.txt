@@ -1,0 +1,19 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\m5ProductMaturity.test.ts:
+(pass) D3 导览状态按 campaign 独立记录：手动重播不重置自动播放，跳过不影响未来 campaign，版本升级不触发 [1.10ms]
+(pass) D4 导览控制器：上一步/下一步/跳过/完成，目标缺失或消失时安全恢复 [0.80ms]
+(pass) D4 功能更新导览有独立登记机制，本轮不自动发布任何功能更新 campaign [0.62ms]
+(pass) D4 交互锁：遮罩与高亮层不透传点击，inert + focus trap + capture guard 组合，结束时全部清除 [2.21ms]
+(pass) D1 计划卡明确区分“修改计划说明”与“修改项目内容” [0.41ms]
+(pass) D2 本机视频登记：前端规则复用既有安全接口，覆盖取消、无效、重复与失败 [1.27ms]
+(pass) D2 既有服务端登记 API 端到端：视频登记、重复、过期 revision、缺失与禁止路径 [29.88ms]
+(pass) D6/WP3 成片与作品状态：阶段映射、渲染中轮询、结束后自动刷新项目内容 [3.46ms]
+(pass) WP4 恢复与中断：刷新/重启后的明确提示、离开工作区前的确认，不重做服务端恢复 [1.07ms]
+(pass) WP1 首次进入：homeDirectory 本机记忆、模型预检、非空目录与新建项目反馈 [0.61ms]
+(pass) i18n：M5 新增的导览与界面文案有完整英文，其他语言回退英文，简体中文保持原文 [13.14ms]
+
+ 11 pass
+ 0 fail
+Ran 11 tests across 1 file. [1361.00ms]
+

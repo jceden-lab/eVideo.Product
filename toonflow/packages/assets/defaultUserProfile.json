@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "userId": "6255f731-653d-447b-9b1e-0bf22cec64fa",
-  "name": "王天古",
-  "email": "wangtg@edensoft.com.cn",
-  "organization": "eVideo 测试团队",
-  "jobTitle": "产品体验人员",
+  "name": "本地用户",
+  "email": "local-user@evideo.local",
+  "organization": "eVideo",
+  "jobTitle": "本地创作者",
   "userType": "LOCAL"
 }

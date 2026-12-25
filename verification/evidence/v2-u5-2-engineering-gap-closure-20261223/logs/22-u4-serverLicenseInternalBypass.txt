@@ -1,0 +1,12 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicenseInternalBypass.test.ts:
+(pass) 未授权时内部执行入口在真正执行前被拒绝 [3.92ms]
+(pass) 未授权时 Agent 工具执行被拒绝且没有副作用 [1.83ms]
+(pass) 未授权时排队/恢复中的媒体任务在实际执行前被拒绝 [7.50ms]
+(pass) 未授权时渲染惰性对账保持只读：不标记中断、不自动续跑收尾 [11.08ms]
+(pass) 授权失效后已经通过的授权不再沿用：下一次内部调用立即被拒绝 [2.79ms]
+
+ 5 pass
+ 0 fail
+Ran 5 tests across 1 file. [1.56s]

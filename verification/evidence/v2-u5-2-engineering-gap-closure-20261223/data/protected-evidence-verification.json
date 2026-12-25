@@ -1,0 +1,101 @@
+[
+  {
+    "name": "v2-r3-data-path-fix-20261221",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 47,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-r3-minimal-isolation-20261221",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 28,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-r3-windows-installation-20261221",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 9,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-r3-windows-sandbox-acceptance-20261221",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 13,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-r3-windows-sandbox-run-20261221",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 62,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-r3a-product-identity-20261218",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 13,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-u2-license-service-20261222",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 23,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-u3-desktop-license-20261222",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 26,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-u3-desktop-license-acceptance-20261222",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 32,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-u4-local-server-license-20261222",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 32,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  },
+  {
+    "name": "v2-u4-plugin-server-gateway-20261222",
+    "exitCode": 0,
+    "ok": true,
+    "checked": 15,
+    "missing": 0,
+    "mismatched": 0,
+    "extra": 0
+  }
+]

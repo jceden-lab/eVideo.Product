@@ -1,0 +1,32 @@
+[
+  {
+    "path": "toonflow/build/desktop/products/v2/artifacts/stable-win-x64-eVideoV2.tar.zst",
+    "bytes": 82343321,
+    "lastWriteTime": "2026-12-21T15:37:25.8495226+08:00"
+  },
+  {
+    "path": "toonflow/build/desktop/products/v2/artifacts/stable-win-x64-update.json",
+    "bytes": 202,
+    "lastWriteTime": "2026-12-21T15:37:25.4973458+08:00"
+  },
+  {
+    "path": "toonflow/build/desktop/products/v2/artifacts/win-x64-eVideoV2-Setup.zip",
+    "bytes": 82774133,
+    "lastWriteTime": "2026-12-21T15:37:26.1966940+08:00"
+  },
+  {
+    "path": "toonflow/build/desktop/products/v2/app/stable-win-x64/eVideo V2-Setup.exe",
+    "bytes": 1307648,
+    "lastWriteTime": "2026-12-21T15:37:20.8326381+08:00"
+  },
+  {
+    "path": "toonflow/build/desktop/products/v2/app/stable-win-x64/eVideo V2-Setup.metadata.json",
+    "bytes": 118,
+    "lastWriteTime": "2026-12-21T15:37:20.4843109+08:00"
+  },
+  {
+    "path": "toonflow/build/desktop/products/v2/app/stable-win-x64/eVideo V2-Setup.tar.zst",
+    "bytes": 82343321,
+    "lastWriteTime": "2026-12-21T15:37:20.8276058+08:00"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "path": "toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.exe",
+    "bytes": 1307648,
+    "sha256": "a65df17a74d96404faa35dcae488fef84350487130c16ea31ae9e5666b6697e6",
+    "lastWrite": "2026-12-21T15:35:42.2024393+08:00"
+  },
+  {
+    "path": "toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.tar.zst",
+    "bytes": 82341585,
+    "sha256": "d487bfee8946485bb614784de2d9a56a130ad34edfe8a08ddd85d2c885729516",
+    "lastWrite": "2026-12-21T15:35:42.1844381+08:00"
+  },
+  {
+    "path": "toonflow\\build\\desktop\\app\\stable-win-x64\\eVideo-Setup.metadata.json",
+    "bytes": 112,
+    "sha256": "101952afcd74a1e0aee977ae7eedd56f352e1eab86453e9a94896de24204cd59",
+    "lastWrite": "2026-12-21T15:35:41.7570094+08:00"
+  },
+  {
+    "path": "toonflow\\data\\settings.json",
+    "bytes": 2573,
+    "sha256": "2470c2d423d6b8cfc3d43052273b0cf6316387fd95de777aa8d33a0c7c446917",
+    "lastWrite": "2026-12-23T18:07:53.9274569+08:00"
+  },
+  {
+    "path": "toonflow\\data\\creativeRuns",
+    "directory": true,
+    "lastWrite": "2026-12-23T17:28:04.4929217+08:00"
+  },
+  {
+    "path": "toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\Resources\\app\\views\\mainview\\index.html",
+    "bytes": 2638,
+    "sha256": "86d00d52a6af6e06a027dc64a1ae32757caedc18121824d5c3557b64c2efe7bd",
+    "lastWrite": "2026-12-23T17:20:04.7307669+08:00"
+  },
+  {
+    "path": "toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\Resources\\app\\views\\mainview\\App-lAvygRoX.js",
+    "missing": true
+  },
+  {
+    "path": "toonflow\\package.json",
+    "bytes": 3392,
+    "sha256": "1a40f87e5ac6ebf0cf378fb627686e74cbfb9a3f4266e6fe1819b3116ee570a0",
+    "lastWrite": "2026-12-10T15:25:42.3100472+08:00"
+  },
+  {
+    "path": "toonflow\\bun.lock",
+    "bytes": 386564,
+    "sha256": "9022d182b0f043b06dfafde313917773cbef1c9ff58a6eb85947b90b54727797",
+    "lastWrite": "2026-12-22T11:52:55.2531530+08:00"
+  }
+]

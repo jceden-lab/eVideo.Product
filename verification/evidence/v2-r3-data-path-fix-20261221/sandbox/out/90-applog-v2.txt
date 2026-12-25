@@ -1,0 +1,6 @@
+[2026-12-21T09:44:13.142Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Mon Dec 21 17:44:13 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-21T09:44:13.923Z] [log] 桌面服务：http://127.0.0.1:52092
+[2026-12-21T09:44:39.662Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Mon Dec 21 17:44:39 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-21T09:44:40.365Z] [log] 桌面服务：http://127.0.0.1:62705

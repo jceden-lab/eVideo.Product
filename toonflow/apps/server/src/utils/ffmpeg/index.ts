@@ -4,6 +4,7 @@ import { build, createFfmpeg, downloadSources, executeFfmpegInWorker, getToolSta
 import type { BrowserFfmpegRequest, DownloadState, FfmpegMode, FfmpegRemoteEvent, SourceId } from "@toonflow/ffmpeg";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 const directory = join(dirname(conf.path), "ffmpeg", target);
 let download: DownloadState = { phase: "idle", received: 0 };
@@ -45,6 +46,9 @@ export async function executeWorkspaceFfmpeg(
   signal = new AbortController().signal,
   paths?: Awaited<ReturnType<typeof prepareWorkspaceFfmpeg>>,
 ) {
+  // U4：FFmpeg 执行的统一授权边界。HTTP 路由、Agent 工具、渲染 Worker 与媒体探测都经过这里，
+  // 未授权时不启动工作线程，也不读取请求提供的任何授权信息。
+  await requireServerProtectedOperation("ffmpeg.execute");
   const tools = paths ?? await prepareWorkspaceFfmpeg(signal);
   await executeFfmpegInWorker(cwd, tools, request, emit, signal);
 }

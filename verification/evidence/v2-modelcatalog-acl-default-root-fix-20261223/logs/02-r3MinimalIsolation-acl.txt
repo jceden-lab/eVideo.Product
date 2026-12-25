@@ -1,0 +1,12 @@
+$ bun test verification/r3MinimalIsolation.test.ts -t "ACL helper"
+EXIT=0
+bun test v1.4.4 (38afee6c8)
+
+verification\r3MinimalIsolation.test.ts:
+(pass) ACL helper：V1/V2 默认数据根按 userDataDirectoryName 隔离并拒绝错配与重解析点 [709.03ms]
+
+ 1 pass
+ 11 filtered out
+ 0 fail
+Ran 1 test across 1 file. [1.57s]
+

@@ -1,0 +1,17 @@
+$ node --test verification/creativePolicy.test.ts
+EXIT=0
+✔ new creative session denies side effects before any plan exists (0.7539ms)
+✔ existing governed plan does not turn unrelated tools into approved steps (0.1572ms)
+✔ read-only inspection and plan operations remain available (0.136ms)
+✔ generic ffmpeg/ffprobe tools stay blocked in governed sessions so editing cannot bypass the fixed compiler (0.1095ms)
+✔ non-creative sessions without a plan keep the pre-existing unrestricted tool policy (0.1212ms)
+✔ governed editing tools are allowed but approval is enforced by the backend (0.0864ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.3746
+

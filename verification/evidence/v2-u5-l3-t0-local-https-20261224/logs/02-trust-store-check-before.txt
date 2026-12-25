@@ -1,0 +1,9 @@
+capturedAt: 2026-12-24T14:30:37.6560413+08:00
+caSha1Thumbprint: 63654FF4724475C91A783B2D64F110CB42090552
+leafSha1Thumbprint: E4261477514F9FB2E612E647060044A6E8C0B826
+store CurrentUser\Root total=61 matches=0
+store LocalMachine\Root total=55 matches=0
+store CurrentUser\CA total=41 matches=0
+store LocalMachine\CA total=19 matches=0
+store CurrentUser\My total=42 matches=0
+store LocalMachine\My total=1 matches=0

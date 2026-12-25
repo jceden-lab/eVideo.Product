@@ -1,0 +1,19 @@
+--- windows after confirm
+
+   hwnd  pid visible cls                        title           rect           
+   ----  --- ------- ---                        -----           ----           
+1442164 4156    True BasicWindowClass           eVideo V2       120,32,1400,706
+ 786590 4156    True #32770                     选择文件夹           0,0,760,480    
+  65780 5940    True Progman                    Program Manager 0,0,1520,786   
+  66196 8120    True Windows.UI.Core.CoreWindow Windows 输入体验    0,0,1520,786   
+
+
+
+TEXTS: eVideo V2 || v2.0.0 || 欢迎使用 eVideo V2 || AI 创作生成的内容保存在当前项目中，与画布内容分别独立保存，目前不会自动同步。 || 还没有选择项目文件夹。AI 创作的内容会保存到你选择的项目文件夹里，可以先选一个空文件夹新建项目。 || 还没有可用的对话模型。AI 创作需要先在「设置 → 模型」里配置一个对话模型连接。 || 选择项目 || 尚未登录 || 登录 eVideo V2 账号后才能开始创作；未登录时只能浏览本地作品。
+--- project folder contents
+--- app.log tail
+[2026-12-25T02:46:12.156Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Fri Dec 25 10:46:12 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-25T02:46:13.481Z] [log] 桌面服务：http://127.0.0.1:60541
+[2026-12-25T02:47:56.837Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/AUTHENTICATING
+[2026-12-25T02:47:57.053Z] [info] 授权状态：AUTHENTICATING/AUTHENTICATING -> UNAUTHENTICATED/INVALID_CREDENTIALS

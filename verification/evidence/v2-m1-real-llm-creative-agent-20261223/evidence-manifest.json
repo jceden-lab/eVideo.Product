@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T08:59:03.640Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 121,
+      "sha256": "3bfd06c00fa9f0a5bf828ec83f27b29b3c6814be45e6a254119ca564b5edd18a"
+    },
+    {
+      "path": "data/m1-real-chat-acceptance.json",
+      "bytes": 5209,
+      "sha256": "ea6ecb86201b0a472f6f244d00b6fc2b33473c30325550dab634753abea3f11b"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 377,
+      "sha256": "2710b2473497f405e4b3e8f221c4734bf1107cb90f34fb771472791c6738eae5"
+    },
+    {
+      "path": "logs/01-controlledModelSafety.txt",
+      "bytes": 1537,
+      "sha256": "c980f99bf797fd6c54d5a7019be3d54e756e882f301748980355de51ffddd3cf"
+    },
+    {
+      "path": "logs/02-m1RealChatAgent.txt",
+      "bytes": 775,
+      "sha256": "ad87c8a83510033a1659b6b507c9d4cc27cdf0af7b721ec8a443797f496650c5"
+    },
+    {
+      "path": "logs/03-creativePlanV2.txt",
+      "bytes": 2348,
+      "sha256": "e8a18f17820f15a8797f6396c51f35fcc2ebb150592da03b0683b196ed56d3cf"
+    },
+    {
+      "path": "logs/04-creativeRuns.txt",
+      "bytes": 2052,
+      "sha256": "7bdaca552bbf0dbc53cfcaf1d582dfcc844c2b8ae9c0cf12b3157269a59a4aca"
+    },
+    {
+      "path": "logs/05-projectModel.txt",
+      "bytes": 860,
+      "sha256": "411d38acb9bd50add8962a21dc5e9b03b6f4652847d9e934384b3783055bc320"
+    },
+    {
+      "path": "logs/06-creativePolicy-node.txt",
+      "bytes": 736,
+      "sha256": "23fa3c73dce9ba0c341a064c8579c342626a3db7d0c3fdcef58a3de8139f6807"
+    },
+    {
+      "path": "logs/07-typecheck-server.txt",
+      "bytes": 59,
+      "sha256": "2a52ac2dd4bf02b4f5fe0be6eb7ec54fc37b067bf4981d3df6fbde50ffd3c5e7"
+    },
+    {
+      "path": "logs/08-typecheck-web.txt",
+      "bytes": 60,
+      "sha256": "ea3e345a73ad49bebac8cd23b76c16db1f5b509018291d4ff2debf18c3913f7c"
+    },
+    {
+      "path": "logs/09-typecheck-desktop.txt",
+      "bytes": 87,
+      "sha256": "804c3118be26e32dde12e3ee6d8d03ea34ae4dd2663287e0aca4d278d5f961be"
+    },
+    {
+      "path": "logs/10-m1-real-chat-acceptance.txt",
+      "bytes": 3041,
+      "sha256": "b58b4f398e98bdd57348a1c8477c9b5c5da8ac2cadb481895c0bbfaf82c45de7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2791,
+      "sha256": "63b755de054274618ac11f3a613be451389d102b1015ba04c6f35e84823cf55d"
+    }
+  ]
+}

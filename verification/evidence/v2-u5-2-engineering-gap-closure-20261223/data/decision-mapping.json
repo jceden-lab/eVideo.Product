@@ -1,0 +1,13 @@
+{
+  "D-01": "need_resource - not deployed",
+  "D-08": "vm - recorded, not run",
+  "D-09": "2.0.0_unsigned - target recorded",
+  "D-10": "approve - release env override disabled",
+  "D-11": "retain - recorded, uninstaller unchanged",
+  "D-12": "approve - injection and package assertions implemented",
+  "D-13": "conditional - existing whitelist regression only",
+  "D-16A": "reject - trust proxy unchanged, proxy template/tests only",
+  "D-16B": "approve - high-version DB guard implemented",
+  "D-17": "combined - future gate organization recorded, R4-R6 not implemented",
+  "D-18": "approve - real model paid calls remain separately gated"
+}

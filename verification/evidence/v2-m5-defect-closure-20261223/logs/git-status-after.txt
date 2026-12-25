@@ -1,0 +1,802 @@
+ M docs/eVideoV2ImplementationPlan.md
+ M docs/eVideoV2ProductStrategyAndRoadmap.md
+ M docs/modelCatalogWindowsAclRemediationPlan.md
+ M toonflow/apps/desktop/installer/initializeInstall.ts
+ M toonflow/apps/desktop/installer/installer.nsi
+ M toonflow/apps/desktop/installer/prepareWindowsEnvironment.ps1
+ M toonflow/apps/desktop/native/modelCatalogAcl.cs
+ M toonflow/apps/desktop/native/runtimeDownloader.cs
+ M toonflow/apps/desktop/scripts/build.ts
+ M toonflow/apps/desktop/scripts/packageWindows.ts
+ M toonflow/apps/desktop/src/connection.ts
+ M toonflow/apps/desktop/src/globals.d.ts
+ M toonflow/apps/desktop/src/index.ts
+ M toonflow/apps/desktop/src/localGatewayPolicy.ts
+ M toonflow/apps/desktop/src/modelCatalogAcl.ts
+ M toonflow/apps/desktop/src/modelCatalogBridge.ts
+ M toonflow/apps/desktop/src/modelCatalogDataMigration.ts
+ M toonflow/apps/desktop/src/modelCatalogStore.ts
+ M toonflow/apps/desktop/src/syntheticLoopback.ts
+ M toonflow/apps/desktop/src/windowsNotification.ts
+ M toonflow/apps/mobile/src/server.ts
+ M toonflow/apps/server/package.json
+ M toonflow/apps/server/src/agent/a2a/index.ts
+ M toonflow/apps/server/src/agent/runtime/index.ts
+ M toonflow/apps/server/src/agent/runtime/prompt.ts
+ M toonflow/apps/server/src/agent/runtime/sessions.ts
+ M toonflow/apps/server/src/agent/runtime/types.ts
+ M toonflow/apps/server/src/agent/tools/creative.ts
+ M toonflow/apps/server/src/agent/tools/creativePolicy.ts
+ M toonflow/apps/server/src/agent/tools/index.ts
+ M toonflow/apps/server/src/app.ts
+ M toonflow/apps/server/src/index.ts
+ M toonflow/apps/server/src/router.ts
+ M toonflow/apps/server/src/routes/agent.ts
+ M toonflow/apps/server/src/routes/workspaces/files/write.ts
+ M toonflow/apps/server/src/types/creative.ts
+ M toonflow/apps/server/src/utils/ai/chatV2.ts
+ M toonflow/apps/server/src/utils/creativeRuns.ts
+ M toonflow/apps/server/src/utils/editing/renderJobs.ts
+ M toonflow/apps/server/src/utils/ffmpeg/index.ts
+ M toonflow/apps/server/src/utils/mcp/tools.ts
+ M toonflow/apps/server/src/utils/media/generation.ts
+ M toonflow/apps/server/src/utils/media/localProviders.ts
+ M toonflow/apps/server/src/utils/media/preview.ts
+ M toonflow/apps/server/src/utils/media/syntheticMedia.ts
+ M toonflow/apps/server/src/utils/media/tasks.ts
+ M toonflow/apps/server/src/utils/project/index.ts
+ M toonflow/apps/server/src/utils/project/protection.ts
+ M toonflow/apps/server/src/utils/singleAgent/index.ts
+ M toonflow/apps/server/src/utils/workspace/files.ts
+ M toonflow/apps/web/src/App.vue
+ M toonflow/apps/web/src/bootstrap/creation.ts
+ M toonflow/apps/web/src/components/agent/conversation.vue
+ M toonflow/apps/web/src/components/agent/conversation/messageList.vue
+ M toonflow/apps/web/src/components/agent/creativePlanCard.vue
+ M toonflow/apps/web/src/components/agent/editPlanCard.vue
+ M toonflow/apps/web/src/components/agent/index.vue
+ M toonflow/apps/web/src/components/agent/replyStream.ts
+ M toonflow/apps/web/src/components/agent/types.ts
+ M toonflow/apps/web/src/components/desktopQuit.vue
+ M toonflow/apps/web/src/components/modelPopover.vue
+ M toonflow/apps/web/src/components/settings/index.vue
+ M toonflow/apps/web/src/components/settings/panels/about/index.vue
+ M toonflow/apps/web/src/components/settings/panels/general/ui.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/modelEditorDrawer.vue
+ M toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue
+ M toonflow/apps/web/src/components/singleAgentDialog.vue
+ M toonflow/apps/web/src/components/studio/draftComposer.vue
+ M toonflow/apps/web/src/components/studio/draftSession.ts
+ M toonflow/apps/web/src/components/studio/guideBook.vue
+ M toonflow/apps/web/src/components/studio/homeComposer.vue
+ M toonflow/apps/web/src/components/studio/paperBoatStudy.ts
+ M toonflow/apps/web/src/components/studio/projectChat.vue
+ M toonflow/apps/web/src/components/studio/storyPreview.vue
+ M toonflow/apps/web/src/components/studio/studioNav.vue
+ M toonflow/apps/web/src/components/studio/workbenchNav.vue
+ M toonflow/apps/web/src/components/studio/workbenchUserCard.vue
+ M toonflow/apps/web/src/globals.d.ts
+ M toonflow/apps/web/src/lib/creativePlanError.ts
+ M toonflow/apps/web/src/lib/editModel.ts
+ M toonflow/apps/web/src/lib/projectModel.ts
+ M toonflow/apps/web/src/main.ts
+ M toonflow/apps/web/src/pages/hello/index.vue
+ M toonflow/apps/web/src/pages/home/index.vue
+ M toonflow/apps/web/src/pages/workspace/components/floatingAgent.vue
+ M toonflow/apps/web/src/pages/workspace/index.vue
+ M toonflow/apps/web/src/pages/workspace/panels/canvas/components/canvasEmpty.vue
+ M toonflow/apps/web/src/pages/workspace/panels/document/components/fileTree.vue
+ M toonflow/apps/web/src/stores/settings.ts
+ M toonflow/apps/web/vite.config.ts
+ M toonflow/bun.lock
+ M toonflow/electrobun.config.ts
+ M toonflow/packages/assets/package.json
+ M toonflow/packages/assets/productBrand.ts
+ M toonflow/packages/i18n/readme.md
+ M toonflow/packages/i18n/src/index.ts
+ M toonflow/packages/i18n/src/locales/en.json
+ M toonflow/packages/i18n/src/locales/zhCn.json
+ M toonflow/packages/i18n/src/messageSources.json
+ M toonflow/packages/i18n/src/vue.ts
+ M toonflow/packages/modelCatalog/chat.ts
+ M toonflow/packages/modelCatalog/controlledExecution.ts
+ M verification/README.md
+ M verification/controlledModelSafety.test.ts
+ M verification/creativePolicy.test.ts
+ M verification/desktopSandbox.ts
+ M verification/editing.test.ts
+ M verification/editingC3.test.ts
+ M verification/m0Migration.test.ts
+ M verification/projectModel.test.ts
+?? docs/eVideoV2M1RealLlmCreativeAgentReport.md
+?? docs/eVideoV2M2PlanCardProductizationReport.md
+?? docs/eVideoV2M3ProjectContentWorkspaceReport.md
+?? docs/eVideoV2M5AcceptanceDefectClosureReport.md
+?? docs/eVideoV2M5DesktopAcceptanceChecklist.md
+?? docs/eVideoV2ProductMaturityBaseline.md
+?? docs/eVideoV2ProductMaturityM4Report.md
+?? docs/eVideoV2ProductMaturityM5Plan.md
+?? docs/eVideoV2U2LicenseServiceImplementationReport.md
+?? docs/eVideoV2U3DesktopLicenseIntegrationReport.md
+?? docs/eVideoV2U4LocalServerLicenseEnforcementReport.md
+?? docs/eVideoV2U5DeploymentReadinessReport.md
+?? docs/eVideoV2U5L1InternalTestLicenseOperations.md
+?? docs/eVideoV2U5L2LocalDesktopAcceptanceReport.md
+?? docs/modelCatalogAclDefaultRootFixReport.md
+?? docs/r3DataPathRootCauseInvestigation.md
+?? toonflow/apps/desktop/installer/checkInstallPath.cs
+?? toonflow/apps/desktop/resources/licenseService.internal-test.template.json
+?? toonflow/apps/desktop/resources/licenseService.template.json
+?? toonflow/apps/desktop/scripts/licenseServiceBuild.ts
+?? toonflow/apps/desktop/scripts/licenseServicePackageAssertion.ts
+?? toonflow/apps/desktop/scripts/releaseIdentity.ts
+?? toonflow/apps/desktop/src/license/licenseBridge.ts
+?? toonflow/apps/desktop/src/license/licenseClient.ts
+?? toonflow/apps/desktop/src/license/licenseConfig.ts
+?? toonflow/apps/desktop/src/license/licenseController.ts
+?? toonflow/apps/desktop/src/license/licenseCredentialStore.ts
+?? toonflow/apps/desktop/src/license/licenseGate.ts
+?? toonflow/apps/desktop/src/license/licenseOperationPolicy.ts
+?? toonflow/apps/desktop/src/license/licenseProtocol.ts
+?? toonflow/apps/desktop/src/license/licenseState.ts
+?? toonflow/apps/desktop/src/productIdentity.ts
+?? toonflow/apps/desktop/src/productPaths.ts
+?? toonflow/apps/desktop/src/singleInstance.ts
+?? toonflow/apps/licenseServer/.gitignore
+?? toonflow/apps/licenseServer/deploy/internal-test/Add-InternalTestFirewallRule.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/Get-InternalTestFirewallRule.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/InternalTestFirewallCommon.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/Manage-InternalTestLicenseServer.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/README.md
+?? toonflow/apps/licenseServer/deploy/internal-test/Remove-InternalTestFirewallRule.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/Test-InternalTestCertificate.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/Test-InternalTestTlsEndpoint.ps1
+?? toonflow/apps/licenseServer/deploy/internal-test/owner-inputs.template.json
+?? toonflow/apps/licenseServer/deploy/nginxRateLimit.txt
+?? toonflow/apps/licenseServer/package.json
+?? toonflow/apps/licenseServer/readme.md
+?? toonflow/apps/licenseServer/src/app.ts
+?? toonflow/apps/licenseServer/src/config.ts
+?? toonflow/apps/licenseServer/src/db/client.ts
+?? toonflow/apps/licenseServer/src/db/migrate.ts
+?? toonflow/apps/licenseServer/src/db/schema.ts
+?? toonflow/apps/licenseServer/src/index.ts
+?? toonflow/apps/licenseServer/src/lib/licenseError.ts
+?? toonflow/apps/licenseServer/src/lib/passwords.ts
+?? toonflow/apps/licenseServer/src/lib/rateLimit.ts
+?? toonflow/apps/licenseServer/src/lib/requestAuth.ts
+?? toonflow/apps/licenseServer/src/lib/response.ts
+?? toonflow/apps/licenseServer/src/lib/tokens.ts
+?? toonflow/apps/licenseServer/src/lib/validation.ts
+?? toonflow/apps/licenseServer/src/lib/windowsAcl.ts
+?? toonflow/apps/licenseServer/src/migrate.ts
+?? toonflow/apps/licenseServer/src/routes/admin.ts
+?? toonflow/apps/licenseServer/src/routes/auth.ts
+?? toonflow/apps/licenseServer/src/routes/devices.ts
+?? toonflow/apps/licenseServer/src/services/admin.ts
+?? toonflow/apps/licenseServer/src/services/auditLog.ts
+?? toonflow/apps/licenseServer/src/services/authorization.ts
+?? toonflow/apps/licenseServer/src/services/context.ts
+?? toonflow/apps/licenseServer/src/services/deviceSlots.ts
+?? toonflow/apps/licenseServer/tsconfig.json
+?? toonflow/apps/server/src/routes/product/identity.ts
+?? toonflow/apps/server/src/utils/license/enforcement.ts
+?? toonflow/apps/server/src/utils/license/index.ts
+?? toonflow/apps/server/src/utils/license/policy.ts
+?? toonflow/apps/server/src/utils/project/processLock.ts
+?? toonflow/apps/web/src/components/license/licenseLoginDialog.vue
+?? toonflow/apps/web/src/components/license/licenseNotice.vue
+?? toonflow/apps/web/src/components/settings/panels/license/index.vue
+?? toonflow/apps/web/src/components/tour/TourHost.vue
+?? toonflow/apps/web/src/lib/creativePlanSync.ts
+?? toonflow/apps/web/src/lib/devicePreferenceStorage.ts
+?? toonflow/apps/web/src/lib/homeDirectoryPreference.ts
+?? toonflow/apps/web/src/lib/license.ts
+?? toonflow/apps/web/src/lib/localVideoRegistration.ts
+?? toonflow/apps/web/src/lib/productIdentity.ts
+?? toonflow/apps/web/src/lib/projectContentModel.ts
+?? toonflow/apps/web/src/lib/projectContentState.ts
+?? toonflow/apps/web/src/lib/projectEditOutputs.ts
+?? toonflow/apps/web/src/lib/tour/campaigns.ts
+?? toonflow/apps/web/src/lib/tour/controller.ts
+?? toonflow/apps/web/src/lib/tour/index.ts
+?? toonflow/apps/web/src/lib/tour/lock.ts
+?? toonflow/apps/web/src/lib/tour/resume.ts
+?? toonflow/apps/web/src/lib/tour/state.ts
+?? toonflow/apps/web/src/lib/tour/types.ts
+?? toonflow/apps/web/src/lib/useProjectEditOutputs.ts
+?? toonflow/apps/web/src/lib/userFacingError.ts
+?? toonflow/apps/web/src/pages/workspace/panels/content/contentAssetRefs.vue
+?? toonflow/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue
+?? toonflow/apps/web/src/pages/workspace/panels/content/projectAssetPreview.vue
+?? toonflow/apps/web/src/pages/workspace/panels/content/projectContentWorkspace.vue
+?? toonflow/apps/web/src/pages/workspace/panels/content/projectOutputPanel.vue
+?? toonflow/apps/web/src/stores/license.ts
+?? toonflow/packages/assets/licenseServiceConfig.ts
+?? toonflow/packages/assets/productProfile.ts
+?? toonflow/packages/assets/releaseIdentityCore.ts
+?? verification/checkLicenseDataAcl.ts
+?? verification/desktopLicense.test.ts
+?? verification/desktopLicenseAcceptance.test.ts
+?? verification/desktopLicenseGateway.test.ts
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/README.md
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/data/git-baseline.json
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/data/m1-real-chat-acceptance.json
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/data/toolchain.json
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/evidence-manifest.json
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/01-controlledModelSafety.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/02-m1RealChatAgent.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/03-creativePlanV2.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/04-creativeRuns.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/05-projectModel.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/06-creativePolicy-node.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/07-typecheck-server.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/08-typecheck-web.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/09-typecheck-desktop.txt
+?? verification/evidence/v2-m1-real-llm-creative-agent-20261223/logs/10-m1-real-chat-acceptance.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/README.md
+?? verification/evidence/v2-m2-plan-card-productization-20261223/data/git-baseline.json
+?? verification/evidence/v2-m2-plan-card-productization-20261223/data/test-summary.json
+?? verification/evidence/v2-m2-plan-card-productization-20261223/data/toolchain.json
+?? verification/evidence/v2-m2-plan-card-productization-20261223/evidence-manifest.json
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/01-m2PlanCardProductization.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/02-m1RealChatAgent.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/03-creativePlanV2.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/04-creativeRuns.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/05-controlledModelSafety.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/06-projectModel.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/07-m0Migration.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/08-typecheck-server.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/09-typecheck-web.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/10-typecheck-desktop.txt
+?? verification/evidence/v2-m2-plan-card-productization-20261223/logs/11-creativePolicy-node.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/README.md
+?? verification/evidence/v2-m3-project-content-workspace-20261223/data/git-baseline.json
+?? verification/evidence/v2-m3-project-content-workspace-20261223/data/test-summary.json
+?? verification/evidence/v2-m3-project-content-workspace-20261223/data/toolchain.json
+?? verification/evidence/v2-m3-project-content-workspace-20261223/evidence-manifest.json
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/01-m3ProjectContentWorkspace.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/02-m2PlanCardProductization.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/03-projectModel.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/04-m1RealChatAgent.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/05-typecheck-web.txt
+?? verification/evidence/v2-m3-project-content-workspace-20261223/logs/06-web-build-isolated.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/README.md
+?? verification/evidence/v2-m5-defect-closure-20261223/data/desktop-observations.json
+?? verification/evidence/v2-m5-defect-closure-20261223/data/dev-build-summary.json
+?? verification/evidence/v2-m5-defect-closure-20261223/data/device-store-snapshots.json
+?? verification/evidence/v2-m5-defect-closure-20261223/data/environment.json
+?? verification/evidence/v2-m5-defect-closure-20261223/data/git-baseline-before.json
+?? verification/evidence/v2-m5-defect-closure-20261223/data/test-summary.json
+?? verification/evidence/v2-m5-defect-closure-20261223/evidence-manifest.json
+?? verification/evidence/v2-m5-defect-closure-20261223/harness/d05StopProbe.ts
+?? verification/evidence/v2-m5-defect-closure-20261223/harness/runDevBuild.ps1
+?? verification/evidence/v2-m5-defect-closure-20261223/harness/startAcceptanceApp.ps1
+?? verification/evidence/v2-m5-defect-closure-20261223/harness/startSyntheticChat.ps1
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/01-dev-build.stderr.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/01-dev-build.stdout.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/branch-after.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/d05-client-abort.json.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/d05-stop-endpoint.json.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/git-status-after.txt
+?? verification/evidence/v2-m5-defect-closure-20261223/logs/head-after.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/README.md
+?? verification/evidence/v2-m5-product-maturity-20261223/data/git-baseline-after.json
+?? verification/evidence/v2-m5-product-maturity-20261223/data/git-baseline.json
+?? verification/evidence/v2-m5-product-maturity-20261223/data/test-summary.json
+?? verification/evidence/v2-m5-product-maturity-20261223/data/toolchain.json
+?? verification/evidence/v2-m5-product-maturity-20261223/evidence-manifest.json
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/01-m5ProductMaturity.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/02-m4BrandCopyI18n.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/03-m3ProjectContentWorkspace.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/04-m2PlanCardProductization.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/05-m1RealChatAgent.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/06-projectModel.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/07-m0Migration.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/08-editing.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/09-editingC3.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/10-creativePlanV2.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/11-creativeRuns.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/12-typecheck-i18n.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/13-typecheck-web.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/14-typecheck-server.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/15-typecheck-desktop.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/16-web-build-isolated.txt
+?? verification/evidence/v2-m5-product-maturity-20261223/logs/17-i18n-extract.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/README.md
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/case-results.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/defects.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/dev-build-summary.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/environment.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/git-baseline-after.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/git-baseline-before.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/protected-artifacts-after.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/data/protected-artifacts-before.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/evidence-manifest.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/harness/inspectModelCatalog.mjs
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/harness/readTourState.mjs
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/harness/runDevBuild.ps1
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/harness/startAcceptanceApp.ps1
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/harness/startSyntheticChat.ps1
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/01-dev-build.stderr.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/01-dev-build.stdout.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/02-app-log-enoent.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/03-leveldb-origin-evidence.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/04-plan-records-server.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/05-session-tail-after-stop.jsonl.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/06-home-submit-no-chat-request.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/07-stale-old-plan-card-observation.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/08-exit-confirm-during-tour-observation.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/09-tour-state-leveldb-raw.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/git-status-after.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/git-status-before.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/head-before.txt
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/synthetic-chat-requests.jsonl
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/tour-state-after-home-complete.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/tour-state-after-restart.json
+?? verification/evidence/v2-m5-real-desktop-acceptance-20261223/logs/tour-state-after-skip.json
+?? verification/evidence/v2-m5-tour-resume-20261223/README.md
+?? verification/evidence/v2-m5-tour-resume-20261223/data/git-baseline-after.json
+?? verification/evidence/v2-m5-tour-resume-20261223/data/git-baseline.json
+?? verification/evidence/v2-m5-tour-resume-20261223/data/test-summary.json
+?? verification/evidence/v2-m5-tour-resume-20261223/data/toolchain.json
+?? verification/evidence/v2-m5-tour-resume-20261223/evidence-manifest.json
+?? verification/evidence/v2-m5-tour-resume-20261223/logs/01-m5ProductMaturity.txt
+?? verification/evidence/v2-m5-tour-resume-20261223/logs/02-m4BrandCopyI18n.txt
+?? verification/evidence/v2-m5-tour-resume-20261223/logs/03-m3ProjectContentWorkspace.txt
+?? verification/evidence/v2-m5-tour-resume-20261223/logs/04-typecheck-web.txt
+?? verification/evidence/v2-m5-tour-resume-20261223/logs/05-web-build-isolated.txt
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/README.md
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/data/git-baseline.json
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/data/toolchain.json
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/evidence-manifest.json
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/logs/01-modelCatalogAclDefaultRoot.txt
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/logs/02-r3MinimalIsolation-acl.txt
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/logs/03-real-data-root-ensure.txt
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/logs/04-typecheck-web.txt
+?? verification/evidence/v2-modelcatalog-acl-default-root-fix-20261223/logs/05-typecheck-desktop.txt
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/build-and-test-summary.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/host-protection-after.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/host-protection-before.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/host-protection-compare.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/v1-build.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/data/v2-build.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/evidence-manifest.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/report.md
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/control/job.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/control/lib.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/eVideo-R3-DataPathFix-Acceptance.wsb
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/input/scripts/agent-loop.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/input/scripts/runner.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job01.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job02.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job03b.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job04.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job05a-find-data.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job06-persist.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job07-project-concurrency.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job08-project-concurrency-final.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job09-E1-uninstall-v2.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job10-E2-reinstall-v2.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job11-E3-uninstall-v1.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/jobs/job12-final-state.ps1
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/00-smoke-environment.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/05a-runtime-data-locations.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/10-A1-v1-install.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/11-A2-v2-install.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/20-B1-both-running.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/21-B2-restart-sequence.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/31-C-data-isolation.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/32-C-data-hashes-apps-closed.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/33-D-runtime.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/34-C-persistence-after-restart.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/40-D-project-concurrency.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/40b-project-r3-copy2-project.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/40c-persist-v1-project.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/40d-persist-v2-project.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/50-E1-uninstall-v2.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/51-E2-reinstall-v2.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/52-E3-uninstall-v1.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/90-applog-v2.txt
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/99-final-state.json
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/agent-status.txt
+?? verification/evidence/v2-r3-data-path-fix-20261221/sandbox/out/job.out
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/git-state-after.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/protected-files-sha256-after.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/protected-files-sha256-before.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/ps1-inspect-paths.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/real-package-identity-check.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/data/test-summary.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/evidence-manifest.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/build-server.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-controlledModelSafety.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-creativePlanV2.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-creativeRuns.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-editing.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-editingC3.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-gatewayPolicy.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-kling-vtools.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-m0Migration.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-node-policy.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-projectModel.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-r3MinimalIsolation.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/test-r3aProductIdentity.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/typecheck-desktop.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/typecheck-server.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/logs/typecheck-web.txt
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v1-app-metadata.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v1-build-receipt.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v1-update.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v2-app-metadata.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v2-build-receipt.json
+?? verification/evidence/v2-r3-minimal-isolation-20261221/receipts/v2-update.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/conflict-analysis.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/git-state.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/post-check-readonly.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/preflight-environment.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/preflight-existing-state.json
+?? verification/evidence/v2-r3-windows-installation-20261221/data/preflight-installers.json
+?? verification/evidence/v2-r3-windows-installation-20261221/evidence-manifest.json
+?? verification/evidence/v2-r3-windows-installation-20261221/logs/r3-evidence-independent-check.txt
+?? verification/evidence/v2-r3-windows-installation-20261221/logs/r3-evidence-verify-manifest.txt
+?? verification/evidence/v2-r3-windows-installation-20261221/report.md
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/capability-assessment.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/host-protection-after.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/host-protection-before.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/host-protection-compare.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/preflight-installers.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/data/preflight-sandbox-environment.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/evidence-manifest.json
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/logs/01-sandbox-feature-state.txt
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/logs/02-related-virtualization-features.txt
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/logs/03-windows-sandbox-presence.txt
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/logs/04-cua-inventory-summary.txt
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/report.md
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/sandbox-out/README.txt
+?? verification/evidence/v2-r3-windows-sandbox-acceptance-20261221/sandbox-prep/eVideo-R3-Sandbox.wsb
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/data/host-protection-after-run.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/data/host-protection-compare.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/evidence-manifest.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/01-enable-pre-state.txt
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/02-enable-result.txt
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/03-sandbox-smoke/00-smoke-environment.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/04-attempt1-stalled/00-environment.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/05-attempt2-stalled/00-environment.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/06-job01-savejson-stall/agent-status.txt
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/06-job01-savejson-stall/job.out
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/logs/06-job01-savejson-stall/job.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/report.md
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/control/job.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/control/lib.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/eVideo-R3-Acceptance.wsb
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/input/scripts/acceptance-runner.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/input/scripts/agent-loop.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/input/scripts/runner.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job01.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job01b.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job02.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job03.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job03b.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job04.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05a-find-data.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05b-inspect-dirs.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05c-bundles.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05d-env-check.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05e-mainjs.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job05f-path-probe.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job06-c-isolation.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job07-project-concurrency.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job08-project-concurrency-final.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job09-E1-uninstall-v2.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job10-E2-reinstall-v2.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job11-E3-uninstall-v1.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/jobs/job12-final-state.ps1
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/05a-runtime-data-locations.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/05b-dir-inspection.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/05c-bundle-inspection.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/05d-env-check.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/10-A1-v1-install.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/11-A2-v2-install.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/20-B1-both-running.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/21-B2-restart-sequence.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/31-C-data-isolation.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/32-C-data-hashes-apps-closed.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/33-D-runtime.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/40-D-project-concurrency.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/40a-D-first-attempt-missing-get-headers.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/40b-project-r3-copy2-project.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/50-E1-uninstall-v2.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/51-E2-reinstall-v2.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/52-E3-uninstall-v1.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/90-applog-v2.txt
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/99-final-state.json
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/agent-status.txt
+?? verification/evidence/v2-r3-windows-sandbox-run-20261221/sandbox/out/job.out
+?? verification/evidence/v2-r3a-product-identity-20261218/data/desktop-build-metadata.json
+?? verification/evidence/v2-r3a-product-identity-20261218/data/git-state-after.json
+?? verification/evidence/v2-r3a-product-identity-20261218/data/protected-files-sha256-after.json
+?? verification/evidence/v2-r3a-product-identity-20261218/data/protected-files-sha256-before.json
+?? verification/evidence/v2-r3a-product-identity-20261218/data/release-identity-snapshot-v1.json
+?? verification/evidence/v2-r3a-product-identity-20261218/data/test-summary.json
+?? verification/evidence/v2-r3a-product-identity-20261218/evidence-manifest.json
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/build-server.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/test-controlledModelSafety.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/test-node-policy.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/test-r3aProductIdentity.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/typecheck-desktop.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/typecheck-server.txt
+?? verification/evidence/v2-r3a-product-identity-20261218/logs/typecheck-web.txt
+?? verification/evidence/v2-u2-license-service-20261222/data/git-baseline.json
+?? verification/evidence/v2-u2-license-service-20261222/data/shared-file-deviation.json
+?? verification/evidence/v2-u2-license-service-20261222/data/smoke-result.json
+?? verification/evidence/v2-u2-license-service-20261222/data/test-summary.json
+?? verification/evidence/v2-u2-license-service-20261222/evidence-manifest.json
+?? verification/evidence/v2-u2-license-service-20261222/logs/build-licenseServer.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/doctor.json
+?? verification/evidence/v2-u2-license-service-20261222/logs/smoke.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-controlledModelSafety.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-creativePlanV2.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-creativeRuns.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-editing.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-editingC3-first-run.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-editingC3.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-klingVideo45.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-licenseService.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-m0Migration.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-node-policy.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-projectModel.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-r3MinimalIsolation.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-r3aProductIdentity.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/test-verificationTools.txt
+?? verification/evidence/v2-u2-license-service-20261222/logs/typecheck-licenseServer.txt
+?? verification/evidence/v2-u2-license-service-20261222/report.md
+?? verification/evidence/v2-u3-desktop-license-20261222/data/git-baseline.json
+?? verification/evidence/v2-u3-desktop-license-20261222/data/regression-summary.json
+?? verification/evidence/v2-u3-desktop-license-20261222/data/verification-summary.json
+?? verification/evidence/v2-u3-desktop-license-20261222/evidence-manifest.json
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/desktop-bundle-smoke.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/doctor.json
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/smoke-licenseService.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-controlledModelSafety.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-creativePlanV2.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-creativeRuns.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-desktopLicense.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-desktopLicenseGateway.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-editing.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-editingC3.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-klingVideo45.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-licenseService.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-m0Migration.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-node-policy.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-projectModel.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-r3MinimalIsolation.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-r3aProductIdentity.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/test-verificationTools.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/typecheck-desktop.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/typecheck-server.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/typecheck-web.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/logs/web-build.txt
+?? verification/evidence/v2-u3-desktop-license-20261222/report.md
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/data/changed-files.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/data/git-baseline.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/data/scenario-matrix.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/data/verification-summary.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/evidence-manifest.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-01-first-run-before-fix.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-02-baseline-before-product-fix.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-after-fix-desktopLicense.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-after-fix-desktopLicenseAcceptance.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-after-fix-desktopLicenseGateway.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-bun1313-acceptance.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-bun1313-u3-gateway.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-bun1313-u3-tests.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-creativePlanV2.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-creativeRuns.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-desktop-bundle-smoke.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-doctor.json
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-editing.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-editingC3.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-klingVideo45.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-licenseService.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-m0Migration.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-node-policy.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-projectModel.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-r2-controlledModelSafety.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-r3MinimalIsolation.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-r3aProductIdentity.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-smoke-licenseService.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-typecheck-desktop.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-typecheck-server.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-typecheck-web.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/logs/round2-03-verificationTools.txt
+?? verification/evidence/v2-u3-desktop-license-acceptance-20261222/report.md
+?? verification/evidence/v2-u4-local-server-license-20261222/data/changed-files.json
+?? verification/evidence/v2-u4-local-server-license-20261222/data/git-baseline.json
+?? verification/evidence/v2-u4-local-server-license-20261222/data/route-matrix.json
+?? verification/evidence/v2-u4-local-server-license-20261222/data/verification-summary.json
+?? verification/evidence/v2-u4-local-server-license-20261222/evidence-manifest.json
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/01-typecheck-server.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/02-typecheck-desktop.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/03-typecheck-web.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/04-server-build-isolated.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/10-u4-policy.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/11-u4-http-bypass.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/12-u4-internal-bypass.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/13-u4-gateway-handoff.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/14-u4-integration.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/20-u2-licenseService.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/21-u3-desktopLicense.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/22-u3-desktopLicenseAcceptance.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/23-u3-desktopLicenseGateway.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/24-r2-controlledModelSafety.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-creativePlanV2.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-creativeRuns.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-editing.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-editingC3.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-klingVideo45.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-m0Migration.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-projectModel.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-r3MinimalIsolation.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-r3aProductIdentity.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/30-regression-verificationTools.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/40-u2-smoke.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/41-node-policy.txt
+?? verification/evidence/v2-u4-local-server-license-20261222/logs/50-doctor.json
+?? verification/evidence/v2-u4-local-server-license-20261222/report.md
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/data/changed-files.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/data/git-baseline.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/data/plugin-gateway-matrix.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/data/verification-summary.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/evidence-manifest.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/00-doctor.json
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/10-plugin-server-gateway.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/20-u4-policy.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/21-u4-http-bypass.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/22-u4-internal-bypass.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/23-u4-gateway-handoff.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/24-u4-integration.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/30-typecheck-server.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/31-r2-controlled-model-safety.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/logs/32-u3-desktop-license-gateway.txt
+?? verification/evidence/v2-u4-plugin-server-gateway-20261222/report.md
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/acl-observed.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/changed-files.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/decision-mapping.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/doctor.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/final-worktree.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/git-baseline.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/package-verification.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/protected-evidence-verification.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/protected-main-artifacts.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/redaction-scan.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/test-summary.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/data/toolchain.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/evidence-manifest.json
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/harness/inspectFinalPackage.ts
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/harness/inspectIsolatedAcl.ts
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/harness/runU52Verification.ps1
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/01-licenseBuildConfig.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/02-licenseMigrationSafety.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/03-licenseReverseProxyBoundary.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/04-licenseWindowsAcl.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/05-licenseRestrictedWhitelist.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/10-u2-licenseService.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/11-u2-licenseServiceSmoke.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/12-u3-desktopLicense.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/13-u3-desktopLicenseGateway.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/14-u3-desktopLicenseAcceptance.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/20-u4-serverLicensePolicy.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/21-u4-serverLicenseHttpBypass.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/22-u4-serverLicenseInternalBypass.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/23-u4-serverLicenseGatewayHandoff.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/24-u4-serverLicenseIntegration.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/25-u4-serverLicensePluginServerGateway.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/26-r2-controlledModelSafety.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-creativePlanV2.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-creativeRuns.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-editing.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-editingC3.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-klingVideo45.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-m0Migration.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-projectModel.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-r3MinimalIsolation.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-r3aProductIdentity.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/30-existing-verificationTools.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/40-node-policy-tests.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/50-typecheck-desktop.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/51-typecheck-licenseServer.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/52-typecheck-server.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/53-typecheck-web.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/logs/60-doctor.txt
+?? verification/evidence/v2-u5-2-engineering-gap-closure-20261223/report.md
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/changed-files.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/final-worktree.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/git-baseline.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/not-executed.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/protected-evidence-verification.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/protected-installers.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/protected-main-artifacts.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/redaction-scan.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/test-summary.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/data/toolchain.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/evidence-manifest.json
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/harness/runU5L1Verification.ps1
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/01-licenseInternalTestReadiness.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/02-licenseReverseProxyBoundary.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/03-licenseBuildConfig.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/04-u2-licenseService.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/05-u2-licenseMigrationSafety.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/06-u2-licenseWindowsAcl.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/07-u3-desktopLicense.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/08-u4-serverLicensePolicy.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/09-u2-licenseServiceSmoke.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/10-typecheck-licenseServer.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/11-typecheck-desktop.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/12-typecheck-server.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/13-typecheck-web.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/14-powershell-syntax.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/logs/15-doctor.txt
+?? verification/evidence/v2-u5-l1-internal-license-test-readiness-20261223/report.md
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/data/changes.json
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/data/desktop-launch-state.json
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/data/final-worktree.json
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/data/summary.json
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/evidence-manifest.json
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/logs/01-owner-dev-launch-failure-excerpt.txt
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/logs/02-r3a-product-identity-tests.txt
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/logs/03-dev-output-identity-check.txt
+?? verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/logs/04-desktop-dev-launch-after-fix-excerpt.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/final-worktree.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/git-baseline.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/listener-8092.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/live-acceptance-results.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/protected-evidence-verification.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/protected-installers.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/protected-main-artifacts.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/regression-summary.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/summary.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/data/toolchain.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/evidence-manifest.json
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/harness/runU5L2LocalAcceptance.ps1
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/harness/u5l2LiveAcceptance.ts
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/harness/u5l2ManageAction.ps1
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/harness/u5l2RestoreChild.ts
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/01-server-start.stderr.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/01-server-start.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/02-server-status.stderr.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/02-server-status.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/03-server-health.stderr.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/03-server-health.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/04-license-data-acl.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/05-live-acceptance.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/06-server-status-after.stderr.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/06-server-status-after.txt
+?? verification/evidence/v2-u5-l2-local-desktop-acceptance-20261223/logs/07-u5l1-readiness-regression.txt
+?? verification/licenseBuildConfig.test.ts
+?? verification/licenseDataAclInspection.ts
+?? verification/licenseInternalTestReadiness.test.ts
+?? verification/licenseMigrationSafety.test.ts
+?? verification/licenseRestrictedWhitelist.test.ts
+?? verification/licenseReverseProxyBoundary.test.ts
+?? verification/licenseService.test.ts
+?? verification/licenseServiceSmoke.ts
+?? verification/licenseWindowsAcl.test.ts
+?? verification/m1RealChatAcceptance.ts
+?? verification/m1RealChatAgent.test.ts
+?? verification/m2PlanCardProductization.test.ts
+?? verification/m3ProjectContentWorkspace.test.ts
+?? verification/m4BrandCopyI18n.test.ts
+?? verification/m5DefectClosure.test.ts
+?? verification/m5ProductMaturity.test.ts
+?? verification/modelCatalogAclDefaultRoot.test.ts
+?? verification/r3MinimalIsolation.test.ts
+?? verification/r3aProductIdentity.test.ts
+?? verification/serverLicenseGatewayHandoff.test.ts
+?? verification/serverLicenseHttpBypass.test.ts
+?? verification/serverLicenseIntegration.test.ts
+?? verification/serverLicenseInternalBypass.test.ts
+?? verification/serverLicensePluginServerGateway.test.ts
+?? verification/serverLicensePolicy.test.ts
+?? verification/serverLicenseTestKit.ts

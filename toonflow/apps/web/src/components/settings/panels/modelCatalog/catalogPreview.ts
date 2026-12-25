@@ -1,5 +1,6 @@
 import {
   applyCatalogChange,
+  happywanCatalogDefinitionToInput,
   klingCatalogDefinitionToInput,
   validateModelEditorInputs,
   type CatalogChange,
@@ -17,18 +18,21 @@ import {
   type ProtocolId,
 } from "../../../../../../../packages/modelCatalog/protocolRegistryA1";
 import { klingReadyCatalogModels } from "../../../../../../../packages/modelCatalog/klingCatalog";
+import { happywanCatalogModels } from "../../../../../../../packages/modelCatalog/happywanCatalog";
 
 export * from "../../../../../../../packages/modelCatalog/catalogV2";
 export * from "../../../../../../../packages/modelCatalog/catalogOperations";
 export * from "../../../../../../../packages/modelCatalog/protocolRegistryA1";
 export * from "../../../../../../../packages/modelCatalog/klingCatalog";
+export * from "../../../../../../../packages/modelCatalog/happywanCatalog";
 
-export const capabilityOptions: { id: CapabilityId; label: string }[] = [
+// 只列出有真实适配器、面向内测用户开放的能力；Transcription 无任何实现，不进入可选能力入口。
+export type SelectableCapabilityId = "chat" | "vision" | "image" | "video";
+export const capabilityOptions: { id: SelectableCapabilityId; label: string }[] = [
   { id: "chat", label: "对话" },
   { id: "vision", label: "识图" },
   { id: "image", label: "生图" },
   { id: "video", label: "生视频" },
-  { id: "transcription", label: "转写" },
 ];
 
 export const protocolOptions = listProtocolDescriptors();
@@ -135,27 +139,30 @@ export async function inspectCatalog(
         models: klingReadyCatalogModels().map(entry => klingCatalogDefinitionToInput(entry)),
       }, connection.protocolId);
     }
-    throw new Error("Kling 真实连接测试只能在 Windows 桌面内测版中执行。");
+    throw new Error("Kling 连接测试只能在 Windows 桌面版中执行。");
   }
-  const id = `demo-${connection.protocolId}`;
-  return action === "discover"
-    ? validateInspectResult({ source: "synthetic" as const, models: [{
-        id,
-        remoteModelId: id,
-        displayName: `模拟 ${descriptor.displayName}`,
-        enabled: true,
-        capabilities: [
-          { id: "chat" },
-          { id: "vision" },
-          { id: "image", profile: { id: "loopbackImage", version: 1 } },
-          { id: "video", profile: { id: "loopbackVideo", version: 1 } },
-        ],
-        limits: { contextWindow: 32768, maxOutput: 4096 },
-      }] }, connection.protocolId)
-    : { output: "浏览器预览示例，未进行回环连接。", source: "synthetic" as const };
+  if (connection.protocolId === "happywan-video") {
+    if (action === "discover") {
+      return validateInspectResult({
+        source: "builtin",
+        models: happywanCatalogModels.map(entry => happywanCatalogDefinitionToInput(entry)),
+      }, connection.protocolId);
+    }
+    throw new Error("HappyWan 连接测试只能在 Windows 桌面版中执行。");
+  }
+  throw new Error("连接测试与模型发现只能在 Windows 桌面版中执行。");
 }
 
 export function emptyConnection(protocolId: ProtocolId = "openai-completions"): ConnectionEditorInput {
+  if (protocolId === "happywan-video") {
+    return {
+      name: "HappyWan",
+      protocolId,
+      endpoint: "",
+      enabled: true,
+      config: { timeout: 60, retries: 0, headers: [] },
+    };
+  }
   return {
     name: protocolId === "kling-video" ? "Kling AI" : "",
     protocolId,
@@ -186,7 +193,7 @@ export function connectionInput(value: {
 }
 
 export function newEmptyModel(connection: ConnectionEditorInput): ModelEditorInput {
-  if (connection.protocolId === "kling-video") {
+  if (connection.protocolId === "kling-video" || connection.protocolId === "happywan-video") {
     return {
       id: "",
       remoteModelId: "",

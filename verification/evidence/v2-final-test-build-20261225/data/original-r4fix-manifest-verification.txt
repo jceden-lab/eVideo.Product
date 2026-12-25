@@ -1,0 +1,9 @@
+{
+  "directory": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\verification\\evidence\\v2-r4-fix-20261225",
+  "manifestName": "evidence-manifest.json",
+  "ok": true,
+  "checked": 40,
+  "missing": [],
+  "mismatched": [],
+  "extra": []
+}

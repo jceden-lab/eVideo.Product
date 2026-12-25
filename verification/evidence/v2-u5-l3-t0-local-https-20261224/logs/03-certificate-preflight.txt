@@ -1,0 +1,22 @@
+{
+  "action": "certificate-preflight",
+  "ok": true,
+  "expectedLanIp": "127.0.0.1",
+  "sanIncludesLanIp": true,
+  "validityOk": true,
+  "serverAuthEkuOk": true,
+  "keyAclRestricted": true,
+  "keyMatchesCertificate": true,
+  "chainTrusted": true,
+  "trustSource": "supplied-root",
+  "errors": [],
+  "notBefore": "2026-12-24T06:29:36.0000000Z",
+  "notAfter": "2027-01-07T06:29:36.0000000Z",
+  "subject": "CN=eVideo U5-L3 T0 Loopback Leaf",
+  "issuer": "CN=eVideo U5-L3 T0 Temporary Root CA",
+  "thumbprintSha1": "E4261477514F9FB2E612E647060044A6E8C0B826",
+  "sanIpAddresses": [
+    "127.0.0.1"
+  ],
+  "ekuPresent": true
+}

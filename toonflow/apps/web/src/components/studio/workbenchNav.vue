@@ -1,7 +1,7 @@
 <template>
   <aside class="workbenchNav" :class="{ compact }" aria-label="侧栏">
     <header class="navigationHeader">
-      <div v-if="!compact" class="identity"><strong>eVideo</strong><small>v{{ version }}</small></div>
+      <div v-if="!compact" class="identity"><strong>{{ productName }}</strong><small>v{{ version }}</small></div>
       <button ref="searchButton" type="button" title="搜索会话和项目" aria-label="搜索会话和项目" aria-haspopup="dialog" @click="emit('search')"><icon-search /></button>
     </header>
     <div class="navigationBody">
@@ -29,14 +29,17 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { translate } from "@toonflow/i18n/vue";
 import { IconChevronDown, IconChevronRight, IconFolder, IconHome, IconLibraryPhoto, IconPlus, IconSearch } from '@tabler/icons-vue';
 import { currentUser } from '@/stores/multiTenant';
 import { useWorkspaceStore, type Project } from '@/stores/workspace';
 import workbenchUserCard from './workbenchUserCard.vue';
+import { productDisplayName } from "@/lib/productIdentity";
 
 defineProps<{ active: string; project?: Project; compact?: boolean; shown?: boolean }>();
 const emit = defineEmits<{ select: [section: string]; open: [project: Project]; create: []; search: [] }>();
 const workspace = useWorkspaceStore();
+const productName = productDisplayName();
 const projectOrder = ref<string[]>([]);
 const projectsByDirectory = computed(() => new Map(workspace.projectList.map(project => [project.directory, project])));
 watch(projectsByDirectory, projects => {
@@ -51,8 +54,8 @@ const projects = computed(() => projectOrder.value.flatMap(directory => {
   return project ? [project] : [];
 }));
 const entries = computed(() => [
-  { id: 'home', label: '首页', icon: IconHome }, { id: 'projects', label: '项目', icon: IconFolder },
-  ...(currentUser.value?.role === 'user' ? [] : [{ id: 'assets', label: '素材', icon: IconLibraryPhoto }]),
+  { id: 'home', label: translate('首页'), icon: IconHome }, { id: 'projects', label: translate('项目'), icon: IconFolder },
+  ...(currentUser.value?.role === 'user' ? [] : [{ id: 'assets', label: translate('素材'), icon: IconLibraryPhoto }]),
 ]);
 const version = import.meta.env.appVersion;
 const expanded = ref(true);

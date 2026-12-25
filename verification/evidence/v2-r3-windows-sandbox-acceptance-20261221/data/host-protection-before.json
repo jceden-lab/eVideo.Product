@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-21T13:18:07.2999257+08:00",
+  "hostV1InstallDirExists": true,
+  "hostV1InstallKeyFiles": [
+    {
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\eVideo.ini",
+      "bytes": 123,
+      "lastWriteTime": "2026-12-10T18:52:19.8231784+08:00",
+      "sha256": "0607ab78ce180cb80c7bca9d351f3772989c43bf009058326c43c49c87c93b87"
+    },
+    {
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\UninstallNSIS.exe",
+      "bytes": 59953,
+      "lastWriteTime": "2026-12-10T18:52:26.5493016+08:00",
+      "sha256": "a86078b13895e898fca8dc164388224ee895e26d6c9f1df2e4ca837cd442cbc2"
+    },
+    {
+      "path": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe",
+      "bytes": 15872,
+      "lastWriteTime": "2026-12-10T18:38:59.0000000+08:00",
+      "sha256": "3f8ff431b0de31fe7850d2c6b2e0c3a54cae7853c701ddb2e76e211d8e86e093"
+    }
+  ],
+  "hostV1UserDataDirExists": true,
+  "hostV1UserDataFiles": [
+    {
+      "relativePath": "manual-test-profile.json",
+      "bytes": 321,
+      "lastWriteTime": "2026-12-09T20:10:41.1962449+08:00"
+    },
+    {
+      "relativePath": "localModelCatalog\\modelCatalog.sqlite",
+      "bytes": 8192,
+      "lastWriteTime": "2026-12-10T11:48:18.8464538+08:00"
+    },
+    {
+      "relativePath": "localModelCatalog\\modelCatalog.sqlite-shm",
+      "bytes": 32768,
+      "lastWriteTime": "2026-12-17T11:05:27.0678556+08:00"
+    },
+    {
+      "relativePath": "localModelCatalog\\modelCatalog.sqlite-wal",
+      "bytes": 16512,
+      "lastWriteTime": "2026-12-10T15:46:50.7811895+08:00"
+    }
+  ],
+  "hostV2PathsExist": {
+    "localAppData_eVideoV2_data": false,
+    "installDir_local_evideo_desktop_v2": false
+  },
+  "uninstallKeys": [
+    {
+      "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.stable",
+      "exists": true,
+      "displayName": "eVideo",
+      "displayVersion": "1.0.0",
+      "installLocation": "C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable"
+    },
+    {
+      "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.evideo.desktop.v2",
+      "exists": false
+    },
+    {
+      "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\local.toonflow.desktop.stable",
+      "exists": true,
+      "displayName": "Toonflow",
+      "displayVersion": "2.0.12",
+      "installLocation": "E:\\SoftWare\\stable"
+    }
+  ],
+  "relatedProcesses": [],
+  "gitHead": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "gitBranch": "V1.0.0.0_dev"
+}

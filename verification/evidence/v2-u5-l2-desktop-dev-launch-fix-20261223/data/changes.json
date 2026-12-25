@@ -1,0 +1,7 @@
+[
+  { "path": "toonflow/apps/desktop/src/productIdentity.ts", "change": "dev 模式比较 version.json.name 时忽略空白（正式模式不变）" },
+  { "path": "toonflow/apps/desktop/scripts/releaseIdentity.ts", "change": "verifyBuiltWindowsIdentity 的 dev 分支同样忽略 name 空白（正式/打包分支不变）" },
+  { "path": "verification/r3aProductIdentity.test.ts", "change": "新增 V2 dev（eVideo V2-dev / eVideoV2-dev）通过、异名拒绝的回归断言" },
+  { "path": "docs/eVideoV2U5L2LocalDesktopAcceptanceReport.md", "change": "追加首启失败诊断与修复、更新启动命令" },
+  { "path": "verification/evidence/v2-u5-l2-desktop-dev-launch-fix-20261223/", "change": "本轮跟进证据目录（新增）" }
+]

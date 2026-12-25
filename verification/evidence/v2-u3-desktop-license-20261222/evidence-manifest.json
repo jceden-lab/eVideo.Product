@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T05:52:55.932Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 2571,
+      "sha256": "1b1aa0c59e601dcb6a0a38ae1960d69ea94931ff96554ce4d8b8af286bf9ed12"
+    },
+    {
+      "path": "data/regression-summary.json",
+      "bytes": 1326,
+      "sha256": "8e4efc8ac26d814c17eb529ed0f2a91e414bff8dc9e09b9362f6e31c2b770c2f"
+    },
+    {
+      "path": "data/verification-summary.json",
+      "bytes": 3288,
+      "sha256": "b569ebaf6f686b3a118a8d3fa8b3100d47e705c8aaf0e3f3e90d8ff0a51998c0"
+    },
+    {
+      "path": "logs/desktop-bundle-smoke.txt",
+      "bytes": 124,
+      "sha256": "00fdef8dedc87b8d3080622dd631f29f423e94d0f1611c74549a994df84932fd"
+    },
+    {
+      "path": "logs/doctor.json",
+      "bytes": 5196,
+      "sha256": "7323f24738d635626102b05624c5bbe2eb2d62111bae54876572a14087ca7872"
+    },
+    {
+      "path": "logs/smoke-licenseService.txt",
+      "bytes": 2244,
+      "sha256": "ea85d0b6487c10383e096ea15f95cfd89a8d09258d5f4dc33552f7bee3f9280d"
+    },
+    {
+      "path": "logs/test-controlledModelSafety.txt",
+      "bytes": 952,
+      "sha256": "7596a7fc1777d183d622b3d02a05e68b8b875e7daa81ae14cd3a029514185d2d"
+    },
+    {
+      "path": "logs/test-creativePlanV2.txt",
+      "bytes": 945,
+      "sha256": "f3c42f630dff9116f85c91ef2cbffb2cb794d93fa80b2f6bdc1fc600f5fdaff2"
+    },
+    {
+      "path": "logs/test-creativeRuns.txt",
+      "bytes": 943,
+      "sha256": "778bfa77885128235f3cae285742c27c9fc013d982ea8e94380fc8e69ba315e2"
+    },
+    {
+      "path": "logs/test-desktopLicense.txt",
+      "bytes": 2929,
+      "sha256": "f2d2fca69d7a65f378a6ce8dde1282aa2e1f8011ba35f1f28a5403f676aa13f3"
+    },
+    {
+      "path": "logs/test-desktopLicenseGateway.txt",
+      "bytes": 428,
+      "sha256": "1508701ada6dacbe48eff0bc338ec7ac84c220ca211dc3853f324f0c7c550ea6"
+    },
+    {
+      "path": "logs/test-editing.txt",
+      "bytes": 2114,
+      "sha256": "007e3beea43e209fb6fff032d1e233ece42cc21ba4ce21346584de0b2ffba6a9"
+    },
+    {
+      "path": "logs/test-editingC3.txt",
+      "bytes": 1304,
+      "sha256": "87ec2047e817565884732157021a76de4b2444a3095429297099fa5e31c48c17"
+    },
+    {
+      "path": "logs/test-klingVideo45.txt",
+      "bytes": 943,
+      "sha256": "329a85625601fe0712fde8e8704d4fede3fa1bbdf7667b682bbd0c2c46d00b96"
+    },
+    {
+      "path": "logs/test-licenseService.txt",
+      "bytes": 2391,
+      "sha256": "b513055564d009f2930a725c9e56fa73d03137574090fd433dd7d486ad6891d8"
+    },
+    {
+      "path": "logs/test-m0Migration.txt",
+      "bytes": 942,
+      "sha256": "c6304a36793cc0802a52d637a63a5cfafdecd1b6f839971833ace98f6ec0253d"
+    },
+    {
+      "path": "logs/test-node-policy.txt",
+      "bytes": 1333,
+      "sha256": "a98ff41925a37d3174f45c2dc5ab4bac2b38a2dc1ba40f1146821bb7eeea6387"
+    },
+    {
+      "path": "logs/test-projectModel.txt",
+      "bytes": 1465,
+      "sha256": "9f8bee86c3718134696725ab4034427197b790d7cd9b79041a745e5ebb396a64"
+    },
+    {
+      "path": "logs/test-r3aProductIdentity.txt",
+      "bytes": 2054,
+      "sha256": "ed0b371c59f4809f452eab69245f2f5380db038a6c605be7014c117651f0da8e"
+    },
+    {
+      "path": "logs/test-r3MinimalIsolation.txt",
+      "bytes": 2360,
+      "sha256": "ff07deae28ae2b7733c56a6fc56a8bc49f57a77f452c1aa571888d3fd72acff6"
+    },
+    {
+      "path": "logs/test-verificationTools.txt",
+      "bytes": 1213,
+      "sha256": "efc66753a202ba8a10ccc2c648bb1a43d8afe7a0fa3d5a5e96181a58e982d670"
+    },
+    {
+      "path": "logs/typecheck-desktop.txt",
+      "bytes": 42,
+      "sha256": "b806ed67898997dbe481f94f758cd24d4d89023dacccdc3a9cd1d8a3deccb0ed"
+    },
+    {
+      "path": "logs/typecheck-server.txt",
+      "bytes": 15,
+      "sha256": "68cbe82de0525729e9db9ecc75723fff121beca0ce89d6b9c2e3b8f9318fb6d1"
+    },
+    {
+      "path": "logs/typecheck-web.txt",
+      "bytes": 19,
+      "sha256": "cb739703f8726c44bd25263054098560662753b9967c95f44529913102e5c7a6"
+    },
+    {
+      "path": "logs/web-build.txt",
+      "bytes": 162809,
+      "sha256": "19f0bb1d3fcff5406a747ce30876b589158698809c9eb503d2687fc01f2c6e17"
+    },
+    {
+      "path": "report.md",
+      "bytes": 8591,
+      "sha256": "601ffcd5bc62a302c2194dbfbab63f4e747991dcbfebe9913ae36efe13a92780"
+    }
+  ]
+}

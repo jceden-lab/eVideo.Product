@@ -1,0 +1,17 @@
+{
+  "format": "eVideoProject",
+  "schemaVersion": 1,
+  "id": "c58ef1cc-1eb7-4a51-9a8e-934ec5e8f602",
+  "revision": 2,
+  "createdAt": 1797846051618,
+  "updatedAt": 1797846051657,
+  "story": {
+    "title": "R3 data path fix V1 persistence",
+    "synopsis": "",
+    "script": ""
+  },
+  "characters": [],
+  "scenes": [],
+  "shots": [],
+  "assets": []
+}

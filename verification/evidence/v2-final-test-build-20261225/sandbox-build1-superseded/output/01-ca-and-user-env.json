@@ -1,0 +1,119 @@
+﻿{
+    "capturedAt":  "2026-12-25T10:38:18.2931903+08:00",
+    "before":  {
+                   "LocalMachine\\Root":  {
+                                              "containsLanLeaf":  false,
+                                              "containsOwnerCa":  false,
+                                              "count":  15
+                                          },
+                   "CurrentUser\\My":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  0
+                                       },
+                   "LocalMachine\\My":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  false,
+                                            "count":  0
+                                        },
+                   "CurrentUser\\Root":  {
+                                             "containsLanLeaf":  false,
+                                             "containsOwnerCa":  true,
+                                             "count":  16
+                                         },
+                   "LocalMachine\\CA":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  false,
+                                            "count":  3
+                                        },
+                   "CurrentUser\\CA":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  3
+                                       }
+               },
+    "certutilExitCode":  0,
+    "certutilOutput":  [
+                           "Root \"受信任的根证书颁发机构\"",
+                           "签名与公钥匹配",
+                           "相关证书:",
+                           "",
+                           "精确匹配:",
+                           "元素 0:",
+                           "序列号: 7a0d57706e13e3859383c66001fa59b1c2db69f9",
+                           "颁发者: CN=eVideo U5-L3 T0 Temporary Root CA",
+                           " NotBefore: 2026/12/24 14:29",
+                           " NotAfter: 2027/1/23 14:29",
+                           "使用者: CN=eVideo U5-L3 T0 Temporary Root CA",
+                           "签名与公钥匹配",
+                           "根证书: 使用者与颁发者匹配",
+                           "证书哈希(sha1): 63654ff4724475c91a783b2d64f110cb42090552",
+                           "",
+                           "证书 \"eVideo U5-L3 T0 Temporary Root CA\" 已经在存储中。",
+                           "CertUtil: -addstore 命令成功完成。"
+                       ],
+    "after":  {
+                  "LocalMachine\\Root":  {
+                                             "containsLanLeaf":  false,
+                                             "containsOwnerCa":  false,
+                                             "count":  15
+                                         },
+                  "CurrentUser\\My":  {
+                                          "containsLanLeaf":  false,
+                                          "containsOwnerCa":  false,
+                                          "count":  0
+                                      },
+                  "LocalMachine\\My":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  0
+                                       },
+                  "CurrentUser\\Root":  {
+                                            "containsLanLeaf":  false,
+                                            "containsOwnerCa":  true,
+                                            "count":  16
+                                        },
+                  "LocalMachine\\CA":  {
+                                           "containsLanLeaf":  false,
+                                           "containsOwnerCa":  false,
+                                           "count":  3
+                                       },
+                  "CurrentUser\\CA":  {
+                                          "containsLanLeaf":  false,
+                                          "containsOwnerCa":  false,
+                                          "count":  3
+                                      }
+              },
+    "ownerCaSha1Thumbprint":  "63654FF4724475C91A783B2D64F110CB42090552",
+    "lanLeafSha1Thumbprint":  "4B3BBD49C3965A8278D3296A08312EDA50EB0093",
+    "caOnlyInCurrentUserRoot":  true,
+    "userEnv":  {
+                    "machineRegistry":  null,
+                    "registryHkcuEnvironment":  "1",
+                    "nodeTlsRejectUnauthorizedUser":  null,
+                    "readBackUser":  "1",
+                    "nodeExtraCaCertsUser":  null
+                },
+    "dotnetHttpsHealth":  {
+                              "ok":  true,
+                              "body":  "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}",
+                              "status":  200
+                          },
+    "schannelCurl":  {
+                         "exitCode":  35,
+                         "output":  [
+                                        "curl: (35) schannel: next InitializeSecurityContext failed: CRYPT_E_NO_REVOCATION_CHECK (0x80092012) - 吊销功能无法检查证书是否吊销。",
+                                        "000 ssl_verify_result=0"
+                                    ]
+                     },
+    "schannelCurlNoRevoke":  {
+                                 "exitCode":  0,
+                                 "output":  [
+                                                "200 ssl_verify_result=0"
+                                            ]
+                             },
+    "explorerEnvironmentAfterSet":  null,
+    "ownProcessEnv":  {
+                          "NODE_USE_SYSTEM_CA":  null
+                      }
+}

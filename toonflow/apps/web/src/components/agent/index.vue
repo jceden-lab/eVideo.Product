@@ -37,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from "vue";
 import axios from "axios";
 import { translate } from "@toonflow/i18n/vue";
 import { ElMessage } from "element-plus";
@@ -195,7 +195,7 @@ async function newConversation(source?: { file?: string; message: AgentMessage }
   if (source && (!source.file || !(source.message.entryId || source.message.replyTo))) return ElMessage.warning("消息尚未保存，请稍后创建分支");
   const initialModel = conversationRefs.get(conversationKey.value)?.getSelectedModel();
   const currentRequest = ++requestId;
-  const errorMessage = source ? "创建对话分支失败" : "新建对话失败";
+  const errorMessage = source ? translate("创建对话分支失败") : translate("新建对话失败");
   branchingId.value = source?.message.id;
   loading.value = true;
   try {
@@ -376,6 +376,29 @@ onBeforeUnmount(() => {
   stopProject();
   window.removeEventListener("pagehide", pageHide);
 });
+
+/**
+ * 项目内容视图的下一步引导：把建议写入当前可见对话的输入框草稿。
+ * 只填草稿，不发送、不确认、不执行；对话尚未初始化时先等历史对话就绪，避免写到看不见的旧对话。
+ */
+async function fillPrompt(prompt: string) {
+  if (!prompt.trim()) return false;
+  if (!initialized.value) await loadHistory(true);
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < 4000) {
+    if (initialized.value && !loading.value && !historyLoading.value && conversationRefs.get(conversationKey.value)) break;
+    await new Promise(resolveTimer => setTimeout(resolveTimer, 60));
+  }
+  await nextTick();
+  const view = conversationRefs.get(conversationKey.value);
+  if (!view) return false;
+  return await view.fillPrompt(prompt);
+}
+/** M5-WP4：是否有对话正在生成（用于离开工作区前的确认，不改变任何停止语义）。 */
+function isGenerating() {
+  return conversations.value.some(item => conversationRefs.get(item.key)?.isRunning() === true);
+}
+defineExpose({ fillPrompt, isGenerating });
 
 </script>
 

@@ -1,0 +1,4 @@
+{
+  "tour": "{\"version\":1,\"campaigns\":{\"home\":{\"id\":\"home\",\"revision\":1,\"completedRevision\":1,\"skippedRevision\":0,\"autoShownRevision\":1,\"completedAt\":1798039829149,\"autoShownAt\":1798039816764,\"manualReplays\":0},\"workspace\":{\"id\":\"workspace\",\"revision\":1,\"completedRevision\":0,\"skippedRevision\":1,\"autoShownRevision\":1,\"skippedAt\":1798040385554,\"autoShownAt\":1798040368619,\"manualReplays\":0},\"plan\":{\"id\":\"plan\",\"revision\":1,\"completedRevision\":0,\"skippedRevision\":1,\"autoShownRevision\":1,\"autoShownAt\":1798040426424,\"manualReplays\":0,\"skippedAt\":1798040443319}}}",
+  "home": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-desktop-retest-20261223\\acc\\workspaces\\r2-empty2"
+}

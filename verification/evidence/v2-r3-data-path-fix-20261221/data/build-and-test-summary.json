@@ -1,0 +1,123 @@
+{
+  "task": "EVIDEO-V2-R3-DATA-PATH-FIX",
+  "capturedAt": "2026-12-21T17:45:38.9903286+08:00",
+  "environment": "开发机 Windows 11 x64 + 锁定 Bun 1.4.4；真实安装验收在全新一次性 Windows Sandbox（Windows 11 企业版 10.0.26100 x64）完成",
+  "rootCause": {
+    "fixed": true,
+    "mechanism": "syntheticMedia.ts 改为仅在生成合成视频时动态加载 @/utils/ffmpeg 的 getStatus，切断 Desktop 入口在确定数据目录前静态进入 ffmpeg → conf 的初始化链",
+    "chain": "index.ts -> modelCatalogBridge.ts -> localProviders.ts -> syntheticMedia.ts (停止) ；实际生成视频时才加载 ffmpeg/index.ts -> conf/index.ts"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "upstream": "origin/V1.0.0.0_dev",
+    "ahead": 9,
+    "behind": 0,
+    "dirty": true,
+    "presentUncommittedEntries": 67,
+    "buildRecordedDirtyCount": 66
+  },
+  "modifiedFiles": [
+    "toonflow/apps/server/src/utils/media/syntheticMedia.ts",
+    "verification/r3MinimalIsolation.test.ts"
+  ],
+  "tests": {
+    "verificationSuiteFiles": 13,
+    "verificationPass": 133,
+    "verificationFail": 0,
+    "modelCatalogA1Pass": 19,
+    "modelCatalogV2Pass": 10,
+    "totalPass": 162,
+    "totalFail": 0,
+    "r3MinimalIsolationPass": 12,
+    "r3aProductIdentityPass": 15,
+    "r2ControlledModelSafetyPass": 11
+  },
+  "typecheck": {
+    "server": "pass",
+    "desktop": "pass",
+    "web": "pass"
+  },
+  "builds": {
+    "server": "pass",
+    "web": "pass",
+    "desktopV1Default": "pass (build/desktop/app)",
+    "desktopV2Explicit": "pass (build/desktop/products/v2/app, --profile v2)"
+  },
+  "installers": [
+    {
+      "profileId": "v1",
+      "productName": "eVideo",
+      "version": "1.0.0",
+      "identityHash": "83f2820127b9122ea30011a97380020a40e4486cebe30f45975058a155a05cee",
+      "path": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\r3DataPathFixArtifacts\\20261221-154000\\v1\\eVideo-Setup-1.0.0-Offline.exe",
+      "bytes": 445588629,
+      "sha256": "73ad915a94e7579bde574c3e26a2118085a927573b9a15b899c02e9f4f2cabbf",
+      "gitCommit": "aeab5405adaf485846fe57a980b515734db00d8e",
+      "dirty": true,
+      "buildRecord": "data/v1-build.json"
+    },
+    {
+      "profileId": "v2",
+      "productName": "eVideo V2",
+      "version": "2.0.0",
+      "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+      "path": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\out\\r3DataPathFixArtifacts\\20261221-154000\\v2\\eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445582616,
+      "sha256": "613917bd3ff4a7c3d76f30c4a89a250b3223bc0bb9236d0d8049e944ae1642f3",
+      "gitCommit": "aeab5405adaf485846fe57a980b515734db00d8e",
+      "dirty": true,
+      "buildRecord": "data/v2-build.json"
+    }
+  ],
+  "sandbox": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "environment": "全新一次性 Windows Sandbox，Networking=Disable",
+    "evidenceDirectory": "sandbox/out",
+    "runtimePaths": {
+      "v1Protected": "%LOCALAPPDATA%\\eVideo\\data",
+      "v2Protected": "%LOCALAPPDATA%\\eVideoV2\\data",
+      "v1Server": "<V1 install>\\data",
+      "v2Server": "<V2 install>\\data",
+      "v1RuntimeCache": "%LOCALAPPDATA%\\local.evideo.desktop\\runtime",
+      "v2RuntimeCache": "%LOCALAPPDATA%\\local.evideo.desktop.v2\\runtime"
+    },
+    "persistenceRestart": "PASS",
+    "oldNamespaceDataDirsAbsent": true
+  },
+  "hostProtection": {
+    "allIdentical": true,
+    "before": "data/host-protection-before.json",
+    "after": "data/host-protection-after.json",
+    "compare": "data/host-protection-compare.json"
+  },
+  "artifactPreservationIncident": {
+    "occurred": true,
+    "description": "运行 Desktop build 时 Electrobun 清理了原 artifacts 目录，导致原先已存在的两个最终安装包被删除；随后使用隔离暂存工程重新打包到新目录，未再覆盖任何安装包或验收证据。",
+    "removedArtifacts": [
+      {
+        "path": "toonflow/build/desktop/artifacts/eVideo-Setup-1.0.0-Offline.exe",
+        "bytes": 445587379,
+        "sha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da"
+      },
+      {
+        "path": "toonflow/build/desktop/products/v2/artifacts/eVideo-V2-Setup-2.0.0-Offline.exe",
+        "bytes": 445595278,
+        "sha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56"
+      }
+    ],
+    "recovered": false
+  },
+  "oldWrongDirectories": "未在宿主机创建、读取或删除任何错误数据目录；宿主机保护前后对比全部一致。Sandbox 为全新环境且旧命名空间 data 目录不存在。",
+  "limitations": [
+    "构建器清理旧 artifacts 导致上一轮两个安装包不可恢复；新包位于 out/r3DataPathFixArtifacts/20261221-154000。",
+    "Sandbox D 为跨版本命名互斥量机制 + 真实安装版 API 的组合验证，产品本身无“打开项目即长期持锁”语义。",
+    "GUI 人工点击与视觉断言未执行；身份、启动、数据、持久化、并发与卸载均通过真实安装版进程、回环 HTTP、文件系统与注册表取证。",
+    "未修改历史迁移策略、Model Catalog schema、project.json schema、R2 安全策略或 V2 功能范围。"
+  ],
+  "finalStatus": "EVIDEO_V2_R3_DATA_PATH_FIX_COMPLETE_WITH_ARTIFACT_PRESERVATION_INCIDENT_PENDING_OWNER_REVIEW"
+}

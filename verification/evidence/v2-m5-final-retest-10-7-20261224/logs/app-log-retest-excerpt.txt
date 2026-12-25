@@ -1,0 +1,11 @@
+[2026-12-24T01:02:56.942Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Thu Dec 24 09:02:57 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-24T01:02:57.967Z] [log] 桌面服务：http://127.0.0.1:59900
+[2026-12-24T01:03:00.479Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING
+[2026-12-24T01:03:00.507Z] [info] 授权状态：AUTHENTICATING/RESTORING -> AUTHORIZED/NONE
+[2026-12-24T01:04:02.815Z] [info] 桌面进程启动： win32 x64 1.4.4
+[Thu Dec 24 09:04:02 2026] setJSUtils called but using map-based approach instead of callbacks
+[2026-12-24T01:04:03.560Z] [log] 桌面服务：http://127.0.0.1:51488
+[2026-12-24T01:04:05.475Z] [info] 授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING
+[2026-12-24T01:04:05.492Z] [info] 授权状态：AUTHENTICATING/RESTORING -> AUTHORIZED/NONE
+

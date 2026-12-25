@@ -1,0 +1,28 @@
+﻿{
+    "capturedAt":  "2026-12-25T11:05:48.0174890+08:00",
+    "before":  {
+                   "clientStatePv":  "158.0.4370.45",
+                   "clientsPv":  "158.0.4370.45"
+               },
+    "tempOverrideExitCode":  null,
+    "afterTempOverride":  {
+                              "clientsPv":  "158.0.4370.45"
+                          },
+    "registryAlignment":  {
+                              "changed":  [
+                                              "Clients\\\\{F3017226}.pv=159.0.4402.78",
+                                              "ClientState\\\\{F3017226}.pv=159.0.4402.78"
+                                          ],
+                              "reason":  "Windows Sandbox image inconsistency: runtime files 159.0.4402.78 present, EdgeUpdate pv still 158.0.4370.45 (folder missing) -\u003e WebView2Loader returns 0x80070002",
+                              "appliedAt":  "2026-12-25T11:05:53.3541312+08:00"
+                          },
+    "after":  {
+                  "clientStatePv":  "159.0.4402.78",
+                  "clientsPv":  "159.0.4402.78"
+              },
+    "folders":  [
+                    "159.0.4402.72",
+                    "159.0.4402.78",
+                    "SetupMetrics"
+                ]
+}

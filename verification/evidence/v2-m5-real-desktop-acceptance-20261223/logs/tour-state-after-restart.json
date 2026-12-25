@@ -1,0 +1,21 @@
+[
+  {
+    "file": "000006.log",
+    "mtime": "2026-12-23T13:18:42.852Z",
+    "encoding": "utf8",
+    "state": {
+      "version": 1,
+      "campaigns": {
+        "home": {
+          "id": "home",
+          "revision": 1,
+          "completedRevision": 0,
+          "skippedRevision": 0,
+          "autoShownRevision": 1,
+          "manualReplays": 0,
+          "autoShownAt": 1798031917855
+        }
+      }
+    }
+  }
+]

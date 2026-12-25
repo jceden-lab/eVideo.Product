@@ -43,6 +43,8 @@ export async function getConfiguredModel(providerId: string, modelId: string) {
     provider,
     model: { ...model, label: execution?.route.label ?? model.label, ...getModelReasoning(upstreamProviderId, model, provider.protocol), contextWindow: limits.contextWindow, maxOutputTokens: limits.maxTokens },
     baseUrl, execution, route: execution?.route, revision: execution?.revision, publicProviderId: providerId, publicModelId: modelId,
+    // 旧供应商路径没有目录能力声明，保持既有行为（允许图片输入）。
+    supportsVision: true,
   };
 }
 
@@ -203,7 +205,7 @@ export function streamAi(
   const requestOptions = configured as ConfiguredModel & { disableAutoRetry?: boolean };
   const model: Model<typeof provider.protocol> = {
     id: configuredModel.id, name: configuredModel.label, provider: "toonflow", api: provider.protocol, baseUrl,
-    reasoning: false, input: ["text", "image"],
+    reasoning: false, input: configured.supportsVision ? ["text", "image"] : ["text"],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: configuredModel.contextWindow,
     maxTokens: configuredModel.maxOutputTokens,

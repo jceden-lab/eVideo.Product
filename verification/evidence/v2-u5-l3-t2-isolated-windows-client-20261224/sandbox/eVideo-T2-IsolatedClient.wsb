@@ -1,0 +1,53 @@
+<Configuration>
+  <!-- EVIDEO-V2-U5-L3-T2 isolated Windows client (Windows Sandbox, disposable VM).
+       Networking is Enabled ONLY so the guest can reach the owner host LAN licence service
+       192.168.2.90:8443. No host trust store, host environment variable, host profile or
+       host eVideo data directory is mapped. Mapped folders are read-only inputs plus a
+       dedicated empty output folder and the job-control folder. -->
+  <VGpu>Disable</VGpu>
+  <Networking>Enable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MemoryInMB>8192</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\verification\evidence\v2-u5-l3-t2-isolated-windows-client-20261224\harness</HostFolder>
+      <SandboxFolder>C:\EVInput\scripts</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\certs</HostFolder>
+      <SandboxFolder>C:\EVInput\certs</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\tool</HostFolder>
+      <SandboxFolder>C:\EVInput\tool</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\desktop</HostFolder>
+      <SandboxFolder>C:\EVInput\desktop</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\desktopapp</HostFolder>
+      <SandboxFolder>C:\EVInput\desktopapp</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\out</HostFolder>
+      <SandboxFolder>C:\EVOutput</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\love_\AppData\Local\Temp\evideo-t2-iso2-20261224\control</HostFolder>
+      <SandboxFolder>C:\EVControl</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\EVInput\scripts\agent-loop.ps1</Command>
+  </LogonCommand>
+</Configuration>

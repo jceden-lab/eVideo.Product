@@ -1,0 +1,23 @@
+{
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "upstream": "origin/V1.0.0.0_dev",
+  "statusBefore": {
+    "porcelainLines": 862,
+    "untracked": 750,
+    "staged": 0,
+    "modifiedTracked": 112
+  },
+  "statusAfter": {
+    "staged": 0,
+    "porcelainLines": 895
+  },
+  "gitWriteOperations": [
+    "none (no reset/clean/restore/checkout/rebase/merge/commit/push/stash)"
+  ],
+  "protectedLicenseServer": {
+    "pid": 9544,
+    "port": 8092,
+    "state": "untouched"
+  }
+}

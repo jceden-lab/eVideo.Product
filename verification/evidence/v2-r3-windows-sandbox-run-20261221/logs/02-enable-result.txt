@@ -1,0 +1,9 @@
+capturedAt: 2026-12-21T13:28:05.0535988+08:00
+approval: owner approved all three decisions (enable Windows Sandbox feature, allow Windows Update payload fetch if needed, allow host restart and continue phase 2-3)
+command: Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All -NoRestart
+result: success in ~28s; RestartNeeded=True
+feature state after enable: Enabled
+WindowsSandbox.exe exists before reboot: False
+CBS PackagesPending count: 571
+disk C free GB: 15.83
+next: Restart-Computer -Force -> after reboot verify feature, then build formal .wsb + in-sandbox runner and execute A-E

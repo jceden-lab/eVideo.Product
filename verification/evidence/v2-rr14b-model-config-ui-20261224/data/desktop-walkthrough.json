@@ -1,0 +1,57 @@
+{
+  "task": "EVIDENCE-V2-RR14-B-REAL-DESKTOP-WALKTHROUGH",
+  "environment": "real Windows desktop, dev build of eVideo V2 launched from build output with isolated env (see environment.json)",
+  "notBrowserScreenshot": true,
+  "rounds": [
+    {
+      "round": 1,
+      "build": "11:31:36 (RR14-A tree, before UI fixes)",
+      "window": "1280x960 then 1000x760",
+      "cases": [
+        { "case": "模型配置主页面 / 模型连接", "result": "ok, defects UI-01/02/03/06 recorded", "screens": ["01-model-connections-default.png"] },
+        { "case": "模型配置主页面 / 模型目录", "result": "ok, defects UI-04/05/06 recorded", "screens": ["02-model-catalog-default.png", "15-model-catalog-with-real-models.png"] },
+        { "case": "默认模型", "result": "ok, defect UI-12 recorded", "screens": ["03-default-models.png"] },
+        { "case": "Provider 新增抽屉（OpenAI 协议）", "result": "ok, defect UI-08/11 recorded", "screens": ["04-provider-drawer-new.png", "05-provider-drawer-scrolled.png", "06-provider-drawer-advanced.png", "07-provider-drawer-filled.png"] },
+        { "case": "连接测试成功（回环受控响应 200）", "result": "“已连接真实服务并完成鉴权（读取模型列表，未发送对话请求）。”", "screens": ["08-connection-test-success.png", "09-connection-test-success-notice.png"] },
+        { "case": "模型发现（回环受控响应 2 个模型）", "result": "“发现 2 个模型，请选择后保存连接。” + 勾选列表", "screens": ["10-model-discovery.png", "11-discovered-models.png"] },
+        { "case": "保存连接并加入模型", "result": "连接表新增“RR14B 回环验收连接 / 可用 / 2 个模型”", "screens": ["12-connection-saved.png"] },
+        { "case": "Provider 编辑抽屉 / API Key 保留", "result": "显示“保留已保护的密钥”，选项：保留已保护的密钥 / 设置新密钥 / 清除密钥", "screens": ["13-provider-drawer-edit-key-preserved.png", "14-apikey-actions-menu.png"] },
+        { "case": "模型编辑抽屉", "result": "编辑模型 / 能力选择（对话、识图）/ 文本限制；缺陷 UI-08 记录", "screens": ["16-model-editor-drawer.png", "17-model-editor-capabilities.png"] },
+        { "case": "HappyWan 连接新增 + 发现内置模型", "result": "“内置目录读取到 2 个模型”，HappyWan Video / HappyWan Prime Video；保存成功", "screens": ["18-provider-drawer-happywan.png", "19-happywan-discover.png", "20-happywan-discovered-models.png", "21-happywan-saved.png", "22-catalog-happywan-models.png"] },
+        { "case": "连接测试失败（回环受控响应 401）", "result": "“连接测试失败：鉴权失败（HTTP 401），请检查 API Key。”", "screens": ["25-connection-test-failed-401.png"] },
+        { "case": "HappyWan 连接测试（回环受控响应 404，网关无 /v1/models）", "result": "“HappyWan 网关未提供模型列表接口（HTTP 404），无法完成无副作用连接测试。”——未把 /v1/models 不支持说成视频生成不可用（该状态仅取无障碍文本记录，未单独截图）", "screens": [] },
+        { "case": "API Key 清除 + 保存", "result": "DB keys 已移除该连接；UI 徽标仍显示“可用”→ 缺陷 UI-09", "screens": ["27-apikey-cleared.png"] },
+        { "case": "API Key 替换 + 保存", "result": "keys 重新写入（DPAPI blob），编辑抽屉显示“保留已保护的密钥”", "screens": [] },
+        { "case": "窄窗口 1000x760", "result": "两张表横向溢出、操作列被裁；模型编辑抽屉仅剩 3 个字段", "screens": ["28-narrow-1000x760-connections.png", "29-narrow-1000x760-catalog.png", "30-narrow-model-editor-drawer.png"] }
+      ]
+    },
+    {
+      "round": 2,
+      "build": "11:55:51 (after first UI fix batch)",
+      "window": "1280x960 then 1000x760",
+      "cases": [
+        { "case": "模型连接（修复后）", "result": "表填满容器，名称/协议/状态完整；窄窗口仍溢出（随后继续调整列宽）", "screens": ["31-after-fix-connections.png", "37-after-fix-narrow-connections.png"] },
+        { "case": "模型目录（修复后）", "result": "状态单行、合成徽标完整", "screens": ["32-after-fix-catalog.png", "33-after-fix-catalog-synthetic-rows.png"] },
+        { "case": "Provider 抽屉高度（修复后）", "result": "测试连接/发现模型按钮完整可见，结果提示自动滚入可视区", "screens": ["34-after-fix-provider-drawer.png", "35-after-fix-test-result-autoscroll.png"] },
+        { "case": "HappyWan 模型编辑（修复后）", "result": "HappyWan 内置模型段标题与说明上下堆叠", "screens": ["36-after-fix-model-editor-drawer.png"] }
+      ]
+    },
+    {
+      "round": 4,
+      "build": "12:09:42 (final)",
+      "window": "1280x960 and 1000x760",
+      "cases": [
+        { "case": "模型连接（最终）", "result": "3 个连接：本机合成模型 3 个模型 / RR14B 回环验收连接 2 个模型 / RR14B HappyWan 回环 2 个模型；HappyWan 行含“添加模型”", "screens": ["60-final-connections-1280.png"] },
+        { "case": "模型目录（最终）", "result": "7 个模型名称完整（含 HappyWan Prime Video），状态单行，操作单行", "screens": ["61-final-catalog-1280.png"] },
+        { "case": "窄窗口模型目录（最终）", "result": "表在 1000x760 对话框内不溢出、无裁切；长名称按设计省略", "screens": ["62-final-catalog-narrow-1000x760.png"] },
+        { "case": "窄窗口模型连接（最终列宽）", "result": "连接表在 1000x760 内完整显示（含 5 个操作按钮的 HappyWan 行），见 round-3 截图（连接表列宽在 round-4 未再变化）", "screens": ["43-final-narrow-connections.png"] }
+      ]
+    }
+  ],
+  "notCovered": [
+    "Kling 连接的真实连接测试/任务测试未在桌面点击（会访问 api-beijing.klingai.com，本轮禁止出网）；Kling 行为由 happywanVideo/klingVideo45/rr14RealCapabilityClosure 自动化覆盖。",
+    "真实模型调用（任何协议）未执行；连接测试与发现全部走 127.0.0.1 受控回环响应。",
+    "登录后（已授权）状态下的模型配置页未走查：合成测试账号已达两台设备上限，登录被拒；走查使用应用自身的“尚未登录（仅浏览）”状态。",
+    "删除/归档连接、归档模型、默认模型保存等写操作只做了只读观察与少量保存验证，未逐一执行全部写路径。"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "stage": "EVIDEO_V2_PRODUCT_MATURITY_M1_REAL_LLM_ACCEPTANCE",
+  "at": "2026-12-23T08:51:43.040Z",
+  "runtime": "bun 1.4.4",
+  "model": {
+    "id": "gpt-6-luna",
+    "displayName": "gpt-6-luna",
+    "protocol": "openai-completions"
+  },
+  "checks": [
+    {
+      "name": "真实对话模型完成第一轮回复",
+      "ok": true,
+      "detail": "文本 208 字，工具 submitCreativePlanV2、submitCreativePlanV2、submitCreativePlanV2"
+    },
+    {
+      "name": "第一轮没有绕过确认直接执行",
+      "ok": true,
+      "detail": "submitCreativePlanV2、submitCreativePlanV2、submitCreativePlanV2"
+    },
+    {
+      "name": "真实 LLM 生成 Creative Plan（Schema 校验通过）",
+      "ok": true,
+      "detail": "步骤 5 个"
+    },
+    {
+      "name": "真实 LLM 选择多镜头 Creative Plan v2",
+      "ok": true,
+      "detail": "计划版本 v2，动作 writeStory、writeCharacter、writeScene、writeShot、writeShot"
+    },
+    {
+      "name": "多轮上下文保持在同一会话",
+      "ok": true,
+      "detail": "会话记录 20972 → 28456 字节"
+    },
+    {
+      "name": "用户确认创作计划",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Agent 调用受控工具执行已批准计划",
+      "ok": true,
+      "detail": "executeCreativePlan"
+    },
+    {
+      "name": "故事步骤写入成功",
+      "ok": true,
+      "detail": "writeStory:succeeded，writeCharacter:succeeded，writeScene:succeeded，writeShot:succeeded，writeShot:succeeded"
+    },
+    {
+      "name": "项目数据已持久化（故事/镜头）",
+      "ok": true,
+      "detail": "故事「雨夜纸船」，镜头 2 个，素材 0 个"
+    },
+    {
+      "name": "媒体步骤按受控能力处理（未开放的真实媒体返回受限状态）",
+      "ok": true,
+      "detail": "本轮计划未包含媒体生成步骤"
+    },
+    {
+      "name": "真实 LLM 查询可用媒体模型并生成含媒体步骤的计划",
+      "ok": true,
+      "detail": "writeStory、writeCharacter、writeScene、writeShot、generateImage、adoptMedia、generateVideo、adoptMedia"
+    },
+    {
+      "name": "媒体步骤只能选用当前可执行的模型（本机合成）",
+      "ok": true,
+      "detail": "eVideoSyntheticLoopback/eVideoSyntheticImage、eVideoSyntheticLoopback/eVideoSyntheticVideo"
+    },
+    {
+      "name": "用户确认含媒体的创作计划",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "合成媒体步骤执行并产出真实文件",
+      "ok": true,
+      "detail": "writeStory:succeeded，writeCharacter:succeeded，writeScene:succeeded，writeShot:succeeded，generateImage:succeeded，adoptMedia:succeeded，generateVideo:succeeded，adoptMedia:succeeded；产物 assets/generated/imagee5f47622e663497e99e99986447e5fdd0.png(2203 字节)、assets/generated/videof7a04b02e8e64e6f8c7a90ccaaffd80b0.mp4(24 字节)"
+    },
+    {
+      "name": "模型调用失败时返回原因",
+      "ok": true,
+      "detail": "401: {\"message\":\"LiteLLM Virtual Key expected. Received=evid****path, expected to start with 'sk-'.\",\"type\":\"auth_error\""
+    }
+  ],
+  "plan": {
+    "version": 2,
+    "title": "雨夜纸船｜双镜头短片计划",
+    "goal": "创作一支由 2 个镜头组成的短片：雨夜中，一只纸船顺着水流漂到石阶边停下。先整理故事、角色、场景与镜头为可审阅计划；本计划只包含工程内容整理，不生成媒体。",
+    "status": "proposed",
+    "actions": [
+      "writeStory",
+      "writeCharacter",
+      "writeScene",
+      "writeShot",
+      "writeShot"
+    ]
+  },
+  "confirmedPlan": {
+    "version": 2,
+    "title": "纸船靠岸",
+    "actions": [
+      "writeStory",
+      "writeCharacter",
+      "writeScene",
+      "writeShot",
+      "writeShot"
+    ]
+  },
+  "executionTools": [
+    "executeCreativePlan:success"
+  ],
+  "stepStates": [
+    "writeStory:succeeded",
+    "writeCharacter:succeeded",
+    "writeScene:succeeded",
+    "writeShot:succeeded",
+    "writeShot:succeeded"
+  ],
+  "project": {
+    "revision": 6,
+    "storyTitle": "雨夜纸船",
+    "shots": 2,
+    "assets": 0
+  },
+  "mediaTurnTools": [
+    "listMediaModels:success",
+    "listModelPromptSkills:success",
+    "listModelPromptSkills:success",
+    "submitCreativePlanV2:interrupted"
+  ],
+  "mediaPlan": {
+    "version": 2,
+    "title": "雨后纸船｜单镜头短片计划",
+    "actions": [
+      "writeStory",
+      "writeCharacter",
+      "writeScene",
+      "writeShot",
+      "generateImage",
+      "adoptMedia",
+      "generateVideo",
+      "adoptMedia"
+    ]
+  },
+  "mediaRequests": [
+    "eVideoSyntheticLoopback/eVideoSyntheticImage",
+    "eVideoSyntheticLoopback/eVideoSyntheticVideo"
+  ],
+  "mediaStepStates": [
+    "writeStory:succeeded",
+    "writeCharacter:succeeded",
+    "writeScene:succeeded",
+    "writeShot:succeeded",
+    "generateImage:succeeded",
+    "adoptMedia:succeeded",
+    "generateVideo:succeeded",
+    "adoptMedia:succeeded"
+  ],
+  "mediaArtifacts": [
+    "image:assets/generated/imagee5f47622e663497e99e99986447e5fdd0.png",
+    "video:assets/generated/videof7a04b02e8e64e6f8c7a90ccaaffd80b0.mp4"
+  ],
+  "result": "PASSED"
+}

@@ -1,0 +1,929 @@
+{
+  "generatedAt": "2026-12-23T06:16:05.492Z",
+  "task": "EVIDEO-V2-U5-L2-LOCAL-DESKTOP-ACCEPTANCE",
+  "baseUrl": "http://127.0.0.1:8092",
+  "serverDataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\u5l2-license-internal-test-20261223",
+  "tenantName": "U5-L2 本机人工验收租户 20261223",
+  "ownerAccount": "u5l2-owner-20261223",
+  "fixedEntitlementExpiresAt": 1801411199000,
+  "fixedEntitlementExpiresAtIso": "2027-01-31T23:59:59+08:00",
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "failedIds": []
+  },
+  "timings": {
+    "serverStartMs": null,
+    "serverStopMs": 1014,
+    "serverRestartMs": 1371,
+    "restrictedDetectionMs": 1,
+    "authorizationRecoveryMs": 9,
+    "desktopRestoreChildMs": 137
+  },
+  "steps": [
+    {
+      "id": "wp1-health",
+      "wp": "WP1",
+      "name": "隔离 internal-test 授权服务回环健康",
+      "expected": "200 且 status=ok",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "serviceStatus": "ok"
+      }
+    },
+    {
+      "id": "wp1-tenant-create",
+      "wp": "WP1",
+      "name": "管理员创建合成测试租户",
+      "expected": "200 且 tenant.status=active",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "tenantStatus": "active"
+      }
+    },
+    {
+      "id": "wp1-owner-account-create",
+      "wp": "WP1",
+      "name": "管理员创建固定到期日测试账号",
+      "expected": "200 且 entitlement.expiresAt=1801411199000",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "userName": "u5l2-owner-20261223",
+        "userStatus": "active",
+        "entitlementExpiresAt": 1801411199000
+      }
+    },
+    {
+      "id": "wp3-device1-login",
+      "wp": "WP3",
+      "name": "设备 1 登录激活",
+      "expected": "200 且 authorized=true、slot=1",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "authorized": true,
+        "slot": 1,
+        "userName": "u5l2-owner-20261223",
+        "tenantName": "U5-L2 本机人工验收租户 20261223",
+        "entitlementExpiresAt": 1801411199000
+      }
+    },
+    {
+      "id": "wp3-device2-login",
+      "wp": "WP3",
+      "name": "设备 2 登录激活",
+      "expected": "200 且 authorized=true、slot=2",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "authorized": true,
+        "slot": 2
+      }
+    },
+    {
+      "id": "wp3-device-list",
+      "wp": "WP3",
+      "name": "设备列表显示两台有效设备（额度 2）",
+      "expected": "activeCount=2、maxDevices=2、devices=2",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "activeCount": 2,
+        "maxDevices": 2,
+        "deviceCount": 2,
+        "slots": [
+          1,
+          2
+        ],
+        "currentDeviceId": "f842bf84-4f60-4be3-96db-ad1df729d4ee",
+        "device1Id": "f842bf84-4f60-4be3-96db-ad1df729d4ee"
+      }
+    },
+    {
+      "id": "wp3-device3-rejected",
+      "wp": "WP3",
+      "name": "第三台设备登录被拒绝",
+      "expected": "403 且 errorCode=DEVICE_LIMIT_REACHED",
+      "pass": true,
+      "actual": {
+        "status": 403,
+        "errorCode": "DEVICE_LIMIT_REACHED"
+      }
+    },
+    {
+      "id": "wp3-verify-before-revoke",
+      "wp": "WP3",
+      "name": "设备 1 撤销前验证通过",
+      "expected": "200 且 authorized=true",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "errorCode": null,
+        "authorized": true
+      }
+    },
+    {
+      "id": "wp3-admin-revoke-device1",
+      "wp": "WP3",
+      "name": "管理员撤销设备 1",
+      "expected": "200 且 device.status=revoked",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "deviceStatus": "revoked"
+      }
+    },
+    {
+      "id": "wp3-verify-after-device-revoke",
+      "wp": "WP3",
+      "name": "设备 1 撤销后下一次验证被拒绝",
+      "expected": "403 且 errorCode=DEVICE_REVOKED",
+      "pass": true,
+      "actual": {
+        "status": 403,
+        "errorCode": "DEVICE_REVOKED",
+        "authorized": false
+      }
+    },
+    {
+      "id": "wp3-refresh-after-device-revoke",
+      "wp": "WP3",
+      "name": "设备 1 撤销后刷新令牌同样被拒绝",
+      "expected": "403 且 errorCode=DEVICE_REVOKED",
+      "pass": true,
+      "actual": {
+        "status": 403,
+        "errorCode": "DEVICE_REVOKED",
+        "authorized": false
+      }
+    },
+    {
+      "id": "wp3-device-slot-released",
+      "wp": "WP3",
+      "name": "设备撤销后释放槽位，第三台设备可激活",
+      "expected": "200 且 authorized=true、slot=1",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "authorized": true,
+        "slot": 1
+      }
+    },
+    {
+      "id": "wp3-user-disabled",
+      "wp": "WP3",
+      "name": "用户禁用后下一次验证/登录被拒绝",
+      "expected": "验证 403 USER_DISABLED 且登录 403 USER_DISABLED",
+      "pass": true,
+      "actual": {
+        "disableStatus": 200,
+        "verify": {
+          "status": 403,
+          "errorCode": "USER_DISABLED",
+          "authorized": false
+        },
+        "login": {
+          "status": 403,
+          "errorCode": "USER_DISABLED"
+        }
+      }
+    },
+    {
+      "id": "wp3-user-enabled",
+      "wp": "WP3",
+      "name": "用户重新启用后验证恢复",
+      "expected": "200 且 authorized=true",
+      "pass": true,
+      "actual": {
+        "enableStatus": 200,
+        "verify": {
+          "status": 200,
+          "errorCode": null,
+          "authorized": true
+        }
+      }
+    },
+    {
+      "id": "wp3-tenant-disabled",
+      "wp": "WP3",
+      "name": "租户禁用后下一次验证/登录被拒绝",
+      "expected": "验证 403 TENANT_DISABLED 且登录 403 TENANT_DISABLED",
+      "pass": true,
+      "actual": {
+        "disableStatus": 200,
+        "verify": {
+          "status": 403,
+          "errorCode": "TENANT_DISABLED",
+          "authorized": false
+        },
+        "login": {
+          "status": 403,
+          "errorCode": "TENANT_DISABLED"
+        }
+      }
+    },
+    {
+      "id": "wp3-tenant-enabled",
+      "wp": "WP3",
+      "name": "租户重新启用后验证恢复",
+      "expected": "200 且 authorized=true",
+      "pass": true,
+      "actual": {
+        "enableStatus": 200,
+        "verify": {
+          "status": 200,
+          "errorCode": null,
+          "authorized": true
+        }
+      }
+    },
+    {
+      "id": "wp3-entitlement-expired",
+      "wp": "WP3",
+      "name": "授权到期后下一次验证/刷新被拒绝",
+      "expected": "验证 403 ENTITLEMENT_EXPIRED 且刷新 403 ENTITLEMENT_EXPIRED",
+      "pass": true,
+      "actual": {
+        "login": {
+          "status": 200,
+          "authorized": true,
+          "entitlementExpiresAt": 1798006559514
+        },
+        "waitedMs": 41318,
+        "verify": {
+          "status": 403,
+          "errorCode": "ENTITLEMENT_EXPIRED",
+          "authorized": false
+        },
+        "refresh": {
+          "status": 403,
+          "errorCode": "ENTITLEMENT_EXPIRED",
+          "authorized": false
+        }
+      }
+    },
+    {
+      "id": "wp3-admin-extend",
+      "wp": "WP3",
+      "name": "管理员延期后账号重新获得授权",
+      "expected": "200 且 entitlement.expiresAt=1801411199000、重新登录验证通过",
+      "pass": true,
+      "actual": {
+        "extendStatus": 200,
+        "newExpiresAt": 1801411199000,
+        "relogin": {
+          "status": 200,
+          "authorized": true
+        },
+        "verify": {
+          "status": 200,
+          "errorCode": null,
+          "authorized": true
+        }
+      }
+    },
+    {
+      "id": "wp3-admin-extend-rejects-earlier",
+      "wp": "WP3",
+      "name": "管理员延期只接受晚于当前到期时间",
+      "expected": "400 且 errorCode=INVALID_EXTENSION",
+      "pass": true,
+      "actual": {
+        "status": 400,
+        "errorCode": "INVALID_EXTENSION"
+      }
+    },
+    {
+      "id": "wp3-device-cleanup",
+      "wp": "WP3",
+      "name": "自动化检查结束后释放测试账号设备槽位",
+      "expected": "activeCount=0",
+      "pass": true,
+      "actual": {
+        "revoked": 2,
+        "activeCount": 0
+      }
+    },
+    {
+      "id": "wp2-desktop-start",
+      "wp": "WP2",
+      "name": "Desktop 授权客户端启动并生成 DPAPI deviceKey",
+      "expected": "未登录状态且凭据文件已建立",
+      "pass": true,
+      "actual": {
+        "credentialFileCreated": true,
+        "snapshot": {
+          "state": "UNAUTHENTICATED",
+          "reason": "NOT_AUTHENTICATED",
+          "userName": null,
+          "deviceSlot": null,
+          "entitlementExpiresAt": null,
+          "credentialProtection": "dpapi",
+          "serviceConfigured": true,
+          "verified": false
+        }
+      }
+    },
+    {
+      "id": "wp2-desktop-login",
+      "wp": "WP2",
+      "name": "Desktop 授权客户端登录成功并展示授权身份",
+      "expected": "AUTHORIZED/NONE，userName=u5l2-owner-20261223，deviceSlot=1，entitlement.expiresAt=1801411199000，DPAPI 保护",
+      "pass": true,
+      "actual": {
+        "state": "AUTHORIZED",
+        "reason": "NONE",
+        "userName": "u5l2-owner-20261223",
+        "deviceSlot": 1,
+        "entitlementExpiresAt": 1801411199000,
+        "credentialProtection": "dpapi",
+        "serviceConfigured": true,
+        "verified": true
+      }
+    },
+    {
+      "id": "wp2-dpapi-credential-file",
+      "wp": "WP2",
+      "name": "Refresh Token / deviceKey 仅以 DPAPI 保护形式落盘",
+      "expected": "凭据文件含受保护 deviceKey 与受保护 refresh；不含明文口令；无 Access Token 字段",
+      "pass": true,
+      "actual": {
+        "inspected": true,
+        "bytes": 894,
+        "schemaVersion": 1,
+        "topLevelKeys": [
+          "schemaVersion",
+          "deviceKey",
+          "refresh",
+          "updatedAt"
+        ],
+        "deviceKeyProtected": true,
+        "refreshProtected": true,
+        "refreshUserNameMatches": true,
+        "containsPlaintextPassword": false,
+        "containsAccessTokenField": false
+      }
+    },
+    {
+      "id": "wp2-desktop-restart-restore",
+      "wp": "WP2",
+      "name": "Desktop 重启（新进程）后凭据读取与授权恢复",
+      "expected": "子进程状态 AUTHORIZED/NONE、同一账号、deviceSlot=1",
+      "pass": true,
+      "actual": {
+        "childExitCode": 0,
+        "elapsedMs": 137,
+        "child": {
+          "processId": 27180,
+          "elapsedMs": 102,
+          "state": "AUTHORIZED",
+          "reason": "NONE",
+          "userName": "u5l2-owner-20261223",
+          "deviceSlot": 1,
+          "entitlementExpiresAt": 1801411199000,
+          "credentialProtection": "dpapi",
+          "serviceConfigured": true,
+          "verified": true,
+          "transitions": [
+            "授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING",
+            "授权状态：AUTHENTICATING/RESTORING -> AUTHORIZED/NONE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wp4-server-stop",
+      "wp": "WP4",
+      "name": "停止隔离 internal-test 授权服务",
+      "expected": "生命周期脚本 Stop 成功",
+      "pass": true,
+      "actual": {
+        "exitCode": 0,
+        "elapsedMs": 1014,
+        "stopped": true
+      }
+    },
+    {
+      "id": "wp4-restricted-on-service-down",
+      "wp": "WP4",
+      "name": "授权服务不可用时受保护操作在线确认失败并进入受限",
+      "expected": "allowed=false、state=RESTRICTED、reason=NETWORK_UNAVAILABLE",
+      "pass": true,
+      "actual": {
+        "decision": {
+          "allowed": false,
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE",
+          "message": "无法连接授权服务，请检查网络后重试。"
+        },
+        "snapshot": {
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE",
+          "userName": "u5l2-owner-20261223",
+          "deviceSlot": 1,
+          "entitlementExpiresAt": 1801411199000,
+          "credentialProtection": "dpapi",
+          "serviceConfigured": true,
+          "verified": true
+        },
+        "detectionMs": 1
+      }
+    },
+    {
+      "id": "wp5-restricted-readonly-allowed",
+      "wp": "WP5",
+      "name": "受限状态只读浏览仍放行（网关授权门）",
+      "expected": "GET 项目/素材/Agent 列表放行",
+      "pass": true,
+      "actual": [
+        {
+          "method": "GET",
+          "path": "/api/project/get",
+          "label": "读取本地项目（只读浏览）",
+          "expected": "read",
+          "allowed": true,
+          "rejection": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/assets/list",
+          "label": "读取本地素材列表（只读浏览）",
+          "expected": "read",
+          "allowed": true,
+          "rejection": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/agent/list",
+          "label": "读取 Agent 会话列表（只读浏览）",
+          "expected": "read",
+          "allowed": true,
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "id": "wp5-restricted-creative-rejected",
+      "wp": "WP5",
+      "name": "受限状态项目/素材写入、媒体生成、Agent、FFmpeg、渲染全部拒绝",
+      "expected": "全部 403 LICENSE_RESTRICTED 且 state=RESTRICTED",
+      "pass": true,
+      "actual": [
+        {
+          "method": "POST",
+          "path": "/api/project/save",
+          "label": "项目写入",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/assets/save",
+          "label": "素材写入",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai/media/generate",
+          "label": "媒体生成",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/agent/create",
+          "label": "Agent 创作会话",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/ffmpeg/execute",
+          "label": "FFmpeg 执行",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/editing/render/start",
+          "label": "剪辑渲染",
+          "expected": "protected",
+          "allowed": false,
+          "rejection": {
+            "status": 403,
+            "errorCode": "LICENSE_RESTRICTED",
+            "state": "RESTRICTED",
+            "reason": "NETWORK_UNAVAILABLE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wp4-server-restart",
+      "wp": "WP4",
+      "name": "重新启动隔离 internal-test 授权服务",
+      "expected": "生命周期脚本 Start 成功且健康",
+      "pass": true,
+      "actual": {
+        "exitCode": 0,
+        "elapsedMs": 1371,
+        "health": true,
+        "pid": 30736
+      }
+    },
+    {
+      "id": "wp4-recover-after-service-restart",
+      "wp": "WP4",
+      "name": "服务恢复后客户端重新验证并恢复授权",
+      "expected": "verifyNow 返回 AUTHORIZED/NONE 且受保护操作再次放行",
+      "pass": true,
+      "actual": {
+        "snapshot": {
+          "state": "AUTHORIZED",
+          "reason": "NONE",
+          "userName": "u5l2-owner-20261223",
+          "deviceSlot": 1,
+          "entitlementExpiresAt": 1801411199000,
+          "credentialProtection": "dpapi",
+          "serviceConfigured": true,
+          "verified": true
+        },
+        "attempts": 1,
+        "recoveryMs": 9,
+        "decision": {
+          "allowed": true
+        }
+      }
+    },
+    {
+      "id": "wp5-authorized-protected-allowed",
+      "wp": "WP5",
+      "name": "授权恢复后受保护入口重新放行",
+      "expected": "全部代表性入口 allowed=true",
+      "pass": true,
+      "actual": [
+        {
+          "method": "GET",
+          "path": "/api/project/get",
+          "expected": "read",
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/assets/list",
+          "expected": "read",
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/agent/list",
+          "expected": "read",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/project/save",
+          "expected": "protected",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/assets/save",
+          "expected": "protected",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai/media/generate",
+          "expected": "protected",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/agent/create",
+          "expected": "protected",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/ffmpeg/execute",
+          "expected": "protected",
+          "allowed": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/editing/render/start",
+          "expected": "protected",
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "id": "wp2-credential-directory-cleanup",
+      "wp": "WP2",
+      "name": "隔离 DPAPI 凭据目录已清理",
+      "expected": "临时凭据目录已删除",
+      "pass": true,
+      "actual": {
+        "removed": true
+      }
+    },
+    {
+      "id": "wp1-server-status-running",
+      "wp": "WP1",
+      "name": "验收结束时隔离授权服务运行中且仅监听回环",
+      "expected": "Status ok=true、loopbackOnly=true、health=true",
+      "pass": true,
+      "actual": {
+        "exitCode": 0,
+        "ok": true,
+        "running": true,
+        "health": true,
+        "listenerAddresses": [
+          "127.0.0.1"
+        ],
+        "loopbackOnly": true,
+        "dataDirectory": "C:\\Users\\love_\\eVideoAcceptance\\u5l2-license-internal-test-20261223"
+      }
+    },
+    {
+      "id": "wp3-owner-device-slots-free",
+      "wp": "WP3",
+      "name": "交接前测试账号无占用设备，两个槽位留给负责人人工验收",
+      "expected": "activeCount=0",
+      "pass": true,
+      "actual": {
+        "revoked": 1,
+        "activeCount": 0,
+        "maxDevices": 2
+      }
+    }
+  ],
+  "desktop": {
+    "transitions": [
+      "授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/AUTHENTICATING",
+      "授权状态：AUTHENTICATING/AUTHENTICATING -> AUTHORIZED/NONE",
+      "授权状态：AUTHORIZED/NONE -> RESTRICTED/NETWORK_UNAVAILABLE",
+      "授权状态：RESTRICTED/NETWORK_UNAVAILABLE -> AUTHORIZED/NONE"
+    ],
+    "credentialInspection": {
+      "inspected": true,
+      "bytes": 894,
+      "schemaVersion": 1,
+      "topLevelKeys": [
+        "schemaVersion",
+        "deviceKey",
+        "refresh",
+        "updatedAt"
+      ],
+      "deviceKeyProtected": true,
+      "refreshProtected": true,
+      "refreshUserNameMatches": true,
+      "containsPlaintextPassword": false,
+      "containsAccessTokenField": false
+    },
+    "restoreChild": {
+      "processId": 27180,
+      "elapsedMs": 102,
+      "state": "AUTHORIZED",
+      "reason": "NONE",
+      "userName": "u5l2-owner-20261223",
+      "deviceSlot": 1,
+      "entitlementExpiresAt": 1801411199000,
+      "credentialProtection": "dpapi",
+      "serviceConfigured": true,
+      "verified": true,
+      "transitions": [
+        "授权状态：UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/RESTORING",
+        "授权状态：AUTHENTICATING/RESTORING -> AUTHORIZED/NONE"
+      ]
+    },
+    "restrictedDecision": {
+      "allowed": false,
+      "state": "RESTRICTED",
+      "reason": "NETWORK_UNAVAILABLE",
+      "message": "无法连接授权服务，请检查网络后重试。"
+    },
+    "restrictedSnapshot": {
+      "state": "RESTRICTED",
+      "reason": "NETWORK_UNAVAILABLE",
+      "userName": "u5l2-owner-20261223",
+      "deviceSlot": 1,
+      "entitlementExpiresAt": 1801411199000,
+      "credentialProtection": "dpapi",
+      "serviceConfigured": true,
+      "verified": true
+    },
+    "recoveredSnapshot": {
+      "state": "AUTHORIZED",
+      "reason": "NONE",
+      "userName": "u5l2-owner-20261223",
+      "deviceSlot": 1,
+      "entitlementExpiresAt": 1801411199000,
+      "credentialProtection": "dpapi",
+      "serviceConfigured": true,
+      "verified": true
+    },
+    "recoveryDecision": {
+      "allowed": true
+    }
+  },
+  "gateMatrix": {
+    "restricted": [
+      {
+        "method": "GET",
+        "path": "/api/project/get",
+        "label": "读取本地项目（只读浏览）",
+        "expected": "read",
+        "allowed": true,
+        "rejection": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/assets/list",
+        "label": "读取本地素材列表（只读浏览）",
+        "expected": "read",
+        "allowed": true,
+        "rejection": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/list",
+        "label": "读取 Agent 会话列表（只读浏览）",
+        "expected": "read",
+        "allowed": true,
+        "rejection": null
+      },
+      {
+        "method": "POST",
+        "path": "/api/project/save",
+        "label": "项目写入",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/assets/save",
+        "label": "素材写入",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai/media/generate",
+        "label": "媒体生成",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/agent/create",
+        "label": "Agent 创作会话",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/ffmpeg/execute",
+        "label": "FFmpeg 执行",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/editing/render/start",
+        "label": "剪辑渲染",
+        "expected": "protected",
+        "allowed": false,
+        "rejection": {
+          "status": 403,
+          "errorCode": "LICENSE_RESTRICTED",
+          "state": "RESTRICTED",
+          "reason": "NETWORK_UNAVAILABLE"
+        }
+      }
+    ],
+    "afterRecovery": [
+      {
+        "method": "GET",
+        "path": "/api/project/get",
+        "expected": "read",
+        "allowed": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/assets/list",
+        "expected": "read",
+        "allowed": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/list",
+        "expected": "read",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/project/save",
+        "expected": "protected",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/assets/save",
+        "expected": "protected",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai/media/generate",
+        "expected": "protected",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/agent/create",
+        "expected": "protected",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/ffmpeg/execute",
+        "expected": "protected",
+        "allowed": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/editing/render/start",
+        "expected": "protected",
+        "allowed": true
+      }
+    ]
+  },
+  "handoffFileWritten": true
+}

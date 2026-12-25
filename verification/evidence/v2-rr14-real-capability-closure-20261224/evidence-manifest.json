@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T03:24:03.304Z",
+  "files": [
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 532,
+      "sha256": "67c17fa51d98ecc3782a31a0d75fa392832d669405f51773718eee6004e9cf90"
+    },
+    {
+      "path": "data/test-summary.json",
+      "bytes": 1239,
+      "sha256": "59589a4a3d4ff1ff74c8d9f4fdcf68ea0f8c1a2469689599f5f7a305e1c3670f"
+    },
+    {
+      "path": "data/toolchain.json",
+      "bytes": 134,
+      "sha256": "d77aa06852ee6357a3845ef0d1bf991bcd4e6cac285bd294a9a138bf4f4607a2"
+    },
+    {
+      "path": "logs/01-controlledModelSafety.txt",
+      "bytes": 1647,
+      "sha256": "a4ced6bfaae5561a248c9a5ab3b7e6f16bc01a64e2a60fcab4490d3bef4b3497"
+    },
+    {
+      "path": "logs/02-klingVideo45.txt",
+      "bytes": 985,
+      "sha256": "d02167baef1cc5fd4a9c9b5423090e9dd0460e5614e774c8edfa370da7a5009f"
+    },
+    {
+      "path": "logs/03-happywanVideo.txt",
+      "bytes": 1400,
+      "sha256": "3117f4586fd01a4ac5add054bd888d2b71d00318c1aec440856720c4fab4dcbb"
+    },
+    {
+      "path": "logs/04-rr14RealCapabilityClosure.txt",
+      "bytes": 1201,
+      "sha256": "8cbd8efdeef091936c2aeb10e692c6bd0b7a9d55260b1fd0f9d6baa86174c479"
+    },
+    {
+      "path": "logs/05-m1RealChatAgent.txt",
+      "bytes": 952,
+      "sha256": "a488dd02ed1d429b783d456e0322cffd2aa2dd183db93a3fcc1ce2291f797793"
+    },
+    {
+      "path": "logs/06-m2PlanCardProductization.txt",
+      "bytes": 810,
+      "sha256": "ea75514670d9be584c1c2aa88fc26d9ed94b0a3222ae2e9b8977a982bfe45b2e"
+    },
+    {
+      "path": "logs/07-modelCatalogA1.txt",
+      "bytes": 2954,
+      "sha256": "6d0b3ca99028c466a6c99d89d2e2b484fcbc72c93e1927878c35f557926f4a15"
+    },
+    {
+      "path": "logs/08-modelCatalogV2.txt",
+      "bytes": 1449,
+      "sha256": "cc66eb290159603527208fbfc486e22f83c46ec760821f5b1a9d5b9a9e9a94cd"
+    },
+    {
+      "path": "logs/09-realModelAcceptance04-chatV2.txt",
+      "bytes": 1052,
+      "sha256": "5461f30767998dca1d473c610fdc56c5841ece04ab094a1f6ae8d4f04f1d2b44"
+    },
+    {
+      "path": "logs/10-typecheck-server.txt",
+      "bytes": 55,
+      "sha256": "969524d6840f0ebf4561f65e258fc09ef22f874d4a908dc63070b6b7ed70865c"
+    },
+    {
+      "path": "logs/11-typecheck-web.txt",
+      "bytes": 56,
+      "sha256": "d7e07e9bdd8044aee95eed5c46f62ed3f53109038233a6c0301f63a107a07f91"
+    },
+    {
+      "path": "logs/12-typecheck-desktop.txt",
+      "bytes": 83,
+      "sha256": "4df51cad3895784369dc974bc3776644e4e51729355c6d547608f78d071ee8ad"
+    },
+    {
+      "path": "logs/13-node-policy-tests.txt",
+      "bytes": 1420,
+      "sha256": "b57b51f34ab78f9e9a5be9d27284f4499946116b699613ddd9450ce1637b5218"
+    },
+    {
+      "path": "logs/14-web-build-isolated.txt",
+      "bytes": 163391,
+      "sha256": "8241e2c70270a1b60d08f0af446387fcfae8bed5dc70db206aeb0fd422b37333"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2508,
+      "sha256": "b005acd019c223e4a2917968d7285a1100c87f6d9b4e7301a759228541880511"
+    }
+  ]
+}

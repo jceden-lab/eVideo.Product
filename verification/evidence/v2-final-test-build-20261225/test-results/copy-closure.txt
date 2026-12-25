@@ -1,0 +1,19 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\m4BrandCopyI18n.test.ts:
+(pass) 用户可见品牌与通知标题统一为产品身份，默认系统提示不再使用旧品牌或计费话术 [14.91ms]
+(pass) i18n 英文覆盖主要 V2 界面，非英文语言缺译回退英文，简体中文保持原文 [515.14ms]
+(pass) 剪辑计划卡以秒编辑并展示缩略图、片段预览与技术信息折叠，不再暴露旧工程表单 [1.47ms]
+(pass) 版权与第三方许可声明在品牌和文案调整后保持完整 [5.17ms]
+
+verification\rr30PreReleaseProductClosure.test.ts:
+(pass) 正式桌面路径默认不启动、不种入本机合成回环；测试开关只接受显式测试环境值 [0.75ms]
+(pass) 合成模型与回环发现仅存在于测试夹具路径，产品运行路径没有调用方 [418.98ms]
+(pass) verification 显式种子化仍可运行，保留内部自动化测试所需的合成能力 [415.29ms]
+(pass) 模型配置页没有假预览发现、demo 模型或测试域名占位，连接测试与模型发现保持真实入口 [1.95ms]
+(pass) 能力入口与真实能力矩阵一致：Transcription 不在可选入口，非 Kling/HappyWan 图片视频不可选 [0.44ms]
+(pass) 用户可见品牌清理与版权保护同时成立 [0.64ms]
+
+ 10 pass
+ 0 fail
+Ran 10 tests across 2 files. [5.97s]

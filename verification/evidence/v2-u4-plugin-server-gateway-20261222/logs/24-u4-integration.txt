@@ -1,0 +1,8 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\serverLicenseIntegration.test.ts:
+(pass) 隔离真实集成：U2 → Desktop 授权控制器 → Local Server 独立授权保护 [324.63ms]
+
+ 1 pass
+ 0 fail
+Ran 1 test across 1 file. [2.87s]

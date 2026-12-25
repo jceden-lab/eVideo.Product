@@ -1,0 +1,2 @@
+$ bun run --cwd toonflow/apps/web typecheck
+$ vue-tsc

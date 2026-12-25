@@ -8,6 +8,7 @@ import { createTeamRunner } from "@/agent/teams";
 import { readTeam } from "@/utils/teams";
 import { callControl, getConnection } from "@/utils/mcp/control";
 import { authenticateA2a, getA2aSettings, getA2aSignal, getA2aUrl, resolveA2aWorkspace } from "./settings";
+import { requireServerProtectedOperation } from "@/utils/license";
 
 export function createA2aRouter() {
   const router = Router();
@@ -30,6 +31,8 @@ export function createA2aRouter() {
           try {
             const signal = AbortSignal.any([request.signal, configurationSignal]);
             signal.throwIfAborted();
+            // U4：A2A 团队执行入口不经过 Local Server HTTP 路由中间件，单独检查授权。
+            await requireServerProtectedOperation("agent.a2a.execute");
             if (!(await readTeam(name)).enabled) throw new Error("团队已禁用，不能接收新消息");
             if (request.message.parts.some(part => part.content?.$case !== "text")) throw new Error("此团队入口只接受文本，不下载远端附件；请在文本中提供已授权工作区的相对路径");
             const task = request.message.parts.map(part => part.content?.$case === "text" ? part.content.value : "").join("\n").trim();

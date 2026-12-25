@@ -1,0 +1,113 @@
+{
+  "task": "EVIDEO-V2-U5-L3-T2-ISOLATED-WINDOWS-CLIENT",
+  "status": "EVIDEO_V2_U5_L3_T2_ISOLATED_WINDOWS_CLIENT_ACCEPTANCE_COMPLETE_WITH_LIMITATIONS",
+  "capturedAt": "2026-12-24T16:42:00+08:00",
+  "characterOfEvidence": "isolated Windows client equivalent of a second Windows PC (Windows Sandbox disposable VM), NOT a real second physical computer",
+  "isolationEnvironment": {
+    "type": "Windows Sandbox (optional feature Containers-DisposableClientVM, already Enabled before this round; not enabled, restarted or modified by this round)",
+    "wsb": "sandbox/eVideo-T2-IsolatedClient.wsb",
+    "networking": "Enabled (Hyper-V Default Switch / WinNAT). Required so the guest can reach 192.168.2.90:8443; side effect: guest source address is masqueraded (see adminApiNonLocal).",
+    "guestComputerName": "ADEE8CE1-758C-4",
+    "guestUser": "adee8ce1-758c-4\\wdagutilityaccount",
+    "guestOs": "Microsoft Windows 11 企业版 10.0.26100 (build 26100)",
+    "guestMemoryBytes": 8588824576,
+    "guestIpv4": "172.23.44.148/20",
+    "guestGateway": "172.23.32.1",
+    "guestDns": "172.23.32.1",
+    "guestNetworkCategory": "Public",
+    "hostOs": "Microsoft Windows 11 专业版 10.0.26300",
+    "independentIdentity": true,
+    "hostPathVisibility": { "E:\\Project_ED": false, "C:\\Users\\love_": false, "C:\\ProgramData\\eVideo": false },
+    "instances": [
+      { "attempt": 1, "guestIpv4": "172.23.44.207", "outcome": "aborted: the in-process .NET X509Store.Add install inside the job agent blocked (interactive certificate prompt); sandbox instance discarded, outputs archived in sandbox/attempt1-blocked-install-prompt/" },
+      { "attempt": 2, "guestIpv4": "172.23.44.148", "outcome": "used for all evidence in sandbox/out/" }
+    ]
+  },
+  "runtime": {
+    "bun": "1.4.4",
+    "bunRevision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "bunExecutableSha256": "cb1d8e6564e655e49d30cead359750a1cbbd12f42651caa4b62244d7bd93c244",
+    "bunSource": "owner PC runtime cache copy mapped read-only, copied inside the guest to C:\\EVTool\\bun.exe",
+    "guestWindowsPowerShell": "5.1.26100.9818"
+  },
+  "userEnvironmentVariable": {
+    "name": "NODE_USE_SYSTEM_CA",
+    "value": "1",
+    "scope": "User (HKCU\\Environment) inside the disposable guest only",
+    "machineScopeSet": false,
+    "NODE_EXTRA_CA_CERTS_set": false,
+    "NODE_TLS_REJECT_UNAUTHORIZED_set": false,
+    "SSL_CERT_FILE_set": false,
+    "freshChildProcessSees": "NODE_USE_SYSTEM_CA=1",
+    "hostUntouched": true
+  },
+  "connectivityFromGuest": {
+    "dnsLiteral192_168_2_90": "192.168.2.90",
+    "reversePrtOf192_168_2_90": "CCTVNULL",
+    "tcpConnect192_168_2_90_8443": true,
+    "icmpPing": true
+  },
+  "tests": [
+    { "id": "T2-01", "item": "isolated client reaches HTTPS Health", "expected": "HTTP 200", "result": "PASS", "actual": "Bun 1.4.4 (system CA) 200 / curl.exe Schannel system store 200 / .NET HttpWebRequest 200; body {\"code\":200,\"data\":{\"status\":\"ok\"}}", "evidence": ["sandbox/out/03-trust-probes.json"] },
+    { "id": "T2-02", "item": "access using system root certificate trust", "expected": "success", "result": "PASS", "actual": "CA installed into guest CurrentUser\\Root (public only, HasPrivateKey=false); curl.exe Schannel with system store and no --cacert -> HTTP 200 ssl_verify_result=0 (required --ssl-no-revoke, see limitations); .NET HttpWebRequest -> 200", "evidence": ["sandbox/out/01-ca-inspection-and-install.json", "sandbox/out/03-trust-probes.json"] },
+    { "id": "T2-03", "item": "Bun 1.4.4 + NODE_USE_SYSTEM_CA=1", "expected": "success", "result": "PASS", "actual": "fetch 200 status ok; default trust list 118 -> 145 and contains the CA (system scope 27 includes it)", "evidence": ["sandbox/out/03-trust-probes.json"] },
+    { "id": "T2-04", "item": "Bun without system CA", "expected": "TLS verification failure", "result": "PASS", "actual": "TypeError UNABLE_TO_VERIFY_LEAF_SIGNATURE (unable to verify the first certificate); default trust list 118 without the CA", "evidence": ["sandbox/out/03-trust-probes.json"] },
+    { "id": "T2-05", "item": "wrong CA", "expected": "TLS verification failure", "result": "PASS", "actual": "Bun trusting only the unrelated control CA (NODE_EXTRA_CA_CERTS=untrusted-ca.pem, no system CA): UNABLE_TO_VERIFY_LEAF_SIGNATURE; curl --cacert untrusted-ca.pem: exit 60", "evidence": ["sandbox/out/03-trust-probes.json"] },
+    { "id": "T2-06", "item": "host name / SAN mismatch", "expected": "TLS verification failure", "result": "PASS", "actual": "Bun 1.4.4 with system CA against the real service under an out-of-SAN name (guest-only loopback relay 127.0.0.2:18443 -> 192.168.2.90:8443): ERR_TLS_CERT_ALTNAME_INVALID; curl --resolve evideo-u5l3t2-probe.invalid -> SEC_E_WRONG_PRINCIPAL exit 60; curl via relay -> SEC_E_WRONG_PRINCIPAL exit 60", "evidence": ["sandbox/out/04-san-mismatch-followup.json"] },
+    { "id": "T2-07", "item": "ordinary licence API without credential", "expected": "business 401", "result": "PASS", "actual": "GET /api/license/auth/verify without Authorization -> 401 code 401 errorCode ACCESS_TOKEN_MISSING", "evidence": ["sandbox/out/05-business-api-probes.json"] },
+    { "id": "T2-08", "item": "login with non-existent synthetic account", "expected": "business 401, no account created", "result": "PASS", "actual": "POST /api/license/auth/login synthetic user -> 401 INVALID_CREDENTIALS; licence DB row counts unchanged before/after (all business tables 0, licenseSchemaMigration 1)", "evidence": ["sandbox/out/05-business-api-probes.json", "data/db-inspection-before.json", "data/db-inspection-after.json"] },
+    { "id": "T2-09", "item": "isolated client calls admin API", "expected": "HTTP 404", "result": "NOT_VERIFIED", "actual": "guest got 401 ADMIN_UNAUTHORIZED for all 30+ admin requests instead of 404: Windows Sandbox NAT presented the guest connection to the service as the host's own LAN address 192.168.2.90, which the admin guard classifies as local. The 404 branch for a genuinely non-local source was therefore never exercised.", "evidence": ["sandbox/out/05-business-api-probes.json", "sandbox/out/06-admin-repeat-peer-sampling.json", "data/host-observed-tcp-peers-8443.json", "data/host-local-control-requests.txt"] },
+    { "id": "T2-10", "item": "real Desktop licence client request", "expected": "TLS handshake completes and a business HTTP response is received", "result": "PASS_MODULE_LEVEL_FULL_DESKTOP_PARTIAL", "actual": "Real unmodified toonflow/apps/desktop/src/license/licenseClient.ts (sha256 in 07-desktop-license-client-probe.json) executed in the guest with Bun 1.4.4 + NODE_USE_SYSTEM_CA=1: verify -> http 401 ACCESS_TOKEN_INVALID, login (synthetic) -> http 401 INVALID_CREDENTIALS, listDevices -> http 401 ACCESS_TOKEN_INVALID; without NODE_USE_SYSTEM_CA all three -> network error. Full Desktop dev build also started in the guest (launcher.exe -> bun.exe main.js, local services 127.0.0.1:49890 and 127.0.0.1:50000, window title eVideo, created %LOCALAPPDATA%\\eVideoV2\\data) but the Sandbox image has no WebView2 runtime and the fresh guest holds no session, so the running app issued no licence request (0 TCP connections to 8443).", "evidence": ["sandbox/out/07-desktop-license-client-probe.json", "sandbox/out/08-desktop-app-launch.json"] }
+  ],
+  "adminApiNonLocal": {
+    "expectedNonLocalBehaviour": "404 NOT_FOUND (identical to unknown route), per toonflow/apps/licenseServer/src/lib/localClient.ts",
+    "observedFromIsolatedClient": "401 ADMIN_UNAUTHORIZED (x30); same as host-local control request",
+    "hostTcpTableObservation": {
+      "window": "40 s sampled every 100 ms during the guest's 30 admin requests (24 s)",
+      "distinctConnections": [
+        { "localAddress": "192.168.2.90", "localPort": 8443, "remoteAddress": "0.0.0.0", "remotePort": 0, "state": "Listen", "owningProcess": 46032 },
+        { "localAddress": "192.168.2.90", "localPort": 8443, "remoteAddress": "192.168.2.90", "remotePort": 57170, "state": "Established", "owningProcess": 46032 }
+      ],
+      "guestAddressBeforeNat": "172.23.44.148",
+      "natNote": "Hyper-V Default Switch / WinNAT rewrites the guest source address to the host LAN address 192.168.2.90, so request.socket.remoteAddress equals the configured host and isLocalAdminClientAddress() returns true. The guest is therefore indistinguishable from the host at the socket level in this Sandbox networking mode."
+    },
+    "conclusion": "NOT PROVEN from a non-local source. Do not read this round as a cross-machine proof of the admin 404 branch.",
+    "stillOnlyCoveredBy": "repository unit tests (verification/licenseBuiltInHttps.test.ts) and pending a real second Windows PC"
+  },
+  "fullDesktopApp": {
+    "launched": true,
+    "build": "toonflow/build/desktop/products/v2/app/dev-win-x64/eVideoV2-dev (unmodified, copied into guest C:\\EVApp)",
+    "launcherSha256": "f1ff292a332662277b81113afebdaf032916d19023d016fd795190b95c532cfe",
+    "mainJsSha256": "8afb61682280f0f2bd82abaad23996d043781cf23cd132a2bbfa2a8b8cd001c7",
+    "localServices": ["127.0.0.1:49890", "127.0.0.1:50000"],
+    "webView2RuntimeAvailableInSandboxImage": false,
+    "appLogExcerpt": "desktop process started (win32 x64 1.4.4); desktop service http://127.0.0.1:49890; ERROR WebView2 runtime is not available; ERROR Cannot evaluate JavaScript on a webview that failed creation",
+    "licenceRequestIssuedByRunningApp": false,
+    "reasonNoRequest": "fresh disposable guest profile has no stored session, so the licence controller never contacted the service; UI flow could not be driven because WebView2 is absent in the Sandbox image",
+    "conclusion": "Desktop GUI validation NOT completed in the isolated client; T2-10 rests on the real Desktop licence client module run under Bun 1.4.4 inside the guest."
+  },
+  "hostStateAfterRound": {
+    "lanInstancePid46032": "same process, same start time, same command line, still listening on 192.168.2.90:8443, health 200",
+    "loopbackInstancePid9544": "same process, same start time, same command line, still listening on 127.0.0.1:8092 only",
+    "firewallProfiles": "unchanged (all three Off as before)",
+    "hostTrustStore": "unchanged (CurrentUser\\Root 62 before/after with the T0 CA from T1c only)",
+    "hostEnvironmentVariables": "unchanged",
+    "hostHostsFile": "sha256 unchanged",
+    "hostIpv4AndDns": "unchanged",
+    "hyperV": "same single pre-existing A2 VM (Off), never started or touched",
+    "windowsSandboxProcessesAfter": "none (WindowsSandbox/WindowsSandboxClient/vmwp gone)",
+    "licenceDatabase": "row counts unchanged; copy hashes recorded in data/db-inspection-before.json and data/db-inspection-after.json",
+    "hostChangesProduced": "none beyond transient Windows Sandbox runtime activity (Hyper-V Default Switch NAT in use during the run, sandbox VM discarded). No firewall, DNS, IP, route, trust store, env var, service or repository source changes."
+  },
+  "git": { "branch": "V1.0.0.0_dev", "head": "aeab5405adaf485846fe57a980b515734db00d8e", "writes": "none (no add/commit/reset/clean/restore/checkout/push); only new untracked files under verification/evidence/v2-u5-l3-t2-isolated-windows-client-20261224/" },
+  "limitations": [
+    "Windows Sandbox is an isolated VM, not a real second physical Windows PC; no claim of real cross-machine acceptance is made.",
+    "T2-09 not proven: Sandbox NAT rewrites the guest source address to the host's own LAN IP 192.168.2.90, so the admin guard saw a local source and answered 401 instead of the non-local 404.",
+    "The Sandbox image lacks the WebView2 runtime, so the Desktop app window could not be created; the running Desktop process issued no licence request (no stored session in a fresh guest).",
+    "Schannel (curl.exe) in the guest cannot complete the CA revocation check offline for the private test CA (CRYPT_E_NO_REVOCATION_CHECK, exit 35); the system-store checks therefore used --ssl-no-revoke. Bun 1.4.4 and .NET Framework 4.x were unaffected.",
+    "A guest-local hosts-file entry for the SAN-mismatch name did not take effect for getaddrinfo/bun/ping in this Sandbox build; the SAN-mismatch result was obtained with curl --resolve and a guest-local loopback relay instead (both documented).",
+    "First Sandbox instance was discarded after the in-process X509Store.Add install blocked on an interactive certificate prompt; the successful install used certutil.exe -user -addstore Root inside the guest. Artifacts of the aborted instance are archived in sandbox/attempt1-blocked-install-prompt/.",
+    "No real account, tenant, device or session was created; only synthetic identifiers were used. No internet egress was used.",
+    "Temporary staging directories %TEMP%\\evideo-t2-isolated-20261224 (aborted instance 1) and %TEMP%\\evideo-t2-iso2-20261224 (input copies, guest outputs, read-only licence DB copies) remain on the host because the round's execution policy rejected Remove-Item; they contain only public certificates, a bun.exe copy, a copy of the existing dev desktop build and empty-DB copies (0 business rows), no private keys. Owner may delete them."
+  ]
+}

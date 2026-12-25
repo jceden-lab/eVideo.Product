@@ -3,7 +3,7 @@
   <main ref="workspaceElement" class="workspacePage" :class="{ workbench: windowsInternalAlpha, embedded }" :inert="workspaceStore.projectLoadingVisible"
     :style="{ '--agentWidth': `${occupiedWidth}px`, '--projectDrawerWidth': `${drawerWidth}px` }">
     <header v-if="embedded" class="projectHeader">
-      <button type="button" class="returnButton" :disabled="drawerChanging || leaving" @click="emit('back')"><icon-arrow-left :size="17" />{{ entryOrigin === 'homeComposer' ? '返回首页' : '返回项目列表' }}</button>
+      <button type="button" class="returnButton" data-tour="workspace-return" :disabled="drawerChanging || leaving" @click="emit('back')"><icon-arrow-left :size="17" />{{ entryOrigin === 'homeComposer' ? '返回首页' : '返回项目列表' }}</button>
       <span class="projectName" :title="workspaceStore.project?.name">{{ workspaceStore.project?.name }}</span>
       <button ref="drawerButton" type="button" class="drawerButton" :disabled="drawerChanging || leaving" :aria-expanded="!!drawerPage" :aria-controls="projectDrawerId"
         :aria-label="drawerPage ? '收起右侧面板' : '展开右侧面板'" :title="drawerPage ? '收起右侧面板' : '展开右侧面板'" @click="toggleDrawer"><icon-layout-sidebar-right :size="19" /></button>
@@ -18,6 +18,14 @@
       :aria-hidden="canvasHidden || drawerCoversCanvas"
       :active="!canvasHidden && !drawerCoversCanvas"
       :settingsVisible="settingsOpen" />
+    <projectContentWorkspace
+      v-if="contentViewEnabled && workspaceStore.project"
+      v-show="mainView === 'content'"
+      class="contentWorkspace"
+      :directory="workspaceStore.project.directory"
+      :projectName="workspaceStore.project.name"
+      :inert="drawerCoversCanvas"
+      @guide="guideCreation" />
     <button v-if="drawerCoversCanvas" class="projectDrawerBackdrop" type="button" tabindex="-1" aria-label="收起右侧面板" @click="closeDrawer(true)" />
     <component :is="embedded ? 'aside' : 'div'" v-show="embedded ? !!drawerPage && !deskVisible : activePanel === 'document' && !deskVisible"
       :id="embedded ? projectDrawerId : undefined" class="workspaceSide" :class="{ overlayDrawer: drawerOverlay }" :aria-label="embedded ? '项目右侧面板' : undefined"
@@ -26,9 +34,9 @@
         <div v-if="!drawerOverlay" ref="resizeHandle" class="drawerResize" role="separator" tabindex="0" aria-label="调整右侧面板宽度" aria-orientation="vertical"
           :aria-valuemin="drawerMinWidth" :aria-valuemax="drawerMaxWidth" :aria-valuenow="drawerWidth" @pointerdown="startDrawerResize" @pointermove="moveDrawerResize"
           @pointerup="stopDrawerResize" @pointercancel="stopDrawerResize" @lostpointercapture="stopDrawerResize" @keydown="onDrawerResizeKeydown" />
-        <nav class="drawerTabs" aria-label="右侧面板视图">
+        <nav class="drawerTabs" data-tour="drawer-tabs" aria-label="右侧面板视图">
           <button ref="documentTab" type="button" :disabled="drawerChanging || leaving" :aria-pressed="drawerPage === 'document'" @click="switchPanel('document')"><icon-file-text :size="15" />文档</button>
-          <button type="button" :disabled="drawerChanging || leaving" :aria-pressed="drawerPage === 'chat'" @click="switchPanel('canvas', 'chat')"><icon-message-circle :size="15" />AI 对话</button>
+          <button type="button" :disabled="drawerChanging || leaving" :aria-pressed="drawerPage === 'chat'" @click="switchPanel('canvas', 'chat')"><icon-message-circle :size="15" />AI 创作</button>
         </nav>
       </template>
       <div class="drawerContent">
@@ -48,7 +56,7 @@
         :fileAction="performFileAction"
         :saveNode="saveDocumentNode" />
     </keep-alive>
-      <projectChat v-if="embedded && workspaceStore.project" v-show="drawerPage === 'chat'" :key="workspaceStore.project.directory"
+      <projectChat ref="projectChatRef" v-if="embedded && workspaceStore.project" v-show="drawerPage === 'chat'" :key="workspaceStore.project.directory"
         :project="workspaceStore.project" :visible="drawerPage === 'chat' && !deskVisible" @close="closeDrawer(true)" />
       </div>
     </component>
@@ -63,6 +71,7 @@
           </span>
         </template>
       </el-segmented>
+      <el-segmented v-if="contentViewEnabled" data-tour="main-view-switch" :modelValue="mainView" class="panelSwitcher" :options="mainViewOptions" size="small" aria-label="切换工作台视图" @change="switchMainView" />
       <div class="bottomTools">
         <el-card v-if="!canvasHidden" class="toolMenu" shadow="never" :bodyStyle="{ padding: '2px 4px' }">
           <div class="toolMenuContent" role="toolbar" aria-label="画布工具">
@@ -127,13 +136,13 @@
             </el-tooltip>
           </div>
         </el-card>
-        <el-tooltip v-if="windowsInternalAlpha || !agentVisible" :content="chatOpen ? '收起 AI 对话' : '打开 AI 对话'" placement="top" :showArrow="false" :hideAfter="0">
+        <el-tooltip v-if="windowsInternalAlpha || !agentVisible" :content="chatOpen ? '收起 AI 创作' : '打开 AI 创作'" placement="top" :showArrow="false" :hideAfter="0">
           <el-button
             class="agentButton"
             ref="agentTrigger"
             :class="{ standalone: canvasHidden }"
             :aria-expanded="chatOpen"
-            :aria-label="chatOpen ? '收起 AI 对话' : '打开 AI 对话'"
+            :aria-label="chatOpen ? '收起 AI 创作' : '打开 AI 创作'"
             :aria-controls="embedded ? projectDrawerId : 'agentPanel'"
             @click="toggleChat"><cloudMotion :mascot="windowsInternalAlpha" label="" /></el-button>
         </el-tooltip>
@@ -156,7 +165,7 @@
         <p class="contactTip">{{ contactInfo.tip }}</p>
       </div>
     </el-dialog>
-    <el-dialog v-model="previewVisible" title="功能预览 · 示例数据" width="min(900px,94vw)" appendToBody destroyOnClose><storyPreview /></el-dialog>
+    <el-dialog v-model="previewVisible" title="案例拆解 · 案例演示" width="min(900px,94vw)" appendToBody destroyOnClose><storyPreview /></el-dialog>
   </main>
   </component>
 </template>
@@ -190,10 +199,12 @@ import modelLoginGuide from "@/components/modelLoginGuide.vue";
 import { multiTenantEnabled, toonflowAccountToken } from "@/stores/settings";
 import { useWorkspaceStore } from "@/stores/workspace";
 import { registerWorkspaceControl, waitForControlValue } from "@/lib/mcpControl";
+import { tourPrepareEvent } from "@/lib/tour";
 import anonymousData from "@/lib/anonymousData";
 import { useProviderBalances } from "@/lib/providerBilling";
 import canvasPanel from "./panels/canvas/canvasHost.vue";
 import type { DocumentNodeOptions } from "./panels/canvas/canvasFiles";
+import projectContentWorkspace from "./panels/content/projectContentWorkspace.vue";
 import workspaceMenu from "./components/workspaceMenu.vue";
 import floatingAgent from "./components/floatingAgent.vue";
 
@@ -203,6 +214,16 @@ const documentPanel = defineAsyncComponent(() => import("./panels/document/index
 
 const activePanel = ref<"canvas" | "document">("canvas");
 const selectedTool = ref<"move" | "hand">("move");
+// 内测工作台：主区域默认显示项目内容视图（故事/角色/场景/镜头/素材），画布仍可通过顶部切换查看。
+const mainView = ref<"content" | "canvas">("content");
+const mainViewOptions = computed(() => [
+  { label: translate("项目内容"), value: "content" },
+  { label: translate("画布"), value: "canvas" },
+]);
+const contentViewEnabled = computed(() => windowsInternalAlpha && !!props.embedded);
+function switchMainView(value: string | number | boolean) {
+  if (value === "content" || value === "canvas") mainView.value = value;
+}
 const sideButtonEvents = ["mousedown", "mouseup", "auxclick"] as const;
 // 鼠标侧键会直接触发原生历史导航，需在 DOM 事件阶段拦截，避免生成中的工作区被误关闭。
 function preventSideButtonNavigation(event: MouseEvent) {
@@ -211,16 +232,18 @@ function preventSideButtonNavigation(event: MouseEvent) {
 onMounted(() => {
   anonymousData.track("workspace.canvas");
   for (const eventName of sideButtonEvents) window.addEventListener(eventName, preventSideButtonNavigation, true);
+  window.addEventListener(tourPrepareEvent, onTourPrepare);
 });
 onScopeDispose(() => {
   for (const eventName of sideButtonEvents) window.removeEventListener(eventName, preventSideButtonNavigation, true);
+  window.removeEventListener(tourPrepareEvent, onTourPrepare);
 });
 const workspaceStore = useWorkspaceStore();
 if(!windowsInternalAlpha) useProviderBalances();
-const panelOptions = [
-  { label: "画布", value: "canvas", icon: IconVector },
-  { label: "文档", value: "document", icon: IconFileText },
-];
+const panelOptions = computed(() => [
+  { label: translate("画布"), value: "canvas", icon: IconVector },
+  { label: translate("文档"), value: "document", icon: IconFileText },
+]);
 const agentVisible = ref(!windowsInternalAlpha);
 const agentTrigger = ref<{ $el: HTMLButtonElement }>();
 watch(agentVisible, visible => { if (windowsInternalAlpha && !visible) agentTrigger.value?.$el.focus({ preventScroll: true }); }, { flush: 'post' });
@@ -245,6 +268,7 @@ const workspaceWidth = ref(0);
 const resizeHandle = ref<HTMLElement>();
 const drawerButton = ref<HTMLButtonElement>();
 const documentTab = ref<HTMLButtonElement>();
+const projectChatRef = ref<InstanceType<typeof projectChat>>();
 const projectDrawerId = useId();
 const drawerPage = ref<DrawerPage>();
 const projectDirectory = computed(() => workspaceStore.project?.directory ?? '');
@@ -259,7 +283,25 @@ const drawerWidth = computed(() => drawerOverlay.value ? Math.min(workspaceWidth
 const drawerCoversCanvas = computed(() => drawerOverlay.value && !!drawerPage.value && !deskVisible.value);
 const occupiedWidth = computed(() => props.embedded ? (drawerPage.value && !drawerOverlay.value && !deskVisible.value ? drawerWidth.value : 0) : (agentVisible.value ? agentWidth.value : 0));
 const chatOpen = computed(() => props.embedded ? drawerPage.value === 'chat' : agentVisible.value);
-const canvasHidden = computed(() => deskVisible.value || (!props.embedded && activePanel.value !== 'canvas'));
+const canvasHidden = computed(() => deskVisible.value || (!props.embedded && activePanel.value !== 'canvas')
+  || (contentViewEnabled.value && mainView.value === 'content'));
+// 引导只把建议写入 AI 创作输入框，不自动发送、不自动确认任何计划。
+async function guideCreation(prompt: string) {
+  if (!prompt || !props.embedded) return;
+  if (!(await switchPanel('canvas', 'chat'))) return;
+  await nextTick();
+  const filled = await projectChatRef.value?.fillPrompt(prompt);
+  if (!filled) ElMessage.warning("已打开 AI 创作，但输入框暂时不可用，请直接在对话里输入你的要求。");
+}
+// 新手导览（M5-WP5）：宿主需要展示工作区里的某个步骤时，先把对应面板与视图切到可见状态。
+function onTourPrepare(event: Event) {
+  const panel = (event as CustomEvent<{ panel?: unknown } | undefined>).detail?.panel;
+  if (panel === "chat") { void switchPanel("canvas", "chat"); return; }
+  if (panel === "content") {
+    if (contentViewEnabled.value) mainView.value = "content";
+    if (drawerPage.value) void closeDrawer(false);
+  }
+}
 const shellProps = computed(() => props.embedded ? {} : {
   active: deskVisible.value ? shotsPanel.value!.page : activePanel.value,
   workspaceNav: windowsInternalAlpha,
@@ -455,6 +497,7 @@ async function checkLeave(toReview: boolean) {
     ElMessage.warning("项目操作尚未完成，请稍后退出");
     return false;
   }
+  if (!await confirmStopGenerating(toReview)) return false;
   try {
     await flushSave();
     return true;
@@ -481,6 +524,21 @@ async function checkLeave(toReview: boolean) {
     }
     return leave;
   }
+}
+/**
+ * M5-WP4：离开工作区会停止正在进行的 AI 生成（既有 stopProject 语义不变）。
+ * 只在确实有生成在进行时先征求确认；用户选择留在工作区则完全不改变生成状态。
+ */
+async function confirmStopGenerating(toReview: boolean) {
+  if (!projectChatRef.value?.isGenerating?.()) return true;
+  if (toReview) return true;
+  return ElMessageBox.confirm("AI 正在生成内容。离开工作区会停止本次生成，已经写入项目的内容不会丢失。", "停止生成并离开？", {
+    type: "warning",
+    confirmButtonText: "停止生成并离开",
+    cancelButtonText: "留在工作区",
+    autofocus: false,
+    closeOnClickModal: false,
+  }).then(() => true, () => false);
 }
 onBeforeRouteLeave(to => guardLeave(to.path === '/studioReview'));
 
@@ -622,6 +680,13 @@ function saveDocumentNode(directory: string, canvasPath: string, nodeId: string,
       visibility: hidden;
       pointer-events: none;
     }
+  }
+
+  .contentWorkspace {
+    position: absolute;
+    inset: var(--workspaceHeader, 0px) 0 0;
+    width: calc(100% - var(--agentWidth, 0px));
+    background-color: var(--workbenchPage, var(--pageBackground, var(--el-bg-color)));
   }
 
   .workspaceMenu {

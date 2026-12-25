@@ -31,6 +31,10 @@ import {
   klingCatalogModelByKey,
   type KlingCatalogModel,
 } from "./klingCatalog";
+import {
+  happywanCatalogModelByKey,
+  type HappywanCatalogModel,
+} from "./happywanCatalog";
 
 export type CatalogCredentialAction = "preserve" | "replace" | "clear";
 
@@ -476,8 +480,9 @@ export function protocolCapabilities(protocolId: ProtocolId) {
 }
 
 export function profileForCapability(protocolId: ProtocolId, capabilityId: CapabilityId) {
-  if (protocolId === "kling-video" && capabilityId === "video") return { id: "klingVideoOmni" as const, version: 1 };
+  if (protocolId === "kling-video" && capabilityId === "video") return { id: "klingVideo45Preview" as const, version: 1 };
   if (protocolId === "kling-video" && capabilityId === "image") return { id: "klingImage4" as const, version: 1 };
+  if (protocolId === "happywan-video" && capabilityId === "video") return { id: "happywan" as const, version: 1 };
   if (protocolId !== "kling-video" && capabilityId === "video") return { id: "loopbackVideo" as const, version: 1 };
   if (protocolId !== "kling-video" && capabilityId === "image") return { id: "loopbackImage" as const, version: 1 };
   return undefined;
@@ -499,6 +504,25 @@ export function klingCatalogDefinitionToInput(definition: KlingCatalogModel): Mo
   return {
     id: definition.localModelId,
     remoteModelId: definition.modelId,
+    displayName: definition.displayName,
+    enabled: true,
+    capabilities: [{
+      id: definition.capabilityId,
+      profile: { id: definition.profileId, version: 1 },
+    }],
+  };
+}
+
+export function happywanCatalogModelInput(modelKey: string): ModelEditorInput {
+  const definition = happywanCatalogModelByKey(modelKey);
+  if (!definition) catalogError("MODEL_NOT_FOUND", "HappyWan catalog model does not exist.");
+  return happywanCatalogDefinitionToInput(definition);
+}
+
+export function happywanCatalogDefinitionToInput(definition: HappywanCatalogModel): ModelEditorInput {
+  return {
+    id: definition.localModelId,
+    remoteModelId: definition.remoteModelId,
     displayName: definition.displayName,
     enabled: true,
     capabilities: [{

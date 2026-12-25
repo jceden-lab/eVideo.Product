@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-23T15:27:54.7147619+08:00",
+  "desktopWindow": {
+    "processId": 34084,
+    "windowTitle": "eVideo V2",
+    "executable": "toonflow\\build\\desktop\\products\\v2\\app\\dev-win-x64\\eVideoV2-dev\\bin\\bun.exe (dev build, profile v2)"
+  },
+  "licenseService": {
+    "url": "http://127.0.0.1:8092",
+    "listenerPid": 30736,
+    "loopbackOnly": true
+  },
+  "desktopDataDirectory": "C:\\Users\\love_\\AppData\\Local\\eVideoV2\\data",
+  "credentialFile": {
+    "path": "C:\\Users\\love_\\AppData\\Local\\eVideoV2\\data\\license\\licenseCredentials.json",
+    "bytes": 442,
+    "hasProtectedDeviceKey": true,
+    "refreshPresent": false,
+    "note": "首次启动已生成 DPAPI deviceKey，尚未登录（refresh=null）"
+  },
+  "v1UserDataDirectoryTouched": false,
+  "launchEnvironment": {
+    "PATH": "D:\\DevHome\\.bun\\versions\\1.4.4;<原 PATH>（仅本次会话进程环境）",
+    "EV_LICENSE_SERVICE_URL": "http://127.0.0.1:8092"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "abort",
+  "delayMs": 3000,
+  "stopAfterMs": 600,
+  "modelRequests": 1,
+  "abortedOnServer": 1,
+  "stopStatus": 0,
+  "stopBody": "",
+  "stopLatencyMs": 1,
+  "streamEndedAfterMs": 644,
+  "eventTypes": [],
+  "sessionFiles": [
+    "2026-12-23T14-13-31-426Z_01a2a340-04a2-70ba-8749-d8eb2625dbb0.jsonl"
+  ],
+  "assistantMessages": [
+    {
+      "stopReason": "aborted",
+      "content": "[]",
+      "at": "2026-12-23T14:13:32.024Z"
+    }
+  ],
+  "messageEntries": [
+    {
+      "role": "user",
+      "stopReason": null,
+      "at": "2026-12-23T14:13:31.465Z"
+    },
+    {
+      "role": "assistant",
+      "stopReason": "aborted",
+      "at": "2026-12-23T14:13:32.024Z"
+    }
+  ]
+}
+

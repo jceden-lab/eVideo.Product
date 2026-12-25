@@ -29,6 +29,7 @@ internal static class runtimeDownloader
             string installRoot = null;
             string offlineDirectory = null;
             string localOverride = null;
+            string cacheNamespace = null;
             if (installMode)
             {
                 installRoot = validateAbsoluteDirectory(args[1], false);
@@ -45,6 +46,13 @@ internal static class runtimeDownloader
                     if (localIndex + 1 >= args.Length) throw new ArgumentException("下载缓存缺少本机目录。");
                     localOverride = validateAbsoluteDirectory(args[localIndex + 1], false);
                 }
+                int namespaceIndex = Array.IndexOf(args, "--cache-namespace");
+                if (namespaceIndex >= 0)
+                {
+                    if (namespaceIndex + 1 >= args.Length) throw new ArgumentException("运行时缓存命名空间缺少值。");
+                    cacheNamespace = validateCacheNamespace(args[namespaceIndex + 1]);
+                }
+                if (cacheNamespace == null) throw new ArgumentException("安装模式缺少运行时缓存命名空间。");
             }
             else
             {
@@ -54,12 +62,13 @@ internal static class runtimeDownloader
                 directory = Path.GetFullPath(args[0]).TrimEnd('\\', '/');
                 if (directory.Length <= 3 || !Directory.Exists(directory))
                     throw new ArgumentException("应用 bin 目录不存在或目标路径无效。");
+                cacheNamespace = readInstalledCacheNamespace();
             }
             // NSIS supplies its resolved LocalAppData explicitly; redirected profiles must use the same cache as the preparation kit.
             string localRoot = localOverride ?? (cacheOnly ? args[2] : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
             if (String.IsNullOrEmpty(localRoot) || !Regex.IsMatch(localRoot, @"^[a-zA-Z]:[\\/]"))
                 throw new ArgumentException("需要当前用户的本机运行时缓存根目录。");
-            using (var window = new downloadWindow(directory, installRoot, quiet, cacheOnly, installMode, Path.GetFullPath(localRoot), offlineDirectory))
+            using (var window = new downloadWindow(directory, installRoot, quiet, cacheOnly, installMode, Path.GetFullPath(localRoot), offlineDirectory, cacheNamespace))
             {
                 if (checkOnly) return window.runCheck();
                 if (quiet) return window.runQuiet();
@@ -85,6 +94,24 @@ internal static class runtimeDownloader
             throw new ArgumentException("目标目录不存在或路径无效：" + full);
         return full;
     }
+
+    private static string validateCacheNamespace(string value)
+    {
+        if (String.IsNullOrEmpty(value) || value.Length > 128 || !Regex.IsMatch(value, "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+)+$"))
+            throw new ArgumentException("运行时缓存命名空间无效。");
+        return value;
+    }
+
+    private static string readInstalledCacheNamespace()
+    {
+        string versionPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "version.json"));
+        string text;
+        try { text = File.ReadAllText(versionPath, Encoding.UTF8); }
+        catch (Exception error) { throw new InvalidOperationException("无法读取安装信息中的运行时缓存命名空间。", error); }
+        Match match = Regex.Match(text, "\"identifier\"\\s*:\\s*\"([a-z][a-z0-9]*(?:\\.[a-z0-9]+)*)\"");
+        if (!match.Success) throw new InvalidOperationException("安装信息缺少有效的运行时缓存命名空间。");
+        return validateCacheNamespace(match.Groups[1].Value);
+    }
 }
 
 internal sealed class downloadWindow : Form
@@ -96,6 +123,7 @@ internal sealed class downloadWindow : Form
     private readonly string targetDirectory;
     private readonly string cacheDirectory;
     private readonly string ffmpegCacheDirectory;
+    private readonly string cacheNamespace;
     private readonly string dataDirectory;
     private readonly string installRoot;
     private readonly string offlineDirectory;
@@ -136,19 +164,20 @@ internal sealed class downloadWindow : Form
     private byte[] transferMagic = new byte[] { 0x50, 0x4b, 0x03, 0x04 };
     public int exitCode = 2;
 
-    public downloadWindow(string directory, string installRoot, bool quiet, bool cacheOnly, bool installMode, string localRoot, string offlineDirectory)
+    public downloadWindow(string directory, string installRoot, bool quiet, bool cacheOnly, bool installMode, string localRoot, string offlineDirectory, string cacheNamespace)
     {
         this.cacheOnly = cacheOnly;
         this.installMode = installMode;
         this.installRoot = installRoot;
         this.offlineDirectory = offlineDirectory;
+        this.cacheNamespace = cacheNamespace;
         quietMode = quiet;
         targetDirectory = directory;
         dataDirectory = installRoot == null ? null : Path.Combine(installRoot, "data", runtimeConfig.ffmpegTarget);
         cacheDirectory = Path.Combine(localRoot,
-            "local.evideo.desktop", "runtime", "bun", runtimeConfig.version, "windows" + runtimeConfig.architecture);
+            cacheNamespace, "runtime", "bun", runtimeConfig.version, "windows" + runtimeConfig.architecture);
         ffmpegCacheDirectory = Path.Combine(localRoot,
-            "local.evideo.desktop", "runtime", "ffmpeg", runtimeConfig.ffmpegVersion, "windows" + runtimeConfig.architecture);
+            cacheNamespace, "runtime", "ffmpeg", runtimeConfig.ffmpegVersion, "windows" + runtimeConfig.architecture);
         transferCacheDirectory = cacheDirectory;
         SuspendLayout();
         DoubleBuffered = true;
@@ -490,7 +519,7 @@ internal sealed class downloadWindow : Form
         if (File.Exists(target)) throw new InvalidDataException("目标 Bun 已存在但摘要不符；安装器不会覆盖未知文件。");
         Directory.CreateDirectory(cacheDirectory);
         var timer = Stopwatch.StartNew();
-        using (var mutex = new Mutex(false, "Local\\eVideoBun" + runtimeConfig.version + "Windows" + runtimeConfig.architecture))
+        using (var mutex = new Mutex(false, "Local\\eVideoRuntime-" + cacheNamespace + "-" + runtimeConfig.version + "Windows" + runtimeConfig.architecture))
         {
             bool locked = false;
             try

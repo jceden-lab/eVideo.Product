@@ -24,6 +24,12 @@
       <el-icon class="is-loading" aria-hidden="true"><icon-loader-2 :size="14" /></el-icon>
       <span>正在压缩上下文…</span>
     </div>
+    <div v-if="resumeNotice" class="resumeNotice" role="status">
+      <icon-alert-triangle :size="15" aria-hidden="true" />
+      <span v-if="resumeNotice === 'running'">{{ translate("上一次回复仍在进行中，界面刷新后无法显示实时进度。稍后可以点「重新读取对话」查看结果。") }}</span>
+      <span v-else>{{ translate("上一次回复没有正常结束（应用刷新或重启导致中断）。需要的话请重新发送你的要求。") }}</span>
+      <el-button text size="small" :loading="reloading" @click="reloadSession">{{ translate("重新读取对话") }}</el-button>
+    </div>
     <section v-if="queuedMessages.length" class="messageQueue" aria-label="排队消息">
       <div v-for="message in queuedMessages" :key="message.id" class="queueMessage">
         <icon-list-details class="queueIcon" :size="14" aria-hidden="true" />
@@ -65,7 +71,7 @@
 import { locale, translate } from "@toonflow/i18n/vue";
 import { computed, inject, onBeforeUnmount, reactive, ref, watch } from "vue";
 import axios from "axios";
-import { IconCornerDownRight, IconListDetails, IconLoader2, IconPencil, IconTrash } from "@tabler/icons-vue";
+import { IconAlertTriangle, IconCornerDownRight, IconListDetails, IconLoader2, IconPencil, IconTrash } from "@tabler/icons-vue";
 import { ElMessage } from "element-plus";
 import { getReadableFileExtension, getReadableFileMimeType } from "@toonflow/server/documentFormats";
 import { useNodeModelSelection } from "@toonflow/nodes-scaffold/nodeAi";
@@ -73,12 +79,15 @@ import useWorkspaceFiles from "@/lib/workspaceFiles";
 import { onAgentStopped, stopAgent } from "@/lib/agentControl";
 import { writeClipboardText } from "@/lib/clipboard";
 import { showNotification } from "@/lib/notification";
+import { userFacingError } from "@/lib/userFacingError";
+import { productDisplayName } from "@/lib/productIdentity";
 import anonymousData from "@/lib/anonymousData";
 import { modelChoices, refreshModelChoices } from "@/stores/settings";
 import { useWorkspaceStore } from "@/stores/workspace";
 import type { AgentAttachment, AgentConversation, AgentMessage } from "./types";
 import type { AgentEvent, AgentQueue, AgentQueuedMessage } from "@toonflow/server/agent/types";
 import { createConversationStream, createReplyStream, readAgentEvents } from "./replyStream";
+import { isProjectContentChangedEvent, projectContentUpdatedEvent } from "@/lib/projectContentModel";
 import { mentionPlainText } from "./mentionText";
 import type { CanvasContext } from "@toonflow/tool-canvas/runtime";
 import messageList from "./conversation/messageList.vue";
@@ -130,6 +139,46 @@ let pendingRequestId = pendingMessage?.requestId;
 let pendingConsuming = false;
 const restoredFailedPendingIds = new Set<string>();
 
+/**
+ * M5-WP4：刷新或重启后的恢复提示。
+ * 服务端已经在会话快照里给出 running 与中断状态（sessions.ts），这里只做用户可见的表达，
+ * 不重新实现任何服务端恢复、重试或幂等逻辑。
+ */
+function initialResumeNotice(): "" | "running" | "interrupted" {
+  const session = props.initialSession;
+  if (!session) return "";
+  if (session.running) return "running";
+  const tail = session.messages.at(-1);
+  if (tail?.role === "assistant" && tail.streaming) return "interrupted";
+  return "";
+}
+const resumeNotice = ref<"" | "running" | "interrupted">(initialResumeNotice());
+const reloading = ref(false);
+
+async function reloadSession() {
+  const file = props.sessionFile;
+  if (!file || !directory || reloading.value) return;
+  reloading.value = true;
+  try {
+    const { data } = await axios.get<{ code: number; data: AgentConversation; message?: string }>("/api/agent/get", {
+      params: { directory, sessionFile: file }, headers: { "x-toonflow-workspace": "1" },
+    });
+    if (data.code !== 200 || !data.data) throw new Error(data.message || translate("重新读取对话失败"));
+    stream.finish();
+    messages.value = data.data.messages.map(message => ({ ...message }));
+    remoteRunning.value = data.data.running ?? false;
+    runId = data.data.runId;
+    lastSessionRunId = runId;
+    stats.value = data.data.stats;
+    contextUsage.value = data.data.contextUsage;
+    resumeNotice.value = data.data.running ? "running" : "";
+  } catch (cause) {
+    ElMessage.error(userFacingError(cause, translate("重新读取对话失败")));
+  } finally {
+    reloading.value = false;
+  }
+}
+
 function acceptPendingRequest() {
   if (!pendingRequestId) return;
   workspaceStore.acceptPendingAgentMessage(pendingRequestId);
@@ -166,6 +215,7 @@ function clearQueue() {
 }
 
 function applyEvent(event: AgentEvent) {
+  notifyProjectContent(event);
   switch (event.type) {
     case "subAgent":
     case "subAgentEvent": emit("event", event); break;
@@ -205,6 +255,15 @@ function applyEvent(event: AgentEvent) {
   }
 }
 
+/**
+ * 工程内容视图联动（M3）：受控工具写入工程或本轮结束时，通知项目内容视图重新读取 /api/project/get。
+ * 只派发 window 自定义事件，不改变事件归并、工具执行、确认或持久化语义。
+ */
+function notifyProjectContent(event: AgentEvent) {
+  if (!directory || !isProjectContentChangedEvent(event)) return;
+  window.dispatchEvent(new CustomEvent(projectContentUpdatedEvent, { detail: { directory } }));
+}
+
 function receiveEvent(event: AgentEvent) {
   if (event.type === "done" || event.type === "error") {
     receivingForwardedStream = false;
@@ -225,7 +284,13 @@ function receiveEvent(event: AgentEvent) {
   }
 }
 
-defineExpose({ receiveEvent, beginProjectStop, getRunId: () => runId, getSelectedModel: () => selectedModel.value });
+defineExpose({
+  receiveEvent, beginProjectStop, getRunId: () => runId, getSelectedModel: () => selectedModel.value,
+  /** M5-WP4：是否正在生成或等待远端回复。 */
+  isRunning: () => busy.value || submitting.value || remoteRunning.value || projectStops.value > 0,
+  /** 项目内容视图的下一步引导：只把建议写入输入框草稿，不自动发送，也不绕过用户确认。 */
+  fillPrompt: (prompt: string) => input.value?.fillPrompt(prompt) ?? Promise.resolve(false),
+});
 
 function submitMessage(mode?: "steer" | "followUp") {
   if (busy.value || remoteRunning.value) return sendQueuedMessage(mode ?? "followUp");
@@ -274,7 +339,7 @@ async function sendQueuedMessage(streamingBehavior: "steer" | "followUp") {
     if (!accepted) throw new Error("服务端未确认接收，请重试");
   } catch (error) {
     if (!accepted && !requestController.signal.aborted) {
-      let message = error instanceof Error ? error.message : "发送失败，请重试";
+      let message = error instanceof Error ? error.message : translate("发送失败，请重试");
       let refreshed = false;
       if ((error as { terminal?: boolean })?.terminal && !controller && !busy.value && runId === expectedRunId) {
         try {
@@ -295,11 +360,11 @@ async function sendQueuedMessage(streamingBehavior: "steer" | "followUp") {
             compacting.value = false;
             queue.value = session.queue ?? { runId: session.runId ?? "", revision: 0, steering: [], followUp: [] };
             for (const message of queue.value.steering) showSteeringMessage(message);
-            message = "会话状态已更新，草稿已保留，请重新发送";
+            message = translate("会话状态已更新，草稿已保留，请重新发送");
             refreshed = true;
           }
         } catch {
-          message += "；读取最新会话状态失败，请重新打开对话";
+          message += translate("；读取最新会话状态失败，请重新打开对话");
         }
       }
       if (!requestController.signal.aborted) {
@@ -492,10 +557,12 @@ async function sendCanvasResult(event: Extract<AgentEvent, { type: "canvasCall" 
 }
 
 async function executeApprovedPlan(planId: string) {
-  await sendMessage(undefined, `已确认创作计划 ${planId}。如果该计划是多镜头计划（Creative Plan v2），请调用 executeCreativePlan 按步骤依赖执行尚未完成的步骤；旧版单镜头计划请按顺序调用 executeCreativeStep。每一步完成后核对真实结果；遇到失败、中断或状态未知立即停止，不要重复提交已成功或状态未知的任务。`);
+  // 这是由计划卡确认触发的内部执行指令：照常交给 Agent 执行，但以 planConfirmation 来源记录，界面不把它当普通用户发言展示。
+  const started = await sendMessage(undefined, `已确认创作计划 ${planId}。如果该计划是多镜头计划（Creative Plan v2），请调用 executeCreativePlan 按步骤依赖执行尚未完成的步骤；旧版单镜头计划请按顺序调用 executeCreativeStep。每一步完成后核对真实结果；遇到失败、中断或状态未知立即停止，不要重复提交已成功或状态未知的任务。`, "planConfirmation");
+  if (started === false) ElMessage.warning("计划已确认，但当前没有开始执行。请检查对话模型后，点击计划卡上的「继续执行」。");
 }
 
-async function sendMessage(source?: AgentMessage, promptOverride?: string) {
+async function sendMessage(source?: AgentMessage, promptOverride?: string, origin?: "planConfirmation") {
   const instance = input.value;
   const draft = promptOverride ? undefined : instance?.getDraft();
   const editing = source && editingId.value === source.id;
@@ -537,7 +604,7 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
   busy.value = true;
   compacting.value = false;
   const reply = reactive<AgentMessage>({ id: crypto.randomUUID(), role: "assistant", content: "", parts: [], streaming: true });
-  const userMessage = reactive<AgentMessage>({ id: crypto.randomUUID(), role: "user", content: prompt, attachments, mentions });
+  const userMessage = reactive<AgentMessage>({ id: crypto.randomUUID(), role: "user", content: prompt, attachments, mentions, ...(origin ? { origin } : {}) });
   let ownsStream = !remoteRunning.value;
   let forwarded = false;
   if (!source) {
@@ -568,7 +635,7 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
     const response = await fetch("/api/agent", {
       method: "POST",
       headers: { "Accept-Language": locale.value, "Content-Type": "application/json", "x-toonflow-workspace": "1" },
-      body: JSON.stringify({ prompt, mentions, attachments: attachments.map(({ name, path, mimeType }) => ({ name, path, mimeType })), directory, runId: requestRunId, providerId: currentModel.providerId, modelId: currentModel.modelId, thinkingLevel: reasoningEffort.value || undefined, sessionFile: props.sessionFile, resendFrom, canvas: canvasContext ? { id: canvasContext.id, tools: canvasContext.tools } : undefined }),
+      body: JSON.stringify({ prompt, mentions, attachments: attachments.map(({ name, path, mimeType }) => ({ name, path, mimeType })), directory, runId: requestRunId, providerId: currentModel.providerId, modelId: currentModel.modelId, thinkingLevel: reasoningEffort.value || undefined, sessionFile: props.sessionFile, resendFrom, ...(origin ? { origin } : {}), canvas: canvasContext ? { id: canvasContext.id, tools: canvasContext.tools } : undefined }),
       signal: requestController.signal,
     });
     connected = response.ok;
@@ -578,7 +645,7 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
           const existing = messages.value.find(message => message.role === "user"
             && (message.entryId === event.id || (event.queueId && message.queueId === event.queueId)));
           const message: AgentMessage = existing ?? (!accepted && !event.queueId ? userMessage : { id: event.id, role: "user", content: event.content ?? "" });
-          Object.assign(message, { entryId: event.id, queueId: event.queueId ?? message.queueId, content: event.content ?? message.content, attachments: event.attachments, mentions: event.mentions, delivery: event.delivery });
+          Object.assign(message, { entryId: event.id, queueId: event.queueId ?? message.queueId, content: event.content ?? message.content, attachments: event.attachments, mentions: event.mentions, delivery: event.delivery, origin: event.origin ?? message.origin });
           if (!existing && message !== userMessage) messages.value.push(message);
           if (message === userMessage) {
             if (!accepted) { reply.replyTo = event.id; reply.delivery = event.delivery; }
@@ -601,7 +668,7 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
         if (!notifiedQuestions.has(toolEvent.callId) && !stopping.value && !projectStops.value
           && !requestController.signal.aborted && !canvasRunIds.some(id => stoppedRunIds.has(id))) {
           notifiedQuestions.add(toolEvent.callId);
-          void showNotification({ title: "Toonflow", body: translate("工具正在等待你的确认") })
+          void showNotification({ title: productDisplayName(), body: translate("AI 创作正在等待你的确认") })
             .catch(error => console.warn("系统通知发送失败", error));
         }
       }
@@ -658,6 +725,7 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
             userMessage.entryId = event.id;
             userMessage.queueId = event.queueId;
             userMessage.delivery = event.delivery;
+            userMessage.origin = event.origin ?? userMessage.origin;
             reply.replyTo = event.id;
             reply.delivery = event.delivery;
             if (source) {
@@ -693,10 +761,10 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
     if (runId === requestRunId) runId = undefined;
     if (source && !accepted) throw new Error("服务端未确认重发，请重新打开对话后重试");
     finishStats("success");
-    emit("sent", mentionPlainText(prompt, mentions) || attachments[0]?.name || "新对话");
+    emit("sent", mentionPlainText(prompt, mentions) || attachments[0]?.name || translate("新对话"));
     if (accepted && ownsStream && !forwarded && !isSuperseded() && !props.initialSession?.parentFile && !stopping.value && !projectStops.value
       && !requestController.signal.aborted && !stoppedRunIds.has(requestRunId)) {
-      void showNotification({ title: "Toonflow", body: translate("Agent 已完成回复") })
+      void showNotification({ title: productDisplayName(), body: translate("AI 创作已完成回复") })
         .catch(error => console.warn("系统通知发送失败", error));
     }
     return true;
@@ -710,8 +778,13 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
       }
     }
     finishStats(requestController.signal.aborted ? "cancelled" : "failed");
+    const stopped = requestController.signal.aborted || stoppedRunIds.has(requestRunId);
     const responseMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message;
-    const message = requestController.signal.aborted || stoppedRunIds.has(requestRunId) ? translate("已停止生成") : responseMessage || (error instanceof Error ? error.message : translate("发送失败，请重试"));
+    const message = stopped ? translate("已停止生成") : responseMessage || (error instanceof Error ? error.message : translate("发送失败，请重试"));
+    if (stopped) {
+      reply.stopped = true;
+      userMessage.stopped = true;
+    }
     failPendingRequest(message);
     if ((source && !accepted) || !ownsStream) { userMessage.error = message; ElMessage.error(message); }
     else if (isSuperseded()) {
@@ -745,8 +818,11 @@ async function sendMessage(source?: AgentMessage, promptOverride?: string) {
 
 watch(() => {
   const message = workspaceStore.pendingAgentMessage;
+  // M5 D-07：首页提交的需求在默认的「项目内容」视图下也要能送达。画布上下文只在画布视图激活时才存在
+  // （canvasHost.getCanvasContext 在非激活时返回 undefined），它不是发送前提——手动在对话里发送时
+  // 同样允许没有画布上下文（请求体省略 canvas），这里保持一致。
   return message?.state === "queued" && !props.initialSession?.parentFile && props.active && !locked.value && !!input.value
-    && !!createCanvasContext?.() && (!(busy.value || remoteRunning.value) || !message.attachments?.length) ? message : null;
+    && (!(busy.value || remoteRunning.value) || !message.attachments?.length) ? message : null;
 }, async message => {
   if (!message || pendingConsuming) return;
   const instance = input.value;
@@ -757,12 +833,18 @@ watch(() => {
   try {
     filled = await instance.fillPrompt(message.prompt, message.attachments ?? []);
   } catch {
-    failPendingRequest("首条消息未能载入项目对话，请重试");
+    failPendingRequest(translate("首条消息未能载入项目对话，请重试"));
     pendingConsuming = false;
     return;
   }
-  if (!filled || input.value !== instance || !props.active || workspaceStore.pendingAgentMessage?.requestId !== message.requestId) {
-    failPendingRequest("首条消息未能载入项目对话，请重试");
+  if (!props.active) {
+    // M5 D-07：面板在送达过程中被收起（例如切换视图）不是失败；保持排队，等面板再次展开时重新送达，
+    // 不把首页提交的需求降级成需要用户重新输入的草稿。
+    pendingConsuming = false;
+    return;
+  }
+  if (!filled || input.value !== instance || workspaceStore.pendingAgentMessage?.requestId !== message.requestId) {
+    failPendingRequest(translate("首条消息未能载入项目对话，请重试"));
     pendingConsuming = false;
     return;
   }
@@ -773,7 +855,7 @@ watch(() => {
   const accepted = await submitMessage();
   if (!accepted && workspaceStore.pendingAgentMessage?.requestId === message.requestId
     && workspaceStore.pendingAgentMessage.state === "submitting") {
-    failPendingRequest("首条消息尚未提交，请选择可用模型后重试");
+    failPendingRequest(translate("首条消息尚未提交，请选择可用模型后重试"));
   }
   pendingConsuming = false;
 }, { flush: "post" });
@@ -812,6 +894,23 @@ onBeforeUnmount(abortRequest);
     margin: 0 12px 8px;
     color: var(--el-text-color-secondary);
     font-size: 12px;
+  }
+
+  .resumeNotice {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    margin: 0 12px 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: var(--ui-radius);
+    background: var(--el-fill-color-lighter);
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    span { flex: 1; min-width: 0; }
+    svg { flex: none; }
   }
 
   .messageQueue {

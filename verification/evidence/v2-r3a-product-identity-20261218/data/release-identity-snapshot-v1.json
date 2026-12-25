@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "schemaVersion": 1,
+    "profileId": "v1",
+    "productName": "eVideo",
+    "artifactSlug": "eVideo",
+    "installerPrefix": "eVideo-Setup",
+    "installIdentifier": "local.evideo.desktop",
+    "channel": "stable",
+    "installDataDirectoryName": "data",
+    "userDataDirectoryName": "eVideo",
+    "runtimeCacheNamespace": "local.evideo.desktop",
+    "shortcutBaseName": "eVideo",
+    "installManifestFileName": "eVideo.ini",
+    "versionMajor": 1,
+    "minimumVersion": "1.0.0",
+    "legacyCatalogMigration": true,
+    "supportsAutoUpdate": false,
+    "version": "1.0.0",
+    "identityHash": "83f2820127b9122ea30011a97380020a40e4486cebe30f45975058a155a05cee"
+  }
+}

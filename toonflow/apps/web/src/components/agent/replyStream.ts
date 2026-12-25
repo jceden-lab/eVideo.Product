@@ -181,7 +181,8 @@ export function createConversationStream(messages: Ref<AgentMessage[]>) {
         existing.error = undefined;
         existing.mentions = event.mentions;
         existing.delivery = event.delivery;
-      } else messages.value.push({ id: event.id, entryId: event.id, queueId: event.queueId, role: "user", content: event.content ?? "", attachments: event.attachments, mentions: event.mentions, delivery: event.delivery });
+        existing.origin = event.origin;
+      } else messages.value.push({ id: event.id, entryId: event.id, queueId: event.queueId, role: "user", content: event.content ?? "", attachments: event.attachments, mentions: event.mentions, delivery: event.delivery, origin: event.origin });
       ensureReply(event.id);
       reply!.delivery = event.delivery;
     } else if (["text", "thinking", "tool", "question", "retry"].includes(event.type)) {

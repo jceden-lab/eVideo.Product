@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-21T10:16:43.6883773+08:00",
+  "os": {
+    "caption": "Microsoft Windows 11 专业版",
+    "version": "10.0.26200",
+    "build": "26200",
+    "osArchitecture": "64 位",
+    "is64BitOperatingSystem": true,
+    "ntVersion": "Microsoft Windows NT 10.0.26200.0"
+  },
+  "machine": {
+    "computerName": "CCTVNULL",
+    "manufacturer": "Dell Inc.",
+    "model": "Inspiron 3910",
+    "biosVersion": "1.39.1",
+    "totalPhysicalMemoryGB": 31.7,
+    "virtualization": "物理机（Dell Inspiron 3910），非独立验收虚拟机"
+  },
+  "session": {
+    "user": "CCTVNULL\\love_",
+    "isAdministrator": true,
+    "userProfile": "C:\\Users\\love_",
+    "interactiveDesktop": "E:\\Desktop"
+  },
+  "systemRestore": {
+    "restorePointCount": 1,
+    "restorePoints": [
+      {
+        "sequence": 425,
+        "description": "Windows 更新",
+        "eventType": 100,
+        "restorePointType": 17,
+        "creationTimeWmiRaw": "20261220200556.285598-000"
+      }
+    ],
+    "conclusion": "仅有 1 个 Windows 更新自动还原点（2026-12-20），不是安装/卸载验收的隔离或回滚方案；VSS 最大 4.40 GB。"
+  },
+  "drives": [
+    {
+      "name": "C",
+      "usedGB": 201.6,
+      "freeGB": 18.4
+    },
+    {
+      "name": "E",
+      "usedGB": 509.0,
+      "freeGB": 422.5
+    }
+  ],
+  "toolchain": {
+    "defaultPathBun": "1.3.13",
+    "lockedBun144": "1.4.4",
+    "node": "v24.19.0",
+    "note": "PATH 默认 bun 为 1.3.13；本轮只读校验改用 ~/.bun/versions/1.4.4/bun.exe（1.4.4，锁定版本）。未运行任何构建。"
+  },
+  "verdict": {
+    "dedicatedAcceptanceEnvironment": false,
+    "isolatedOrRestorable": false,
+    "blockingReasons": [
+      "物理开发机 + 日常登录用户 love_ 的单一交互式用户配置；%LOCALAPPDATA%、HKCU、开始菜单/桌面快捷方式均与既往开发和已有安装共享。",
+      "已存在真实 V1（eVideo 1.0.0）安装：C:\\Users\\love_\\AppData\\Local\\local.evideo.desktop\\stable（约 1.05 GB，9514 个文件，HKCU 卸载项 local.evideo.desktop.stable）。新 V1 安装器的默认安装目录与卸载键与之完全相同，安装将就地覆盖既有安装。",
+      "已存在真实 V1 用户数据：%LOCALAPPDATA%\\eVideo\\data（localModelCatalog\\modelCatalog.sqlite 及 WAL/SHM、manual-test-profile.json）与安装目录内 data\\settings.json；卸载器的“同时删除用户数据”会删除 $INSTDIR\\data，且无法在不触碰这些数据的前提下验证 V1 安装/卸载。",
+      "已存在上游 Toonflow 2.0.12 安装（E:\\SoftWare\\stable，卸载键 local.toonflow.desktop.stable）与开发工作区。",
+      "系统无快照/回滚机制（仅 1 个 Windows 更新还原点，VSS 最大 4.40 GB，无法容纳两套约 1 GB 级安装与数据的状态回滚验证）；C: 仅剩 18.4 GB。",
+      "先前 R3 实施轮次已记录同一限制：未在干净机或独立 Windows 环境执行安装/卸载。"
+    ]
+  }
+}

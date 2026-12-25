@@ -19,7 +19,7 @@
         <small>镜头制作</small>
         <button v-for="(item,id) in shotDeskPages" :key="id" :title="item.label" :aria-label="item.label" :aria-current="active===id?'page':undefined" @click="emit('select',id)"><component :is="item.icon" :size="18"/><span>{{item.label}}</span></button>
       </template>
-      <small>{{ windowsInternalAlpha ? '本机空间' : '工作区' }}<i>WORKSPACE</i></small>
+      <small>工作区<i>WORKSPACE</i></small>
       <button
         v-for="item in entries"
         :key="item.id"
@@ -51,13 +51,13 @@
         <i>STUDIES</i>
       </small>
       <button
-        aria-label="案例拆解 · 示例数据"
-        title="案例拆解 · 示例数据"
+        aria-label="案例拆解 · 案例演示"
+        title="案例拆解 · 案例演示"
         :aria-current="active === 'preview' ? 'page' : undefined"
         @click="emit('select', 'preview')">
         <icon-flask :size="18" />
         <span>案例拆解</span>
-        <em>示例数据</em>
+        <em>案例演示</em>
       </button>
       <template v-if="!workspaceNav"><small>
         最近项目
@@ -118,7 +118,7 @@ const toggleLabel=computed(()=>props.drawer?'关闭工作区导航':props.compac
 const entries = computed(() => [
   { id: "home", label: "创作首页", icon: IconHome },
   { id: "projects", label: windowsInternalAlpha ? "项目列表" : "项目", icon: IconFolder },
-  ...(currentUser.value?.role === "user" ? [] : [{ id: "assets", label: windowsInternalAlpha ? "本机素材库" : "素材库", icon: IconLibraryPhoto }]),
+  ...(currentUser.value?.role === "user" ? [] : [{ id: "assets", label: "素材库", icon: IconLibraryPhoto }]),
 ]);
 const tools = windowsInternalAlpha ? [] : [
   { id: "explore", label: "探索", icon: IconCompass },

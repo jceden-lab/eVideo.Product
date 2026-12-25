@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "kind": "one-time disposable Windows Sandbox (fresh instance, no host files mapped except read-only inputs)",
+    "sandboxRun": "sandbox/ (final build); sandbox-build1-superseded/ (superseded build)",
+    "guestUser": "ADEE8CE1-758C-4\\WDAGUtilityAccount",
+    "hostIdentityLeaksInGuest": false
+  },
+  "checks": [
+    {
+      "id": 1,
+      "item": "安装包正常启动",
+      "result": "PASS",
+      "detail": "C:\\EVWork\\eVideo-V2-Setup-2.0.0-Offline.exe launched; NSIS window 'eVideo V2' shown; sha256 inside guest cd95b8e3…4d4c8 == host; install completed: 'eVideo V2 已经成功安装到本机。'",
+      "evidence": [
+        "data/guest-environment.json",
+        "screenshots/06-new-project-native-folder-picker.png"
+      ]
+    },
+    {
+      "id": 2,
+      "item": "WebView2 检查通过",
+      "result": "PASS_WITH_GUEST_REMEDIATION",
+      "detail": "Installer ran its own checkWebView2 stage. Pristine sandbox image has stale EdgeUpdate pv 158.0.4370.45 while runtime files are 159.0.4402.72/.78 (same image defect recorded in R4). After the same guest-only registry alignment, checkWebView2.exe --version-only exit 0 and full startup probe exit 0 (version 159.0.4402.78, navigationAndScript passed).",
+      "evidence": [
+        "data/guest-environment.json",
+        "data/guest-webview2-remediation.json",
+        "data/guest-webview2-clientstate-alignment.json"
+      ]
+    },
+    {
+      "id": 3,
+      "item": "Desktop 正常启动",
+      "result": "PASS",
+      "detail": "startupLauncher -> launcher -> bun -> msedgewebview2; window class BasicWindowClass title 'eVideo V2' 120,32,1400,706; app.log '桌面进程启动： win32 x64 1.4.4' and '桌面服务：http://127.0.0.1:59595'",
+      "evidence": [
+        "data/guest-app-log.txt"
+      ]
+    },
+    {
+      "id": 4,
+      "item": "登录页面正常显示",
+      "result": "PASS",
+      "detail": "Modal dialog '登录 eVideo V2 账号' with 账号/密码/登录/稍后登录（仅浏览）and footnote; UIA text dump captured.",
+      "evidence": [
+        "data/verification-observations.json"
+      ]
+    },
+    {
+      "id": 5,
+      "item": "模型配置页面正常显示",
+      "result": "PASS",
+      "detail": "设置 → 模型 opened: '当前支持：对话、识图（需在模型中启用“识图”能力）、Kling 图片与视频、HappyWan 视频。转写与音频生成暂未支持。' + 模型连接 + 新增连接; 设置 → 关于 shows 'eVideo V2 · Windows 桌面版 · v2.0.0'; sidebar shows '本地用户 / local-user@evideo.local / eVideo · 本地创作者'.",
+      "evidence": [
+        "screenshots/04-model-settings-page.png",
+        "screenshots/05-about-page-windows-desktop-wording.png",
+        "screenshots/03-home-sidebar-local-user.png"
+      ]
+    },
+    {
+      "id": 6,
+      "item": "新建项目、保存和重新打开",
+      "result": "NOT_VERIFIED_IN_SANDBOX",
+      "detail": "No formal account was used, so the packaged client stayed UNAUTHENTICATED (browse-only): UI states '尚未登录 / 登录 eVideo V2 账号后才能开始创作；未登录时只能浏览本地作品。'. Clicking 新建项目 opened the native 选择文件夹 picker, but the modal dialog could not be confirmed by automation (UIA exposes no confirm button; SendKeys typed the path but confirm clicks/Enter did not commit; dialog closed via WM_CLOSE -> app.log 'File dialog cancelled or no selection made'). Project folder C:\\EVProjects\\final-demo stayed empty. This item was previously verified on the isolated development build with a synthetic account in EVIDEO-V2-R4-FIX (R4-07), not re-verified here.",
+      "evidence": [
+        "screenshots/06-new-project-native-folder-picker.png",
+        "data/guest-app-log.txt"
+      ]
+    },
+    {
+      "id": 7,
+      "item": "授权服务连接正常",
+      "result": "PASS",
+      "detail": "Guest trusts owner CA in CurrentUser\\Root only + NODE_USE_SYSTEM_CA=1; curl --ssl-no-revoke 200 ssl_verify_result=0; .NET health 200. Packaged client round-trip: synthetic non-existent user 'evideo-synthetic-probe' login -> app.log 'UNAUTHENTICATED/NOT_AUTHENTICATED -> AUTHENTICATING/AUTHENTICATING -> UNAUTHENTICATED/INVALID_CREDENTIALS' and UI '账号或密码不正确。' (server 401 INVALID_CREDENTIALS; no account, device slot or session created).",
+      "evidence": [
+        "data/guest-ca-and-user-env.json",
+        "data/guest-app-log.txt"
+      ]
+    },
+    {
+      "id": 8,
+      "item": "应用正常退出",
+      "result": "PASS",
+      "detail": "Window close button -> in-app confirm '退出' -> window and all eVideo/launcher/bun/msedgewebview2 processes gone.",
+      "evidence": [
+        "screenshots/07-before-normal-exit.png"
+      ]
+    }
+  ],
+  "formalAccounts": {
+    "used": [],
+    "note": "no formal account was logged in; device slots unchanged; probe used a non-existent user name only"
+  },
+  "guestOnlyEnvironmentChanges": [
+    "owner CA public certificate imported into CurrentUser\\Root",
+    "user env NODE_USE_SYSTEM_CA=1",
+    "EdgeUpdate registry aligned to the WebView2 runtime already present in the sandbox image (guest only)"
+  ]
+}

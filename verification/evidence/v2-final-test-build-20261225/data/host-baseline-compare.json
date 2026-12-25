@@ -1,0 +1,57 @@
+{
+  "comparedAt": "2026-12-25T03:17:42.506Z",
+  "checks": {
+    "licenseServices": true,
+    "licenseHealth": true,
+    "originalInstaller": true,
+    "network": true,
+    "firewallProfiles": true,
+    "certificates": true,
+    "environment": true,
+    "eVideosDataDirectory": true,
+    "v2InstallDirectory": true,
+    "hypervVms": true,
+    "sandbox": true
+  },
+  "allProtectedEqual": true,
+  "git": {
+    "before": {
+      "branch": "V1.0.0.0_dev",
+      "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+      "porcelainLines": 254,
+      "trackedModified": 124,
+      "untracked": 130,
+      "staged": 0
+    },
+    "after": {
+      "branch": "V1.0.0.0_dev",
+      "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+      "porcelainLines": 256,
+      "trackedModified": 126,
+      "untracked": 130,
+      "staged": 0
+    }
+  },
+  "processCounts": {
+    "before": {
+      "eVideoV2": 0,
+      "eVideo": 0,
+      "electrobun": 0,
+      "msedgewebview2": 25,
+      "vmwp": 0,
+      "bun": 2,
+      "makensis": 0,
+      "WindowsSandbox": 0
+    },
+    "after": {
+      "electrobun": 0,
+      "eVideo": 0,
+      "vmwp": 0,
+      "bun": 2,
+      "makensis": 0,
+      "eVideoV2": 0,
+      "msedgewebview2": 25,
+      "WindowsSandbox": 0
+    }
+  }
+}

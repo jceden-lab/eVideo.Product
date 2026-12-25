@@ -1,0 +1,106 @@
+{
+  "capturedAt": "2026-12-21T10:16:37.5398849+08:00",
+  "note": "只读取文件哈希与 PE 版本资源，未执行安装器；Authenticode 为 NotSigned（与内测离线包现状一致，未作为失败项）。",
+  "installers": [
+    {
+      "repositoryRelativePath": "toonflow\\build\\desktop\\artifacts\\eVideo-Setup-1.0.0-Offline.exe",
+      "bytes": 445587379,
+      "lastWriteTime": "2026-12-21T10:00:32",
+      "sha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+      "authenticity": {
+        "status": "NotSigned",
+        "signerSubject": null
+      },
+      "versionResource": {
+        "productName": "eVideo",
+        "productVersion": "1.0.0",
+        "fileVersion": "1.0.0.0",
+        "fileDescription": "eVideo 安装程序",
+        "companyName": "深圳市伊登软件有限公司"
+      },
+      "buildReceipt": {
+        "profileId": "v1",
+        "productName": "eVideo",
+        "installIdentifier": "local.evideo.desktop",
+        "channel": "stable",
+        "version": "1.0.0",
+        "identityHash": "83f2820127b9122ea30011a97380020a40e4486cebe30f45975058a155a05cee",
+        "receiptBytes": 445587379,
+        "receiptSha256": "6e1409960cb313bbd0dfcc4370cbff5fdb277423f5bfd7bf7f3425fca1e844da",
+        "gitCommit": "aeab5405adaf485846fe57a980b515734db00d8e",
+        "gitDirty": true,
+        "gitDirtyCount": 59,
+        "tools": {
+          "bun": "1.4.4",
+          "bunRuntime": "1.4.4",
+          "electrobun": "2.0.5",
+          "nsis": "v3.13"
+        }
+      },
+      "identityCheck": {
+        "expectedProductName": "eVideo",
+        "expectedIdentifier": "local.evideo.desktop",
+        "expectedVersion": "1.0.0",
+        "productNameMatchesVersionResource": true,
+        "productNameMatchesReceipt": true,
+        "identifierMatchesReceipt": true,
+        "versionMatchesVersionResource": true,
+        "versionMatchesReceipt": true
+      },
+      "integrity": {
+        "bytesMatchReceipt": true,
+        "sha256MatchReceipt": true
+      }
+    },
+    {
+      "repositoryRelativePath": "toonflow\\build\\desktop\\products\\v2\\artifacts\\eVideo-V2-Setup-2.0.0-Offline.exe",
+      "bytes": 445595278,
+      "lastWriteTime": "2026-12-21T10:08:43",
+      "sha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+      "authenticity": {
+        "status": "NotSigned",
+        "signerSubject": null
+      },
+      "versionResource": {
+        "productName": "eVideo V2",
+        "productVersion": "2.0.0",
+        "fileVersion": "2.0.0.0",
+        "fileDescription": "eVideo V2 安装程序",
+        "companyName": "深圳市伊登软件有限公司"
+      },
+      "buildReceipt": {
+        "profileId": "v2",
+        "productName": "eVideo V2",
+        "installIdentifier": "local.evideo.desktop.v2",
+        "channel": "stable",
+        "version": "2.0.0",
+        "identityHash": "70ea6da8847447fae4d208983f6e42c94a9dbe2a7d1cb09f988c41a19d888c27",
+        "receiptBytes": 445595278,
+        "receiptSha256": "1a358cf173cb092da1fabd914b683bc7c5a11d7dedbaeda74664019b58d54c56",
+        "gitCommit": "aeab5405adaf485846fe57a980b515734db00d8e",
+        "gitDirty": true,
+        "gitDirtyCount": 59,
+        "tools": {
+          "bun": "1.4.4",
+          "bunRuntime": "1.4.4",
+          "electrobun": "2.0.5",
+          "nsis": "v3.13"
+        }
+      },
+      "identityCheck": {
+        "expectedProductName": "eVideo V2",
+        "expectedIdentifier": "local.evideo.desktop.v2",
+        "expectedVersion": "2.0.0",
+        "productNameMatchesVersionResource": true,
+        "productNameMatchesReceipt": true,
+        "identifierMatchesReceipt": true,
+        "versionMatchesVersionResource": true,
+        "versionMatchesReceipt": true
+      },
+      "integrity": {
+        "bytesMatchReceipt": true,
+        "sha256MatchReceipt": true
+      }
+    }
+  ]
+}

@@ -44,6 +44,7 @@ type PrepareModelCatalogOptions = {
   backupDirectory: string;
   legacyCatalogDirectory?: string;
   localAppDataRoot: string;
+  userDataDirectoryName: string;
   buildScope: BuildScope;
   now: number;
   openProtection: () => CredentialChecker;

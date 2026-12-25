@@ -9,15 +9,16 @@ export default async function showWindowsNotification(
   appId: string,
   iconPath: string,
   options: Parameters<DesktopRuntime["showNotification"]>[0],
+  appName: string,
 ) {
-  const payload = Buffer.from(JSON.stringify({ appId, iconPath, ...options })).toString("base64");
+  const payload = Buffer.from(JSON.stringify({ appId, iconPath, appName, ...options })).toString("base64");
   // ACT: SDK 的通知区气泡由 Windows 推断为 bun；WinRT 显式指定应用身份，避免依赖进程名和通用托盘图标。
   const script = `
 $ErrorActionPreference = 'Stop'
 $options = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${payload}')) | ConvertFrom-Json
 $registration = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Software\\Classes\\AppUserModelId\\' + $options.appId)
 try {
-  $registration.SetValue('DisplayName', 'eVideo')
+  $registration.SetValue('DisplayName', $options.appName)
   $registration.SetValue('IconUri', $options.iconPath, [Microsoft.Win32.RegistryValueKind]::ExpandString)
 } finally {
   $registration.Dispose()

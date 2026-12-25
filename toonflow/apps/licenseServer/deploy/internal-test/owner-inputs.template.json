@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "task": "EVIDEO-V2-U5-L1-INTERNAL-LICENSE-TEST-READINESS",
+  "status": "TEMPLATE_NOT_CONFIRMED",
+  "note": "Replace placeholders only after the owner confirms every value. Never write credentials or private key material into this file.",
+  "lanIp": "<OWNER_CONFIRMED_RFC1918_IPV4>",
+  "allowedTesterCidr": "<OWNER_CONFIRMED_RFC1918_CIDR_24_TO_32>",
+  "windowsNetworkProfile": "<DOMAIN_OR_PRIVATE_NEVER_PUBLIC_OR_ANY>",
+  "httpsPort": 8443,
+  "certificateMode": "<CORPORATE_CA_OR_INDEPENDENT_TEST_CA>",
+  "certificatePath": "<ABSOLUTE_PATH_ON_OWNER_PC>",
+  "privateKeyPath": "<ABSOLUTE_PATH_ON_OWNER_PC>",
+  "trustedRootPath": "<ABSOLUTE_PATH_IF_INDEPENDENT_TEST_CA_ELSE_EMPTY>",
+  "intermediatePath": "<ABSOLUTE_PATH_IF_NEEDED_ELSE_EMPTY>",
+  "nginxExecutable": "<ABSOLUTE_PATH_TO_VERIFIED_NGINX>",
+  "licenseDataDirectory": "<ABSOLUTE_PATH_OUTSIDE_REPO_AND_EVIDEO_USER_DATA>",
+  "adminCredentialSource": "RUNTIME_SECURE_INPUT_NOT_THIS_FILE",
+  "finalPackageServiceUrl": "<ONLY_AFTER_U5_L3_CONFIRM_HTTPS_PRIVATE_IP_EXPLICIT_PORT>"
+}

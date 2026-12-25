@@ -1,0 +1,18 @@
+[
+  {
+    "path": "out/r3DataPathFixArtifacts/20261221-154000/v1/eVideo-Setup-1.0.0-Offline.exe",
+    "exists": true,
+    "bytes": 445588629,
+    "sha256": "73ad915a94e7579bde574c3e26a2118085a927573b9a15b899c02e9f4f2cabbf",
+    "expectedSha256": "73ad915a94e7579bde574c3e26a2118085a927573b9a15b899c02e9f4f2cabbf",
+    "matches": true
+  },
+  {
+    "path": "out/r3DataPathFixArtifacts/20261221-154000/v2/eVideo-V2-Setup-2.0.0-Offline.exe",
+    "exists": true,
+    "bytes": 445582616,
+    "sha256": "613917bd3ff4a7c3d76f30c4a89a250b3223bc0bb9236d0d8049e944ae1642f3",
+    "expectedSha256": "613917bd3ff4a7c3d76f30c4a89a250b3223bc0bb9236d0d8049e944ae1642f3",
+    "matches": true
+  }
+]

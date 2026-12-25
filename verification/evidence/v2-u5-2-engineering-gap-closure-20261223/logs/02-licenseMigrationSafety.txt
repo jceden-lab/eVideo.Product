@@ -1,0 +1,13 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseMigrationSafety.test.ts:
+(pass) 空数据库正常初始化到当前版本并具备全部业务表 [67.65ms]
+(pass) 低版本数据库按现有迁移机制升级且保持幂等 [89.46ms]
+(pass) 当前版本数据库正常启动、重复打开幂等并保留业务数据 [125.90ms]
+(pass) 高版本数据库拒绝启动：迁移前失败、不降级、不改字节也不改关键表 [140.96ms]
+(pass) 高版本数据库带未 checkpoint WAL 时也只读预检，主库与 WAL 字节保持不变 [174.52ms]
+(pass) 高版本数据库通过真实迁移子进程退出 1，输出可诊断且不含敏感信息 [172.99ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [1.61s]

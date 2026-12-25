@@ -1,0 +1,1060 @@
+{
+  "generatedAt": "2026-12-22T07:00:11.788Z",
+  "totalApiRoutes": 242,
+  "readOnlyCount": 64,
+  "protectedCount": 178,
+  "readOnlyAllowlist": [
+    "GET /api/ai/models",
+    "GET /api/ai/media/models",
+    "GET /api/ai/media/balanceEvents",
+    "GET /api/providers/builtin/list",
+    "GET /api/providers/builtin/source",
+    "GET /api/providers/media/list",
+    "GET /api/providers/media/source",
+    "GET /api/project/get",
+    "GET /api/assets/list",
+    "GET /api/assets/read",
+    "GET /api/workspaces/check",
+    "GET /api/workspaces/list",
+    "GET /api/workspaces/files/list",
+    "GET /api/workspaces/files/read",
+    "GET /api/agent/get",
+    "GET /api/agent/list",
+    "GET /api/agent/mentionSource",
+    "GET /api/agent/skills",
+    "GET /api/creative/plans/get",
+    "GET /api/creative/plans/list",
+    "GET /api/editing/plans/get",
+    "GET /api/editing/plans/list",
+    "GET /api/editing/render/status",
+    "GET /api/ffmpeg/events",
+    "GET /api/ffmpeg/progress",
+    "GET /api/ffmpeg/status",
+    "GET /api/settings/get",
+    "GET /api/settings/personalization/get",
+    "GET /api/settings/systemPrompt",
+    "GET /api/ext/list",
+    "GET /api/ext/read",
+    "GET /api/nodes/files",
+    "GET /api/nodes/get",
+    "GET /api/tools/client",
+    "GET /api/tools/get",
+    "GET /api/tools/renderers",
+    "GET /api/skills/list",
+    "GET /api/skills/get",
+    "GET /api/skills/read",
+    "GET /api/agents/get",
+    "GET /api/agents/read",
+    "GET /api/agents/a2a/get",
+    "GET /api/mcp/status",
+    "GET /api/mcp/skill",
+    "GET /api/mcp/servers/list",
+    "GET /api/product/identity",
+    "GET /api/multiTenant/user/session",
+    "GET /api/multiTenant/status",
+    "GET /api/multiTenant/state",
+    "POST /api/desktop/ready",
+    "POST /api/desktop/devtools",
+    "POST /api/desktop/clipboard/read",
+    "POST /api/desktop/clipboard/write",
+    "POST /api/desktop/notification",
+    "POST /api/desktop/openUrl",
+    "POST /api/desktop/saveFile",
+    "POST /api/desktop/selectDirectory",
+    "POST /api/desktop/selectSaveFile",
+    "POST /api/desktop/providerFile/read",
+    "POST /api/desktop/providerFile/select",
+    "PUT /api/settings/save",
+    "PUT /api/settings/personalization/save",
+    "POST /api/workspaces/selectDirectory",
+    "POST /api/workspaces/files/reveal"
+  ],
+  "nonApi": [
+    {
+      "route": "GET|HEAD|OPTIONS <static>",
+      "classification": "read"
+    },
+    {
+      "route": "ANY /mcp, /mcp/*",
+      "classification": "protected"
+    },
+    {
+      "route": "ANY /a2a, /a2a/*",
+      "classification": "protected"
+    },
+    {
+      "route": "unlisted /api/* or ambiguous path",
+      "classification": "protected"
+    }
+  ],
+  "routes": [
+    {
+      "route": "DELETE /api/agent/message",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/agent/queue",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/agents/uninstall",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/assets/remove",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/ext/uninstall",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/mcp/servers/remove",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/nodes/uninstall",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/providers/media/delete",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/skills/uninstall",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/tools/uninstall",
+      "classification": "protected"
+    },
+    {
+      "route": "DELETE /api/workspaces/files/remove",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/agent/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agent/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agent/mentionSource",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agent/skills",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agents/a2a/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agents/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/agents/read",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ai/media/balanceEvents",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ai/media/models",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ai/models",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/assets/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/assets/read",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/browser/stream",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/account/getPreviewData",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/account/getTaskRecords",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/community/getAdvertisements",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/community/getSponsorList",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/model/getModelData",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/provider/getSource",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/user/getCaptcha",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getActivity",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getBonusBatches",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getOrders",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getPaymentStatus",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getPlans",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/channel/wallet/getPresentation",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/creative/plans/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/creative/plans/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/desktop/update",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/editing/plans/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/editing/plans/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/editing/render/status",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ext/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ext/read",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ffmpeg/events",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ffmpeg/progress",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/ffmpeg/status",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/mcp/control/events",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/mcp/servers/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/mcp/skill",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/mcp/status",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/mobileLink/heartbeat",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/mobileLink/status",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/billing/user",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/models/available",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/models/get",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/providers/builtin/list",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/providers/builtin/source",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/providers/get",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/sourceMapping/get",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/state",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/multiTenant/status",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/multiTenant/user/balance",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/multiTenant/user/session",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/multiTenant/users/list",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/nodes/files",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/nodes/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/plugins/export",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/pluginServer/events",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/product/identity",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/project/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/providers/builtin/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/providers/builtin/source",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/providers/media/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/providers/media/source",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/settings/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/settings/personalization/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/settings/systemPrompt",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/skills/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/skills/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/skills/read",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/tools/client",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/tools/get",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/tools/renderers",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/workspaces/check",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/workspaces/files/export",
+      "classification": "protected"
+    },
+    {
+      "route": "GET /api/workspaces/files/list",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/workspaces/files/read",
+      "classification": "read"
+    },
+    {
+      "route": "GET /api/workspaces/list",
+      "classification": "read"
+    },
+    {
+      "route": "PATCH /api/agent/rename",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/answer",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/branch",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/canvasResult",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/queue/steer",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agent/stop",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agents/connect",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/agents/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/generate",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/media/balance",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/media/generate",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/media/price",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/media/tasks/cancel",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ai/media/tasks/status",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/assets/mkdir",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/assets/rename",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/browser/input",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/account/getPointsConsumption",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/account/getUsageStatistics",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/getExploreDownload",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/getExploreProcess",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/getExploreProject",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/getExploreProjects",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/getExploreUploadSignature",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/community/uploadExploreProject",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/deletePlugin",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/getPluginExistence",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/getPlugins",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/getUploadSignature",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/toggleCollection",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/updatePlugin",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/plugin/uploadPlugin",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/subAccounts/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/subAccounts/get",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/subAccounts/remove",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/user/forgotPassword",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/user/login",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/user/register",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/user/sendSmsCode",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/wallet/exchange",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/channel/wallet/pay",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/creative/plans/adopt",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/creative/plans/confirm",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/desktop/clipboard/read",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/clipboard/write",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/devtools",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/notification",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/openUrl",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/plugins/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/desktop/providerFile/read",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/providerFile/select",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/ready",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/saveFile",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/selectDirectory",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/selectSaveFile",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/desktop/update/apply",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/desktop/update/check",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/desktop/update/download",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/editing/plans/approve",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/editing/plans/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/editing/render/cancel",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/editing/render/retry",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/editing/render/start",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ext/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ffmpeg/cancel",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ffmpeg/download",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/ffmpeg/execute",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/control/result",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/control/state",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/servers/importDxt",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/servers/importJson",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/servers/inspectDxt",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/servers/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mcp/servers/test",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/media/preview",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mobileLink/pair",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mobileLink/pairing",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/mobileLink/revoke",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/billing/credit",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/billing/release",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/hostSession",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/login",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/logout",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/models/cloud",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/providers/inspect",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/setup",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/user/host",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/user/login",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/user/logout",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/user/register",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/multiTenant/users/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/nodes/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/plugins/develop",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/pluginServer/connect",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/pluginServer/message",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/project/initialize",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/project/registerAsset",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/account/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/debug/inspect",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/debug/run",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/media/add",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/media/models",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/media/validate",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/providers/models",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/settings/network/test",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/singleAgent/answer",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/singleAgent/control",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/singleAgent/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/singleAgent/run",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/singleAgent/toolResult",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/skills/create",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/skills/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/tools/install",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/clone",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/files/copy",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/files/importImage",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/files/mkdir",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/files/rename",
+      "classification": "protected"
+    },
+    {
+      "route": "POST /api/workspaces/files/reveal",
+      "classification": "read"
+    },
+    {
+      "route": "POST /api/workspaces/selectDirectory",
+      "classification": "read"
+    },
+    {
+      "route": "PUT /api/agents/a2a/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/agents/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/agents/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/assets/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/creative/plans/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/editing/plans/update",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/ext/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/ext/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/mcp/servers/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/mobileLink/config",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/enabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/models/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/providers/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/registration",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/sourceMapping/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/users/password",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/multiTenant/users/state",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/nodes/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/nodes/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/project/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/providers/media/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/settings/personalization/save",
+      "classification": "read"
+    },
+    {
+      "route": "PUT /api/settings/save",
+      "classification": "read"
+    },
+    {
+      "route": "PUT /api/skills/move",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/skills/order",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/skills/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/skills/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/tools/save",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/tools/setEnabled",
+      "classification": "protected"
+    },
+    {
+      "route": "PUT /api/workspaces/files/write",
+      "classification": "protected"
+    }
+  ]
+}

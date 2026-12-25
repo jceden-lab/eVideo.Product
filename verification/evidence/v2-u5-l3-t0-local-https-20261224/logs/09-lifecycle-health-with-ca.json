@@ -1,0 +1,6 @@
+{
+  "exitCode": 0,
+  "stdout": "{\r\n    \"action\":  \"health\",\r\n    \"ok\":  true,\r\n    \"url\":  \"https://127.0.0.1:8443/api/license/health\",\r\n    \"mode\":  \"https\",\r\n    \"tls\":  true\r\n}",
+  "stderr": "",
+  "command": "Health E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\deploy\\internal-test\\Manage-InternalTestLicenseServer.ps1 -Action Health -DataDirectory C:\\ProgramData\\eVideo\\LicenseInternalTest -ListenAddress 127.0.0.1 -ListenPort 8443 -CertificatePath <TLS_DIR>\\leaf.pem -PrivateKeyPath <TLS_DIR>\\leaf.key -TrustedRootCertificatePath <TLS_DIR>\\ca.pem"
+}

@@ -1,0 +1,28 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\creativePlanV2.test.ts:
+(pass) 局部工程更新遵循 baseRevision、领域前置条件与稳定 ID [23.92ms]
+(pass) 同一 baseRevision 的并发写入最多一个成功，用户修改不会被旧快照覆盖 [3.46ms]
+(pass) createPlanV2 要求已初始化工程并校验缺失依赖、循环依赖、稳定引用与依赖闭包 [24.46ms]
+(pass) createPlanV2 拒绝同一计划内新建镜头的 order 冲突，不产生可审批计划 [2.55ms]
+(pass) createPlanV2 拒绝与工程已有镜头 order 冲突，且不修改 project.json [6.70ms]
+(pass) createPlanV2 拒绝更新镜头到工程中已被其他镜头占用的 order [3.54ms]
+(pass) 未知计划版本明确报错，不静默改写旧记录 [5.54ms]
+(pass) 未批准计划不能执行，重复确认被拒绝，批准后篡改与依赖未完成均被拒绝 [27.51ms]
+(pass) 4 镜头多镜头计划闭环（Mock 适配器）：工程写入、mediaTasks、adoption 与素材引用 [358.52ms]
+(pass) 中断后继续不会重复执行已成功步骤；已提交任务但步骤未落盘时可回读结果 [111.94ms]
+(pass) 真正的步骤结果持久化失败不会被误报为业务成功，且运行标记会被清理 [21.44ms]
+(pass) v2 unknown 媒体任务仍只查询原 mediaTasks，不自动提交 [7.57ms]
+(pass) 已中断且无任务凭据的媒体步骤被标记 interrupted，依赖步骤 blocked，不自动重提 [61.16ms]
+(pass) 部分镜头失败不丢失其他镜头成果，失败镜头依赖步骤被 blocked [171.21ms]
+(pass) 正常 writeShot 成功，重复执行不会再次改写工程 [11.73ms]
+(pass) PROJECT_PATCH_INVALID 带 cause 时步骤转为 failed、清理执行标记且刷新后状态保持 [17.82ms]
+(pass) 工程写入失败只阻塞依赖分支，无关分支继续完成且计划最终更新为 failed [20.34ms]
+(pass) revision 冲突与并发修改不会覆盖用户修改；同字段被用户改写时拒绝覆盖 [16.91ms]
+(pass) 两个计划并发更新同一工程的不同字段时都成功且不丢失修改 [18.50ms]
+(pass) v1 单镜头计划与 v2 多镜头计划可共存，旧项目无 project.json 仍可打开 [12.24ms]
+
+ 20 pass
+ 0 fail
+Ran 20 tests across 1 file. [2.44s]
+

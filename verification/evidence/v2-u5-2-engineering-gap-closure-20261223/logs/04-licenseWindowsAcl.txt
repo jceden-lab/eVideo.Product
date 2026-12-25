@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseWindowsAcl.test.ts:
+(pass) 隔离数据目录：服务账号可初始化、迁移、写入和读取，DACL 仅允许服务账号、SYSTEM、管理员 [619.02ms]
+(pass) 既有数据库若带宽泛显式 ACE，重新启动时会被重置为受保护目录的继承 ACE [693.85ms]
+(pass) ACL 检查脚本可独立运行并返回机器可读结果 [391.18ms]
+
+ 3 pass
+ 0 fail
+Ran 3 tests across 1 file. [2.56s]

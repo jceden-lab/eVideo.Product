@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "task": "EVIDEO-V2-R4",
+  "finalStatus": "EVIDEO_V2_R4_BLOCKED",
+  "environment": {
+    "type": "windows-sandbox",
+    "disposable": true,
+    "instances": 2,
+    "guestOs": "Microsoft Windows 11 Enterprise 10.0.26100.9974 (24H2) x64",
+    "guestUser": "WDAGUtilityAccount",
+    "guestMemoryBytes": 8588824576,
+    "guestLogicalProcessors": 12,
+    "screen": "1520x786",
+    "webView2RuntimeAfterGuestRemediation": "159.0.4402.78",
+    "webView2RuntimeShippedInImage": ["159.0.4402.72", "159.0.4402.78"],
+    "webView2RegistryBeforeRemediation": "158.0.4370.45 (folder absent)",
+    "devToolsOnPath": "none (bun/node/npm/git/python/deno absent)"
+  },
+  "installer": {
+    "name": "eVideo-V2-Setup-2.0.0-Offline.exe",
+    "bytes": 445668301,
+    "sha256Host": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "sha256Guest": "fff93b7cb708c5a00ece4fd425986b575e7cdcf2f3a165091be1f84fd22d35b6",
+    "sha256MatchesFixedValue": true,
+    "fileVersion": "2.0.0.0",
+    "productVersion": "2.0.0",
+    "appDisplayVersion": "v2.0.0"
+  },
+  "r4": {
+    "R4-01": { "result": "PASS" },
+    "R4-02": { "result": "PASS_WITH_GUEST_ENVIRONMENT_REMEDIATION", "note": "Unmodified sandbox image: installer aborted at WebView2 check twice (result=1, HRESULT=0x80070002; EdgeUpdate 0x80040902 code 11). After guest-only registry alignment to shipped 159.0.4402.78 runtime, install and Desktop launch succeeded." },
+    "R4-03": { "result": "PASS", "account": "evideo-aurora", "desktopGuiLogin": true, "deviceSlotOccupied": 1, "deviceSlotLimit": 2 },
+    "R4-04": { "result": "PASS", "restoredWithoutRelogin": true, "bunProcessNodeUseSystemCa": "1" },
+    "R4-05": { "result": "FAIL", "restrictedStateDetected": true, "networkRestoredInGuest": true, "authorizationRecovered": false, "note": "After guest NIC re-enabled and guest HTTPS health 200 verified, retry-verify (3 attempts incl. real mouse click) and >7 min wait did not leave RESTRICTED/NETWORK_UNAVAILABLE" },
+    "R4-06": { "result": "PASS", "realApiKeyEntered": false, "realModelCallMade": false },
+    "R4-07": { "result": "NOT_COMPLETED", "workspaceEntered": true, "projectCreated": false, "projectSaved": false, "note": "Native folder picker automation landed on non-empty Documents folder; app correctly refused; target empty folder C:\\EVProjects\\r4-demo-project not selected" },
+    "R4-08": { "result": "PASS_SILENT_UNINSTALL", "uninstallExitCode": 0, "appFilesRemoved": true, "uninstallRegistryKeyRemoved": true, "shortcutsRemoved": true, "userDataRetained": true, "projectFolderRetained": true }
+  },
+  "accountSlot": {
+    "account": "evideo-aurora",
+    "activeDevices": 1,
+    "maxDevices": 2,
+    "deviceName": "eVideo V2 adee8ce1-758c-4424-8bd9-8dcea5230fec",
+    "platform": "win32-x64",
+    "slot": 1,
+    "sessionsActive": 1,
+    "otherAccountsTouched": false,
+    "accountsCreated": 0,
+    "passwordsReset": 0,
+    "expiryModified": false
+  },
+  "hostProtection": {
+    "pid9544Unchanged": true,
+    "pid46032Unchanged": true,
+    "healthHttpsStatus": 200,
+    "healthLoopbackStatus": 200,
+    "lanAddress": "192.168.2.90",
+    "dhcpLeaseExpires": "2026-12-25T07:32:37+08:00",
+    "leafNotAfter": "2027-01-07T08:12:04Z",
+    "leafSan": "IP Address=192.168.2.90, IP Address=127.0.0.1",
+    "firewallEnvCertStoresGitUnchanged": true,
+    "productInstalledOrRemovedOnHost": false,
+    "sandboxDestroyed": true,
+    "vmwpProcessesAfter": 0
+  },
+  "evidence": {
+    "directory": "verification/evidence/v2-r4-clean-windows-20261224",
+    "redactionScanHits": 0,
+    "passwordWrittenToAnyFile": false
+  }
+}

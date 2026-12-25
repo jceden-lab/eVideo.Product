@@ -1,0 +1,16 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseBuiltInHttps.test.ts:
+(pass) U5-L3A 配置：未启用 TLS 的既有模式保持不变，internal-test 仍只允许回环 127.0.0.1:8092 [3.29ms]
+(pass) U5-L3A 配置：TLS 证书与私钥必须成对提供，任一缺失即 fail-closed，不回落明文 [0.90ms]
+(pass) U5-L3A 配置：证书/私钥必须是仓库外绝对路径普通文件，拒绝相对路径、仓库内、目录、符号链接与超限 [2.49ms]
+(pass) U5-L3A 配置：internal-test 启用 TLS 只允许回环或 RFC1918 LAN IPv4 与 1024-65535 非 8092 端口 [6.74ms]
+(pass) U5-L3A HTTPS：内置 HTTPS 握手成功，明文 HTTP 与 TLS 1.1 被拒绝，不受信任证书被客户端拒绝 [90.51ms]
+(pass) U5-L3A HTTPS：request.ip 反映真实 TCP 对端，伪造转发头不能绕过登录 IP 限流 [74.23ms]
+(pass) U5-L3A HTTPS：TLS 下管理员接口、用户登录、设备激活与授权验证流程不受影响 [461.95ms]
+(pass) U5-L3A 管理路由：仅回环或本机监听地址可访问，LAN 来源一律 404，本机仍需 Bearer 认证 [268.00ms]
+(pass) U5-L3A 源码守卫：来源限制只读真实 socket 对端，TLS 最低 1.2，启动日志不输出证书路径 [1.30ms]
+
+ 9 pass
+ 0 fail
+Ran 9 tests across 1 file. [2.38s]

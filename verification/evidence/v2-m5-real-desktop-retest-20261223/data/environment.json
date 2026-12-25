@@ -1,0 +1,24 @@
+{
+  "task": "EVIDEO-V2-M5-REAL-DESKTOP-RETEST (round 2, targeted re-test)",
+  "date": "2026-12-23 (Asia/Shanghai)",
+  "machine": "开发机 (developer machine) — Windows 11 专业版 10.0.26300 x64",
+  "repo": "E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product",
+  "branch": "V1.0.0.0_dev",
+  "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+  "build": "dev build `bun apps/desktop/scripts/build.ts dev --profile v2` 23:38:14 from current working tree (data/dev-build-summary.json)；含本轮复测中追加的 D-07 修复（conversation.vue 去掉待发送需求的画布上下文门槛）",
+  "isolation": {
+    "root": "C:\\Users\\love_\\eVideoAcceptance\\v2-m5-desktop-retest-20261223",
+    "serverData": "acc\\serverdata (settings.json 的 settings.stores 保存导览状态与首页文件夹记忆)",
+    "webview2": "acc\\webview2",
+    "workspaces": ["acc\\workspaces\\r2-empty", "acc\\workspaces\\r2-empty2"],
+    "media": "acc\\media\\旅行.mp4 (40 KB 合成字节流)、旅行.mov (30 KB)、新片.mp4、说明.txt",
+    "license": "既有 U5-L2 回环 internal-test 服务 127.0.0.1:8092（原本就在运行）；设备槽位复用上一轮已激活的合成设备凭据（只读复制 licenseCredentials.json）",
+    "chatModel": "经真实 设置 → 模型 界面新增连接「M5R2验收合成对话」→ http://127.0.0.1:18449/v1，发现并保存模型 demo-openai-completions，设为 Chat 默认模型；夹具为 verification/syntheticAgentServer.ts（仅回环）",
+    "realUserData": "未打开真实用户项目；仓库 toonflow\\data 未被本轮运行修改（dev-build-summary.json repoSettingsUnchanged=true）"
+  },
+  "ports": ["58574", "59751", "61487"],
+  "notes": [
+    "新增连接里点「发现模型」后勾选模型复选框会把设置对话框关掉（改用「先保存连接，再编辑连接设置 API Key 与默认模型」绕过）",
+    "本轮新增发现：plan 导览在 workspace 导览进行期间挂载时，workspace 导览结束后不会自动补播（手动重播可用）"
+  ]
+}

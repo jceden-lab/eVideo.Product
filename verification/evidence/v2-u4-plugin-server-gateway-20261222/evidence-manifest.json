@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T07:13:10.434Z",
+  "files": [
+    {
+      "path": "data/changed-files.json",
+      "bytes": 1336,
+      "sha256": "914e9cf4b126355bd6c8c7868a08d7b202f8c47dadecaf4c9aa4633690cfadee"
+    },
+    {
+      "path": "data/git-baseline.json",
+      "bytes": 4107,
+      "sha256": "df8ee529aceb4c06348bf6437d234b93ecef520ed430bf7b25d76cccaff09eea"
+    },
+    {
+      "path": "data/plugin-gateway-matrix.json",
+      "bytes": 6057,
+      "sha256": "24df64ac2147a7414aa92952f52bc3de73ad747b7885f210410ae29ecf5b1e26"
+    },
+    {
+      "path": "data/verification-summary.json",
+      "bytes": 1736,
+      "sha256": "d82a09359d6a3726cc785d74dd2bce97aa2094ddc383983be1802a8e997e5a3e"
+    },
+    {
+      "path": "logs/00-doctor.json",
+      "bytes": 6556,
+      "sha256": "169c76a292f1b6372561f1dc393a2f6cb59afc65de4a08e38d890ab04459c86d"
+    },
+    {
+      "path": "logs/10-plugin-server-gateway.txt",
+      "bytes": 877,
+      "sha256": "540b671405a3c397073efafdd4c619c9616e32259c9130112abe4119753f9aeb"
+    },
+    {
+      "path": "logs/20-u4-policy.txt",
+      "bytes": 677,
+      "sha256": "ea40723bdb21ecdf239d9f0a67fa3cb5d7a4f4e4605deddb03e31b851b4bcf96"
+    },
+    {
+      "path": "logs/21-u4-http-bypass.txt",
+      "bytes": 813,
+      "sha256": "d95bb5b1d8849a8ff2137e77c38ab29f9099ced9c6e90d4711a37767e23a71c2"
+    },
+    {
+      "path": "logs/22-u4-internal-bypass.txt",
+      "bytes": 585,
+      "sha256": "4b7a6b0974c5ef94f778439113d2fafaebfedf388ea57ce3bb1f52f8a363ed25"
+    },
+    {
+      "path": "logs/23-u4-gateway-handoff.txt",
+      "bytes": 467,
+      "sha256": "ce3ea7033bce15645cdcc6fb545dd63f1bcdd32620f285946b3653e48848407a"
+    },
+    {
+      "path": "logs/24-u4-integration.txt",
+      "bytes": 241,
+      "sha256": "7806c6dca7965639965dec9bfc05614750db3671015ab5f1834164966c5f5227"
+    },
+    {
+      "path": "logs/30-typecheck-server.txt",
+      "bytes": 7,
+      "sha256": "f56b4be4dcac692bd8a6bc76a64478abe3d3d071238ceec629c933dce080712f"
+    },
+    {
+      "path": "logs/31-r2-controlled-model-safety.txt",
+      "bytes": 1128,
+      "sha256": "30035118c9db6aba7f6fa128b9c52055c6901a4b82f340e2f5910af219516d92"
+    },
+    {
+      "path": "logs/32-u3-desktop-license-gateway.txt",
+      "bytes": 426,
+      "sha256": "9a829487ef92830cdca01c953264dbe98e414200c3a3cfeaa201c6746896be67"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3353,
+      "sha256": "654e926ae3ad406886a9c2e60605b783f1d1d2e199ec4d4b162d8a908e191479"
+    }
+  ]
+}

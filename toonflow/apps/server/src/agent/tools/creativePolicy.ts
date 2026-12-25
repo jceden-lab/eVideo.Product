@@ -10,6 +10,7 @@ const readOnlyTools = new Set([
   "getCanvasEdges",
   "getNodeTools",
   "listModelPromptSkills",
+  "listMediaModels",
   "node:getConfig",
 ]);
 

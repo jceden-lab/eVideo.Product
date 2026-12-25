@@ -12,12 +12,16 @@ export default router.put("/", validateFields({ directory: z.string().min(1).max
   if (!req.is("application/octet-stream") || (req.body !== undefined && !Buffer.isBuffer(req.body))) {
     throw Object.assign(new Error("请发送文件原始内容"), { status: 400 });
   }
-  const { directory, path } = await u.workspaceFile.resolveWorkspaceFile(req, req.query.directory as string, req.query.path as string);
+  const exclusive = req.query.exclusive === "true";
+  // M5 D-01：新建文件（独占写入）允许目标目录尚不存在，由服务端在写入边界初始化；
+  // 覆盖已有文件的保存不改变原有行为，不会凭空创建目录。
+  const { directory, path } = await u.workspaceFile.resolveWorkspaceFile(req, req.query.directory as string, req.query.path as string, exclusive);
   u.workspaceFile.protectWorkspaceRoot(directory, path);
   await u.project.assertWorkspacePathMutable(directory, path);
   const release = u.workspaceFile.lockWorkspaceFiles([path]);
   let revision: string | undefined;
   try {
+    if (exclusive) await u.workspaceFile.ensureWorkspaceDirectory(directory, path);
     let bytes = req.body ?? Buffer.alloc(0);
     if (req.query.expectedRevision) {
       const previous = await readFile(path).catch(error => {
@@ -37,7 +41,7 @@ export default router.put("/", validateFields({ directory: z.string().min(1).max
         bytes = Buffer.concat([Buffer.from(req.query.encoding === "utf-16be" ? [0xfe, 0xff] : [0xff, 0xfe]), encoded]);
       }
     }
-    await u.workspaceFile.writeWorkspaceFile(path, bytes, req.query.exclusive === "true");
+    await u.workspaceFile.writeWorkspaceFile(path, bytes, exclusive);
     if (req.query.expectedRevision) revision = createHash("sha256").update(bytes).digest("hex");
   }
   finally { release(); }

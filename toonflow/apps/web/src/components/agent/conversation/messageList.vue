@@ -7,11 +7,11 @@
             <div class="welcomeHeader">
               <span class="welcomeIcon" aria-hidden="true"><img class="welcomeLogo" :src="logoUrl" alt="" /></span>
               <div>
-                <p class="welcomeLabel">eVideo · 分镜对话</p>
+                <p class="welcomeLabel">{{ productName }} · {{ windowsInternalAlpha ? "AI 创作" : "分镜对话" }}</p>
                 <h3>从一个想法开始</h3>
               </div>
             </div>
-            <p class="welcomeDescription">在画布中编辑分镜并导入首帧。点击标题栏向导可查看本地指南，内测版不提供云模型。</p>
+            <p class="welcomeDescription">{{ windowsInternalAlpha ? "AI 创作生成的内容保存在当前项目中，与画布内容分别独立保存，目前不会自动同步，请勿将两者视为同一份分镜。" : "在画布中编辑分镜并导入首帧。点击标题栏向导可查看创作指南，当前版本不提供云模型。" }}</p>
             <div v-if="!windowsInternalAlpha" class="welcomeSuggestions">
               <el-button v-for="item in welcomeSuggestions" :key="item.label" class="welcomeSuggestion" text bg :disabled="locked" :aria-label="`填入提示：${item.label}`" @click="emit('fillPrompt', item.prompt)">
                 <component :is="item.icon" :size="19" aria-hidden="true" />
@@ -20,6 +20,7 @@
               </el-button>
             </div>
             <p v-if="!windowsInternalAlpha" class="welcomeHint">点击填入提示，也可以直接输入，或添加图片、视频和文档。</p>
+            <p v-if="windowsInternalAlpha" class="welcomeHint">在下方输入内容即可开始 AI 创作；AI 创作内容与画布内容分别独立保存，任一侧的修改都不会自动同步到另一侧。</p>
           </section>
         </template>
       </chat-item>
@@ -33,10 +34,12 @@
           :data-live-message="item.streaming || item.id === browserMessages.liveMessageId || undefined"
           class="messageRow"
           :style="{ transform: `translateY(${row.start}px)` }"
-          :class="{ userMessage: item.role === 'user', editingMessage: editingId === item.id }">
-          <chat-item :role="item.role" :variant="item.role === 'user' ? 'base' : 'text'" :textLoading="!!item.streaming && !compacting && !item.parts?.some(part => part.type === 'tool' || part.content)" animation="moving" @vue:updated="measureMessage($event.el?.parentElement ?? null)">
+          :class="{ userMessage: item.role === 'user' && !isInternalNote(item), editingMessage: editingId === item.id }">
+          <chat-item :role="isInternalNote(item) ? 'assistant' : item.role" :variant="item.role === 'user' && !isInternalNote(item) ? 'base' : 'text'" :textLoading="!!item.streaming && !compacting && !item.parts?.some(part => part.type === 'tool' || part.content)" animation="moving" @vue:updated="measureMessage($event.el?.parentElement ?? null)">
             <template #content>
               <div class="messageContent">
+                <p v-if="isInternalNote(item)" class="internalNote" role="status"><icon-circle-check :size="14" aria-hidden="true" />已确认创作计划</p>
+                <template v-else>
                 <span v-if="item.role === 'user' && item.delivery?.mode === 'steer'" class="steeringLabel" title="当前任务的补充引导，已完成的操作不会撤销"><icon-corner-down-right :size="14" aria-hidden="true" />引导</span>
                 <div v-if="item.report" class="reportHeader"><icon-users-group :size="14" />{{ item.report.name }} 上报</div>
                 <div v-if="item.agentMessage" class="reportHeader"><icon-users-group :size="14" />来自 {{ item.agentMessage.fromName }} 的消息</div>
@@ -59,11 +62,12 @@
                 </template>
                 <attachmentList v-if="item.attachments?.length" :attachments="item.attachments" :directory="directory" />
                 <div v-if="item.role === 'user'" class="messageText"><mentionContent :content="item.content" :mentions="item.mentions" :directory="directory" /></div>
-                <div v-if="item.error" class="messageError" role="alert">{{ item.error }}</div>
+                <div v-if="item.error" class="messageError" :class="{ messageStopped: item.stopped }" :role="item.stopped ? 'status' : 'alert'">{{ item.error }}</div>
+                </template>
               </div>
             </template>
           </chat-item>
-          <div v-if="!item.streaming" class="messageActions">
+          <div v-if="!item.streaming && !isInternalNote(item)" class="messageActions">
             <template v-if="editingId === item.id">
               <el-button text size="small" :disabled="busy || deletingId !== undefined || voiceActive" @click="emit('cancelEdit')"><icon-x :size="14" />取消</el-button>
               <span class="editingHint">正在下方编辑</span>
@@ -88,9 +92,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onUpdated, ref, watch, type ComponentPublicInstance } from "vue";
 import { defaultRangeExtractor, observeElementRect, useVirtualizer } from "@tanstack/vue-virtual";
-import { IconArrowDown, IconArrowFork, IconArrowUpRight, IconAtom, IconChevronDown, IconChevronRight, IconCopy, IconCornerDownRight, IconMovie, IconPencil, IconPhoto, IconTrash, IconUsersGroup, IconVector, IconX } from "@tabler/icons-vue";
+import { IconArrowDown, IconArrowFork, IconArrowUpRight, IconAtom, IconChevronDown, IconChevronRight, IconCircleCheck, IconCopy, IconCornerDownRight, IconMovie, IconPencil, IconPhoto, IconTrash, IconUsersGroup, IconVector, IconX } from "@tabler/icons-vue";
 import {windowsInternalAlpha} from "@toonflow/assets/productBrand";
 import logoUrl from "@toonflow/assets/evideoLogo.svg";
+import { productDisplayName } from "@/lib/productIdentity";
 import browserPanel from "@toonflow/tool-browser/panel";
 import { isBrowserTool } from "@toonflow/tool-browser/client";
 import type { AgentToolCall } from "@toonflow/server/agent/types";
@@ -108,7 +113,12 @@ import "tdesign-vue-next/es/style/index.css";
 import "@tdesign-vue-next/chat/es/style/index.css";
 
 const props = defineProps<{ messages: AgentMessage[]; directory?: string; active: boolean; disabled: boolean; locked: boolean; busy: boolean; remoteRunning: boolean; compacting: boolean; editingId?: string; deletingId?: string; branchingId?: string; voiceActive: boolean }>();
+const productName = productDisplayName();
 const emit = defineEmits<{ fillPrompt: [prompt: string]; copy: [content: string]; edit: [message: AgentMessage]; branch: [message: AgentMessage]; delete: [message: AgentMessage]; cancelEdit: []; planApproved: [planId: string] }>();
+// 计划卡确认触发的内部执行指令不是用户发言：只显示一行系统提示，不展示指令原文，也不提供编辑/删除/分支动作。
+function isInternalNote(message: AgentMessage) {
+  return message.role === "user" && message.origin === "planConfirmation";
+}
 const browserMessages = computed(() => {
   const groups = new Map<string, { id: string; tools: AgentToolCall[] }>();
   const taskIds = new Map<string, string>();
@@ -403,6 +413,16 @@ const welcomeSuggestions = [
         line-height: 18px;
       }
 
+      .internalNote {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        color: var(--el-text-color-secondary);
+        font-size: 12px;
+        line-height: 18px;
+      }
+
       .messageReasoning {
         padding-top: 0;
 
@@ -454,6 +474,10 @@ const welcomeSuggestions = [
       .messageError {
         color: var(--el-color-danger);
         font-size: 12px;
+      }
+
+      .messageStopped {
+        color: var(--el-text-color-secondary);
       }
 
       .reportHeader {

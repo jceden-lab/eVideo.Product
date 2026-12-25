@@ -150,6 +150,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watchEffect } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import {
   IconSun,
   IconMoon,
@@ -184,12 +185,12 @@ watchEffect(() => {
   radius.value = uiSettings.value.radius;
 });
 
-const themes = [
-  { value:"studio",label:"创作室",description:windowsInternalAlpha ? "默认浅色工作区" : "专注创作的工作区配色",icon:IconDeviceDesktop },
-  { value: "light", label: "浅色", description: "明亮清晰", icon: IconSun },
-  { value: "dark", label: "深色", description: "沉浸创作", icon: IconMoon },
-  { value: "system", label: "跟随系统", description: "自动切换", icon: IconDeviceDesktop },
-];
+const themes = computed(() => [
+  { value:"studio",label:translate("创作室"),description:windowsInternalAlpha ? translate("默认浅色工作区") : translate("专注创作的工作区配色"),icon:IconDeviceDesktop },
+  { value: "light", label: translate("浅色"), description: translate("明亮清晰"), icon: IconSun },
+  { value: "dark", label: translate("深色"), description: translate("沉浸创作"), icon: IconMoon },
+  { value: "system", label: translate("跟随系统"), description: translate("自动切换"), icon: IconDeviceDesktop },
+]);
 const legacyColors = [
   { value: "#409eff", label: "天空蓝" },
   { value: "#6366f1", label: "鸢尾紫" },

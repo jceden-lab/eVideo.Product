@@ -1,0 +1,9 @@
+bun test v1.3.13 (bf2e2cec)
+
+verification\desktopLicenseGateway.test.ts:
+(pass) 本机入口拦截：受限状态拒绝项目写入、生成、渲染与 Agent 操作（无副作用），只读浏览与本机握手仍可用 [62.00ms]
+(pass) Windows 内测网关分流：app 与 pass 入口都经过授权判断，forbidden 路径保持原有拒绝文案 [16.00ms]
+
+ 2 pass
+ 0 fail
+Ran 2 tests across 1 file. [1300.00ms]

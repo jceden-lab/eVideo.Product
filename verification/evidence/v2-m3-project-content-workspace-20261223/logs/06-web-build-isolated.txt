@@ -1,0 +1,41 @@
+（仅保留构建摘要；逐文件产物清单见构建输出，输出目录为隔离临时目录 <TEMP>/evideo-m3-web-build）
+<TEMP>/evideo-m3-web-build/assets/home-U15cedZg.js                            105.57 kB │ gzip:    39.47 kB
+<TEMP>/evideo-m3-web-build/assets/swimlanes-42K2YHIH-DC2nqz4o.js              111.14 kB │ gzip:    38.02 kB
+<TEMP>/evideo-m3-web-build/assets/php-m5Ug_San.js                             113.08 kB │ gzip:    28.85 kB
+<TEMP>/evideo-m3-web-build/assets/sequenceDiagram-WJ2MYXX4-BCJMagLo.js        115.74 kB │ gzip:    30.58 kB
+<TEMP>/evideo-m3-web-build/assets/formCreate-Dkhcyn-G.js                      128.03 kB │ gzip:    40.41 kB
+<TEMP>/evideo-m3-web-build/assets/mdx-DQZ5AkYe.js                             136.10 kB │ gzip:    23.54 kB
+<TEMP>/evideo-m3-web-build/assets/mobileConnect-CP8QqLSs.js                   144.08 kB │ gzip:    53.35 kB
+<TEMP>/evideo-m3-web-build/assets/architectureDiagram-5GKGNRK7-COaENGAx.js    148.90 kB │ gzip:    41.12 kB
+<TEMP>/evideo-m3-web-build/assets/javascript-DcMHgNcu.js                      174.89 kB │ gzip:    16.68 kB
+<TEMP>/evideo-m3-web-build/assets/tsx-DvWhG4dC.js                             175.60 kB │ gzip:    16.68 kB
+<TEMP>/evideo-m3-web-build/assets/jsx-BUUYi3qs.js                             177.85 kB │ gzip:    16.77 kB
+<TEMP>/evideo-m3-web-build/assets/typescript-BTGs5etX.js                      181.14 kB │ gzip:    16.29 kB
+<TEMP>/evideo-m3-web-build/assets/angular-ts-ocjSXnvf.js                      183.73 kB │ gzip:    16.78 kB
+<TEMP>/evideo-m3-web-build/assets/vue-vine-By_xyXdL.js                        190.05 kB │ gzip:    18.07 kB
+<TEMP>/evideo-m3-web-build/assets/index-DtR6CVry.js                           209.59 kB │ gzip:    64.30 kB
+<TEMP>/evideo-m3-web-build/assets/chunk-DU6HZSFF-BLrWQTCE.js                  235.61 kB │ gzip:    38.23 kB
+<TEMP>/evideo-m3-web-build/assets/katex--I9wbx8F.js                           258.95 kB │ gzip:    77.50 kB
+<TEMP>/evideo-m3-web-build/assets/es-CbPV775A.js                              262.45 kB │ gzip:    86.20 kB
+<TEMP>/evideo-m3-web-build/assets/document-B-txCSHu.js                        290.29 kB │ gzip:    69.81 kB
+<TEMP>/evideo-m3-web-build/assets/cytoscape.esm-Yq6u8L66.js                   434.85 kB │ gzip:   137.78 kB
+<TEMP>/evideo-m3-web-build/assets/messageMarkdown-B2Q3bWCf.js                 449.30 kB │ gzip:   142.07 kB
+<TEMP>/evideo-m3-web-build/assets/account-DNv9SR6S.js                         574.68 kB │ gzip:   194.26 kB
+<TEMP>/evideo-m3-web-build/assets/wasm-BnjxR4X6.js                            622.32 kB │ gzip:   232.09 kB
+<TEMP>/evideo-m3-web-build/assets/assetLibrary-UJh7CHDs.js                    625.46 kB │ gzip:   187.79 kB
+<TEMP>/evideo-m3-web-build/assets/chunk-FOHPRMQF-DzxwRta7.js                  662.10 kB │ gzip:   143.16 kB
+<TEMP>/evideo-m3-web-build/assets/dist-CCQbgoJ7.js                            688.12 kB │ gzip:   212.61 kB
+<TEMP>/evideo-m3-web-build/assets/cpp-Ct9pQPqT.js                             785.46 kB │ gzip:    58.22 kB
+<TEMP>/evideo-m3-web-build/assets/loadNodeComponent-D4SNm8yg.js               807.28 kB │ gzip:   209.18 kB
+<TEMP>/evideo-m3-web-build/assets/replyStream-_SphJVwF.js                     985.95 kB │ gzip:   308.74 kB
+<TEMP>/evideo-m3-web-build/assets/projectCamera-CSUMGowJ.js                 1,090.76 kB │ gzip:   327.98 kB
+<TEMP>/evideo-m3-web-build/assets/dist-CsyB0UlE.js                          1,590.43 kB │ gzip:   490.02 kB
+<TEMP>/evideo-m3-web-build/assets/workspace-DKxCW-MU.js                     4,632.17 kB │ gzip: 1,322.49 kB
+<TEMP>/evideo-m3-web-build/assets/vue-tDbRCEmJ.js                           9,602.89 kB │ gzip: 2,480.38 kB
+
+✓ built in 9.62s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

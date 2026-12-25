@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-24",
+  "environment": "developer-machine (Windows x64), isolated TEMP + loopback + synthetic inputs; no real model calls",
+  "bun": "1.4.4",
+  "tests": {
+    "controlledModelSafety": {
+      "fail": 0,
+      "pass": 13
+    },
+    "klingVideo45": {
+      "fail": 0,
+      "pass": 8
+    },
+    "happywanVideo": {
+      "fail": 0,
+      "pass": 11
+    },
+    "rr14RealCapabilityClosure": {
+      "fail": 0,
+      "pass": 8
+    },
+    "m1RealChatAgent": {
+      "fail": 0,
+      "pass": 6
+    },
+    "m2PlanCardProductization": {
+      "fail": 0,
+      "pass": 5
+    },
+    "modelCatalogA1": {
+      "fail": 0,
+      "pass": 19
+    },
+    "modelCatalogV2": {
+      "fail": 0,
+      "pass": 10
+    },
+    "realModelAcceptance04ChatV2": {
+      "fail": 0,
+      "pass": 6
+    },
+    "nodePolicyTests": {
+      "fail": 0,
+      "pass": 13
+    }
+  },
+  "checks": {
+    "typecheckServer": "exit 0",
+    "typecheckWeb": "exit 0",
+    "typecheckDesktop": "exit 0",
+    "webBuildIsolated": {
+      "exit": 0,
+      "files": 1152,
+      "bytes": 36380822
+    }
+  },
+  "realModelCalls": "none",
+  "realCredentialsUsed": "none",
+  "capabilitiesMarkedRealE2eVerified": []
+}

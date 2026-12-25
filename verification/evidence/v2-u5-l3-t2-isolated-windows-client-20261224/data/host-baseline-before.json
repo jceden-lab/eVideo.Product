@@ -1,0 +1,375 @@
+{
+  "capturedAt": "2026-12-24T08:25:32.9955534Z",
+  "phase": "before",
+  "host": {
+    "computerName": "CCTVNULL",
+    "userName": "love_",
+    "isAdmin": true,
+    "osCaption": "Microsoft Windows 11 专业版",
+    "osVersion": "10.0.26300",
+    "osBuild": "26300",
+    "lastBootUtc": "2026-12-21T05:31:52.5009350Z"
+  },
+  "git": {
+    "branch": "V1.0.0.0_dev",
+    "head": "aeab5405adaf485846fe57a980b515734db00d8e",
+    "statusLineCount": 250,
+    "trackedChangedCount": 124,
+    "untrackedCount": 126,
+    "porcelainSha256": "16daaadd4affe51926ae7d82b76c0bb5954a88126216f8ba64de86886e6fd83e",
+    "untrackedTop": [
+      "docs/eVideoV2M1RealLlmCreativeAgentReport.md",
+      "docs/eVideoV2M2PlanCardProductizationReport.md",
+      "docs/eVideoV2M3ProjectContentWorkspaceReport.md",
+      "docs/eVideoV2M5AcceptanceDefectClosureReport.md",
+      "docs/eVideoV2M5DesktopAcceptanceChecklist.md",
+      "docs/eVideoV2M5OwnerAcceptanceRecord.md",
+      "docs/eVideoV2M5RealDesktopRetestReport.md",
+      "docs/eVideoV2M5Retest10_7Supplement.md",
+      "docs/eVideoV2ProductMaturityBaseline.md",
+      "docs/eVideoV2ProductMaturityM4Report.md",
+      "docs/eVideoV2ProductMaturityM5Plan.md",
+      "docs/eVideoV2RealModelCapabilityMatrix.md",
+      "docs/eVideoV2ReleaseReadinessInventory.md",
+      "docs/eVideoV2U2LicenseServiceImplementationReport.md",
+      "docs/eVideoV2U3DesktopLicenseIntegrationReport.md",
+      "docs/eVideoV2U4LocalServerLicenseEnforcementReport.md",
+      "docs/eVideoV2U5DeploymentReadinessReport.md",
+      "docs/eVideoV2U5L1InternalTestLicenseOperations.md",
+      "docs/eVideoV2U5L2LocalDesktopAcceptanceReport.md",
+      "docs/modelCatalogAclDefaultRootFixReport.md"
+    ]
+  },
+  "services": {
+    "lanInstance": {
+      "pid": 46032,
+      "exists": true,
+      "startTime": "2026-12-24T08:12:17.8992590Z",
+      "processName": "bun",
+      "executablePath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+      "creationDateUtc": "2026-12-24T08:12:17.8992590Z"
+    },
+    "loopbackInstance": {
+      "pid": 9544,
+      "exists": true,
+      "startTime": "2026-12-23T07:34:14.4412333Z",
+      "processName": "bun",
+      "executablePath": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe",
+      "commandLine": "\"D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe\" \"E:\\Project_ED\\AI.Private\\eVideo.Workspace\\projects\\eVideo.Product\\toonflow\\apps\\licenseServer\\src\\index.ts\" ",
+      "creationDateUtc": "2026-12-23T07:34:14.4412330Z"
+    }
+  },
+  "listeners8443_8092": [
+    {
+      "localAddress": "127.0.0.1",
+      "localPort": 8092,
+      "owningProcess": 9544
+    },
+    {
+      "localAddress": "192.168.2.90",
+      "localPort": 8443,
+      "owningProcess": 46032
+    }
+  ],
+  "hostHealthViaLan": {
+    "plain": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": null,
+      "body": "000",
+      "exitCode": 35,
+      "curlArgs": ""
+    },
+    "sslNoRevoke": {
+      "url": "https://192.168.2.90:8443/api/license/health",
+      "status": 200,
+      "body": "{\"code\":200,\"data\":{\"status\":\"ok\"},\"message\":\"成功\"}\r",
+      "exitCode": 0,
+      "curlArgs": "--ssl-no-revoke"
+    }
+  },
+  "hostTrustStore": {
+    "currentUserRootCount": 62,
+    "currentUserRootHasCa": true,
+    "currentUserRootCaThumbprint": "63654FF4724475C91A783B2D64F110CB42090552",
+    "machineRootCount": 55,
+    "machineRootHasCa": false
+  },
+  "hostEnv": {
+    "user_NODE_USE_SYSTEM_CA": "1",
+    "machine_NODE_USE_SYSTEM_CA": null,
+    "user_NODE_EXTRA_CA_CERTS": null,
+    "machine_NODE_EXTRA_CA_CERTS": null,
+    "user_NODE_TLS_REJECT_UNAUTHORIZED": null,
+    "machine_NODE_TLS_REJECT_UNAUTHORIZED": null,
+    "user_EV_LICENSE_SERVICE_URL": null,
+    "machine_EV_LICENSE_SERVICE_URL": null
+  },
+  "firewallProfiles": [
+    {
+      "name": "Domain",
+      "enabled": "False"
+    },
+    {
+      "name": "Private",
+      "enabled": "False"
+    },
+    {
+      "name": "Public",
+      "enabled": "False"
+    }
+  ],
+  "hostIpv4": [
+    {
+      "interfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "ipAddress": "172.17.224.1",
+      "prefixLength": 20
+    },
+    {
+      "interfaceAlias": "vEthernet (Default Switch)",
+      "ipAddress": "172.23.32.1",
+      "prefixLength": 20
+    },
+    {
+      "interfaceAlias": "以太网",
+      "ipAddress": "192.168.2.90",
+      "prefixLength": 24
+    }
+  ],
+  "hostDnsClientServers": [
+    {
+      "interfaceAlias": "WLAN",
+      "servers": [
+        "192.168.6.209",
+        "119.29.29.29"
+      ]
+    },
+    {
+      "interfaceAlias": "以太网",
+      "servers": [
+        "192.168.6.209",
+        "119.29.29.29"
+      ]
+    }
+  ],
+  "hostsFileSha256": "cf386cbe17b349a46af2c3d2ecbfcb156b3d0e2c8fe3dfe780a4015bd91dbcda",
+  "caDirectoryFiles": [
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "ca.key",
+      "bytes": 1736,
+      "mtimeUtc": "2026-12-24T06:29:36.7682519Z",
+      "note": "private-key-file: metadata-only (never read)"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "ca.pem",
+      "bytes": 1224,
+      "mtimeUtc": "2026-12-24T06:29:36.7712473Z",
+      "sha256": "f87b8962c79331967e0e85d34ec3b3815aa43b9d521d77be0905cdc9c8ae2b91"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "ca.srl",
+      "bytes": 42,
+      "mtimeUtc": "2026-12-24T06:29:36.9538701Z"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "leaf-ext.cnf",
+      "bytes": 203,
+      "mtimeUtc": "2026-12-24T06:29:36.8542432Z"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "leaf.csr",
+      "bytes": 936,
+      "mtimeUtc": "2026-12-24T06:29:36.9306763Z"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "leaf.key",
+      "bytes": 1732,
+      "mtimeUtc": "2026-12-24T06:29:36.9286822Z",
+      "note": "private-key-file: metadata-only (never read)"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "leaf.pem",
+      "bytes": 1266,
+      "mtimeUtc": "2026-12-24T06:29:36.9558775Z",
+      "sha256": "95e5dd4495324f6c617c6cbb5e8721d089e8f75d6838721d7d21d598bdc917d4"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "untrusted-ca.key",
+      "bytes": 1732,
+      "mtimeUtc": "2026-12-24T06:29:36.8412518Z",
+      "note": "private-key-file: metadata-only (never read)"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsPreflight-20261224",
+      "name": "untrusted-ca.pem",
+      "bytes": 1232,
+      "mtimeUtc": "2026-12-24T06:29:36.8447876Z",
+      "sha256": "cd513ab9adef89bc9aa2b06a0f3f89b0608e6a3ed4ef4c2c57cdadfd92fedbbe"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+      "name": "ca.srl",
+      "bytes": 42,
+      "mtimeUtc": "2026-12-24T08:12:04.3406502Z"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+      "name": "lan-leaf.csr",
+      "bytes": 948,
+      "mtimeUtc": "2026-12-24T08:12:04.3064338Z"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+      "name": "lan-leaf.key",
+      "bytes": 1732,
+      "mtimeUtc": "2026-12-24T08:12:04.3044402Z",
+      "note": "private-key-file: metadata-only (never read)"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+      "name": "lan-leaf.pem",
+      "bytes": 1286,
+      "mtimeUtc": "2026-12-24T08:12:04.3416688Z",
+      "sha256": "e81b7ddc13e959a33369dbcd2ee103c934048041f3a9a9f4b6b93bb8086569d3"
+    },
+    {
+      "dir": "C:\\ProgramData\\eVideo\\LicenseTlsInternalTestLan-20261224",
+      "name": "leaf-ext.cnf",
+      "bytes": 220,
+      "mtimeUtc": "2026-12-24T08:12:04.2669598Z"
+    }
+  ],
+  "licenseDataDirFiles": [
+    {
+      "name": "license.sqlite",
+      "bytes": 110592,
+      "mtimeUtc": "2026-12-24T06:34:26.9007045Z",
+      "sha256": null,
+      "hashNote": "file-in-use-by-running-service (metadata only; see data/db-inspection-*.json for copy hashes)"
+    },
+    {
+      "name": "license.sqlite-shm",
+      "bytes": 32768,
+      "mtimeUtc": "2026-12-24T08:12:18.1568928Z",
+      "sha256": null,
+      "hashNote": "file-in-use-by-running-service (metadata only; see data/db-inspection-*.json for copy hashes)"
+    },
+    {
+      "name": "license.sqlite-wal",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-24T08:12:18.1558924Z",
+      "sha256": null,
+      "hashNote": "file-in-use-by-running-service (metadata only; see data/db-inspection-*.json for copy hashes)"
+    },
+    {
+      "name": "server.pid.json",
+      "bytes": 621,
+      "mtimeUtc": "2026-12-24T08:12:18.5135561Z"
+    }
+  ],
+  "licenseDataDirLogs": [
+    {
+      "name": "server-20261224-143426.stderr.log",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-24T06:34:26.9237124Z"
+    },
+    {
+      "name": "server-20261224-143426.stdout.log",
+      "bytes": 201,
+      "mtimeUtc": "2026-12-24T06:34:27.2253956Z"
+    },
+    {
+      "name": "server-20261224-155926.stderr.log",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-24T07:59:26.4916668Z"
+    },
+    {
+      "name": "server-20261224-155926.stdout.log",
+      "bytes": 201,
+      "mtimeUtc": "2026-12-24T07:59:26.7985864Z"
+    },
+    {
+      "name": "server-20261224-161217.stderr.log",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-24T08:12:17.8978601Z"
+    },
+    {
+      "name": "server-20261224-161217.stdout.log",
+      "bytes": 204,
+      "mtimeUtc": "2026-12-24T08:12:18.1728056Z"
+    }
+  ],
+  "windowsSandbox": {
+    "exePresent": true,
+    "clientExePresent": true,
+    "localAppDataSandboxDirExists": false,
+    "processes": [
+      {
+        "id": 5460,
+        "name": "vmcompute"
+      }
+    ]
+  },
+  "hypervVms": [
+    {
+      "name": "eVideoA2Offline-20261208",
+      "state": "Off",
+      "generation": 2,
+      "memoryAssigned": 0
+    }
+  ],
+  "stagingDirExists": true,
+  "evidenceDirNames": [
+    "a2-creative-plan-v2-ui-20261217",
+    "creative-agent-acceptance-20261216",
+    "editing-c2-20261217",
+    "editing-c3-20261217",
+    "m0-migration-fix-20261218",
+    "phase2-e2e-20261217",
+    "v2-m1-real-llm-creative-agent-20261223",
+    "v2-m2-plan-card-productization-20261223",
+    "v2-m3-project-content-workspace-20261223",
+    "v2-m5-defect-closure-20261223",
+    "v2-m5-final-retest-10-7-20261224",
+    "v2-m5-product-maturity-20261223",
+    "v2-m5-real-desktop-acceptance-20261223",
+    "v2-m5-real-desktop-retest-20261223",
+    "v2-m5-tour-resume-20261223",
+    "v2-modelcatalog-acl-default-root-fix-20261223",
+    "v2-r2-controlled-model-safety-20261218",
+    "v2-r3-data-path-fix-20261221",
+    "v2-r3-minimal-isolation-20261221",
+    "v2-r3-windows-installation-20261221",
+    "v2-r3-windows-sandbox-acceptance-20261221",
+    "v2-r3-windows-sandbox-run-20261221",
+    "v2-r3a-product-identity-20261218",
+    "v2-rr14-real-capability-closure-20261224",
+    "v2-rr14b-model-config-ui-20261224",
+    "v2-rr30-32-33-pre-release-closure-20261224",
+    "v2-u2-license-service-20261222",
+    "v2-u3-desktop-license-20261222",
+    "v2-u3-desktop-license-acceptance-20261222",
+    "v2-u4-local-server-license-20261222",
+    "v2-u4-plugin-server-gateway-20261222",
+    "v2-u5-2-engineering-gap-closure-20261223",
+    "v2-u5-l1-internal-license-test-readiness-20261223",
+    "v2-u5-l2-desktop-dev-launch-fix-20261223",
+    "v2-u5-l2-local-desktop-acceptance-20261223",
+    "v2-u5-l3-t0-local-https-20261224",
+    "v2-u5-l3-t1c-t2-20261224",
+    "v2-u5-l3-t2-isolated-windows-client-20261224",
+    "v2-u5-l3a-builtin-https-20261224",
+    "wp05-kling45-20261217",
+    "wp05-real-media-acceptance-20261217",
+    "wp06-prompt-skill-20261217",
+    "wp07-verifiable-tools-20261217"
+  ]
+}

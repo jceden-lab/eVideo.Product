@@ -1,0 +1,76 @@
+{
+  "method": "真实 Windows 桌面 UI 操作（WebView2 可访问树 + 截图），每次重启都是新的随机回环端口；状态从隔离的 acc\\serverdata\\settings.json 只读核对",
+  "observations": [
+    {
+      "id": "D-01-1",
+      "scenario": "全新空工程（只有 project.json 与 画布1.json，没有 assets/videos）第一次登记本机视频",
+      "steps": "首页选空文件夹 dc-empty → 打开画布 → 项目内容 → 素材 → 登记本机视频 → 选择视频文件… → acc\\media\\旅行.mp4（合成 40 KB）→ 登记为项目素材",
+      "result": "PASS",
+      "observed": "素材列表出现「旅行.mp4 视频」并自动选中，详情显示「原始素材」；磁盘出现 assets\\videos\\旅行.mp4（40976 字节）；project.json 新增 assets[0] = { kind: video, mimeType: video/mp4, path: assets/videos/旅行.mp4, origin: original, sha256: e42900a63481b677c6794ef5dc8e0155875f08c5408aa980ca4de249a887e40c }；sha256 与磁盘文件哈希一致",
+      "wasBefore": "第一轮验收 4.2 FAIL：服务端 realpath ENOENT，界面提示「找不到这个文件或文件夹…」"
+    },
+    {
+      "id": "D-01-2",
+      "scenario": "同名文件再次登记（同名递增策略）",
+      "steps": "再次 登记本机视频 → 选择同一个 旅行.mp4 → 登记为项目素材",
+      "result": "PASS",
+      "observed": "新素材为「旅行-2.mp4 视频」，原件 旅行.mp4 仍在且未被覆盖；两个素材都出现在素材列表"
+    },
+    {
+      "id": "D-02-1",
+      "scenario": "导览完成后重启不再自动播放",
+      "steps": "首次启动 → home 导览自动出现 → 4 步点完后点「完成」→ 结束进程 → 重启",
+      "result": "PASS",
+      "observed": "重启（新端口）后首页不再出现 home 导览；设备级存储 home.completedRevision=1"
+    },
+    {
+      "id": "D-02-2",
+      "scenario": "首页最近使用文件夹记忆跨进程恢复",
+      "steps": "首页选择 acc\\workspaces\\dc-empty → 结束进程 → 重启",
+      "result": "PASS",
+      "observed": "重启后首页直接显示已选文件夹 dc-empty（不再显示「还没有选择项目文件夹」），「打开画布」可用；settings.stores['evideo.home.directory.v1'] 保存该路径"
+    },
+    {
+      "id": "D-02-3",
+      "scenario": "导览中途异常终止后重启恢复到原步骤",
+      "steps": "进入工作区 → workspace 导览自动出现（1/5）→ 点「下一步」到 2/5「内容详情与下一步」→ 强制结束进程（未点完成/跳过）→ 重启 → 再次打开同一项目",
+      "result": "PASS",
+      "observed": "重启后 workspace 导览从 2/5「内容详情与下一步」继续（不是从 1/5 重新开始）；强制结束前 settings.stores 里确有 progress{stepId:detail, stepIndex:1}；恢复后没有残留遮罩/inert"
+    },
+    {
+      "id": "D-02-4",
+      "scenario": "导览跳过后重启不再自动播放",
+      "steps": "恢复后点「跳过本次导览」→ 结束进程 → 重启 → 打开同一项目进入工作区",
+      "result": "PASS",
+      "observed": "重启后 home 与 workspace 导览都不再自动出现；设备级存储 workspace.skippedRevision=1 且 progress 已清除"
+    },
+    {
+      "id": "D-02-5",
+      "scenario": "手动重播不破坏既有完成/跳过记录",
+      "steps": "画布视图 → 帮助 → 新手导览 → 「新手导览 · 首次进入」→ 走完 4 步并点「完成」",
+      "result": "PASS",
+      "observed": "重播开始时 manualReplays 0→1，completedRevision/skippedRevision/autoShownRevision 均不变，且手动重播不写 progress；完成后 completedRevision 仍为 1、workspace.skippedRevision 仍为 1"
+    },
+    {
+      "id": "D-02-6",
+      "scenario": "恢复目标不可见时的安全回退",
+      "steps": "本轮未在真实桌面构造（需要让记录的恢复步骤目标消失而起始步骤仍可见）",
+      "result": "NOT TESTED (desktop) / 已由自动化测试覆盖",
+      "observed": "verification/m5DefectClosure.test.ts 覆盖 decideAutoStart 的 fallback 与 not-ready 分支（旧行为未改）"
+    },
+    {
+      "id": "D-03-1",
+      "scenario": "同时缺少项目文件夹与对话模型",
+      "steps": "全新隔离配置打开首页（未选文件夹、无可用对话模型）",
+      "result": "PASS",
+      "observed": "两条原因同时可见：「还没有选择项目文件夹…」+「选择项目文件夹」与「还没有可用的对话模型…」+「前往模型设置」；选中文件夹后只剩模型原因（各自独立显示）"
+    },
+    {
+      "id": "D-04/D-05/D-07",
+      "scenario": "计划卡刷新 / 停止生成 / 首页需求送达",
+      "steps": "本轮真实桌面未配置对话模型（D-01/D-02 不需要模型），因此未在桌面复测这三项",
+      "result": "NOT TESTED (desktop)",
+      "observed": "自动化测试覆盖：D-04 计划替代信号与卡片重读、D-05 两种停止路径的会话落盘语义、D-07 待送达需求时暂缓导览 + 面板被收起时不降级为失败"
+    }
+  ]
+}

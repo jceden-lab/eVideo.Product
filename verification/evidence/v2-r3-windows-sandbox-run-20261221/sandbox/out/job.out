@@ -1,0 +1,8 @@
+﻿[14:48:09.589] JOB12 final state: begin
+[14:48:09.725] copied app log v2 bytes=430
+[14:48:09.729] copied project.json bytes=350
+[14:48:09.733] final: v1IdentityOk=False v2IdentityOk=True v1Port= v2Port=52288
+[14:48:09.740] final: v1UninstallKeyExists=False v2UninstallKeyExists=True desktop=[desktop.ini, eVideo V2.lnk, Microsoft Edge.lnk]
+[14:48:09.747] final: v1DataFiles=70 v2ProtectedFiles=4 v2NsFiles=66
+[14:48:09.751] JOB12 DONE
+

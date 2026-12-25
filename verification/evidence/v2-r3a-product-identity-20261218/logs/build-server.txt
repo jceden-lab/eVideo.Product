@@ -1,0 +1,15 @@
+$ bun scripts/build.ts
+$ bun scripts/build.ts
+MCP 已构建到 E:\Project_ED\AI.Private\eVideo.Workspace\projects\eVideo.Product\toonflow\build\mcp
+Bundled 3673 modules in 517ms
+
+  index.js  31.0 MB  (entry point)
+
+Bundled 78 modules in 64ms
+
+  ffmpegWorker.js  112.39 KB  (entry point)
+
+Bundled 1 module in 6ms
+
+  sandboxProcess.js  1.68 KB  (entry point)
+

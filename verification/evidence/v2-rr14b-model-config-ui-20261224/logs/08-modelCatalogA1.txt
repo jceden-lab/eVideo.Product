@@ -1,0 +1,29 @@
+$ (cwd: toonflow/tests/modelCatalogA1) bun test modelCatalogA1.test.ts
+bun test v1.4.4 (38afee6c8)
+
+modelCatalogA1.test.ts:
+(pass) A1 model catalog schema and migration prototype > initializes the v2 authority columns and guards a new database [1.45ms]
+(pass) A1 model catalog schema and migration prototype > migrates synthetic v1 data while preserving IDs, defaults, opaque keys, and cross-connection remote IDs [5.63ms]
+(pass) A1 model catalog schema and migration prototype > does not migrate twice or increase revision on a repeated open [1.98ms]
+(pass) A1 model catalog schema and migration prototype > blocks the old three-column UPDATE and DELETE against a v2 row [1.57ms]
+(pass) A1 model catalog schema and migration prototype > rejects an orphan credential index and leaves the v1 row untouched [0.72ms]
+(pass) A1 model catalog schema and migration prototype > rolls back schema changes when the migration transaction fails after ALTER TABLE [1.15ms]
+(pass) A1 model catalog schema and migration prototype > aborts duplicate source model IDs in one connection without dropping the source row [0.69ms]
+(pass) A1 model catalog schema and migration prototype > allows the same remote model on different connections but rejects it within one connection [1.58ms]
+(pass) A1 model catalog schema and migration prototype > keeps archived connections for history while excluding them from new task resolution [1.52ms]
+(pass) A1 model catalog schema and migration prototype > enforces immutable protocol IDs in the service boundary [0.99ms]
+(pass) A1 model catalog schema and migration prototype > resolves Kling by protocol, capability, and profile without using legacy adapterId [1.19ms]
+(pass) A1 model catalog schema and migration prototype > registers loopback only outside production and labels it synthetic [0.06ms]
+(pass) A1 model catalog schema and migration prototype > keeps synthetic media defaults only in eligible build scopes [0.47ms]
+(pass) A1 model catalog schema and migration prototype > normalizes equivalent endpoints and atomically clears a retained key when the effective target changes [2.86ms]
+(pass) A1 model catalog schema and migration prototype > requires explicit, exact default clearing within one transaction and never auto-replaces the model [2.38ms]
+(pass) A1 model catalog schema and migration prototype > marks higher capability versions read-only or unavailable without deleting raw values [1.06ms]
+(pass) A1 model catalog schema and migration prototype > validates capability settings schema v1 against static profile ranges [1.30ms]
+(pass) A1 model catalog schema and migration prototype > rejects higher schema versions for read and write without altering the row [1.39ms]
+(pass) A1 model catalog schema and migration prototype > rejects credential material in persisted config and execution snapshots [1.53ms]
+
+ 19 pass
+ 0 fail
+ 99 expect() calls
+Ran 19 tests across 1 file. [87.00ms]
+

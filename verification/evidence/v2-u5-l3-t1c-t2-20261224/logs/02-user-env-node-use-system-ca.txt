@@ -1,0 +1,13 @@
+capturedAt: 2026-12-24T15:59:12.8156270+08:00
+--- before (HKCU\Environment NODE_USE_SYSTEM_CA) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- after ---
+HKEY_CURRENT_USER\Environment
+    NODE_USE_SYSTEM_CA    REG_SZ    1
+--- Machine scope ---
+NODE_USE_SYSTEM_CA(Machine) = []
+NODE_EXTRA_CA_CERTS(User) = []
+NODE_EXTRA_CA_CERTS(Machine) = []
+NODE_TLS_REJECT_UNAUTHORIZED(User) = []
+NODE_TLS_REJECT_UNAUTHORIZED(Machine) = []
+SSL_CERT_FILE(User) = []

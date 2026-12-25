@@ -1,0 +1,16 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\licenseInternalTestReadiness.test.ts:
+(pass) U5-L1 WP2 internal-test 配置显式隔离：回环 127.0.0.1:8092、独立绝对数据目录、管理员凭据仍必填 [3.66ms]
+(pass) U5-L1 WP6 Desktop 配置只接受已确认 RFC1918 LAN IPv4 + 显式 HTTPS 测试端口，禁止回环/公网/域名/8092/路径 [1.59ms]
+(pass) U5-L1 WP6 internal-test 发布策略忽略运行时授权地址覆盖，构建记录标识为 V2.0.0 Internal Test Build [43.15ms]
+(pass) U5-L1 WP3 反代白名单与 License Server 实际路由/方法一一对应，管理 API 与 health 不经代理暴露 [1.40ms]
+(pass) U5-L1 WP2/WP4/WP5 所有 PowerShell 部署脚本通过语法解析，且不包含跳过 TLS 或自动生成证书逻辑 [200.91ms]
+(pass) U5-L1 WP5 防火墙脚本只创建/撤销精确命名的窄规则，拒绝 8092、Public/Any 和宽网段 [1.10ms]
+(pass) U5-L1 负责人输入模板与部署模板不含真实 IP、秘密、私钥或管理员凭据 [1.23ms]
+(pass) U5-L1 文档已收口 U5-L 与 U5-P 路线、状态和未执行边界 [3.42ms]
+
+ 8 pass
+ 0 fail
+Ran 8 tests across 1 file. [1066.00ms]
+[exit=0]

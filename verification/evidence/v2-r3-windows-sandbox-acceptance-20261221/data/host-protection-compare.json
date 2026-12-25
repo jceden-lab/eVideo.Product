@@ -1,0 +1,43 @@
+{
+  "comparedAt": "2026-12-21T13:19:04.9576969+08:00",
+  "note": "both sides re-read from the on-disk JSON files; capturedAt excluded",
+  "fields": [
+    {
+      "field": "hostV1InstallDirExists",
+      "identical": true
+    },
+    {
+      "field": "hostV1InstallKeyFiles",
+      "identical": true
+    },
+    {
+      "field": "hostV1UserDataDirExists",
+      "identical": true
+    },
+    {
+      "field": "hostV1UserDataFiles",
+      "identical": true
+    },
+    {
+      "field": "hostV2PathsExist",
+      "identical": true
+    },
+    {
+      "field": "uninstallKeys",
+      "identical": true
+    },
+    {
+      "field": "relatedProcesses",
+      "identical": true
+    },
+    {
+      "field": "gitHead",
+      "identical": true
+    },
+    {
+      "field": "gitBranch",
+      "identical": true
+    }
+  ],
+  "allIdentical": true
+}

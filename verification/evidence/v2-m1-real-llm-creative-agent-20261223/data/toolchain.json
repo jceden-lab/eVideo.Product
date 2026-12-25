@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-23",
+  "bun": {
+    "sha256": "CB1D8E6564E655E49D30CEAD359750A1CBBD12F42651CAA4B62244D7BD93C244",
+    "version": "1.4.4",
+    "matchesPackageManager": true,
+    "path": "D:\\DevHome\\.bun\\versions\\1.4.4\\bun.exe"
+  },
+  "note": "PATH 上的 Bun 1.3.13 未用于本轮",
+  "os": "Windows NT 10.0.26300 x64 (开发机)",
+  "node": "v24.19.0"
+}

@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T08:15:00.862Z",
+  "files": [
+    {
+      "path": "data/certificates-t2.json",
+      "bytes": 4102,
+      "sha256": "970b3aef4cd5810f51638e2f10d0d3ac4c2fa92543f07f6ac41ab4eefdd7cf41"
+    },
+    {
+      "path": "data/environment-after.json",
+      "bytes": 10056,
+      "sha256": "208ec9ffbe6a75fa544f46cd751510c4a649bf610931624da85ad7caecc34f67"
+    },
+    {
+      "path": "data/environment-before.json",
+      "bytes": 8538,
+      "sha256": "305934a4c968e417c178f2cd4e31b9a32d9ce856a25a194435af66f365ad7bd9"
+    },
+    {
+      "path": "data/redaction-scan.json",
+      "bytes": 378,
+      "sha256": "e183e98a01bc191245e0676c43479dd0e27109b3e74e2d2799366f3eb2e568fb"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 12609,
+      "sha256": "cbf71716a961b2a513f3e859bf4b302be17de9fb44e39da4226680f5a0d82242"
+    },
+    {
+      "path": "harness/bunTrustProbe.ts",
+      "bytes": 2093,
+      "sha256": "c121f32ed943cf744798577be8b2aeab460ebcbd97eb3a9848401085107bc8a0"
+    },
+    {
+      "path": "harness/captureEnvironment.ps1",
+      "bytes": 6010,
+      "sha256": "7359e6abb7824af2d9f25ca8ae30fa3fa28b5a1f0e2b2e1ba4bc667648e4b6e3"
+    },
+    {
+      "path": "harness/desktopLicenseFetchProbe.ts",
+      "bytes": 1205,
+      "sha256": "0b65b23b3acf6149723dd83a82d8b4d1642ac88dbdd174cf4f9fee2e8a827ef4"
+    },
+    {
+      "path": "harness/invokeBunProbe.ps1",
+      "bytes": 1476,
+      "sha256": "829903e89f466744d8a2ff8364563a5cf31f019107d4d9974c989752fe3678bd"
+    },
+    {
+      "path": "harness/observeDesktopStartup.ps1",
+      "bytes": 4449,
+      "sha256": "66af36b3747d029f1122dc516046fe7522d5ee440b2a22a01f66e70f5fc2670c"
+    },
+    {
+      "path": "harness/prepareLanCertificate.ps1",
+      "bytes": 7767,
+      "sha256": "1153dc104f56dbeaae33f46fec494718d0a0c14988f539433fe9adc82d3213c4"
+    },
+    {
+      "path": "harness/probeDesktopLauncherEnv.ps1",
+      "bytes": 5374,
+      "sha256": "5dbe80459d49be2929f84bd3938212e5b84278fdad8c38a85e4c4ba5e0b38206"
+    },
+    {
+      "path": "harness/readProcessEnvironment.ps1",
+      "bytes": 4399,
+      "sha256": "c3460cfc0b6c89f818a93b3bd01e69760578f15a6eeab5565e8f82890ad6ec49"
+    },
+    {
+      "path": "harness/redactionScan.ps1",
+      "bytes": 1712,
+      "sha256": "acef6c6b45bc5a4cb4f3480ea31559f1a71b4c58df8f197078e7cf5541e67a32"
+    },
+    {
+      "path": "harness/wrongCaProbe.ts",
+      "bytes": 1530,
+      "sha256": "fbdb831176de8459c4e7705638d89926521777348bf2d087b6c2b50052472d0b"
+    },
+    {
+      "path": "logs/01-trust-store-after-install.txt",
+      "bytes": 831,
+      "sha256": "e06fcdafc6a8139e634087f65f0dbbe956e81b66af35571c80ee5def0c6458d5"
+    },
+    {
+      "path": "logs/02-user-env-node-use-system-ca.txt",
+      "bytes": 495,
+      "sha256": "83cdc5380a686ee82622fdd813398bfc019462f274fa6ff54f224a335255f7f3"
+    },
+    {
+      "path": "logs/03-t1c-lifecycle-start.json",
+      "bytes": 893,
+      "sha256": "9c4bdf136ca2fc26b8ab582189891502f0f258ba0735f502de4566f9aa6721b5"
+    },
+    {
+      "path": "logs/04-bun-probe-no-env.json",
+      "bytes": 569,
+      "sha256": "4212ee788ac9dca73cf4dd57a03f83dec40c74ad449abdee2cb7cb69be731aff"
+    },
+    {
+      "path": "logs/05-bun-probe-system-ca.json",
+      "bytes": 471,
+      "sha256": "356421b10d1892fce562c3b2758f5368cef01042eafc6d2e5fe20eac99358a2e"
+    },
+    {
+      "path": "logs/06-bun-probe-hostname-mismatch.json",
+      "bytes": 699,
+      "sha256": "143ae85b10e96ed223493908520542606c0ffdd7cb3d814ec4d7c9af3dda6609"
+    },
+    {
+      "path": "logs/07-desktop-license-client-probe.json",
+      "bytes": 520,
+      "sha256": "12efe011b007c65e79623d92c15f5cc39aaf2cd793efcad53f3d61225c304194"
+    },
+    {
+      "path": "logs/08-desktop-license-client-probe-no-env.json",
+      "bytes": 385,
+      "sha256": "5eb7ca1b5819d5fc36e8913fbc805957b9888b91e945e4a58c9084c61a33d19b"
+    },
+    {
+      "path": "logs/09-negative-untrusted-leaf-tempdir.txt",
+      "bytes": 63,
+      "sha256": "01c17f8941be5fef29c4d7595fa04dfe894d98603ea802e286d1c8d2aad3968a"
+    },
+    {
+      "path": "logs/10-wrong-ca-negative.jsonl",
+      "bytes": 631,
+      "sha256": "d34bbf60d33681d0498c208aa6b96bcfc0b8a13aee07fb36f9aaf70f5525a116"
+    },
+    {
+      "path": "logs/11-lifecycle-status-health-127-8443.txt",
+      "bytes": 1426,
+      "sha256": "cd62c24a6268c6cfbd58f8dc5cb3efeb05278cb597a022b727d3179e8717ceb2"
+    },
+    {
+      "path": "logs/12-curl-probes.txt",
+      "bytes": 351,
+      "sha256": "9bfc6b35b69e33ba4c4aaf8966d0d4b18de2001f193f60971e7a521b96ba6e13"
+    },
+    {
+      "path": "logs/13-launcher-env-with-user-env/bun-child-process-env.json",
+      "bytes": 492,
+      "sha256": "c3663f032f17e2459ec6182e143913829ab92d29ba5c6249ba63589869e33470"
+    },
+    {
+      "path": "logs/13-launcher-env-with-user-env/launcher-env-probe.json",
+      "bytes": 2468,
+      "sha256": "bec7cc988239720ce354965f54ef930905d2208bd2ee80d87afec07cc920c96d"
+    },
+    {
+      "path": "logs/13-launcher-env-with-user-env/launcher-process-env.json",
+      "bytes": 492,
+      "sha256": "d156090a8c7a59cf665f644e9092ff1d547c62e8917dbc5991c5e6cf03af51e3"
+    },
+    {
+      "path": "logs/14-desktop-startup-observation.json",
+      "bytes": 11192,
+      "sha256": "c361eff5e4f0026e72aa88fb99b9498d01a901cb541301dd1d460393dcf9b5d0"
+    },
+    {
+      "path": "logs/15-desktop-launcher-console-excerpt.txt",
+      "bytes": 1775,
+      "sha256": "921982a863f9dfd40828da0d10f55f2958807307807ead0eb018a24a56046233"
+    },
+    {
+      "path": "logs/16-t1c-lifecycle-stop.json.txt",
+      "bytes": 233,
+      "sha256": "47ca78d65842647ff521f72e10f0fcaab883f324b79ec0efdbedb5b6d7a1099e"
+    },
+    {
+      "path": "logs/17-t2-readonly-preflight.txt",
+      "bytes": 2248,
+      "sha256": "137bbcaa5ecf249a80ee94d594e358b5eea8f3bbd705132ad495a3147340aaf9"
+    },
+    {
+      "path": "logs/18-t2-certificate-preflight.txt",
+      "bytes": 736,
+      "sha256": "db03b1a890fc8f9e4ee8b2ebe58e59da34c1af2c0ed9cca1cebd0f4c8d952b8d"
+    },
+    {
+      "path": "logs/19-t2-lifecycle-start.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/19-t2-lifecycle-start.stdout.txt",
+      "bytes": 894,
+      "sha256": "e92f3c0b7969d74ca09bff3248e9cdcdc76e61dbc4b8c1c1d19aef26050c1d4d"
+    },
+    {
+      "path": "logs/20-t2-lifecycle-status-health.txt",
+      "bytes": 1442,
+      "sha256": "963e586c4fe0812274525b9307ca84d59da150ecedec85361d2a480185c7bfdd"
+    },
+    {
+      "path": "logs/21-t2-lan-curl-probes.txt",
+      "bytes": 2810,
+      "sha256": "a64bfb53b8b288831187a8b5b14f2c041b7d43ba1f2a9278035aacc882863491"
+    },
+    {
+      "path": "logs/22-t2-bun-probe-no-env.json",
+      "bytes": 564,
+      "sha256": "5123622eae294a7c4cc574534541d159094d08bbb29804b171269c81924406f6"
+    },
+    {
+      "path": "logs/23-t2-bun-probe-system-ca.json",
+      "bytes": 477,
+      "sha256": "d86fe02822a962fa36e3e56f194dbf696c1ad4a57ed82a1dff83d79fc737a748"
+    },
+    {
+      "path": "logs/24-t2-desktop-license-client-probe.json",
+      "bytes": 523,
+      "sha256": "d0e7fd59e9cbfbb5521422de8c0c043e292a0ee2efb2b5ec8971dd09654841d8"
+    },
+    {
+      "path": "logs/25-t2-wrong-ca-extra-ca-certs.json",
+      "bytes": 659,
+      "sha256": "c307dc6172f22eeb8255fabf6d75d62335d5922b4b96c5210a4af1b0badb3ab3"
+    },
+    {
+      "path": "logs/26-t2-openssl-sclient.txt",
+      "bytes": 526,
+      "sha256": "9948f3969d957c3ed51873a28f09556edf23ee1b01485caa9596e31560499e5f"
+    },
+    {
+      "path": "logs/27-wsl-nonlocal-source-probe.txt",
+      "bytes": 1234,
+      "sha256": "48cd2ddefd6848860caf4b1a1307a502f5a0e08aa2deaedcceb5744ae2d9e22c"
+    },
+    {
+      "path": "logs/28-database-inspection.json",
+      "bytes": 1156,
+      "sha256": "328625974181d9b132a8df4c971a8dd7fe02456cd5d2bbbe93c9f7bbad85f225"
+    },
+    {
+      "path": "logs/29-startup-launcher-chain-env/bun-child-process-env.json",
+      "bytes": 498,
+      "sha256": "742f31e9b9ff572ba4541dbe5566cf3734a7a43dadfcda2c7c7b8cfe29caa35d"
+    },
+    {
+      "path": "logs/29-startup-launcher-chain-env/launcher-env-probe.json",
+      "bytes": 2997,
+      "sha256": "f9ea8f089956a447b5744c4f18533cb11ba3263985b7f7166fe559470ce563e8"
+    },
+    {
+      "path": "logs/29-startup-launcher-chain-env/launcher-process-env.json",
+      "bytes": 495,
+      "sha256": "12b1d09bb84994511a93a26736a425987ef92abb67a95786bee0e08697059690"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8880,
+      "sha256": "fe0b0a291855216585a87ef3f1a0b33284ec0a9ffa0c54060777d0da2723342c"
+    }
+  ]
+}

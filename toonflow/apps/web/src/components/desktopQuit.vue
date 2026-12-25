@@ -1,8 +1,9 @@
 <template>
   <el-dialog
     :key="requestId"
+    data-tour-keep
     :modelValue="visible"
-    title="退出 eVideo"
+    :title="`退出 ${productName}`"
     width="min(420px, 92vw)"
     alignCenter
     appendToBody
@@ -22,6 +23,9 @@ import {flushActiveWorkspace} from '@/lib/mcpControl';
 import {ElMessage} from 'element-plus';
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { ElButton, ElDialog, type ButtonInstance } from "element-plus";
+import { productDisplayName } from "@/lib/productIdentity";
+
+const productName = productDisplayName();
 
 type QuitMessage = { type: "confirmQuit"; requestId: string; confirmed: boolean } | { type: "quitReady"; ready: boolean } | { type: "quitShown"; requestId: string };
 const hostWindow = window as Window & { __electrobunSendToHost?: (message: QuitMessage) => void };

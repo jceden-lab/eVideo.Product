@@ -1,0 +1,13 @@
+capturedAt: 2026-12-21T13:18:21.9651256+08:00
+host: cctvnull\love_  isAdmin=True
+
+Get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM:
+
+FeatureName     : Containers-DisposableClientVM
+DisplayName     : Windows 沙盒
+State           : Disabled
+RestartRequired : Possible
+RestartNeeded   : False
+
+
+dism /online /get-featureinfo (Restart Required field read via image/API): Possible

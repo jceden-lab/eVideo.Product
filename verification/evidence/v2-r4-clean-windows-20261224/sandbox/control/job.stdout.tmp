@@ -1,0 +1,51 @@
+{
+    "capturedAt":  "2026-12-25T00:33:17.4231685+08:00",
+    "remainingAppProcesses":  [
+
+                              ],
+    "before":  {
+                   "uninstallerExists":  true,
+                   "installRootExists":  true,
+                   "appDirExists":  true,
+                   "desktopShortcut":  true,
+                   "projectFolderExists":  true,
+                   "uninstallRegistryKey":  true,
+                   "projectFolderItems":  [
+
+                                          ],
+                   "userDataFiles":  [
+                                         "user-profile.json 237 2026-12-24T15:51:50.4961886Z",
+                                         "license\\licenseCredentials.json 882 2026-12-24T16:12:40.4723060Z",
+                                         "localModelCatalog\\modelCatalog.sqlite 4096 2026-12-24T15:51:52.3875805Z",
+                                         "localModelCatalog\\modelCatalog.sqlite-shm 32768 2026-12-24T16:12:39.0191426Z",
+                                         "localModelCatalog\\modelCatalog.sqlite-wal 20632 2026-12-24T15:51:54.1260426Z"
+                                     ]
+               },
+    "uninstallExit":  "0",
+    "after":  {
+                  "uninstallerExists":  false,
+                  "installRootItems":  [
+                                           "data",
+                                           "WebView2"
+                                       ],
+                  "modelCatalogRetained":  true,
+                  "installRootExists":  true,
+                  "appDirExists":  false,
+                  "userProfileRetained":  true,
+                  "desktopShortcut":  false,
+                  "projectFolderExists":  true,
+                  "startMenuShortcut":  false,
+                  "uninstallRegistryKey":  false,
+                  "licenseCredentialsRetained":  true,
+                  "projectFolderItems":  [
+
+                                         ],
+                  "userDataFiles":  [
+                                        "user-profile.json 237 2026-12-24T15:51:50.4961886Z",
+                                        "license\\licenseCredentials.json 882 2026-12-24T16:12:40.4723060Z",
+                                        "localModelCatalog\\modelCatalog.sqlite 4096 2026-12-24T15:51:52.3875805Z",
+                                        "localModelCatalog\\modelCatalog.sqlite-shm 32768 2026-12-24T16:12:39.0191426Z",
+                                        "localModelCatalog\\modelCatalog.sqlite-wal 20632 2026-12-24T15:51:54.1260426Z"
+                                    ]
+              }
+}

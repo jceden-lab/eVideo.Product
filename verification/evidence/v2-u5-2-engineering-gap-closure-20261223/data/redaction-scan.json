@@ -1,0 +1,18 @@
+{
+  "scannedAt": "2026-12-23T10:01:17.4885225+08:00",
+  "filesScanned": 48,
+  "excluded": [
+    "evidence-manifest.json",
+    "redaction-scan.json"
+  ],
+  "patterns": {
+    "accessToken": "evat_[A-Za-z0-9_-]{43}",
+    "refreshToken": "evrt_[A-Za-z0-9_-]{43}",
+    "syntheticPassword": "Synthetic-Passw0rd!2026",
+    "adminTokenAssignment": "EV_LICENSE_ADMIN_TOKEN\\s*=\\s*[\"'][^\"']+",
+    "privateKey": "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY",
+    "bearerValue": "Bearer\\s+[A-Za-z0-9._-]{20,}"
+  },
+  "findings": [],
+  "ok": true
+}
