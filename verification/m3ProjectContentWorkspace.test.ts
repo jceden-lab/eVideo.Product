@@ -17,25 +17,25 @@ const dataDirectory = join(root, "data");
 await mkdir(dataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const content = await import("../toonflow/apps/web/src/lib/projectContentModel.ts");
+const content = await import("../product/apps/web/src/lib/projectContentModel.ts");
 
 const {
   setModelExecutionMode,
   syntheticLoopbackConnectionId,
   syntheticLoopbackImageModelId,
-} = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../toonflow/apps/desktop/src/syntheticLoopback.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+} = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../product/apps/desktop/src/syntheticLoopback.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
 const { authorizedLicenseAuthority, cleanupServerLicenseEnforcement } = await import("./serverLicenseTestKit.ts");
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
 
-type CatalogSnapshotV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
-type CatalogChange = import("../toonflow/packages/modelCatalog/catalogOperations.ts").CatalogChange;
-type ModelCatalogV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
-const { applyCatalogChange } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { validateCatalogV2 } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
+type CatalogSnapshotV2 = import("../product/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
+type CatalogChange = import("../product/packages/modelCatalog/catalogOperations.ts").CatalogChange;
+type ModelCatalogV2 = import("../product/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
+const { applyCatalogChange } = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { validateCatalogV2 } = await import("../product/packages/modelCatalog/catalogV2.ts");
 
 const now = 1_800_003_000_000;
 const servers: ReturnType<typeof Bun.serve>[] = [];
@@ -186,7 +186,7 @@ afterAll(async () => {
 });
 
 async function bootApp() {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   const app = await createApp({ webRoot, dataDirectory, productIdentity: createProductIdentity("v2", "2.0.0"), licenseAuthority: authorizedLicenseAuthority() });

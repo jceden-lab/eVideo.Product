@@ -21,33 +21,33 @@ const {
   syntheticLoopbackChatModelId,
   syntheticLoopbackImageModelId,
   syntheticLoopbackVideoModelId,
-} = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { applyCatalogChange } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { validateCatalogV2 } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
-const { resolveAdapter } = await import("../toonflow/packages/modelCatalog/protocolRegistryA1.ts");
+} = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { applyCatalogChange } = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { validateCatalogV2 } = await import("../product/packages/modelCatalog/catalogV2.ts");
+const { resolveAdapter } = await import("../product/packages/modelCatalog/protocolRegistryA1.ts");
 const {
   createLegacyCatalogV1,
   migrateCatalogV1ToV2,
   readCatalogV2,
-} = await import("../toonflow/packages/modelCatalog/migrationA1.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../toonflow/apps/desktop/src/syntheticLoopback.ts");
-const { resolveLocalChatModel } = await import("../toonflow/apps/server/src/utils/ai/chatV2.ts");
-const { getConfiguredModel, streamAi } = await import("../toonflow/apps/server/src/utils/ai/index.ts");
-const { generateMedia } = await import("../toonflow/apps/server/src/utils/media/generation.ts");
+} = await import("../product/packages/modelCatalog/migrationA1.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../product/apps/desktop/src/syntheticLoopback.ts");
+const { resolveLocalChatModel } = await import("../product/apps/server/src/utils/ai/chatV2.ts");
+const { getConfiguredModel, streamAi } = await import("../product/apps/server/src/utils/ai/index.ts");
+const { generateMedia } = await import("../product/apps/server/src/utils/media/generation.ts");
 const {
   listLocalMediaModels,
   testLocalMediaProvider,
-} = await import("../toonflow/apps/server/src/utils/media/localProviders.ts");
-const mediaTasks = await import("../toonflow/apps/server/src/utils/media/tasks.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const { createAgentToolContext } = await import("../toonflow/apps/server/src/agent/tools/index.ts");
-const { getAgentModelConfiguration } = await import("../toonflow/apps/server/src/agent/runtime/model.ts");
+} = await import("../product/apps/server/src/utils/media/localProviders.ts");
+const mediaTasks = await import("../product/apps/server/src/utils/media/tasks.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const { createAgentToolContext } = await import("../product/apps/server/src/agent/tools/index.ts");
+const { getAgentModelConfiguration } = await import("../product/apps/server/src/agent/runtime/model.ts");
 
-type CatalogSnapshotV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
-type CatalogChange = import("../toonflow/packages/modelCatalog/catalogOperations.ts").CatalogChange;
-type ModelCatalogV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
+type CatalogSnapshotV2 = import("../product/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
+type CatalogChange = import("../product/packages/modelCatalog/catalogOperations.ts").CatalogChange;
+type ModelCatalogV2 = import("../product/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
 
 const now = 1_800_001_000_000;
 const counterServers: ReturnType<typeof Bun.serve>[] = [];

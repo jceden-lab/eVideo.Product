@@ -1,6 +1,6 @@
 # eVideo 项目状态
 
-> 更新时间：2026-12-25（本轮 `EVIDEO-V2-PROJECT-BASELINE` 基线固化）｜维护人：项目负责人（AI 只做记录与回写，不代替决策）
+> 更新时间：2026-12-25（`EVIDEO-V2-PROJECT-BASELINE` 基线固化；同日 `EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY` 产品工程目录更名 `toonflow/` → `product/`）｜维护人：项目负责人（AI 只做记录与回写，不代替决策）
 >
 > 本文件回答三个问题：**现在是什么版本、已经有什么、还差什么。** 所有条目都带状态标签，不要把"已规划"读成"已有能力"。
 
@@ -17,11 +17,12 @@
 | 授权环境 | `licenseEnvironment = internal-test`；授权服务 `https://192.168.2.90:8443`；三个内测账号，一账号一租户、每账号最多 2 台设备 |
 | Git 分支 | `V1.0.0.0_dev`（不改名、不 push；远端 `origin` 为 GitHub，本轮未推送） |
 | Git 基线标签 | 本地 annotated tag **`v2.0.0-test-baseline`**（指向本轮最后一个提交，即含全部交付源码与治理文档的提交；只创建本地 tag，未 push） |
-| 交付源码提交 | **`192379d`** `feat(v2): 固化 V2.0.0 测试交付基线…`（Commit 1：`toonflow/` 源码、`verification/` 测试与证据）；`toonflow/` 在该提交后未再改动 |
+| 交付源码提交 | **`192379d`** `feat(v2): 固化 V2.0.0 测试交付基线…`（Commit 1：产品实现源码、`verification/` 测试与证据）；该提交当时目录名为 `toonflow/`，2026-12-25 更名为 `product/`，源码内容未改 |
 | 文档治理提交 | **`b7463d3`** `docs(baseline): 建立项目文档体系与统一入口…`（Commit 2：docs 分区 + 根入口文档） |
 | 工程配置提交 | **`5af0984`** `chore(repo): 明确 .gitignore 的基线保留策略…`（Commit 3） |
 | 基线回填提交 | Commit 4（本文件所在提交，回填上述哈希与 tag 说明）；`git log --oneline -5` 可见全部 |
-| 上游基线 | Toonflow-app（MIT），`toonflow/package.json` 包名与 `bun.lock` 保持上游；工具链锁定 Bun 1.4.4 |
+| 目录更名提交 | `refactor(project): rename toonflow workspace to product`（2026-12-25，`EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY`，本文件所在提交）；详见 [目录更名迁移记录](docs/release/eVideoProductDirectoryRenameRecord.md) |
+| 上游基线 | Toonflow-app（MIT），`product/package.json` 包名与 `bun.lock` 保持上游；工具链锁定 Bun 1.4.4 |
 
 ### 1.1 当前交付安装包
 
@@ -150,3 +151,14 @@ EVIDEO_V2_PROJECT_BASELINE_ESTABLISHED_PENDING_OWNER_REVIEW
 - 本轮完成：Git 固化（4 个提交 + 本地 tag）、仓库与文档结构治理、历史构建产物清理、README / PROJECT_STATUS / CHANGELOG / CONTRIBUTING、路线图索引与进行中清单、AI 协作规范与适用性评估。
 - 本轮未做：任何产品功能与行为变更、版本号变更、安装包重建、正式授权服务与账号操作、push。
 - 下一步由负责人审阅后决定（不自动开始下一阶段开发）。
+
+### 8.1 目录更名（2026-12-25 稍后，`EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY`）
+
+```text
+EVIDEO_V2_PRODUCT_DIRECTORY_IDENTITY_COMPLETE_WITH_LIMITATIONS
+```
+
+- 完成：产品工程目录 `toonflow/` → `product/`（2,670 个受跟踪文件全部识别为重命名，内容哈希逐一相同），同步更新 `.gitignore` / `.gitattributes`、`verification/` 44 个测试/工具与 2 份说明、根入口文档、当前有效的 docs、`product/AGENTS.md` 与授权服务运维脚本路径；新增 [迁移记录](docs/release/eVideoProductDirectoryRenameRecord.md)。
+- 保留：`@toonflow/*` 包名、`TOONFLOW_*` 环境变量、`x-toonflow-*` 请求头、`toonflowCanvas` 等项目/画布格式字段、浏览器存储键、`toonflow://` 协议、`toonflow-mcp` 与上游版权/许可声明——本轮未改任何用户数据格式、安装身份或授权协议。
+- 限制：两个正在运行的内测授权服务实例（PID 9544 / 46032）以 `toonflow\apps\licenseServer` 为工作目录，未停止也未重启（无管理员令牌，且未经批准不得停内测授权服务），因此磁盘上残留空目录 `toonflow\apps\licenseServer`（Git 不跟踪空目录）；两实例仍从旧路径的已加载代码继续服务，需负责人择机用新路径重启；`docs/archive/` 与 `verification/evidence/` 的历史路径引用保持原样。
+- 未做：未改产品功能、版本号、用户数据格式、安装包与正式授权服务配置；未 push；未修改 `v2.0.0-test-baseline` tag。

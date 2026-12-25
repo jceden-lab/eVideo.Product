@@ -64,6 +64,7 @@ docs/
 | [windowsInstallerBeta.md](release/windowsInstallerBeta.md) | Windows 在线/离线安装器、固定下载白名单与一键打包（源码实现说明） |
 | [windowsEnvironment.md](release/windowsEnvironment.md) | 新机运行环境准备步骤 |
 | [eVideoBaselineArtifactCleanupLog.md](release/eVideoBaselineArtifactCleanupLog.md) | 2026-12-25 基线治理的历史构建产物清理记录（路径、大小、判定依据） |
+| [eVideoProductDirectoryRenameRecord.md](release/eVideoProductDirectoryRenameRecord.md) | 2026-12-25 产品工程目录更名 `toonflow/` → `product/` 的迁移记录（原目录与新目录、原因、修改范围、保留的兼容性标识、验证结果、未处理的历史引用） |
 
 版本变更见 [../CHANGELOG.md](../CHANGELOG.md)；交付包与 SHA-256 见 [../PROJECT_STATUS.md](../PROJECT_STATUS.md)。
 
@@ -92,6 +93,8 @@ docs/
 - [archive/v2/](archive/v2/)（19 份）：V2.0 各阶段实施与验收报告 —— M1–M5、U2–U5（含 L1/L2）、A2 UI 冒烟、模型目录 ACL 默认根修复、R3 数据路径根因调查。
 
 > **链接说明**：归档文档按原位置书写相对链接。本次目录治理只迁移位置、不改写历史正文，因此归档文档里指向旧 `docs/<文件名>.md` 的链接可能失效；请以本索引和 [eVideoRoadmapIndex.md](roadmap/eVideoRoadmapIndex.md) 的"原始文档位置"列为准。当前有效文档（product / architecture / development / user / release / roadmap / work-in-progress）之间的链接已按新路径书写。
+>
+> **目录更名说明（2026-12-25）**：产品工程目录 `toonflow/` 已更名为 `product/`。`docs/archive/` 与 `verification/evidence/` 里指向 `../toonflow/...` 的历史链接/路径保持原样、不再有效，请按新目录名理解；当前有效文档中的产品路径已同步为 `product/`。详见 [迁移记录](release/eVideoProductDirectoryRenameRecord.md)。
 
 ## 命名与写作约定
 

@@ -54,14 +54,14 @@ EVIDEO_V2_RR14_CAPABILITY_RESEARCH_COMPLETE_PENDING_OWNER_DECISION
 ### 1.2 并发写入与受保护运行服务
 
 - 最近 90 分钟内无源码写入；最后一次写入是 09:42–09:43 的规划文档（上一轮 `EVIDEO-V2-RELEASE-READINESS-BASELINE-UPDATE`）。本轮开工 10:00，**未发现其他 Codex 会话或开发者正在修改文件**。
-- 受保护运行服务：`bun.exe` PID 9544 运行 `toonflow/apps/licenseServer/src/index.ts`，监听 `127.0.0.1:8092`（U5-L2 授权服务）。**未停止、未重启、未修改、未探测其内部状态。**
+- 受保护运行服务：`bun.exe` PID 9544 运行 `product/apps/licenseServer/src/index.ts`，监听 `127.0.0.1:8092`（U5-L2 授权服务）。**未停止、未重启、未修改、未探测其内部状态。**
 - 其他监听端口（`127.0.0.1:5173` 属其他项目的 vite、`8765` 属外部 python 控制台、`9882/9883` 属企业微信）均与本仓无关，未触碰。
 - 本轮未启动任何桌面应用、未构建、未安装、未写入正式 AppData 或模型目录数据库。
 
 ### 1.3 调查方法与证据边界
 
 - 以 `git grep` + 逐文件阅读沿**真实调用链**追踪（路由 → 业务层 → 适配器 → 出网 → 响应/落盘），不按文件名或类型声明下结论。
-- 本轮实测（只读、只用系统临时目录与回环服务，未出网、未调用真实模型）：用锁定版本 `D:\DevHome\.bun\versions\1.4.4\bun.exe`（bun 1.4.4，与 `toonflow/package.json` 的 `packageManager` 一致）运行
+- 本轮实测（只读、只用系统临时目录与回环服务，未出网、未调用真实模型）：用锁定版本 `D:\DevHome\.bun\versions\1.4.4\bun.exe`（bun 1.4.4，与 `product/package.json` 的 `packageManager` 一致）运行
   - `verification/controlledModelSafety.test.ts` → **13 pass / 0 fail**（14.94s）
   - `verification/klingVideo45.test.ts` → **8 pass / 0 fail**（3.18s）
   - 运行后 `git status --porcelain` 仍为 220 行，未在仓库内产生任何新文件。
@@ -104,7 +104,7 @@ EVIDEO_V2_RR14_CAPABILITY_RESEARCH_COMPLETE_PENDING_OWNER_DECISION
 6. **Mock/Synthetic/Loopback 替代路径**：有。内置回环合成连接 `eVideoSyntheticLoopback`（`openai-completions`，`127.0.0.1:<随机端口>`）提供 `eVideoSyntheticChat`，回复固定文本（`desktop/src/syntheticLoopback.ts:38`）。`projectChatV2` 把它投影为 `executionKind: "synthetic"`；**创作入口的模型选择器会过滤掉 synthetic 模型**（`web/src/stores/settings.ts:296`），但仍留在模型目录里（可见于“默认模型”候选，带“· 本机”标记）。
 7. **能力拦截或错误声明**：受控内测下 `chat` 是唯一被放行的真实能力（`controlledExecution.ts:22`），不构成拦截。合成对话被清除默认（`syntheticLoopback.ts:148-152`），不再作为正式入口默认。
 8. **凭据**：连接级 API Key，DPAPI（`CryptProtectData`，`UI_FORBIDDEN`）加密后存 SQLite `keys` 列；`resolveLocalChatModel` 在进程内解密（`host.readSecret`），仅传给 SDK；缺失/无法解密分别返回 `CHAT_CREDENTIAL_MISSING` / `CHAT_CREDENTIAL_UNAVAILABLE`；目录快照只暴露 `credentialStatus`（`stored`/`unavailable`）。
-9. **自动化测试覆盖**：`verification/m1RealChatAgent.test.ts`（6 例，确定性回环服务）、`verification/controlledModelSafety.test.ts`（第 5、6、12、13 例）、`toonflow/tests/realModelAcceptance04/chatV2.test.ts`（6 例）、`syntheticProtocols.test.ts`（5 例，三协议回环流式）。本轮实测 13/13、8/8 通过（见 1.3）。
+9. **自动化测试覆盖**：`verification/m1RealChatAgent.test.ts`（6 例，确定性回环服务）、`verification/controlledModelSafety.test.ts`（第 5、6、12、13 例）、`product/tests/realModelAcceptance04/chatV2.test.ts`（6 例）、`syntheticProtocols.test.ts`（5 例，三协议回环流式）。本轮实测 13/13、8/8 通过（见 1.3）。
 10. **尚缺少的实施工作**：`openai-responses` / `anthropic-messages` 的真实端点实测；干净机与最终内测包的真实模型验收；真实模型的推理等级/上下文上限为硬编码默认值（`chat.ts:83` 回退 262144/32768，目录不持久化时可能不准）。
 11. **建议纳入首轮内测**：**是**（已具备真实实现，是 `OD-03` 下的核心能力）。
 
@@ -508,11 +508,11 @@ providerDrawer.vue:324 inspect("test"|"discover")
 | `verification/m1RealChatAgent.test.ts` | 6 | 真实对话模型经 Model Catalog 多轮工具调用/确认/持久化（确定性回环服务）、Schema 拒绝、错误处理、“受控内测只放行真实对话能力” | 断言仍是旧策略（媒体被拒） |
 | `verification/creativeRuns.test.ts`、`creativePolicy.test.ts` | —— | 计划执行、工具治理 | 含 `blockedByPolicy` 归类 |
 | `verification/creativePolicy.test.ts` | —— | Node 策略测试 | |
-| `toonflow/tests/modelCatalogA1/modelCatalogA1.test.ts` | 19 | v1→v2 迁移、凭据不落配置、Profile 解析、loopback 仅非 production、端点归一化、默认项清理、能力版本只读 | |
-| `toonflow/tests/modelCatalogV2/modelCatalogV2.test.ts` | 10 | v2 存储/迁移/单一权威目录/合成 Provider 验证 | |
-| `toonflow/tests/realModelAcceptance04/chatV2.test.ts` | 6 | Chat 投影、凭据状态、远端 ID 与协议端点、fail-closed | |
-| `toonflow/tests/realModelAcceptance04/syntheticProtocols.test.ts` | 5 | 三协议回环流式、不重试、取消传播 | 仅回环 |
-| `toonflow/tests/realModelAcceptance04/{agentRuntimeSynthetic,pendingChat,sessionPersistence,gatewayPolicy}.test.ts` | —— | Agent 运行时/网关策略 | 合成 |
+| `product/tests/modelCatalogA1/modelCatalogA1.test.ts` | 19 | v1→v2 迁移、凭据不落配置、Profile 解析、loopback 仅非 production、端点归一化、默认项清理、能力版本只读 | |
+| `product/tests/modelCatalogV2/modelCatalogV2.test.ts` | 10 | v2 存储/迁移/单一权威目录/合成 Provider 验证 | |
+| `product/tests/realModelAcceptance04/chatV2.test.ts` | 6 | Chat 投影、凭据状态、远端 ID 与协议端点、fail-closed | |
+| `product/tests/realModelAcceptance04/syntheticProtocols.test.ts` | 5 | 三协议回环流式、不重试、取消传播 | 仅回环 |
+| `product/tests/realModelAcceptance04/{agentRuntimeSynthetic,pendingChat,sessionPersistence,gatewayPolicy}.test.ts` | —— | Agent 运行时/网关策略 | 合成 |
 
 ### 8.3 真实服务证据（历史，开发机，不改写）
 
@@ -609,7 +609,7 @@ providerDrawer.vue:324 inspect("test"|"discover")
 | `docs/eVideoV2RealModelCapabilityMatrix.md` | **新增** | 本报告 |
 | `docs/eVideoV2ReleaseReadinessInventory.md` | 追加 | 仅在 `D-RR-14` 行加报告指针，并在文末追加“第 14 节：D-RR-14 调查报告指针与摘要”；不改写既有章节，不关闭 `D-RR-14` |
 
-未修改：任何产品源码（`toonflow/**`）、测试（`verification/**`）、配置、锁文件、`project.json`、证据目录、`out/`/`dist/`/`artifacts/` 制品；未修改 `docs/eVideoV2ImplementationPlan.md`、`docs/eVideoV2ProductStrategyAndRoadmap.md` 或其他规划文档。
+未修改：任何产品源码（`product/**`）、测试（`verification/**`）、配置、锁文件、`project.json`、证据目录、`out/`/`dist/`/`artifacts/` 制品；未修改 `docs/eVideoV2ImplementationPlan.md`、`docs/eVideoV2ProductStrategyAndRoadmap.md` 或其他规划文档。
 
 Git 保护结果：未执行 `git add/commit/push/reset/clean/restore/checkout/stash/merge/rebase`；开工前后 `git status --porcelain` 均为 220 行（112 tracked modified + 108 untracked），HEAD 仍为 `aeab5405adaf485846fe57a980b515734db00d8e`，暂存区仍为空，stash 仍为空，worktree 仍只有一个；受保护服务 PID 9544（License Server，127.0.0.1:8092）未停止、未重启、未修改。
 
@@ -820,7 +820,7 @@ REAL_E2E_VERIFIED：空
 
 - 本轮自动化 **154 pass / 0 fail**（新增 RR-30/32 6 项、RR-33 4 项；既有定向回归 131 项；Node 策略 13 项）。
 - `server` / `desktop` / `web` typecheck exit 0；隔离临时目录 Web 构建冒烟 exit 0（1152 文件 / 36,381,291 bytes）。
-- 隔离 V2 dev 桌面构建完成，宿主默认目录为空且无合成种子；仓库 `toonflow/data` 未变。
+- 隔离 V2 dev 桌面构建完成，宿主默认目录为空且无合成种子；仓库 `product/data` 未变。
 - RR-33：真实 Windows DPAPI + 生产 ACL + SQLite + 重启 + 跨 Provider + HappyWan + 错误/日志/ZIP 脱敏 + 项目数据不变，12 个回归子项全部通过。
 - 证据：`verification/evidence/v2-rr30-32-33-pre-release-closure-20261224/`（36 个文件，manifest `ok=true`）。
 

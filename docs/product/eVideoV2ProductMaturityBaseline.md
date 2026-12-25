@@ -1,5 +1,7 @@
 # eVideo V2.0 产品成熟度基线
 
+> **目录更名说明（2026-12-25）**：本文是更名前完成的调查记录，正文中的 `toonflow/...` 是当时的产品实现目录名。该目录已于 2026-12-25 更名为 `product/`（见[迁移记录](../release/eVideoProductDirectoryRenameRecord.md)）。按"历史记录不改写"原则保留原文，未逐条替换路径。
+
 任务编号：`EVIDEO-V2-PRODUCT-MATURITY-BASELINE-01`
 调查日期：2026-12-23（Asia/Shanghai）
 最终状态：`EVIDEO_V2_PRODUCT_MATURITY_BASELINE_COMPLETE_PENDING_OWNER_ACCEPTANCE`

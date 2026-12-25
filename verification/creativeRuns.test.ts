@@ -11,11 +11,11 @@ const workspace = join(root, "workspace");
 await mkdir(dataDirectory);
 await mkdir(workspace);
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const promptSkills = await import("../toonflow/apps/server/src/utils/creativePromptSkills.ts");
-const { isolatedMediaCatalog } = await import("../toonflow/apps/server/src/utils/isolatedMediaCatalog.ts");
-const { createCreativeTools } = await import("../toonflow/apps/server/src/agent/tools/creative.ts");
-const { createAgentToolContext, governAgentTools } = await import("../toonflow/apps/server/src/agent/tools/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const promptSkills = await import("../product/apps/server/src/utils/creativePromptSkills.ts");
+const { isolatedMediaCatalog } = await import("../product/apps/server/src/utils/isolatedMediaCatalog.ts");
+const { createCreativeTools } = await import("../product/apps/server/src/agent/tools/creative.ts");
+const { createAgentToolContext, governAgentTools } = await import("../product/apps/server/src/agent/tools/index.ts");
 
 afterAll(async () => {
   if (!resolve(root).startsWith(`${resolve(tmpdir())}\\`)) throw new Error("测试清理路径越界");

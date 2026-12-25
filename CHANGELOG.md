@@ -1,7 +1,18 @@
 # CHANGELOG
 
 本文件记录**产品**的版本变更，以及影响交付基线的仓库治理变更。格式参照 Keep a Changelog；日期为 Asia/Shanghai。
-产品版本由 `toonflow/electrobun.config.ts` 与冻结的 Windows 发布身份单点驱动，本轮未修改版本号。
+产品版本由 `product/electrobun.config.ts` 与冻结的 Windows 发布身份单点驱动，本轮未修改版本号。
+
+---
+
+## 仓库治理 — 2026-12-25（`EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY`，非产品变更）
+
+- **目录更名**：产品工程目录 `toonflow/` → `product/`（2,670 个受跟踪文件全部识别为重命名，逐一内容哈希相同）。根 `.gitignore`（`/product/out/`、`/product/tests/`、`/product/.playwright-cli/`、`/product/apps/server/src/utils/media/**` 例外）与 `.gitattributes`（`/product/** -text`）同步改名。
+- **引用更新**：`verification/` 44 个测试/工具与 2 份说明、根 `README.md` / `AGENTS.md` / `CONTRIBUTING.md` / `PROJECT_STATUS.md`、当前有效的 `docs/`、`product/AGENTS.md`、授权服务运维脚本与注释中的目录路径。
+- **保留不改**：`@toonflow/*` 包名与 `bun.lock`、`TOONFLOW_*` 环境变量、`x-toonflow-*` 请求头、`toonflowCanvas` 等画布/会话格式字段、浏览器存储键、`toonflow://` 协议、`toonflow-mcp`、上游 MIT 版权与许可声明；用户数据格式、安装身份（`local.evideo.desktop.v2`）、授权协议均未变。
+- **未改写历史**：`docs/archive/**`、`verification/evidence/**` 原样保留；6 份含历史记录的当前文档只加"目录更名说明"横幅，不批量替换正文路径。
+- **限制**：两个运行中的内测授权服务实例仍以旧路径为工作目录（未停止），磁盘残留空目录 `toonflow\apps\licenseServer`；需负责人用新路径重启后清理。详见 [迁移记录](docs/release/eVideoProductDirectoryRenameRecord.md)。
+- 未修改产品行为、版本号、交付安装包与正式授权服务；不影响当前交付包。
 
 ---
 

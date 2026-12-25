@@ -1,5 +1,7 @@
 # Windows 内测基线来源
 
+> **目录更名说明（2026-12-25）**：本文第 1 条中的 `toonflow/` 是导入当时的产品实现目录名，该目录已于 2026-12-25 更名为 `product/`（见[迁移记录](../release/eVideoProductDirectoryRenameRecord.md)）。导入事实（文件数、SHA-256）保持当时口径，未重算。
+
 2026-11-25（上海）｜[Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) `v2.0.11`，提交 `0f6ecd9675e199f763c38fa6f2d638f5c40ef278`，树 `e61c9aee659e252b2b222433e59487495d41573f`。批准记录：活动治理仓 `d18c053`、ADR-0007，限零云费桌面实现。
 
 - 导入源为治理仓的已核验固定归档（SHA-256 `13b677d107edf9e09a1af964e0ccbfb6e1351078d68a808036fe1a94e3f0376d`），不是审计 Git 目录或 A2 实验。按上游审计清单逐文件匹配 SHA-256。2,411 个上游文件中 2,406 个原字节置于 `toonflow/`；排除 `.github/workflows/` 三个上游发布/调试工作流、`.claude/launch.json` 和 `apps/mobile/native/defaultSigning.keystore`（从未提取签名容器）。

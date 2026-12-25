@@ -17,7 +17,7 @@ import { generateTestCertificates } from "./licenseTlsTestKit.ts";
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-l3a-"));
 const tlsKit = await generateTestCertificates(join(root, "tls"));
-const expressModule = await import("../toonflow/apps/licenseServer/node_modules/express/index.js");
+const expressModule = await import("../product/apps/licenseServer/node_modules/express/index.js");
 const express = (expressModule.default ?? expressModule) as any;
 
 const {
@@ -25,12 +25,12 @@ const {
   resolveLicenseTlsConfig,
   isRfc1918Ipv4Literal,
   licenseTlsFileMaxBytes,
-} = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
-const { createAdminRoutes } = await import("../toonflow/apps/licenseServer/src/routes/admin.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
-const { createLicenseServer, licenseTlsMinimumVersion } = await import("../toonflow/apps/licenseServer/src/server.ts");
-const { isLocalAdminClientAddress } = await import("../toonflow/apps/licenseServer/src/lib/localClient.ts");
+} = await import("../product/apps/licenseServer/src/config.ts");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
+const { createAdminRoutes } = await import("../product/apps/licenseServer/src/routes/admin.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
+const { createLicenseServer, licenseTlsMinimumVersion } = await import("../product/apps/licenseServer/src/server.ts");
+const { isLocalAdminClientAddress } = await import("../product/apps/licenseServer/src/lib/localClient.ts");
 
 const defaultPassword = "Synthetic-Passw0rd!2026";
 const dayMs = 24 * 60 * 60 * 1000;
@@ -180,7 +180,7 @@ test("U5-L3A 配置：证书/私钥必须是仓库外绝对路径普通文件，
 
   assert.throws(() => attempt("server.pem", tlsKit.serverKeyPath), /必须是绝对路径/u);
   assert.throws(
-    () => attempt(join(projectRoot, "toonflow", "apps", "licenseServer", "package.json"), tlsKit.serverKeyPath),
+    () => attempt(join(projectRoot, "product", "apps", "licenseServer", "package.json"), tlsKit.serverKeyPath),
     /必须指向仓库外的文件/u,
   );
   assert.throws(
@@ -249,7 +249,7 @@ test("U5-L3A 配置：internal-test 启用 TLS 只允许回环或 RFC1918 LAN IP
 
   // TLS 模式下数据目录约束仍然生效。
   assert.throws(
-    () => loadConfig(build(syntheticLanHost, "8443"), join(projectRoot, "toonflow", "apps", "licenseServer", "data")),
+    () => loadConfig(build(syntheticLanHost, "8443"), join(projectRoot, "product", "apps", "licenseServer", "data")),
     /不得位于仓库内/u,
   );
 
@@ -528,7 +528,7 @@ test("U5-L3A 管理路由：仅回环或本机监听地址可访问，LAN 来源
 });
 
 test("U5-L3A 源码守卫：来源限制只读真实 socket 对端，TLS 最低 1.2，启动日志不输出证书路径", async () => {
-  const sourceRoot = join(projectRoot, "toonflow", "apps", "licenseServer", "src");
+  const sourceRoot = join(projectRoot, "product", "apps", "licenseServer", "src");
   const localClientSource = await readFile(join(sourceRoot, "lib", "localClient.ts"), "utf8");
   assert.match(localClientSource, /request\.socket\.remoteAddress/u);
   assert.equal(/request\.headers/u.test(localClientSource), false, "来源限制不得读取请求头");

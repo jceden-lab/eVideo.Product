@@ -13,26 +13,26 @@ import { join, resolve, sep } from "node:path";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-l1-"));
-const serviceDirectory = join(projectRoot, "toonflow", "apps", "licenseServer");
+const serviceDirectory = join(projectRoot, "product", "apps", "licenseServer");
 const deployDirectory = join(serviceDirectory, "deploy", "internal-test");
 const syntheticLanIp = "192.168.10.20";
 const syntheticInternalTestUrl = `https://${syntheticLanIp}:8443`;
 
-const { loadConfig, resolveLicenseDataDirectory, assertInternalTestRuntime } = await import("../toonflow/apps/licenseServer/src/config.ts");
+const { loadConfig, resolveLicenseDataDirectory, assertInternalTestRuntime } = await import("../product/apps/licenseServer/src/config.ts");
 const {
   validateLicenseServiceConfig,
   parseLicenseServiceConfigText,
-} = await import("../toonflow/packages/assets/licenseServiceConfig.ts");
+} = await import("../product/packages/assets/licenseServiceConfig.ts");
 const {
   resolveLicenseServiceConfig,
   releaseLicenseServiceConfigPolicy,
-} = await import("../toonflow/apps/desktop/src/license/licenseConfig.ts");
+} = await import("../product/apps/desktop/src/license/licenseConfig.ts");
 const {
   resolveLicenseServiceBuildSelection,
   licenseServiceDistributionLabel,
   writeLicenseServiceConfig,
   readLicenseServiceConfigForPackaging,
-} = await import("../toonflow/apps/desktop/scripts/licenseServiceBuild.ts");
+} = await import("../product/apps/desktop/scripts/licenseServiceBuild.ts");
 
 afterAll(async () => {
   const resolvedRoot = resolve(root);
@@ -100,7 +100,7 @@ test("U5-L1 WP2 internal-test 配置显式隔离：回环 127.0.0.1:8092、独�
     /只允许监听 8092/u,
   );
   assert.throws(
-    () => loadConfig({ EV_LICENSE_ENVIRONMENT: "internal-test", EV_LICENSE_ADMIN_TOKEN: adminToken }, join(projectRoot, "toonflow", "apps", "licenseServer", "data")),
+    () => loadConfig({ EV_LICENSE_ENVIRONMENT: "internal-test", EV_LICENSE_ADMIN_TOKEN: adminToken }, join(projectRoot, "product", "apps", "licenseServer", "data")),
     /不得位于仓库内/u,
   );
   if (process.env.LOCALAPPDATA) {
@@ -129,7 +129,7 @@ test("U5-L1 WP2 internal-test 配置显式隔离：回环 127.0.0.1:8092、独�
   assert.throws(
     () => resolveLicenseDataDirectory({
       EV_LICENSE_ENVIRONMENT: "internal-test",
-      EV_LICENSE_DATA_DIR: join(projectRoot, "toonflow", "apps", "licenseServer", "data"),
+      EV_LICENSE_DATA_DIR: join(projectRoot, "product", "apps", "licenseServer", "data"),
     }, serviceDirectory),
     /不得位于仓库内/u,
   );
@@ -152,7 +152,7 @@ test("U5-L1 WP2 internal-test 配置显式隔离：回环 127.0.0.1:8092、独�
 });
 
 test("U5-L1 WP6 Desktop 配置只接受已确认 RFC1918 LAN IPv4 + 显式 HTTPS 测试端口，禁止回环/公网/域名/8092/路径", async () => {
-  const templatePath = join(projectRoot, "toonflow", "apps", "desktop", "resources", "licenseService.internal-test.template.json");
+  const templatePath = join(projectRoot, "product", "apps", "desktop", "resources", "licenseService.internal-test.template.json");
   const template = await readFile(templatePath, "utf8");
   assert.equal(template.includes("http"), false);
   assert.equal(template.includes("evat_"), false);
@@ -261,17 +261,17 @@ test("U5-L1 WP6 internal-test 发布策略忽略运行时授权地址覆盖，�
   assert.deepEqual(readLicenseServiceConfigForPackaging(temporaryProject, "internal-test"), selection.config);
   assert.throws(() => readLicenseServiceConfigForPackaging(temporaryProject, "production"), /不一致/u);
 
-  const packageWindowsSource = await readFile(join(projectRoot, "toonflow", "apps", "desktop", "scripts", "packageWindows.ts"), "utf8");
+  const packageWindowsSource = await readFile(join(projectRoot, "product", "apps", "desktop", "scripts", "packageWindows.ts"), "utf8");
   assert.match(packageWindowsSource, /licenseServiceDistributionLabel\(licenseServiceConfig\.environment, releaseIdentity\.version\)/u);
   assert.match(packageWindowsSource, /\.\.\.\(distributionLabel \? \{[\s\S]*?distributionLabel,/u);
 
-  const configUrl = new URL("../toonflow/electrobun.config.ts", import.meta.url).href;
+  const configUrl = new URL("../product/electrobun.config.ts", import.meta.url).href;
   const child = Bun.spawn([
     process.execPath,
     "-e",
     `const c=(await import(${JSON.stringify(configUrl)})).default; console.log(JSON.stringify({define:c.build.bun.define}));`,
   ], {
-    cwd: join(projectRoot, "toonflow"),
+    cwd: join(projectRoot, "product"),
     env: {
       ...process.env,
       EVIDEO_DESKTOP_BUILD_MODE: "package",
@@ -332,7 +332,7 @@ test("U5-L1 WP3 反代白名单与 License Server 实际路由/方法一一对�
 test("U5-L1 WP2/WP4/WP5 所有 PowerShell 部署脚本通过语法解析，且不包含跳过 TLS 或自动生成证书逻辑", async () => {
   const files = (await readdir(deployDirectory)).filter(name => name.endsWith(".ps1")).sort();
   assert.equal(files.length, 7);
-  await assertPowerShellSyntax(files.map(name => `toonflow/apps/licenseServer/deploy/internal-test/${name}`));
+  await assertPowerShellSyntax(files.map(name => `product/apps/licenseServer/deploy/internal-test/${name}`));
 
   const manage = await readFile(join(deployDirectory, "Manage-InternalTestLicenseServer.ps1"), "utf8");
   assert.match(manage, /\$internalTestHost = "127\.0\.0\.1"/u);

@@ -4,18 +4,18 @@ import type { IncomingMessage } from "node:http";
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import type { ProviderTaskData } from "@toonflow/providers";
-import type { CatalogSnapshotV2 } from "../toonflow/packages/modelCatalog/catalogV2.ts";
-import { setLocalModelCatalogHost } from "../toonflow/packages/modelCatalog/host.ts";
+import type { CatalogSnapshotV2 } from "../product/packages/modelCatalog/catalogV2.ts";
+import { setLocalModelCatalogHost } from "../product/packages/modelCatalog/host.ts";
 import {
   klingCatalogModelByLocalId,
   klingVideoConstraints,
   klingVideoProfileIds,
-} from "../toonflow/packages/modelCatalog/klingCatalog.ts";
-import { downloadKlingAsset } from "../toonflow/apps/server/src/utils/media/generation.ts";
+} from "../product/packages/modelCatalog/klingCatalog.ts";
+import { downloadKlingAsset } from "../product/apps/server/src/utils/media/generation.ts";
 import {
   listLocalMediaModels,
   resolveLocalMediaProvider,
-} from "../toonflow/apps/server/src/utils/media/localProviders.ts";
+} from "../product/apps/server/src/utils/media/localProviders.ts";
 
 const connectionId = "kling45Mock";
 const modelId = "kling-video-4.5-preview";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { allowsAgentToolExecution } from "../toonflow/apps/server/src/agent/tools/creativePolicy.ts";
+import { allowsAgentToolExecution } from "../product/apps/server/src/agent/tools/creativePolicy.ts";
 
 const allowed = (name: string, params: unknown = {}, creativeSession = true, hasPlan = false) =>
   Boolean(allowsAgentToolExecution({ creativeSession, hasPlan, name, params }));

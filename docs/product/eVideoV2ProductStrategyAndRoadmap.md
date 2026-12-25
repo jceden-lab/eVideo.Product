@@ -41,7 +41,7 @@ Git 基线：分支 `V1.0.0.0_dev`，HEAD `2549730aa5704a565e5834943efbfcd301287
 2. **同步规划 Web/Server/B/C 端**：V2.0 必须完成定位、共享对象、API/服务端边界和 Web 独立部署基础条件的设计与最小契约；不要求一次性完成完整 Web 发布、企业组织/RBAC 或多端协作。
 3. **收紧架构实施**：保留现有 Monorepo、应用边界、Pi SDK、媒体适配器和 V1 兼容性；只批准最小共享 contracts、Model Catalog 包化、Run/Step/Approval 最小持久化和真实应用验证工具。微服务、多 Worker、完整 Agent Core 重写、全仓 Web/Server 导入迁移、全量 Desktop 拆分、企业 RBAC 和协作平台均不提前实施。
 4. **冻结文档治理边界**：DOC-01 至 DOC-05 的批准范围已按本任务收紧；DOC-06 暂缓，不做大规模物理归档。历史证据、失败报告、许可证、第三方声明和上游必要文档不得删除。
-5. **确定验证落点**：优先采用仓库根目录 `verification/`，不另建治理仓；`toonflow/AGENTS.md` 当前自述适用于整个仓库并按实际用途禁止测试/自检文件，因此在开始实现前必须通过 DOC-03 明确 `verification/` 的独立验收授权边界。
+5. **确定验证落点**：优先采用仓库根目录 `verification/`，不另建治理仓；`product/AGENTS.md` 当前自述适用于整个仓库并按实际用途禁止测试/自检文件，因此在开始实现前必须通过 DOC-03 明确 `verification/` 的独立验收授权边界。
 6. **保护 V1**：不移动 `v1.0.0` 标签、不修改稳定发布基线、不覆盖现有项目格式和用户数据。
 
 详细授权边界与待审事项见第 18、22–25 章。两份审计报告 `docs/eVideoDocumentationGovernanceAudit.md` 与 `docs/eVideoRepositoryArchitectureAudit.md` 保持原样，不在本轮修改。
@@ -138,8 +138,8 @@ V1.0.x 维护
 | 修订时工作区状态 | 仅有 `docs/eVideoV2ProductStrategyAndRoadmap.md`、`docs/eVideoDocumentationGovernanceAudit.md`、`docs/eVideoRepositoryArchitectureAudit.md` 三份未跟踪文档；无已跟踪文件修改 | `[Git]` |
 | 当前标签 | `v1.0.0`，指向提交 `ecc03f79ae6715834adbd551f82f19179a8c7762` | `[Git]` |
 | 标签与 HEAD 关系 | HEAD 比 `v1.0.0` 多 1 个提交；当前分支还包含 12 月 11 日修复和验收文档 | `[Git]` |
-| 产品实现入口 | `toonflow/`；根目录旧 Alpha 文件不属于本版构建 | `[源码]` `[文档]` |
-| 产品版本源 | `toonflow/electrobun.config.ts` 的 `app.version`；Windows 当前为 `1.0.0` | `[源码]` `[文档]` |
+| 产品实现入口 | `product/`；根目录旧 Alpha 文件不属于本版构建 | `[源码]` `[文档]` |
+| 产品版本源 | `product/electrobun.config.ts` 的 `app.version`；Windows 当前为 `1.0.0` | `[源码]` `[文档]` |
 | 安装身份 | `local.evideo.desktop` | `[源码]` |
 | 旧 Alpha 退路 | `codex/local-alpha-a`，历史提交 `67a93a8` | `[文档]` |
 | 发布记录 | 12 月 10 日 `v1.0.0` 构建报告记录在线包 `1DB179...60D0`、离线包 `7E6B78...542A`；12 月 11 日 ACL 修复报告记录新的离线包 `320270...C8AB`，并明确取代旧包 | `[文档]` |
@@ -150,20 +150,20 @@ V1.0.x 维护
 
 ### 2.2 目录与模块划分
 
-当前 `toonflow/` 是 Bun workspace，主要模块如下：
+当前 `product/` 是 Bun workspace，主要模块如下：
 
 | 模块 | 职责 | 事实 |
 | --- | --- | --- |
-| `toonflow/apps/desktop` | Electrobun Windows 桌面壳、启动器、窗口、本地网关、模型目录 Host、用户资料、安装/更新辅助程序 | `[源码]` |
-| `toonflow/apps/server` | Express 5 服务、路由自动发现、Agent Runtime、工作区、媒体任务、模型接入、MCP、插件服务、多租户运行时 | `[源码]` |
-| `toonflow/apps/web` | Vue 3 + Vite + Pinia + Element Plus/TDesign 界面、画布、Agent 面板、设置、模型目录面板 | `[源码]` |
-| `toonflow/packages/modelCatalog` | V2 模型目录 schema、协议注册表、静态适配器解析、SQLite 迁移与校验 | `[源码]` |
-| `toonflow/packages/multiTenant/*` | 多租户数据库、认证、用户/管理 Web、模型路由、计费与网关基础包 | `[源码]` |
-| `toonflow/packages/nodes/*` | 文本、图片、视频、音频、帧分析、3D 导演台等节点包 | `[源码]` |
-| `toonflow/packages/tools/*` | 画布、文件、素材、提问器、技能操作器、浏览器、FFmpeg、沙盒等工具插件 | `[源码]` |
-| `toonflow/packages/skills/*` | `workflow`、`canvas`、`v118workflow` 等创作方法包 | `[源码]` |
-| `toonflow/packages/mcp` | MCP stdio/HTTP 客户端、服务端与技能资源 | `[源码]` |
-| `toonflow/apps/mobile`、`compat/ohos` | 上游移动端与鸿蒙兼容源码，保留在仓库中但不进入当前 Windows 交付 | `[源码]` `[文档]` |
+| `product/apps/desktop` | Electrobun Windows 桌面壳、启动器、窗口、本地网关、模型目录 Host、用户资料、安装/更新辅助程序 | `[源码]` |
+| `product/apps/server` | Express 5 服务、路由自动发现、Agent Runtime、工作区、媒体任务、模型接入、MCP、插件服务、多租户运行时 | `[源码]` |
+| `product/apps/web` | Vue 3 + Vite + Pinia + Element Plus/TDesign 界面、画布、Agent 面板、设置、模型目录面板 | `[源码]` |
+| `product/packages/modelCatalog` | V2 模型目录 schema、协议注册表、静态适配器解析、SQLite 迁移与校验 | `[源码]` |
+| `product/packages/multiTenant/*` | 多租户数据库、认证、用户/管理 Web、模型路由、计费与网关基础包 | `[源码]` |
+| `product/packages/nodes/*` | 文本、图片、视频、音频、帧分析、3D 导演台等节点包 | `[源码]` |
+| `product/packages/tools/*` | 画布、文件、素材、提问器、技能操作器、浏览器、FFmpeg、沙盒等工具插件 | `[源码]` |
+| `product/packages/skills/*` | `workflow`、`canvas`、`v118workflow` 等创作方法包 | `[源码]` |
+| `product/packages/mcp` | MCP stdio/HTTP 客户端、服务端与技能资源 | `[源码]` |
+| `product/apps/mobile`、`compat/ohos` | 上游移动端与鸿蒙兼容源码，保留在仓库中但不进入当前 Windows 交付 | `[源码]` `[文档]` |
 
 ### 2.3 技术栈、依赖与构建体系
 
@@ -222,10 +222,10 @@ Electrobun BrowserWindow
 
 ### 2.6 测试与质量现状
 
-- `toonflow/package.json` 没有统一 `test` 脚本；仓库跟踪的 `toonflow/tests` 路径在 Git 中为 0 个文件，当前目录存在本地忽略测试文件。`[源码]` `[Git]`
+- `product/package.json` 没有统一 `test` 脚本；仓库跟踪的 `product/tests` 路径在 Git 中为 0 个文件，当前目录存在本地忽略测试文件。`[源码]` `[Git]`
 - V1 构建报告记录：全工作区 `typecheck` 通过；模型目录/回环协议测试 `52 pass`、`0 fail`、`256 expect()`、8 个测试文件；Web/Desktop 构建通过；安装器静态校验通过。`[文档]`
 - 这些测试和报告主要是开发机/隔离目录证据，缺少持续 CI 门禁、覆盖率指标、真实 Windows 干净机自动化、安装/升级/卸载自动化和 Agent 工具调用质量评估。`[分析]`
-- 当前 `toonflow/AGENTS.md` 自述适用于整个仓库，并明确按实际用途禁止测试/自检文件和绕过；因此在创建任何验证工具前，必须由负责人批准 `verification/` 的独立验收边界，并由 DOC-03 澄清该目录不属于产品源码、构建或上游测试禁区。优先采用仓库根目录 `verification/`，不另建治理仓；未批准前不创建验证代码。`[源码]` `toonflow/AGENTS.md`
+- 当前 `product/AGENTS.md` 自述适用于整个仓库，并明确按实际用途禁止测试/自检文件和绕过；因此在创建任何验证工具前，必须由负责人批准 `verification/` 的独立验收边界，并由 DOC-03 澄清该目录不属于产品源码、构建或上游测试禁区。优先采用仓库根目录 `verification/`，不另建治理仓；未批准前不创建验证代码。`[源码]` `product/AGENTS.md`
 
 ---
 
@@ -257,13 +257,13 @@ Electrobun BrowserWindow
 
 关键源码位置：
 
-- 入口与流式事件：`toonflow/apps/server/src/routes/agent.ts`
-- 运行循环、工具装配、子 Agent、事件映射：`toonflow/apps/server/src/agent/runtime/index.ts`
-- 系统提示词与工具补充规则：`toonflow/apps/server/src/agent/runtime/prompt.ts`
-- 模型运行时：`toonflow/apps/server/src/agent/runtime/model.ts`
-- 请求重试、流式取消、图片卸载：`toonflow/apps/server/src/agent/runtime/requests.ts`
-- 会话 JSONL、活动会话、队列：`toonflow/apps/server/src/agent/runtime/sessions.ts`
-- 工具注册：`toonflow/apps/server/src/agent/tools/index.ts`
+- 入口与流式事件：`product/apps/server/src/routes/agent.ts`
+- 运行循环、工具装配、子 Agent、事件映射：`product/apps/server/src/agent/runtime/index.ts`
+- 系统提示词与工具补充规则：`product/apps/server/src/agent/runtime/prompt.ts`
+- 模型运行时：`product/apps/server/src/agent/runtime/model.ts`
+- 请求重试、流式取消、图片卸载：`product/apps/server/src/agent/runtime/requests.ts`
+- 会话 JSONL、活动会话、队列：`product/apps/server/src/agent/runtime/sessions.ts`
+- 工具注册：`product/apps/server/src/agent/tools/index.ts`
 
 ### 3.2 逐项能力评估
 
@@ -461,7 +461,7 @@ draft
 关于（含上游来源与许可证）
 ```
 
-`[源码]` `toonflow/apps/web/src/components/studio/studioShell.vue`、`workbenchNav.vue`、`settings/index.vue`
+`[源码]` `product/apps/web/src/components/studio/studioShell.vue`、`workbenchNav.vue`、`settings/index.vue`
 
 ### 4.2 按用户任务审查
 
@@ -635,14 +635,14 @@ Web 端不照搬 Windows 的本地目录选择器和桌面窗口逻辑；Web 用
 
 当前已经完成的部分：
 
-- `toonflow/packages/assets/productBrand.ts` 已定义 `productName = "eVideo"`、`productIdentifier = "local.evideo.desktop"`、`windowsInternalAlpha = true`。`[源码]`
+- `product/packages/assets/productBrand.ts` 已定义 `productName = "eVideo"`、`productIdentifier = "local.evideo.desktop"`、`windowsInternalAlpha = true`。`[源码]`
 - Windows 安装器/窗口使用 eVideo 名称和 `evideoLogo.ico`；安装路径为 `%LOCALAPPDATA%\local.evideo.desktop\stable`。`[源码]` `[文档]`
 - 关于页已写“基于 Toonflow-app v2.0.11；原著作权属于 HBAI-Ltd。本内测版不代表上游官方发行”，并显示 Toonflow MIT 许可证。`[源码]`
 - 安装器配置将根 `LICENSE` 复制为 `licenses/toonflow.txt`，并携带 Bun、FFmpeg、WebView2 等许可证/说明文件。`[源码]`
 
 尚未完成/需关注的部分：
 
-- 对 `toonflow/` 做只读 `git grep`：`toonflow` 命中约 738 个文件，`HBAI-Ltd` 命中 84 个文件，上游仓库 URL 命中 56 个文件，`ltlctools@outlook.com` 命中 25 个文件；其中大量是包名、import、协议字段、上游 README 和许可证来源，不应机械替换。`[源码]`
+- 对 `product/` 做只读 `git grep`：`toonflow` 命中约 738 个文件，`HBAI-Ltd` 命中 84 个文件，上游仓库 URL 命中 56 个文件，`ltlctools@outlook.com` 命中 25 个文件；其中大量是包名、import、协议字段、上游 README 和许可证来源，不应机械替换。`[源码]`
 - 源码中仍有大量面向用户的 `Toonflow` 文案、上游账号/社区/设备互联/插件市场入口、旧 `logo.svg`/`logo.ico` 资源；Windows 内测通过 `windowsInternalAlpha` 隐藏了一部分，但源码仍可能被后续构建路径带入。`[源码]`
 - 当前 HEAD 新增的 `defaultUserProfile.json` 含“王天古/企业域名邮箱/测试团队”等示例身份，虽然是本地示例而非真实凭据，但作为商业默认身份不合适，需改为中性的本机创作者或首次启动输入。`[源码]`
 - 没有发现覆盖全部 npm 依赖、字体、原生库、运行时和素材的完整第三方 NOTICE/SBOM 产物；当前能确认的是若干显式许可证文件和构建脚本复制项。`[源码]` `[分析]`
@@ -927,12 +927,12 @@ pstack 的 `cli-for-agent` 强调：非交互 flags 优先、分层 `--help` 带
 
 ### 9.2 精简的文档与规则体系
 
-当前 `AGENTS.md` 已经明确了 Windows 内测边界，`toonflow/AGENTS.md` 则包含大量上游开发规范。V2 应保留边界，减少重复：
+当前 `AGENTS.md` 已经明确了 Windows 内测边界，`product/AGENTS.md` 则包含大量上游开发规范。V2 应保留边界，减少重复：
 
 | 文件/材料 | 建议内容 | 长度/维护原则 |
 | --- | --- | --- |
 | 根 `AGENTS.md` | 保持当前短授权边界、禁止项、工具/数据边界和文档入口；DOC-03 仅补充 `verification/` 授权说明 | 保持精简，不因 V2 扩写成长规则；不写可自动检查的编码细节 |
-| `toonflow/AGENTS.md` | 实现目录结构、关键命令、核心模块地图、危险边界、验证入口 | 目标压缩到当前体量的 1/3 以下；细节链接到专项文档 |
+| `product/AGENTS.md` | 实现目录结构、关键命令、核心模块地图、危险边界、验证入口 | 目标压缩到当前体量的 1/3 以下；细节链接到专项文档 |
 | 本主规划文档 | 产品方向、架构原则、路线图、决策记录 | 作为 V2 唯一主方案；阶段变化更新本文，不重复写多份计划 |
 | 阶段工作单 | 当前阶段目标、输入/输出、验收、非目标、回退 | 每阶段最多一张短单，完成后归档，不把历史文档全量重写 |
 | ADR | 不可逆或高成本边界决策（身份、项目格式、任务状态、部署、许可） | 仅在需要负责人审批时新增；小改动不写 ADR |
@@ -952,7 +952,7 @@ pstack 的 `cli-for-agent` 强调：非交互 flags 优先、分层 `--help` 带
 7. 文档与任务入口
 ```
 
-`toonflow/AGENTS.md` 只保留：
+`product/AGENTS.md` 只保留：
 
 - 产品目录与关键模块地图；
 - 工具链、路由生成、文件操作、配置入口等不可猜的实现约定；
@@ -981,9 +981,9 @@ pstack 的 `cli-for-agent` 强调：非交互 flags 优先、分层 `--help` 带
 
 **落点与授权边界**
 
-- 优先放在仓库根目录 `verification/`，不为此另建治理仓，也不把测试、断言或测试入口写进 `toonflow/` 产品源码。
-- 当前事实：`toonflow/AGENTS.md` 首行自述“本规范适用于整个仓库”，测试边界又明确“无论文件叫什么、放在哪里，按实际用途判断”。因此在创建 `verification/` 前，必须由负责人显式批准并在 DOC-03 中澄清三层边界：
-  1. `toonflow/AGENTS.md` 的产品源码/构建禁令继续适用于 `toonflow/`；
+- 优先放在仓库根目录 `verification/`，不为此另建治理仓，也不把测试、断言或测试入口写进 `product/` 产品源码。
+- 当前事实：`product/AGENTS.md` 首行自述“本规范适用于整个仓库”，测试边界又明确“无论文件叫什么、放在哪里，按实际用途判断”。因此在创建 `verification/` 前，必须由负责人显式批准并在 DOC-03 中澄清三层边界：
+  1. `product/AGENTS.md` 的产品源码/构建禁令继续适用于 `product/`；
   2. 根目录 `verification/` 是独立验收工具与证据区，不被产品源码、构建、安装包或运行时导入，不伪装成产品业务模块，也不通过改名绕过产品测试禁令；
   3. `verification/` 只能由负责人批准的任务显式调用，默认使用隔离数据目录、回环服务和合成输入，不连接共享服务、真实用户数据或线上资源，不自动触发真实模型、联网或 CI。
 - 在授权边界写入规则前，不创建该目录或验证脚本。授权后由 `verification/` 内的说明/规则文件直接约束其行为，不另建仓库。
@@ -2016,7 +2016,7 @@ V1.0.x 稳定/回退
 | 事项 | 当前建议 | 为什么仍需确认 |
 | --- | --- | --- |
 | V2.0 首个黄金场景 | 优先“短剧/漫剧单镜头或单片段”创作：输入短剧本 -> 计划 -> 资产/分镜 -> 模拟/受控图片视频任务 -> 采用 -> 重启恢复 | 需要确认首个场景边界与验收素材，避免范围扩散 |
-| `verification/` 的上位授权文本 | 在 DOC-03 中明确 `toonflow/AGENTS.md` 仅约束产品目录，`verification/` 是负责人显式调用的独立验收区，禁止自动触发、真实用户数据和外发 | 当前 `toonflow/AGENTS.md` 自述适用于整个仓库并禁止测试类文件，未获明确例外前不能落地 |
+| `verification/` 的上位授权文本 | 在 DOC-03 中明确 `product/AGENTS.md` 仅约束产品目录，`verification/` 是负责人显式调用的独立验收区，禁止自动触发、真实用户数据和外发 | 当前 `product/AGENTS.md` 自述适用于整个仓库并禁止测试类文件，未获明确例外前不能落地 |
 | V1.0.0 基线与修复包收口 | 保持 `v1.0.0` 标签不动；完成第二台机器验收后确定 V1.0.1 或旧包作废规则 | 关系已核对但最终发布门禁和旧包处置仍需负责人决定 |
 | V2.0 核心 UI 必做清单 | 首页/项目、Agent 计划/审批/进度、任务中心、中间产物、首次引导作为 V2.0 门禁；完整时间线、全套页面视觉翻新后移 | 防止“必要升级”膨胀为全面重做 |
 | 真实模型验收预算 | 默认合成/模拟模型；真实模型仅在黄金场景通过后，按模型、次数、超时、费用上限和停止条件单独批准 | 当前未授权真实模型调用 |
@@ -2077,9 +2077,9 @@ V2.0 不能只以“编译通过/Foundation 完成”验收，必须同时满足
 
 ### 22.1 当前事实
 
-- 在生成本轮两份审计报告之前，目标 Markdown 共 199 份（198 份已跟踪 + 当时未跟踪主规划 1 份），约 3.29 MB；根目录 4 份、`docs/` 75 份、`toonflow/` 120 份。上述两份审计报告现已作为本轮交付存在，本轮不重跑全量盘点。`[源码事实]`
+- 在生成本轮两份审计报告之前，目标 Markdown 共 199 份（198 份已跟踪 + 当时未跟踪主规划 1 份），约 3.29 MB；根目录 4 份、`docs/` 75 份、`product/` 120 份。上述两份审计报告现已作为本轮交付存在，本轮不重跑全量盘点。`[源码事实]`
 - `docs/` 75 份中，26 份在前 20 行没有明确状态字段，且已有状态词并不统一。`[文档事实]`
-- `toonflow/AGENTS.md` 为 22,250 字节、238 行；多租户任务按规则还会同时要求读取 `multiTenantContext.md`（53,664 字节）与 `multiTenant.md`（44,102 字节），合计约 120 KB 的强制读取面。`[源码事实]`
+- `product/AGENTS.md` 为 22,250 字节、238 行；多租户任务按规则还会同时要求读取 `multiTenantContext.md`（53,664 字节）与 `multiTenant.md`（44,102 字节），合计约 120 KB 的强制读取面。`[源码事实]`
 - `.agent/apiRouterRoutes.md` 和 `apiRouterMap.md` 是 2026-11-05 快照，写 216 个自动 API；当前 `router.ts` 有 223 条挂载、222 个 route 源文件。`[源码事实]`
 - 全仓相对 Markdown 链接审计发现 6 个仓库内失效链接，全部位于运行时 `canvas` Skill 的 `../script/references/...`；是否由安装后的另一个 Skill 动态补齐待确认。`[源码事实]` `[待确认]`
 - 现有 5 个 `SKILL.md` 全部是产品运行时资源，当前没有项目级 Codex 研发 Skill；`workflow/SKILL.md` 92.7 KB、1,406 行，`v118workflow` 与其知识域重叠但可能承担旧兼容场景。`[源码事实]` `[待确认]`
@@ -2099,7 +2099,7 @@ V2.0 不能只以“编译通过/Foundation 完成”验收，必须同时满足
 ### 22.3 `AGENTS.md` 与知识入口
 
 - 根 `AGENTS.md` 当前 9 行，边界清楚，应保留；DOC-03 仅允许补充 `verification/` 的短授权入口（若负责人批准该边界），不把根规则扩写成长手册；
-- `toonflow/AGENTS.md` 目标压缩到约 120–150 行，只保留产品目录边界、文件/安全约束、任务路由、验证要求和交付标准；
+- `product/AGENTS.md` 目标压缩到约 120–150 行，只保留产品目录边界、文件/安全约束、任务路由、验证要求和交付标准；
 - ACT 方法论、长篇风格示例、多租户交接、路由快照和覆盖快照改为按需参考；
 - `multiTenantContext.md` 从强制默认阅读降为背景/交接快照；`multiTenant.md` 只保留稳定约束；
 - 不把历史任务说明永久写进入口，不用临时验收状态污染长期规则。
@@ -2131,7 +2131,7 @@ Codex 当前可确认的 Skill 形式是“文件夹 + `SKILL.md`（`name`/`desc
 | --- | --- | --- | --- | --- |
 | DOC-01 当前入口与历史索引 | **批准（后续实施）** | 更新根 README 的当前入口和历史索引；保留历史链接，不删除历史正文 | P0 / S | 是 |
 | DOC-02 文档状态补全 | **批准（按类别，不全量）** | 按“当前入口、活跃计划、历史/取代报告、上游/运行时 Skill”类别补状态；优先处理当前入口和冲突文档，不机械覆盖全部 199 份 Markdown | P0 / S–M | 是 |
-| DOC-03 `AGENTS.md` 瘦身与路由 | **批准（后续实施）** | 精简 `toonflow/AGENTS.md`；保留安全、数据、凭据、发布硬约束；处理路由快照；在 `toonflow/AGENTS.md` 中明确其产品源码适用范围，并在根 `AGENTS.md` 增加 `verification/` 的短授权边界 | P0 / M | 是 |
+| DOC-03 `AGENTS.md` 瘦身与路由 | **批准（后续实施）** | 精简 `product/AGENTS.md`；保留安全、数据、凭据、发布硬约束；处理路由快照；在 `product/AGENTS.md` 中明确其产品源码适用范围，并在根 `AGENTS.md` 增加 `verification/` 的短授权边界 | P0 / M | 是 |
 | DOC-04 最小索引和取代关系 | **批准（最小范围）** | 为 Model Catalog、V1 修复和验收报告建立主题索引与 `superseded by` 关系；不做大规模物理归档 | P0 / S | 是 |
 | DOC-05 必要链接/状态检查 CLI | **批准（缩小范围）** | 仅实现当前入口/关键文档的 Markdown 链接、状态字段和过期引用检查；不扩展成全站文档平台或 Skill | P1 / S | 建议在 V2.0 验证基础中完成 |
 | DOC-06 大范围归档搬迁 | **暂缓，移出 V2.0 必须范围** | 不移动、删除、重命名现有历史文档；V2.0 只做入口、状态与索引 | P2 / M | 否 |
@@ -2146,7 +2146,7 @@ Codex 当前可确认的 Skill 形式是“文件夹 + `SKILL.md`（`name`/`desc
 
 ### 23.1 当前事实
 
-- `toonflow/` 共 2,531 个跟踪文件；`packages/` 下 52 个 workspace 包，`apps/` 另有 desktop、server、web、mobile、updateServer 5 个应用包。`[源码事实]`
+- `product/` 共 2,531 个跟踪文件；`packages/` 下 52 个 workspace 包，`apps/` 另有 desktop、server、web、mobile、updateServer 5 个应用包。`[源码事实]`
 - 52 个 `packages` 包有 44 条声明式内部依赖边，DFS 未发现环；未发现 `packages -> apps` 源码反向导入。`[源码事实]`
 - 应用直接通过深层相对路径访问 `packages` 源码共 55 处：Web 20、Desktop 18、Server 14、Desktop 构建脚本 3。`[源码事实]`
 - Web 源码有 66 行导入 `@toonflow/server/*`，说明 Server 实际承担了共享契约角色。`[源码事实]`
@@ -2154,7 +2154,7 @@ Codex 当前可确认的 Skill 形式是“文件夹 + `SKILL.md`（`name`/`desc
 - Agent 活跃会话/运行、提问、画布回调主要存于进程内 `Map`；工作区 `.agent/sessions/*.jsonl` 可重开对话，但进程退出不自动恢复运行中的 Agent 请求。`[源码事实]`
 - 媒体任务已有 `mediaTasks/workspace<hash>/task<uuid>.json`、checkpoint、幂等和状态枚举，是 V2 任务中心可复用的最好基础。`[源码事实]`
 - `packages/multiTenant/*` 已提供用户/管理员/会话、钱包账本、模型路由、来源映射和模型网关基础；还没有组织、团队、RBAC、资产协作权限的完整领域。`[源码事实]`
-- `toonflow/package.json` 无 `test` 脚本，`toonflow/tests/` 被根 `.gitignore` 忽略，`toonflow/AGENTS.md` 又禁止在产品源码中新增测试模块；当前缺少可复现测试入口。`[源码事实]`
+- `product/package.json` 无 `test` 脚本，`product/tests/` 被根 `.gitignore` 忽略，`product/AGENTS.md` 又禁止在产品源码中新增测试模块；当前缺少可复现测试入口。`[源码事实]`
 - 根 `apps/`、`services/`、`scripts/`、`tests/` 是旧 Local Alpha；`packages/nodes/trumanMap` 占 1,216 个跟踪文件，产品范围需单独确认。`[Git 事实]` `[源码事实]`
 
 ### 23.2 架构判断
@@ -2200,7 +2200,7 @@ V2.0 只批准最小化执行 ARC-02（共享 contracts）、ARC-03（Model Cata
 
 | 工作包 | 批准状态 | 批准边界/后续安排 | 优先级/成本 | V2.0 前置 |
 | --- | --- | --- | --- | --- |
-| ARC-01 当前目录边界 | **并入 DOC-01** | 通过当前入口/历史索引明确旧 Alpha 与 `toonflow/` 边界，不进行目录搬迁 | P0 / S | 随 DOC-01，不单列 ARC |
+| ARC-01 当前目录边界 | **并入 DOC-01** | 通过当前入口/历史索引明确旧 Alpha 与 `product/` 边界，不进行目录搬迁 | P0 / S | 随 DOC-01，不单列 ARC |
 | ARC-02 最小 contracts/domain | **批准（最小范围）** | 只创建 V2.0 实际需要的 Project/Asset/Artifact/Run/Step/Approval/ModelRef/Usage 与浏览器安全 DTO；不为全仓建抽象 | P0 / M | 是 |
 | ARC-03 Model Catalog 包化 | **批准（最小范围）** | 正式 package manifest/exports、纯逻辑与宿主接口；保留 DPAPI/ACL；不借机改品牌包名 | P0 / M | 是 |
 | ARC-04 Run/Step/Approval 最小持久化 | **批准（最小范围）** | 复用 Pi SDK、会话 JSONL 和媒体 checkpoint；覆盖状态、进度、中间产物、恢复/取消/未知；不重写 Agent 或媒体适配器 | P0 / L | 是 |
@@ -2217,7 +2217,7 @@ V2.0 只批准最小化执行 ARC-02（共享 contracts）、ARC-03（Model Cata
 
 第一阶段的只读盘点与第二阶段的边界冻结已经完成。本轮只修订主规划，不实施任何 DOC 或 ARC 工作包。获批后的顺序如下：
 
-1. **先执行 DOC-01、DOC-03 和 `verification/` 授权说明**：更新根 README 当前入口与历史索引；精简 `toonflow/AGENTS.md` 并保留安全、数据、凭据、发布硬约束；明确 `verification/` 是负责人显式调用的独立验收区，不是产品源码或测试绕过。
+1. **先执行 DOC-01、DOC-03 和 `verification/` 授权说明**：更新根 README 当前入口与历史索引；精简 `product/AGENTS.md` 并保留安全、数据、凭据、发布硬约束；明确 `verification/` 是负责人显式调用的独立验收区，不是产品源码或测试绕过。
 2. **执行 DOC-02、DOC-04、DOC-05**：按类别补状态，不做机械全量覆盖；建立最小主题索引/取代关系；仅建设必要链接/状态检查，不扩展成文档平台。
 3. **并行推进 ARC-02、ARC-03**：最小共享 contracts 与 Model Catalog 正式包/宿主接口；同时冻结 Web/Server/B/C 战略、API 与部署边界。
 4. **并行推进 ARC-04 与 Creative Agent/核心 UI**：Run/Step/Approval 最小持久化、意图/计划/工具/审批/进度/中间产物/恢复/未知状态和任务中心界面同步实施，避免 Foundation 与用户体验脱节。
@@ -2324,7 +2324,7 @@ V2.0 必须产出“Desktop/Web 产品定位与能力矩阵、B/C 核心场景�
 本轮最终状态为 `EVIDEO_V2_STRATEGY_REVISED_PENDING_OWNER_APPROVAL`。负责人需确认：
 
 1. 第 10、18、21、25 章定义的 V2.0 范围、黄金场景和验收门禁；
-2. `verification/` 的授权边界文本及 DOC-03 对 `toonflow/AGENTS.md` 适用范围的修订；
+2. `verification/` 的授权边界文本及 DOC-03 对 `product/AGENTS.md` 适用范围的修订；
 3. V2.0 核心 UI 必做清单与可后移项；
 4. 首个黄金场景采用“短剧/漫剧单镜头片段”，以及默认合成/模拟模型策略；
 5. V1.0.0 稳定基线收口、旧包作废规则和后续 V1.0.1 维护安排；
@@ -2343,15 +2343,15 @@ V2.0 必须产出“Desktop/Web 产品定位与能力矩阵、B/C 核心场景�
 | 12 月 11 日修复与 D1/D2 | `docs/v1.0.0D1DesktopBuildReport.md`、`docs/v1.0.0SetupPackageBuildReport.md`、`docs/v1.0.0ModelCatalogAclFixBuildReport.md`、`docs/v1.0.0D2NewMachineAcceptanceGuide.md` | 最新修复包未运行/安装、第二台机器指南 |
 | 真实 Chat 验收 | `docs/realChatAcceptance02Report.md`、`docs/realModelProjectChatEndToEndAudit.md` | 真实模型、工具调用、JSONL、恢复证据 |
 | 产品流程审查 | `docs/productFlowAudit.md`、`docs/uiIterationPlan.md`、`docs/v1.0.0VisualConsistencyAudit.md` | 普通项目能力、导航/体验、视觉未验项 |
-| Agent 代码 | `toonflow/apps/server/src/agent/runtime/index.ts`、`prompt.ts`、`sessions.ts`、`requests.ts`、`tools/index.ts` | 运行循环、工具、审批、上下文、恢复 |
-| 媒体任务 | `toonflow/apps/server/src/utils/media/tasks.ts`、`generation.ts` | checkpoint、幂等、未知/恢复 |
-| 桌面边界 | `toonflow/apps/desktop/src/index.ts`、`connection.ts`、`localGatewayPolicy.ts` | 本机网关、路由白名单、Host |
-| 模型目录 | `toonflow/packages/modelCatalog/protocolRegistryA1.ts`、`catalogV2.ts`、`apps/desktop/src/modelCatalogBridge.ts` | 协议/适配器、DPAPI/ACL、能力边界 |
-| UI 入口 | `toonflow/apps/web/src/components/studio/studioShell.vue`、`workbenchNav.vue`、`settings/index.vue`、`pages/home/index.vue` | Windows 工作台与设置可见性 |
-| 审批 UI | `toonflow/apps/web/src/components/studio/draftComposer.vue`、`draftSession.ts` | 审批模式当前未进入请求/策略 |
-| 品牌/许可 | `toonflow/packages/assets/productBrand.ts`、`toonflow/LICENSE`、`toonflow/electrobun.config.ts`、`apps/web/src/components/settings/panels/about/index.vue` | eVideo 品牌、MIT、许可复制 |
-| 多租户基础 | `toonflow/.agent/multiTenantContext.md`、`packages/multiTenant/*`、`apps/server/src/utils/multiTenant/*` | 现有 SQL/auth/billing/gateway 基础及边界 |
-| 上游规则 | `toonflow/AGENTS.md`、根 `AGENTS.md` | 工程约束、测试边界、授权边界 |
+| Agent 代码 | `product/apps/server/src/agent/runtime/index.ts`、`prompt.ts`、`sessions.ts`、`requests.ts`、`tools/index.ts` | 运行循环、工具、审批、上下文、恢复 |
+| 媒体任务 | `product/apps/server/src/utils/media/tasks.ts`、`generation.ts` | checkpoint、幂等、未知/恢复 |
+| 桌面边界 | `product/apps/desktop/src/index.ts`、`connection.ts`、`localGatewayPolicy.ts` | 本机网关、路由白名单、Host |
+| 模型目录 | `product/packages/modelCatalog/protocolRegistryA1.ts`、`catalogV2.ts`、`apps/desktop/src/modelCatalogBridge.ts` | 协议/适配器、DPAPI/ACL、能力边界 |
+| UI 入口 | `product/apps/web/src/components/studio/studioShell.vue`、`workbenchNav.vue`、`settings/index.vue`、`pages/home/index.vue` | Windows 工作台与设置可见性 |
+| 审批 UI | `product/apps/web/src/components/studio/draftComposer.vue`、`draftSession.ts` | 审批模式当前未进入请求/策略 |
+| 品牌/许可 | `product/packages/assets/productBrand.ts`、`product/LICENSE`、`product/electrobun.config.ts`、`apps/web/src/components/settings/panels/about/index.vue` | eVideo 品牌、MIT、许可复制 |
+| 多租户基础 | `product/.agent/multiTenantContext.md`、`packages/multiTenant/*`、`apps/server/src/utils/multiTenant/*` | 现有 SQL/auth/billing/gateway 基础及边界 |
+| 上游规则 | `product/AGENTS.md`、根 `AGENTS.md` | 工程约束、测试边界、授权边界 |
 
 ## 附录 B：外部公开资料清单
 

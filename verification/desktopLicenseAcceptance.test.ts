@@ -27,14 +27,14 @@ import { join } from "node:path";
 
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u3-acceptance-"));
 
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
-const { loadConfig } = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
-const { createLicenseApiClient } = await import("../toonflow/apps/desktop/src/license/licenseClient.ts");
-const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../toonflow/apps/desktop/src/license/licenseCredentialStore.ts");
-const { createLicenseController } = await import("../toonflow/apps/desktop/src/license/licenseController.ts");
-const { licenseGateMiddleware } = await import("../toonflow/apps/desktop/src/license/licenseGate.ts");
-const { default: express } = await import("../toonflow/apps/server/node_modules/express/index.js");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
+const { loadConfig } = await import("../product/apps/licenseServer/src/config.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
+const { createLicenseApiClient } = await import("../product/apps/desktop/src/license/licenseClient.ts");
+const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../product/apps/desktop/src/license/licenseCredentialStore.ts");
+const { createLicenseController } = await import("../product/apps/desktop/src/license/licenseController.ts");
+const { licenseGateMiddleware } = await import("../product/apps/desktop/src/license/licenseGate.ts");
+const { default: express } = await import("../product/apps/server/node_modules/express/index.js");
 
 type ApiClient = ReturnType<typeof createLicenseApiClient>;
 type ApiResult<T> = { ok: true; value: T } | { ok: false; error: { kind: string; status?: number; errorCode?: string; retryAfterSeconds?: number } };

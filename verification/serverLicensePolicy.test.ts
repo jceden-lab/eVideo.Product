@@ -11,7 +11,7 @@ import { readFile } from "node:fs/promises";
  */
 
 const { serverLicenseOperationClass, serverLicenseReadOnlyRoutes, normalizeServerLicensePath } = await import(
-  "../toonflow/apps/server/src/utils/license/index.ts"
+  "../product/apps/server/src/utils/license/index.ts"
 );
 
 const readOnly = new Set(serverLicenseReadOnlyRoutes.map(entry => entry.toLowerCase()));
@@ -92,14 +92,14 @@ test("静态前端资源只读方法放行，其余方法受保护", () => {
 });
 
 test("路由表与只读白名单一致：白名单无失效条目，其余入口全部受保护", async () => {
-  const routerSource = await readFile(new URL("../toonflow/apps/server/src/router.ts", import.meta.url), "utf8");
+  const routerSource = await readFile(new URL("../product/apps/server/src/router.ts", import.meta.url), "utf8");
   const imports = new Map<string, string>();
   for (const match of routerSource.matchAll(/import (route\d+) from "\.\/(routes\/[^"]+)";/g)) {
     imports.set(match[1]!, match[2]!);
   }
   const routes: string[] = [];
   for (const match of routerSource.matchAll(/app\.use\("(\/api[^"]*)", (route\d+)\);/g)) {
-    const file = new URL(`../toonflow/apps/server/src/${imports.get(match[2]!)}.ts`, import.meta.url);
+    const file = new URL(`../product/apps/server/src/${imports.get(match[2]!)}.ts`, import.meta.url);
     const source = await readFile(file, "utf8");
     const methods = [...new Set([...source.matchAll(/(?:\bRouter\(\)|\bcreateRouter\(\)|\brouter)\s*\.\s*(get|post|put|delete|patch|all)\s*\(/g)].map(m => m[1]!.toUpperCase()))];
     assert.ok(methods.length > 0, `未能解析 ${match[1]} 的 HTTP 方法`);

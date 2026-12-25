@@ -10,7 +10,7 @@ import { join, resolve, sep } from "node:path";
  */
 
 const projectRoot = resolve(import.meta.dirname, "..");
-const serviceDirectory = join(projectRoot, "toonflow", "apps", "licenseServer");
+const serviceDirectory = join(projectRoot, "product", "apps", "licenseServer");
 const password = "Synthetic-Passw0rd!2026";
 const dayMs = 24 * 60 * 60 * 1000;
 

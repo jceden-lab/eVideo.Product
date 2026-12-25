@@ -13,18 +13,18 @@ import { join } from "node:path";
 
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u3-desktop-license-"));
 
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
-const { loadConfig } = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
+const { loadConfig } = await import("../product/apps/licenseServer/src/config.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
 
-const protocol = await import("../toonflow/apps/desktop/src/license/licenseProtocol.ts");
-const { createLicenseApiClient } = await import("../toonflow/apps/desktop/src/license/licenseClient.ts");
-const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../toonflow/apps/desktop/src/license/licenseCredentialStore.ts");
-const { createLicenseController } = await import("../toonflow/apps/desktop/src/license/licenseController.ts");
-const { resolveLicenseServiceConfig, normalizeLicenseServiceUrl } = await import("../toonflow/apps/desktop/src/license/licenseConfig.ts");
-const { licenseOperationClass, licenseUnprotectedMutations } = await import("../toonflow/apps/desktop/src/license/licenseOperationPolicy.ts");
-const { licenseGateMiddleware } = await import("../toonflow/apps/desktop/src/license/licenseGate.ts");
-const { canTransitionLicenseState, evaluateProtectedAccess } = await import("../toonflow/apps/desktop/src/license/licenseState.ts");
+const protocol = await import("../product/apps/desktop/src/license/licenseProtocol.ts");
+const { createLicenseApiClient } = await import("../product/apps/desktop/src/license/licenseClient.ts");
+const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../product/apps/desktop/src/license/licenseCredentialStore.ts");
+const { createLicenseController } = await import("../product/apps/desktop/src/license/licenseController.ts");
+const { resolveLicenseServiceConfig, normalizeLicenseServiceUrl } = await import("../product/apps/desktop/src/license/licenseConfig.ts");
+const { licenseOperationClass, licenseUnprotectedMutations } = await import("../product/apps/desktop/src/license/licenseOperationPolicy.ts");
+const { licenseGateMiddleware } = await import("../product/apps/desktop/src/license/licenseGate.ts");
+const { canTransitionLicenseState, evaluateProtectedAccess } = await import("../product/apps/desktop/src/license/licenseState.ts");
 
 type ApiClient = ReturnType<typeof createLicenseApiClient>;
 type ApiResult<T> = { ok: true; value: T } | { ok: false; error: { kind: string; status?: number; errorCode?: string; retryAfterSeconds?: number } };

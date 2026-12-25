@@ -33,7 +33,7 @@
 | Verification Skill（Launch→Doctor→Drive→Evidence→Cleanup） | **部分落地** | 上述 CLI 已覆盖 launch/doctor/evidence/cleanup；仍缺正式的 `SKILL.md` 与"功能地图"文件 |
 | Feature Map | **未落地** | 仓库内没有行为级功能地图文件（只有零散的 `*feature*` 证据文件） |
 | Eval（盲评、消融、对照） | **未落地** | 目前是定向回归测试，没有 eval 任务集与阈值 |
-| Skills 体系（研发 Skill 库） | **未落地** | 未建立 Skill 文件；`toonflow/` 的产品 Skill 是另一回事 |
+| Skills 体系（研发 Skill 库） | **未落地** | 未建立 Skill 文件；`product/` 的产品 Skill 是另一回事 |
 | 多 Agent 并行 | **未制度化** | 本轮基线治理用过只读并行调查（见 §5），但没有写入规则 |
 | Brainmaxxing 式长期记忆 | **未落地**（以文档回写替代） | 结论沉淀在 `PROJECT_STATUS.md` / `CHANGELOG.md` / `docs/` |
 | Dune 式目录/lint 约束 | **未系统实施** | 仅有个别源码结构守卫测试（如 pluginServer 网关只 import 协议与系统模块） |
@@ -90,7 +90,7 @@
 - **任务拆分**：每项有明确产出与验收标准（见 §9 模板）。
 - **实施**：小步提交，提交信息写清目的。
 - **Review**：重要修改必须 review。
-- **测试**：`toonflow` 类型检查 + `verification/` 相关用例（命令见 `CONTRIBUTING.md`）。
+- **测试**：`product` 类型检查 + `verification/` 相关用例（命令见 `CONTRIBUTING.md`）。
 - **验收**：真实应用/真实证据；注明开发机还是干净机；`verify-manifest` 复核。
 - **文档回写**：`CHANGELOG.md`、`PROJECT_STATUS.md`、相关 `docs/`，必要时 `docs/roadmap/` 与 `docs/work-in-progress/`。
 
@@ -171,7 +171,7 @@
 | Eval（盲评/消融/对照） | L-1 §8.4 | `LATER` | 拟放 `verification/` | **未落地** |
 | 研发 Skill 库 | L-1 §8.3 | `LATER` | — | **未落地** |
 | Brainmaxxing 式长期记忆 | L-1 §8.3 | `ADAPT`（以版本化文档替代） | `docs/` + `PROJECT_STATUS.md` | 部分（无独立 vault） |
-| Dune 式目录/lint 强约束 | L-1 §8.5（第三方转录） | `LATER` | `toonflow/` 源码结构守卫测试 | 部分 |
+| Dune 式目录/lint 强约束 | L-1 §8.5（第三方转录） | `LATER` | `product/` 源码结构守卫测试 | 部分 |
 | pstack 全套安装 | L-1 §8.2 | `NOT_APPLICABLE` | — | 不采用 |
 | 多 Agent 编排平台 | L-1 §8.6 | `NOT_APPLICABLE`（当前阶段） | — | 不采用 |
 

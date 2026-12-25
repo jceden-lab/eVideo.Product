@@ -1,5 +1,5 @@
 // U3 Desktop 授权客户端契约类型。
-// 以 toonflow/apps/licenseServer 的实际实现为准：
+// 以 product/apps/licenseServer 的实际实现为准：
 //   src/routes/auth.ts、src/routes/devices.ts、src/services/authorization.ts、src/lib/response.ts。
 // 服务端是授权状态的唯一权威来源，Desktop 只消费其返回结果，不复制服务端判断逻辑。
 

@@ -6,7 +6,7 @@
 
 > **同日走查更新：** [竞品实地对照与候选功能清单](competitorWalkthrough.md)补齐了两站登录后的路径、哪些已经在 eVideo 界面落地、哪些还只是候选。本文的产品现状和估时保留为实施前基线。
 
-> **未来功能设计已单列：** [15 项竞品优势与未来功能清单](futureFeatureBacklog.md) · [直接打开可点击画板](../toonflow/apps/web/src/components/studio/featureDesign.html)。已设计不等于已开发；不再只以现有首页优化作为功能设计交付。
+> **未来功能设计已单列：** [15 项竞品优势与未来功能清单](futureFeatureBacklog.md) · [直接打开可点击画板](../product/apps/web/src/components/studio/featureDesign.html)。已设计不等于已开发；不再只以现有首页优化作为功能设计交付。
 
 ## 1. 先定用户任务，再定页面
 
@@ -14,10 +14,10 @@
 
 | 已核对的产品现状 | 对设计与实施的影响 |
 | --- | --- |
-| [首次进入](../toonflow/apps/web/src/pages/hello/index.vue)在 Windows 内测走免登录分支；[引导状态](../toonflow/apps/web/src/stores/hello.ts)记录是否完成引导，而非谁登录了。页脚仍显示上游名。 | 改欢迎体验可复用现有保存和路由；不能把引导完成标志用作认证，也不应给上游登录面板换皮。 |
-| [创作台](../toonflow/apps/web/src/components/studio/creativeDesk.vue)的最大卡片当前留给最近项目或“第一镜”；[外观](../toonflow/apps/web/src/lib/appearance.ts)默认创作室随路由区分首页和画布。 | 把展示位与续作按钮分开。改默认创作室，不覆盖已选浅色、深色、系统、主色和字体缩放。原生标题栏、欢迎页及对话框一并核色。 |
-| [探索](../toonflow/apps/web/src/pages/home/pages/explore/index.vue)挂载就请求社区，并有发布入口；[Windows 桌面网关](../toonflow/apps/desktop/src/connection.ts)在内测拦截渠道路由。 | 本地精品库不挂载原探索页，不用其 API；更多菜单及旧的首页 section 入口均引回本地精品或给出说明。不要为消除 403 而放开网关。 |
-| 已有本地项目、素材库及画布。[《纸船》功能预览](../toonflow/apps/web/src/components/studio/storyPreview.vue)展示两版构图、首帧沿用、只读送审样单，并不写项目。 | 第一条精品用已有画面讲清一个镜头，链接只读详情；不用另造播放器、审批流或第二套画布。真实复制示例是下一阶段功能。 |
+| [首次进入](../product/apps/web/src/pages/hello/index.vue)在 Windows 内测走免登录分支；[引导状态](../product/apps/web/src/stores/hello.ts)记录是否完成引导，而非谁登录了。页脚仍显示上游名。 | 改欢迎体验可复用现有保存和路由；不能把引导完成标志用作认证，也不应给上游登录面板换皮。 |
+| [创作台](../product/apps/web/src/components/studio/creativeDesk.vue)的最大卡片当前留给最近项目或“第一镜”；[外观](../product/apps/web/src/lib/appearance.ts)默认创作室随路由区分首页和画布。 | 把展示位与续作按钮分开。改默认创作室，不覆盖已选浅色、深色、系统、主色和字体缩放。原生标题栏、欢迎页及对话框一并核色。 |
+| [探索](../product/apps/web/src/pages/home/pages/explore/index.vue)挂载就请求社区，并有发布入口；[Windows 桌面网关](../product/apps/desktop/src/connection.ts)在内测拦截渠道路由。 | 本地精品库不挂载原探索页，不用其 API；更多菜单及旧的首页 section 入口均引回本地精品或给出说明。不要为消除 403 而放开网关。 |
+| 已有本地项目、素材库及画布。[《纸船》功能预览](../product/apps/web/src/components/studio/storyPreview.vue)展示两版构图、首帧沿用、只读送审样单，并不写项目。 | 第一条精品用已有画面讲清一个镜头，链接只读详情；不用另造播放器、审批流或第二套画布。真实复制示例是下一阶段功能。 |
 | [0.1.1 交付记录](cloudBrandAlpha.md)含开发机建项目、输入分镜、导入合成首帧和重开记录。 | 这是历史桌面基线，不是本轮复测、干净机安装或生成证据；《纸船》也不是视频成片。 |
 
 ## 2. 竞品：哪些能力值得借鉴
@@ -77,7 +77,7 @@
 | 处理 | 对象和边界 | 验收 |
 | --- | --- | --- |
 | 本期改 | 普通欢迎页脚、用户可到达的设置提示、翻译、错误、菜单、窗口、安装器与快捷方式展示；已正确的只复核 | 普通用户旅程只呈现 eVideo；与下列许可例外分开计数 |
-| 保留并解释 | 关于页“开源与版权”、发行包内的 MIT 原文及 HBAI-Ltd 著作权、其他第三方声明、固定来源/哈希、Git 历史与历版证据 | 源码和制品分别复核，不把旧软件权属改成 eVideo；项目许可实际文本见[产品基线许可](../toonflow/LICENSE) |
+| 保留并解释 | 关于页“开源与版权”、发行包内的 MIT 原文及 HBAI-Ltd 著作权、其他第三方声明、固定来源/哈希、Git 历史与历版证据 | 源码和制品分别复核，不把旧软件权属改成 eVideo；项目许可实际文本见[产品基线许可](../product/LICENSE) |
 | 不批量替换 | 工作区包名 `@toonflow/*`、源码根、锁文件、`toonflowCanvas`、`toonflow.projectList`、`x-toonflow-workspace`；安装身份 `local.evideo.desktop` 不变 | 旧项目可开可存可重开，列表和设置未丢，网关正确识别项目请求。若将来内部迁名，单开变更单列读写双方、旧读兼容/迁移备份、回退与复核 |
 
 评估依据：`git grep -I -i -l -e toonflow HEAD -- toonflow` 在 `5230e9b` 命中 **707 个受跟踪文本文件**，不是 707 处界面文案。首轮不要把仓库全局零命中当作验收标准。如仍要求内部标识迁名，建议另用 1–2 人日梳理消费者及备份/回退方案后再报价，不并入首轮。

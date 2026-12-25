@@ -25,7 +25,7 @@ async function assertFreshAcceptanceRoot(root: string) {
     resolve(process.env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local")),
     resolve(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming")),
     resolve(homedir(), "AppData"),
-    resolve(import.meta.dirname, "..", "toonflow"),
+    resolve(import.meta.dirname, "..", "product"),
   ];
   if (forbidden.some(parent => lower === parent.toLowerCase() || lower.startsWith(`${parent.toLowerCase()}${sep}`))) {
     throw new Error("隔离根不能位于正式应用数据目录或产品仓库内");
@@ -62,7 +62,7 @@ async function writeIsolatedSettings(root: string, workspace: string, projectNam
     },
   };
   await writeFile(join(root, "data", "settings.json"), `${JSON.stringify(settings, null, 2)}\n`, "utf8");
-  const { localUserProfileUserId } = await import("../toonflow/packages/assets/userProfile.ts");
+  const { localUserProfileUserId } = await import("../product/packages/assets/userProfile.ts");
   await writeFile(join(root, "data", "user-profile.json"), `${JSON.stringify({
     schemaVersion: 1,
     userId: localUserProfileUserId,
@@ -80,8 +80,8 @@ async function seedSyntheticChat(root: string, port: number) {
   const modelId = "wp07-synthetic-chat";
   const catalogDirectory = join(root, "data", "localModelCatalog");
   const helperPath = join(root, "app", "eVideo", "Resources", "app", "modelCatalogAcl.exe");
-  const { openModelCatalog } = await import("../toonflow/apps/desktop/src/modelCatalogStore.ts");
-  const { openModelCredentialProtection } = await import("../toonflow/apps/desktop/src/modelCredential.ts");
+  const { openModelCatalog } = await import("../product/apps/desktop/src/modelCatalogStore.ts");
+  const { openModelCredentialProtection } = await import("../product/apps/desktop/src/modelCredential.ts");
   const store = openModelCatalog(catalogDirectory, () => openModelCredentialProtection(), {
     buildScope: "production",
     security: {

@@ -6,7 +6,7 @@ import { inspectPlanData, hashPlainFile, sealEvidenceDirectory, verifyEvidenceMa
 import { prepareDesktopIsolation, startDesktop, stopDesktop } from "./desktopSandbox.ts";
 
 const projectRoot = resolve(import.meta.dirname, "..");
-const toonflowRoot = join(projectRoot, "toonflow");
+const productRoot = join(projectRoot, "product");
 
 function argumentsFrom(argv: string[]) {
   const [command, ...rest] = argv;
@@ -69,7 +69,7 @@ function workspaceFile(root: string, relativePath: string) {
 }
 
 async function doctor(args: Args) {
-  const packageInfo = JSON.parse(await readFile(join(toonflowRoot, "package.json"), "utf8")) as { packageManager?: string };
+  const packageInfo = JSON.parse(await readFile(join(productRoot, "package.json"), "utf8")) as { packageManager?: string };
   const expectedBunVersion = packageInfo.packageManager?.match(/^bun@(.+)$/)?.[1] ?? null;
   const bunVersion = process.versions.bun ?? null;
   const bunMatchesLock = !!expectedBunVersion && bunVersion === expectedBunVersion;
@@ -83,13 +83,13 @@ async function doctor(args: Args) {
 
   const glob = new Bun.Glob("{apps/*/src,packages/*/src}/**/*.{ts,vue}");
   const forbiddenImports: string[] = [];
-  for await (const file of glob.scan({ cwd: toonflowRoot })) {
-    const source = await readFile(join(toonflowRoot, file), "utf8");
+  for await (const file of glob.scan({ cwd: productRoot })) {
+    const source = await readFile(join(productRoot, file), "utf8");
     if (/from\s+["'][^"']*verification[/\\]|import\s*\(\s*["'][^"']*verification[/\\]/.test(source)) forbiddenImports.push(file);
   }
 
   const archiveArgument = args.has("archive") ? required(args, "archive") : undefined;
-  const archivePath = resolve(archiveArgument ?? join(toonflowRoot, "build", "desktop", "app", "stable-win-x64", "eVideo-Setup.tar.zst"));
+  const archivePath = resolve(archiveArgument ?? join(productRoot, "build", "desktop", "app", "stable-win-x64", "eVideo-Setup.tar.zst"));
   let desktopBuild: Record<string, unknown> | null = null;
   if (await lstat(archivePath).then(info => info.isFile() && !info.isSymbolicLink()).catch(() => false)) {
     const hashed = await hashPlainFile(archivePath);

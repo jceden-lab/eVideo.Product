@@ -12,11 +12,11 @@ import {
   loadVerifiedEditOutput,
   resolveEditPlanOutput,
   sha256Hex,
-} from "../toonflow/apps/web/src/lib/editOutput.ts";
+} from "../product/apps/web/src/lib/editOutput.ts";
 import {
   classifyCreativePlanLoadError,
   creativePlanHistoryUnavailableMessage,
-} from "../toonflow/apps/web/src/lib/creativePlanError.ts";
+} from "../product/apps/web/src/lib/creativePlanError.ts";
 
 /**
  * EVIDEO-V2-M0-MIGRATION-FIX：仅使用临时目录、合成字节、回环 HTTP。
@@ -27,11 +27,11 @@ const dataDirectory = join(root, "data");
 await mkdir(dataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const projectSchema = await import("../toonflow/apps/server/src/utils/project/schema.ts");
-const editingSchema = await import("../toonflow/apps/server/src/utils/editing/schema.ts");
-const renderJobs = await import("../toonflow/apps/server/src/utils/editing/renderJobs.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const projectSchema = await import("../product/apps/server/src/utils/project/schema.ts");
+const editingSchema = await import("../product/apps/server/src/utils/editing/schema.ts");
+const renderJobs = await import("../product/apps/server/src/utils/editing/renderJobs.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
 
 afterAll(async () => {
   cleanupServerLicenseEnforcement();
@@ -359,11 +359,11 @@ test("M0-01 完整性：文件不存在与 SHA-256 不一致均有明确错误�
 });
 
 async function startServer() {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，继续验证既有业务行为。
-  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../toonflow/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
+  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../product/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
   const server = app.listen(0, "127.0.0.1") as any;
   await new Promise<void>((resolvePromise, reject) => {
     server.once("listening", resolvePromise);

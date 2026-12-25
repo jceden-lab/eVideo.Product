@@ -6,19 +6,19 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const projectRoot = resolve(import.meta.dirname, "..");
-const toonflowRoot = join(projectRoot, "toonflow");
+const productRoot = join(projectRoot, "product");
 const temporaryRoot = await mkdtemp(join(tmpdir(), "evideo-r3a-"));
 afterAll(async () => {
   cleanupServerLicenseEnforcement();
   await rm(temporaryRoot, { recursive: true, force: true });
 });
 
-const profileModule = await import("../toonflow/packages/assets/productProfile.ts");
-const identityCore = await import("../toonflow/packages/assets/releaseIdentityCore.ts");
-const releaseIdentity = await import("../toonflow/apps/desktop/scripts/releaseIdentity.ts");
-const desktopIdentity = await import("../toonflow/apps/desktop/src/productIdentity.ts");
-const gatewayPolicy = await import("../toonflow/apps/desktop/src/localGatewayPolicy.ts");
-const webIdentity = await import("../toonflow/apps/web/src/lib/productIdentity.ts");
+const profileModule = await import("../product/packages/assets/productProfile.ts");
+const identityCore = await import("../product/packages/assets/releaseIdentityCore.ts");
+const releaseIdentity = await import("../product/apps/desktop/scripts/releaseIdentity.ts");
+const desktopIdentity = await import("../product/apps/desktop/src/productIdentity.ts");
+const gatewayPolicy = await import("../product/apps/desktop/src/localGatewayPolicy.ts");
+const webIdentity = await import("../product/apps/web/src/lib/productIdentity.ts");
 
 const { productProfiles, createProductIdentity, productIdentityEquals, productIdentityFromReleaseIdentity } = profileModule;
 const { buildReleaseIdentity, verifyReleaseIdentity } = identityCore;
@@ -211,7 +211,7 @@ test("Desktop 身份校验：匹配通过，任一字段或快照不一致 fail-
 });
 
 test("Desktop 启动中身份检查位于读取用户资料、Model Catalog 与数据目录之前", async () => {
-  const source = await readFile(join(toonflowRoot, "apps/desktop/src/index.ts"), "utf8");
+  const source = await readFile(join(productRoot, "apps/desktop/src/index.ts"), "utf8");
   const verifyIndex = source.indexOf("verifyPackagedProductIdentity({ resourcesFolder: PATHS.RESOURCES_FOLDER })");
   assert.ok(verifyIndex > 0);
   assert.ok(verifyIndex < source.indexOf("settings.json"));
@@ -239,7 +239,7 @@ test("Web 身份校验：不一致或缺失时抛出启动错误，且校验早�
     expected, fetcher: fetcher(200, { code: 200, data: { ...expected, installIdentifier: "local.evideo.desktop.v2" }, message: "成功" }),
   }), /无效|不一致/);
   await assert.rejects(() => webIdentity.assertServerProductIdentity({ expected: null }), /期望身份缺失/);
-  const mainSource = await readFile(join(toonflowRoot, "apps/web/src/main.ts"), "utf8");
+  const mainSource = await readFile(join(productRoot, "apps/web/src/main.ts"), "utf8");
   const checkIndex = mainSource.indexOf("await assertServerProductIdentity()");
   assert.ok(checkIndex > 0);
   assert.ok(checkIndex < mainSource.indexOf("await initializeMultiTenant()"));
@@ -269,7 +269,7 @@ test("Server createApp 暴露冻结身份，GET /api/product/identity 返回脱�
   await mkdir(webRoot, { recursive: true });
   const previousNodeEnv = process.env.NODE_ENV;
   process.env.NODE_ENV = "test";
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const identity = createProductIdentity("v1", "1.0.0");
   // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，只读取身份接口。
   const app = await createApp({ webRoot, productIdentity: identity, dataDirectory, licenseAuthority: authorizedLicenseAuthority() });
@@ -301,7 +301,7 @@ test("Windows 构建配置只从冻结快照读取身份，V2 无回退", async 
   const script = "const c = await import('./electrobun.config.ts'); console.log(JSON.stringify({ identity: c.desktopProductIdentity, name: c.default.app.name, identifier: c.default.app.identifier, version: c.default.app.version, channel: c.desktopReleaseChannel }));";
   const runConfig = (env: Record<string, string | undefined>) => Bun.spawn({
     cmd: [process.execPath, "-e", script],
-    cwd: toonflowRoot,
+    cwd: productRoot,
     env: { ...process.env, ...env },
     stdout: "pipe",
     stderr: "pipe",
@@ -309,7 +309,7 @@ test("Windows 构建配置只从冻结快照读取身份，V2 无回退", async 
   const childEnv = { ...process.env };
   delete childEnv.appVersion;
   delete childEnv.EVIDEO_RELEASE_IDENTITY_SNAPSHOT;
-  const v1Child = Bun.spawn({ cmd: [process.execPath, "-e", script], cwd: toonflowRoot, env: childEnv, stdout: "pipe", stderr: "pipe" });
+  const v1Child = Bun.spawn({ cmd: [process.execPath, "-e", script], cwd: productRoot, env: childEnv, stdout: "pipe", stderr: "pipe" });
   const [v1Out, v1Code] = await Promise.all([new Response(v1Child.stdout).text(), v1Child.exited]);
   assert.equal(v1Code, 0);
   const v1Config = JSON.parse(v1Out.trim());
@@ -333,8 +333,8 @@ test("Windows 构建配置只从冻结快照读取身份，V2 无回退", async 
 });
 
 test("NSIS/离线准备脚本只消费 Profile 宏，不保留第二份产品身份默认值", async () => {
-  const nsis = await readFile(join(toonflowRoot, "apps/desktop/installer/installer.nsi"), "utf8");
-  const prepare = await readFile(join(toonflowRoot, "apps/desktop/installer/prepareWindowsEnvironment.ps1"), "utf8");
+  const nsis = await readFile(join(productRoot, "apps/desktop/installer/installer.nsi"), "utf8");
+  const prepare = await readFile(join(productRoot, "apps/desktop/installer/prepareWindowsEnvironment.ps1"), "utf8");
   assert.equal(nsis.includes('!define appName "eVideo"'), false);
   assert.ok(nsis.includes("!ifndef appName"));
   assert.ok(nsis.includes("$LOCALAPPDATA\\${appIdentifier}\\${appChannel}"));

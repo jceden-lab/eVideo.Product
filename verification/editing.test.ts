@@ -37,13 +37,13 @@ for (const name of ["ffmpeg.exe", "ffprobe.exe"]) {
 }
 await writeFile(join(dataDirectory, "settings.json"), JSON.stringify({ settings: { ffmpeg: { mode: "download" } } }, null, 2));
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const projectSchema = await import("../toonflow/apps/server/src/utils/project/schema.ts");
-const editingSchema = await import("../toonflow/apps/server/src/utils/editing/schema.ts");
-const compiler = await import("../toonflow/apps/server/src/utils/editing/compiler.ts");
-const service = await import("../toonflow/apps/server/src/utils/editing/service.ts");
-const mediaProbe = await import("../toonflow/apps/server/src/utils/editing/mediaProbe.ts");
-const renderJobs = await import("../toonflow/apps/server/src/utils/editing/renderJobs.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const projectSchema = await import("../product/apps/server/src/utils/project/schema.ts");
+const editingSchema = await import("../product/apps/server/src/utils/editing/schema.ts");
+const compiler = await import("../product/apps/server/src/utils/editing/compiler.ts");
+const service = await import("../product/apps/server/src/utils/editing/service.ts");
+const mediaProbe = await import("../product/apps/server/src/utils/editing/mediaProbe.ts");
+const renderJobs = await import("../product/apps/server/src/utils/editing/renderJobs.ts");
 
 afterAll(async () => {
   cleanupServerLicenseEnforcement();
@@ -654,11 +654,11 @@ test("EditPlan 随 project.json 持久化、整项目保存不丢失、ZIP 校�
 });
 
 test("真实 HTTP 路由：创建、读取、批准、渲染、查询状态并拒绝非法输入", async () => {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，继续验证既有业务行为。
-  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../toonflow/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
+  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../product/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
   const server = app.listen(0, "127.0.0.1") as any;
   await new Promise<void>((resolvePromise, reject) => {
     server.once("listening", resolvePromise);

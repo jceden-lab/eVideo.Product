@@ -15,10 +15,10 @@ import { join } from "node:path";
  */
 
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u3-license-gateway-"));
-const { default: express } = await import("../toonflow/apps/server/node_modules/express/index.js");
-const { licenseGateMiddleware } = await import("../toonflow/apps/desktop/src/license/licenseGate.ts");
-const { licenseGateRejection } = await import("../toonflow/apps/desktop/src/license/licenseGate.ts");
-const { localAlphaRouteDisposition } = await import("../toonflow/apps/desktop/src/localGatewayPolicy.ts");
+const { default: express } = await import("../product/apps/server/node_modules/express/index.js");
+const { licenseGateMiddleware } = await import("../product/apps/desktop/src/license/licenseGate.ts");
+const { licenseGateRejection } = await import("../product/apps/desktop/src/license/licenseGate.ts");
+const { localAlphaRouteDisposition } = await import("../product/apps/desktop/src/localGatewayPolicy.ts");
 
 afterAll(async () => {
   await rm(root, { recursive: true, force: true }).catch(() => undefined);

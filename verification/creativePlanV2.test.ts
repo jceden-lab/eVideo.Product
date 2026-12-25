@@ -10,9 +10,9 @@ const dataDirectory = join(root, "data");
 await mkdir(dataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const { isolatedMediaCatalog } = await import("../toonflow/apps/server/src/utils/isolatedMediaCatalog.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const { isolatedMediaCatalog } = await import("../product/apps/server/src/utils/isolatedMediaCatalog.ts");
 
 afterAll(async () => {
   if (!resolve(root).startsWith(`${resolve(tmpdir())}\\`)) throw new Error("测试清理路径越界");

@@ -4,7 +4,7 @@
 
 ## 环境检查
 
-使用已核验的官方 `bun@1.4.4` 运行；doctor 会校验运行时版本与 `toonflow/package.json` 的 `packageManager` 一致，并报告当前桌面构建摘要（不通过时退出码为 1）。
+使用已核验的官方 `bun@1.4.4` 运行；doctor 会校验运行时版本与 `product/package.json` 的 `packageManager` 一致，并报告当前桌面构建摘要（不通过时退出码为 1）。
 
 ```powershell
 bun verification/evideoVerify.ts doctor --data-dir "$env:TEMP\evideo-verify-check"
@@ -32,7 +32,7 @@ bun verification/evideoVerify.ts verify-manifest --dir "verification/evidence/<�
 ```powershell
 bun verification/evideoVerify.ts prepare-desktop `
   --root "C:\Users\<user>\eVideoAcceptance\<新目录>" `
-  --archive "toonflow\build\desktop\app\stable-win-x64\eVideo-Setup.tar.zst" `
+  --archive "product\build\desktop\app\stable-win-x64\eVideo-Setup.tar.zst" `
   --project-name "smoke-project" --synthetic-chat-port 18448
 bun verification/evideoVerify.ts start-desktop --root "C:\Users\<user>\eVideoAcceptance\<新目录>"
 bun verification/evideoVerify.ts stop-desktop --root "C:\Users\<user>\eVideoAcceptance\<新目录>"
@@ -51,23 +51,23 @@ node --test verification/creativePolicy.test.ts verification/localGatewayPolicy.
 Bun 1.4.4 测试（需使用官方 `bun@1.4.4`）：
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/creativeRuns.test.ts verification/klingVideo45.test.ts verification/verificationTools.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/creativeRuns.test.ts verification/klingVideo45.test.ts verification/verificationTools.test.ts
 ```
 
 中央授权服务（U2）验证：使用授权服务自己的 tsconfig 解析其 `@/` 别名，只写系统临时目录、只走回环 HTTP：
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseService.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseService.test.ts
 bun verification/licenseServiceSmoke.ts
 ```
 
-`verification/licenseServiceSmoke.ts` 在系统临时目录以独立子进程启动 `toonflow/apps/licenseServer/src/index.ts`，用合成租户/账号/设备走一遍登录、两台设备上限、第三台拒绝、用户禁用、设备撤销、刷新、登出，并检查启动日志不含明文凭据；结束后停止进程并删除本次临时目录。
+`verification/licenseServiceSmoke.ts` 在系统临时目录以独立子进程启动 `product/apps/licenseServer/src/index.ts`，用合成租户/账号/设备走一遍登录、两台设备上限、第三台拒绝、用户禁用、设备撤销、刷新、登出，并检查启动日志不含明文凭据；结束后停止进程并删除本次临时目录。
 
 Desktop 授权接入（U3）验证：使用系统临时目录、隔离 U2 服务（回环 HTTP）与当前 Windows 用户真实 DPAPI，不读取正式授权数据库或真实账号：
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/desktopLicense.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/desktopLicenseGateway.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/desktopLicense.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/desktopLicenseGateway.test.ts
 ```
 
 `desktopLicense.test.ts` 覆盖 U2 契约适配、授权服务地址配置、DPAPI 凭据（创建/稳定/损坏/清理/不可用安全失败）、五状态状态机、受保护操作边界，以及真实 U2 服务的隔离集成（设备槽位、重启恢复、账号/租户禁用、设备撤销、授权到期、退出登录、账号切换、断网受限与恢复）。`desktopLicenseGateway.test.ts` 用真实 Express 网关与 `licenseGateMiddleware` 验证受限状态下受保护入口被拒且无副作用、只读浏览与本机握手仍可用。两者都需要 Windows x64（DPAPI）。
@@ -75,7 +75,7 @@ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/desktopLicen
 U3 验收收口（断网与“无法确认授权状态”场景 A–F）：
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/desktopLicenseAcceptance.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/desktopLicenseAcceptance.test.ts
 ```
 
 `desktopLicenseAcceptance.test.ts` 用隔离 U2 服务、真实 Express 网关、真实 DPAPI 与可切换断网/挂起 fetch 验证：断网、中央授权服务不可达（连接被拒 / 503）、定期验证超时、Refresh Token 刷新失败时受保护操作被拒绝且无副作用；只读浏览仍可用；网络恢复但未重新验证时仍受限，重新验证成功后才恢复授权；只读入口不触发在线确认，受保护入口每次放行前都在线确认（并发确认合并）。
@@ -87,11 +87,11 @@ bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/deskt
 U4 之后，Local Server 默认处于「授权边界已启用」状态：未注册可信授权来源时受保护操作一律拒绝。因此导入完整 Local Server 的既有路由回归需要显式注入已授权的桩来源（`verification/serverLicenseTestKit.ts` 的 `authorizedLicenseAuthority()`，已在 `editing` / `editingC3` / `m0Migration` / `projectModel` / `r3aProductIdentity` 中注入，并在 `afterAll` 复位）。
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicensePolicy.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseHttpBypass.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseInternalBypass.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicenseGatewayHandoff.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/serverLicenseIntegration.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/serverLicensePolicy.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/serverLicenseHttpBypass.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/serverLicenseInternalBypass.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/serverLicenseGatewayHandoff.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/serverLicenseIntegration.test.ts
 ```
 
 - `serverLicensePolicy.test.ts`：入口分类策略（默认拒绝、只读白名单、GET/POST 反直觉分类、路径歧义 fail-closed、`/mcp` 与 `/a2a`）与「路由表 ↔ 白名单」一致性。
@@ -103,7 +103,7 @@ bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/serve
 ## U4 收口：pluginServer 回环网关安全审查
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicensePluginServerGateway.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/serverLicensePluginServerGateway.test.ts
 ```
 
 - `serverLicensePluginServerGateway.test.ts`：只读调查 + 隔离验证「未授权调用者能否通过 `pluginServer` 网关绕过 U4」。用真实 `createApp` 与真实 `utils/pluginServer` 代码，按真实协议驱动合成插件服务（SSE 收 `request`、`POST /api/pluginServer/message` 回 `response`）。覆盖：未授权时 `/api/pluginServer/{connect,events,message}` 全部 403 且不打开网关；网关只暴露已注册服务的已注册路由（无凭据/错凭据/未注册路径 404）；未授权经网关触发项目写入、媒体生成与任务恢复、Agent 与 Agent 工具、FFmpeg、渲染、Creative Plan 全部 403 且无副作用；已授权链路正常、授权失效后立即拒绝；源码结构守卫（网关只 import 协议与系统模块，控制面无业务模块引用）。网关的 `Bun.serve` 在验证进程内被内存桩替换，**不会**真的在 `0.0.0.0` 上开放端口；可设置 `EV_PLUGIN_GATEWAY_REPORT=<文件>` 让测试写出机器可读明细（凭据与主机地址已脱敏）。
@@ -111,11 +111,11 @@ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/serverLicens
 ## U5-2 工程缺口关闭验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseBuildConfig.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseMigrationSafety.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseReverseProxyBoundary.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseWindowsAcl.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/licenseRestrictedWhitelist.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseBuildConfig.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseMigrationSafety.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseReverseProxyBoundary.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseWindowsAcl.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/licenseRestrictedWhitelist.test.ts
 bun verification/checkLicenseDataAcl.ts --dir "<隔离授权数据目录>"
 ```
 
@@ -129,9 +129,9 @@ bun verification/checkLicenseDataAcl.ts --dir "<隔离授权数据目录>"
 ## U5-L1 内部测试授权准备验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseInternalTestReadiness.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseReverseProxyBoundary.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseBuildConfig.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseInternalTestReadiness.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseReverseProxyBoundary.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseBuildConfig.test.ts
 ```
 
 - `licenseInternalTestReadiness.test.ts`：`EV_LICENSE_ENVIRONMENT=internal-test` 的 `127.0.0.1:8092`/独立数据目录约束、Desktop `internal-test` 配置只接受 RFC1918 LAN IPv4 + 显式 HTTPS 测试端口、发布策略忽略运行时覆盖、`V2.0.0 Internal Test Build` 构建标识、反代六条客户端路由与 U2 实际路由对应、管理 API/health 不经代理、PowerShell 脚本语法与防火墙/证书/生命周期静态安全边界、负责人输入模板无秘密、文档路线收口。只使用临时目录、合成私网 IPv4 和静态模板，不启动长期服务、不修改防火墙、不生成证书、不构建安装包。
@@ -142,9 +142,9 @@ bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licen
 ## U5-L3A 授权服务内置 HTTPS 验证（D-RR-23）
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseBuiltInHttps.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseLifecycleTls.test.ts
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseService.test.ts verification/licenseReverseProxyBoundary.test.ts verification/licenseInternalTestReadiness.test.ts verification/licenseBuildConfig.test.ts verification/licenseMigrationSafety.test.ts verification/licenseWindowsAcl.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseBuiltInHttps.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseLifecycleTls.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseService.test.ts verification/licenseReverseProxyBoundary.test.ts verification/licenseInternalTestReadiness.test.ts verification/licenseBuildConfig.test.ts verification/licenseMigrationSafety.test.ts verification/licenseWindowsAcl.test.ts
 bun verification/licenseServiceSmoke.ts
 ```
 
@@ -156,8 +156,8 @@ bun verification/licenseServiceSmoke.ts
 ## 产品成熟度 M1：真实 LLM 创作 Agent 验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
 bun verification/m1RealChatAcceptance.ts --report "<输出摘要 JSON 路径>"
 ```
 
@@ -176,8 +176,8 @@ bun test verification/modelCatalogAclDefaultRoot.test.ts
 ## 产品成熟度 M2：创作计划卡产品化验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
 ```
 
 - `m2PlanCardProductization.test.ts`：用户可见 `contentVersion` 只随修改计划递增（确认/拒绝/执行只推进内部 `revision`）；同一对话重新提交计划时旧计划被取消并记录 `supersedes`/`supersededBy`；已执行完成的计划不被改写；受控内测真实图片步骤被策略阻止后视图标记 `blockedByPolicy` 且不产生媒体任务记录；`defaultCandidates` 在 `buildScope=production` 下只有同步受控内测判定后才包含本机合成默认值（展示修复的判定逻辑）。
@@ -187,24 +187,24 @@ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAg
 ## 产品成熟度 M3：项目内容视图与主画布产品化验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/projectModel.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/projectModel.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
 ```
 
-- `m3ProjectContentWorkspace.test.ts`：项目内容只读视图模型（`toonflow/apps/web/src/lib/projectContentModel.ts`，纯函数）+ 真实工程数据端到端。覆盖：空工程空状态与「从对话开始创作故事」引导（M3-T01）；导航分类/计数/镜头编号顺序与渲染文本不含 id、哈希、路径（M3-T02~T05/T13）；镜头关联场景/角色/素材与缺失引用不显示（M3-T06/T10）；下一步引导随工程状态推进、不重复推荐、涉及真实媒体时如实说明限制（M3-03）；过期响应/项目切换/选中项失效（M3-T08）；联动事件判定（M3-T07）；确定性回环对话服务 + 本机合成图片模型的真实创作闭环与对话修改镜头（M3-T02~T07）；两个工程互不串用与重启恢复（M3-T08/T09）；损坏工程文件与缺失素材文件的明确反馈（M3-T11/T10）。
+- `m3ProjectContentWorkspace.test.ts`：项目内容只读视图模型（`product/apps/web/src/lib/projectContentModel.ts`，纯函数）+ 真实工程数据端到端。覆盖：空工程空状态与「从对话开始创作故事」引导（M3-T01）；导航分类/计数/镜头编号顺序与渲染文本不含 id、哈希、路径（M3-T02~T05/T13）；镜头关联场景/角色/素材与缺失引用不显示（M3-T06/T10）；下一步引导随工程状态推进、不重复推荐、涉及真实媒体时如实说明限制（M3-03）；过期响应/项目切换/选中项失效（M3-T08）；联动事件判定（M3-T07）；确定性回环对话服务 + 本机合成图片模型的真实创作闭环与对话修改镜头（M3-T02~T07）；两个工程互不串用与重启恢复（M3-T08/T09）；损坏工程文件与缺失素材文件的明确反馈（M3-T11/T10）。
 - 证据见 `verification/evidence/v2-m3-project-content-workspace-20261223/`。M3-T12（窄窗口布局）与其余真实桌面 UI 呈现仍需负责人在真实桌面环境验收，不由这些自动化结果替代。
 
 ## 产品成熟度 M4：品牌、文案与国际化产品化验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m4BrandCopyI18n.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m0Migration.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/projectModel.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m4BrandCopyI18n.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m0Migration.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/projectModel.test.ts
 ```
 
 - `m4BrandCopyI18n.test.ts`（新增）：用户可见通知/产品身份与默认系统提示词；主要 V2 文件英文无缺译、非英文缺译回退英文、简体中文保持原文；剪辑计划卡秒级编辑/缩略图/片段预览/技术信息折叠；版权与许可保留。
@@ -213,16 +213,16 @@ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/projectModel
 ## 产品成熟度 M5：交互式新手导览、本机视频登记与成片状态验证
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m5ProductMaturity.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m4BrandCopyI18n.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/projectModel.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/editing.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/editingC3.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/creativePlanV2.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/creativeRuns.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m5ProductMaturity.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m4BrandCopyI18n.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m3ProjectContentWorkspace.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/projectModel.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/editing.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/editingC3.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/creativePlanV2.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/creativeRuns.test.ts
 ```
 
 - `m5ProductMaturity.test.ts`（新增）：D1 计划卡语义文案；D2 本机视频登记前端规则 + 既有 `POST /api/project/registerAsset` 端到端（登记 / 重复 / 过期 revision / 缺失 / 禁止路径）；D3 导览状态按 campaign 隔离（手动重播不重置自动播放、跳过不影响未来、版本升级不触发）；D4 控制器导航与目标缺失安全恢复、功能更新导览登记机制、交互锁与宿主源码约束（遮罩与高亮层不透传点击、inert、focus trap、capture guard、结束清除、无第三方 Tour 框架）；D6/WP3 成片阶段映射与渲染结束自动刷新；WP4 恢复提示与离开确认；WP1 首次进入与 `homeDirectory` 本机记忆；新增文案的 i18n 覆盖与回退。
@@ -263,12 +263,12 @@ bun test verification/creativeRuns.test.ts
 ## V2.0 RR14 真实能力收口 + HappyWan 接入（EVIDEO-V2-RR14）
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/klingVideo45.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/happywanVideo.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/rr14RealCapabilityClosure.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/klingVideo45.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/happywanVideo.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/rr14RealCapabilityClosure.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m1RealChatAgent.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/m2PlanCardProductization.test.ts
 ```
 
 - `happywanVideo.test.ts`（新增，11 项）：HappyWan / HappyWan Prime 目录与参数边界；文生视频、图生视频（首帧/首尾帧）、多参考图、视频编辑/延长（`reference_video` + `seconds: -1` + `adaptive`）的请求映射；提交前参数校验（本地文件、混用素材、越界时长/分辨率/比例、adaptive 误用）；失败/取消状态映射；完成但无 `url` 时走 `/v1/videos/{id}/content`；查询失败进入 unknown 后**恢复只查询不重提**；创建响应丢失无任务 ID 时拒绝重提；结果下载只允许阿里云 OSS 许可域名并校验公网解析；连接测试 `GET /v1/models` 不创建任务且错误信息不回显 API Key。全部使用回环服务与合成数据。
@@ -278,10 +278,10 @@ bun test --tsconfig toonflow/apps/server/tsconfig.json verification/m2PlanCardPr
 ## V2.0 RR-30/32/33 发布前产品收口（EVIDEO-V2-RR30-32-33）
 
 ```powershell
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/rr30PreReleaseProductClosure.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/rr33CredentialSecurityRegression.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
-bun test --tsconfig toonflow/apps/server/tsconfig.json verification/rr14RealCapabilityClosure.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/rr30PreReleaseProductClosure.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/rr33CredentialSecurityRegression.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/controlledModelSafety.test.ts
+bun test --tsconfig product/apps/server/tsconfig.json verification/rr14RealCapabilityClosure.test.ts
 ```
 
 - `rr30PreReleaseProductClosure.test.ts`（新增，6 项）：正式桌面路径默认不启动/不种入合成回环（显式 `EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS=1` 才启用）；`simulatedModels`/`inspectLoopbackModels` 仅测试夹具调用；verification 显式种子化仍可运行；无假预览发现/`demo-*`/测试域名占位；能力入口与真实能力矩阵一致；品牌清理与 MIT/归属保护同时成立。

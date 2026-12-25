@@ -22,19 +22,19 @@ const {
   syntheticLoopbackChatModelId,
   syntheticLoopbackImageModelId,
   modelExecutionBlockedCode,
-} = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../toonflow/apps/desktop/src/syntheticLoopback.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+} = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../product/apps/desktop/src/syntheticLoopback.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
 const { authorizedLicenseAuthority, cleanupServerLicenseEnforcement } = await import("./serverLicenseTestKit.ts");
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
 
-type CatalogSnapshotV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
-type CatalogChange = import("../toonflow/packages/modelCatalog/catalogOperations.ts").CatalogChange;
-type ModelCatalogV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
-const { applyCatalogChange } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { validateCatalogV2 } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
+type CatalogSnapshotV2 = import("../product/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
+type CatalogChange = import("../product/packages/modelCatalog/catalogOperations.ts").CatalogChange;
+type ModelCatalogV2 = import("../product/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
+const { applyCatalogChange } = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { validateCatalogV2 } = await import("../product/packages/modelCatalog/catalogV2.ts");
 
 const now = 1_800_002_000_000;
 const servers: ReturnType<typeof Bun.serve>[] = [];
@@ -212,7 +212,7 @@ afterAll(async () => {
 });
 
 async function bootApp() {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   const app = await createApp({ webRoot, dataDirectory, productIdentity: createProductIdentity("v2", "2.0.0"), licenseAuthority: authorizedLicenseAuthority() });
@@ -450,7 +450,7 @@ test("受控内测按能力放行：真实对话与真实媒体走同一执行�
   const counter = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch() { return Response.json({ error: { message: "must not be called" } }, { status: 500 }); } });
   servers.push(counter);
   const origin = `http://127.0.0.1:${counter.port}`;
-  const { assertModelExecutionAllowed } = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
+  const { assertModelExecutionAllowed } = await import("../product/packages/modelCatalog/controlledExecution.ts");
   for (const capabilityId of ["chat", "vision", "image", "video"] as const) {
     assert.doesNotThrow(() => assertModelExecutionAllowed({ executionKind: "real", capabilityId }), String(capabilityId));
   }
@@ -489,7 +489,7 @@ test("受控内测按能力放行：真实对话与真实媒体走同一执行�
   } as unknown as CatalogSnapshotV2;
   setLocalModelCatalogHost({ read: () => klingSnapshot, readSecret: () => "kling-test-key" });
 
-  const { generateMedia } = await import("../toonflow/apps/server/src/utils/media/generation.ts");
+  const { generateMedia } = await import("../product/apps/server/src/utils/media/generation.ts");
   const directory = await workspaceDirectory("media-open");
   await assert.rejects(() => generateMedia(directory, "image", {
     providerId: "eVideoM1RealMedia", modelId: "kling-image-4.0", prompt: "真实图片请求",
@@ -499,7 +499,7 @@ test("受控内测按能力放行：真实对话与真实媒体走同一执行�
   }, AbortSignal.timeout(5000)), (error: any) => error.code !== modelExecutionBlockedCode);
 
   // Agent 可触达的媒体生成入口走同一策略与同一端点，不再以策略拦截为由拒绝。
-  const { createAgentToolContext } = await import("../toonflow/apps/server/src/agent/tools/index.ts");
+  const { createAgentToolContext } = await import("../product/apps/server/src/agent/tools/index.ts");
   const context = createAgentToolContext(directory);
   await assert.rejects(() => context.media!.generateImage({
     providerId: "eVideoM1RealMedia", modelId: "kling-image-4.0", prompt: "agent 间接图片调用",
@@ -510,7 +510,7 @@ test("受控内测按能力放行：真实对话与真实媒体走同一执行�
   try {
     seedSyntheticLoopbackCatalog(chatStore, chatLoopback.origin);
     useStubChat(chatStore, origin);
-    const { resolveLocalChatModel } = await import("../toonflow/apps/server/src/utils/ai/chatV2.ts");
+    const { resolveLocalChatModel } = await import("../product/apps/server/src/utils/ai/chatV2.ts");
     const configured = resolveLocalChatModel("eVideoM1StubChat", "stub-chat", chatStore);
     assert.equal(configured.baseUrl, `${origin}/v1`);
   } finally {
@@ -522,7 +522,7 @@ test("未授权时 Agent 入口被拒绝且不调用模型", async () => {
   const stub = scriptedChatServer(() => ({ kind: "text", content: "不应被调用" }));
   useStubChat(store, stub.origin);
   const directory = await workspaceDirectory("unauthorized");
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   const { createStubLicenseAuthority } = await import("./serverLicenseTestKit.ts");

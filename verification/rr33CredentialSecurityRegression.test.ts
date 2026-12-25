@@ -14,14 +14,14 @@ import { join, resolve } from "node:path";
  */
 
 const projectRoot = resolve(import.meta.dir, "..");
-const toonflowRoot = join(projectRoot, "toonflow");
+const productRoot = join(projectRoot, "product");
 const temporaryRoot = await mkdtemp(join(tmpdir(), "evideo-rr33-credential-"));
 const serverDataDirectory = join(temporaryRoot, "server-data");
 await mkdir(serverDataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = serverDataDirectory;
 
-const { openModelCatalog } = await import("../toonflow/apps/desktop/src/modelCatalogStore.ts");
-const { openModelCredentialProtection } = await import("../toonflow/apps/desktop/src/modelCredential.ts");
+const { openModelCatalog } = await import("../product/apps/desktop/src/modelCatalogStore.ts");
+const { openModelCredentialProtection } = await import("../product/apps/desktop/src/modelCredential.ts");
 
 const chatKey = "sk-rr33-synthetic-chat-7f3c";
 const chatKeyReplacement = "sk-rr33-synthetic-chat-replacement-91ad";
@@ -36,8 +36,8 @@ function aclHelperPath() {
   const configured = process.env.EV_MODEL_CATALOG_ACL_HELPER?.trim();
   const candidates = [
     configured,
-    join(toonflowRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
-    join(toonflowRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
   ].filter((value): value is string => !!value);
   const found = candidates.find(existsSync);
   if (!found) throw new Error("缺少已构建的 modelCatalogAcl.exe，请先运行桌面构建或设置 EV_MODEL_CATALOG_ACL_HELPER");
@@ -251,9 +251,9 @@ test("错误对象、连接测试结果、诊断日志与 HappyWan 错误均不�
   const capture = (...values: unknown[]) => { outputs.push(values.map(String).join(" ")); };
   console.log = capture; console.error = capture; console.warn = capture; console.info = capture;
   try {
-    const { testLocalChatProvider } = await import("../toonflow/apps/server/src/utils/ai/modelCatalogInspect.ts");
-    const { testLocalMediaProvider } = await import("../toonflow/apps/server/src/utils/media/localProviders.ts");
-    const { redactHappywanSecret } = await import("../toonflow/apps/server/src/utils/media/happywanProvider.ts");
+    const { testLocalChatProvider } = await import("../product/apps/server/src/utils/ai/modelCatalogInspect.ts");
+    const { testLocalMediaProvider } = await import("../product/apps/server/src/utils/media/localProviders.ts");
+    const { redactHappywanSecret } = await import("../product/apps/server/src/utils/media/happywanProvider.ts");
 
     const chatResult = await testLocalChatProvider({
       id: "eVideoRR33RedactChat",
@@ -304,8 +304,8 @@ test("错误对象、连接测试结果、诊断日志与 HappyWan 错误均不�
 });
 
 test("前端配置快照不含凭据，连接保存后清除测试缓存，桥接层不返回模拟成功", async () => {
-  const panel = await readFile(resolve(projectRoot, "toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue"), "utf8");
-  const bridge = await readFile(resolve(projectRoot, "toonflow/apps/desktop/src/modelCatalogBridge.ts"), "utf8");
+  const panel = await readFile(resolve(projectRoot, "product/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue"), "utf8");
+  const bridge = await readFile(resolve(projectRoot, "product/apps/desktop/src/modelCatalogBridge.ts"), "utf8");
   assert.match(panel, /connectionTests\.value = Object\.fromEntries\(/);
   assert.match(panel, /filter\(\(\[id\]\) => id !== request\.connectionId\)/);
   assert.match(panel, /credentialStatus\[connection\.id\] === "unavailable"/);
@@ -315,11 +315,11 @@ test("前端配置快照不含凭据，连接保存后清除测试缓存，桥�
 });
 
 test("项目 ZIP 导出不包含模型目录或 API Key，模型目录本身拒绝作为项目导出", async () => {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-  const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
+  const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
   const { authorizedLicenseAuthority } = await import("./serverLicenseTestKit.ts");
-  const { unzipSync } = await import("../toonflow/apps/server/node_modules/fflate/esm/index.mjs");
-  const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
+  const { unzipSync } = await import("../product/apps/server/node_modules/fflate/esm/index.mjs");
+  const project = await import("../product/apps/server/src/utils/project/index.ts");
   const webRoot = join(temporaryRoot, "web-root");
   await mkdir(webRoot, { recursive: true });
   const workspace = join(serverDataDirectory, "workspaces", "rr33-export");

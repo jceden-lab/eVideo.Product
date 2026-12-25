@@ -12,10 +12,10 @@ const root = resolve(import.meta.dir, "..");
 const read = (path: string) => readFile(resolve(root, path), "utf8");
 
 test("用户可见品牌与通知标题统一为产品身份，默认系统提示不再使用旧品牌或计费话术", async () => {
-  const conversation = await read("toonflow/apps/web/src/components/agent/conversation.vue");
-  const singleAgent = await read("toonflow/apps/web/src/components/singleAgentDialog.vue");
-  const desktopNotification = await read("toonflow/apps/desktop/src/windowsNotification.ts");
-  const prompt = await read("toonflow/apps/server/src/agent/runtime/prompt.ts");
+  const conversation = await read("product/apps/web/src/components/agent/conversation.vue");
+  const singleAgent = await read("product/apps/web/src/components/singleAgentDialog.vue");
+  const desktopNotification = await read("product/apps/desktop/src/windowsNotification.ts");
+  const prompt = await read("product/apps/server/src/agent/runtime/prompt.ts");
 
   assert.match(conversation, /title: productDisplayName\(\)/);
   assert.match(singleAgent, /title: productDisplayName\(\)/);
@@ -27,9 +27,9 @@ test("用户可见品牌与通知标题统一为产品身份，默认系统提�
 });
 
 test("i18n 英文覆盖主要 V2 界面，非英文语言缺译回退英文，简体中文保持原文", async () => {
-  const i18n = await import("../toonflow/packages/i18n/src/index.ts");
-  const en = JSON.parse(await read("toonflow/packages/i18n/src/locales/en.json")) as Record<string, string>;
-  const sources = JSON.parse(await read("toonflow/packages/i18n/src/messageSources.json")) as Record<string, string[]>;
+  const i18n = await import("../product/packages/i18n/src/index.ts");
+  const en = JSON.parse(await read("product/packages/i18n/src/locales/en.json")) as Record<string, string>;
+  const sources = JSON.parse(await read("product/packages/i18n/src/messageSources.json")) as Record<string, string[]>;
   const targets = [
     "apps/web/src/components/agent/conversation.vue",
     "apps/web/src/components/agent/conversation/messageList.vue",
@@ -77,7 +77,7 @@ test("i18n 英文覆盖主要 V2 界面，非英文语言缺译回退英文，�
 });
 
 test("剪辑计划卡以秒编辑并展示缩略图、片段预览与技术信息折叠，不再暴露旧工程表单", async () => {
-  const card = await read("toonflow/apps/web/src/components/agent/editPlanCard.vue");
+  const card = await read("product/apps/web/src/components/agent/editPlanCard.vue");
   assert.match(card, /开始（秒）/);
   assert.match(card, /结束（秒）/);
   assert.match(card, /本段时长/);
@@ -89,9 +89,9 @@ test("剪辑计划卡以秒编辑并展示缩略图、片段预览与技术信�
 });
 
 test("版权与第三方许可声明在品牌和文案调整后保持完整", async () => {
-  const about = await read("toonflow/apps/web/src/components/settings/panels/about/index.vue");
-  const license = await read("toonflow/LICENSE");
-  const en = JSON.parse(await read("toonflow/packages/i18n/src/locales/en.json")) as Record<string, string>;
+  const about = await read("product/apps/web/src/components/settings/panels/about/index.vue");
+  const license = await read("product/LICENSE");
+  const en = JSON.parse(await read("product/packages/i18n/src/locales/en.json")) as Record<string, string>;
   assert.match(about, /基于 Toonflow-app v2\.0\.11；原著作权属于 HBAI-Ltd/);
   assert.match(about, /Toonflow MIT 许可证/);
   assert.match(about, /启动动画组件声明/);

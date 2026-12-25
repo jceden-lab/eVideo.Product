@@ -1,6 +1,6 @@
 # eVideo 中央授权服务（licenseServer）
 
-独立的轻量授权服务进程，负责 eVideo V2.0 用户体系的账号、租户、授权与设备状态权威判断。它不属于 Desktop，也不属于 Local Server，不被 `electrobun.config.ts`、`apps/desktop/scripts/*`、`apps/server` 或任何安装包脚本引用；`toonflow/` 的其他代码不导入本目录。
+独立的轻量授权服务进程，负责 eVideo V2.0 用户体系的账号、租户、授权与设备状态权威判断。它不属于 Desktop，也不属于 Local Server，不被 `electrobun.config.ts`、`apps/desktop/scripts/*`、`apps/server` 或任何安装包脚本引用；`product/` 的其他代码不导入本目录。
 
 技术栈沿用仓库现有选择：Bun + TypeScript ESM + Express 5 + Zod 4 + Drizzle ORM（`drizzle-orm/bun-sqlite`）+ `bun:sqlite`；密码哈希使用 Bun 内置 Argon2id（`Bun.password`）。
 
@@ -52,7 +52,7 @@ bun run --cwd apps/licenseServer typecheck
 bun run --cwd apps/licenseServer build     # 输出 build/index.js（已 gitignore）
 ```
 
-数据目录里是 `license.sqlite`（WAL 模式，另有 `-wal` / `-shm` 运行期文件），已被 `toonflow/apps/licenseServer/.gitignore` 与根 `.gitignore` 的 `*.sqlite*` 规则忽略。
+数据目录里是 `license.sqlite`（WAL 模式，另有 `-wal` / `-shm` 运行期文件），已被 `product/apps/licenseServer/.gitignore` 与根 `.gitignore` 的 `*.sqlite*` 规则忽略。
 
 ### Windows ACL 与高版本保护
 
@@ -137,7 +137,7 @@ U5-L1 内部测试模板 `deploy/nginxRateLimit.txt` 已收紧为严格白名单
 U5-L3A 内置 HTTPS 与生命周期扩展另有：`verification/licenseBuiltInHttps.test.ts`、`verification/licenseLifecycleTls.test.ts`（均使用系统临时目录、一次性测试证书与回环端口）。
 
 ```powershell
-bun test --tsconfig toonflow/apps/licenseServer/tsconfig.json verification/licenseService.test.ts
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/licenseService.test.ts
 bun verification/licenseServiceSmoke.ts
 ```
 

@@ -86,16 +86,16 @@ const dataDirectory = join(root, "data");
 await mkdir(dataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { validateCatalogV2 } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { validateCatalogV2 } = await import("../product/packages/modelCatalog/catalogV2.ts");
 const {
   setModelExecutionMode, syntheticLoopbackConnectionId, syntheticLoopbackImageModelId, syntheticLoopbackVideoModelId,
-} = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { startSyntheticLoopbackServer } = await import("../toonflow/apps/desktop/src/syntheticLoopback.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+} = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { startSyntheticLoopbackServer } = await import("../product/apps/desktop/src/syntheticLoopback.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
 const { authorizedLicenseAuthority, cleanupServerLicenseEnforcement } = await import("./serverLicenseTestKit.ts");
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
 
 const now = Date.now();
 // 与受控内测桌面一致：本机合成连接只提供图片/视频合成能力（工程与验收用），不作为对话模型。
@@ -175,7 +175,7 @@ const snapshot = {
 };
 setLocalModelCatalogHost({ read: () => snapshot as never, readSecret: () => legacySecret });
 
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+const { createApp } = await import("../product/apps/server/src/app.ts");
 const webRoot = join(root, "web");
 await mkdir(webRoot, { recursive: true });
 const app = await createApp({

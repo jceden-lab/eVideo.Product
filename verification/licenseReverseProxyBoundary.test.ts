@@ -12,9 +12,9 @@ import { join, resolve, sep } from "node:path";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-2-proxy-"));
-const { loadConfig } = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
+const { loadConfig } = await import("../product/apps/licenseServer/src/config.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
 
 afterAll(async () => {
   const resolvedRoot = resolve(root);
@@ -83,17 +83,17 @@ test("D-16A 应用层登录限流默认值与实现均未关闭或扩大信任�
   const config = loadConfig({ EV_LICENSE_ADMIN_TOKEN: randomBytes(32).toString("hex") }, join(root, "defaults"));
   assert.equal(config.loginRateLimit, 120);
   assert.equal(config.loginRateWindowMs, 600_000);
-  const appSource = await readFile(join(projectRoot, "toonflow", "apps", "licenseServer", "src", "app.ts"), "utf8");
+  const appSource = await readFile(join(projectRoot, "product", "apps", "licenseServer", "src", "app.ts"), "utf8");
   assert.equal(appSource.includes("trust proxy"), false);
   assert.equal(/x-forwarded-for|x-real-ip/iu.test(appSource), false);
-  const routeSource = await readFile(join(projectRoot, "toonflow", "apps", "licenseServer", "src", "routes", "auth.ts"), "utf8");
+  const routeSource = await readFile(join(projectRoot, "product", "apps", "licenseServer", "src", "routes", "auth.ts"), "utf8");
   assert.match(routeSource, /limiter\.consume\(request\.ip \?\? request\.socket\.remoteAddress/u);
   assert.equal(/x-forwarded-for|x-real-ip/iu.test(routeSource), false);
 });
 
 test("D-16A/U5-L1 反向代理模板只暴露六个客户端路径方法，按真实 TCP 对端限流且不暴露管理接口", async () => {
   const template = await readFile(
-    join(projectRoot, "toonflow", "apps", "licenseServer", "deploy", "nginxRateLimit.txt"),
+    join(projectRoot, "product", "apps", "licenseServer", "deploy", "nginxRateLimit.txt"),
     "utf8",
   );
   assert.match(template, /limit_req_zone \$binary_remote_addr zone=evideo_license_login:/u);

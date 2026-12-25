@@ -15,7 +15,7 @@ const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-2-migration-"));
 const {
   openLicenseDatabase,
-} = await import("../toonflow/apps/licenseServer/src/db/client.ts");
+} = await import("../product/apps/licenseServer/src/db/client.ts");
 const {
   appliedLicenseMigrationVersions,
   assertLicenseDatabaseVersionSupported,
@@ -23,7 +23,7 @@ const {
   LicenseDatabaseVersionTooNewError,
   runLicenseMigrations,
   supportedLicenseMigrationVersion,
-} = await import("../toonflow/apps/licenseServer/src/db/migrate.ts");
+} = await import("../product/apps/licenseServer/src/db/migrate.ts");
 
 afterAll(async () => {
   const resolvedRoot = resolve(root);
@@ -207,7 +207,7 @@ test("高版本数据库通过真实迁移子进程退出 1，输出可诊断且
     process.execPath,
     "apps/licenseServer/src/migrate.ts",
   ], {
-    cwd: join(projectRoot, "toonflow"),
+    cwd: join(projectRoot, "product"),
     env: { ...process.env, EV_LICENSE_DATA_DIR: directory },
     stdout: "pipe",
     stderr: "pipe",

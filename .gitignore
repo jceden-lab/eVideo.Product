@@ -2,9 +2,9 @@
 /out/
 /output/
 /artifacts/
-/toonflow/out/
-/toonflow/tests/
-/toonflow/.playwright-cli/
+/product/out/
+/product/tests/
+/product/.playwright-cli/
 /.local/
 /node_modules/
 *.log
@@ -20,8 +20,8 @@
 credentials*
 secrets*/
 media/
-!/toonflow/apps/server/src/utils/media/
-!/toonflow/apps/server/src/utils/media/**
+!/product/apps/server/src/utils/media/
+!/product/apps/server/src/utils/media/**
 *.png
 *.jpg
 *.mp4

@@ -25,43 +25,43 @@ const {
   modelExecutionBlockedCode,
   setModelExecutionMode,
   controlledBetaRealCapabilities,
-} = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
+} = await import("../product/packages/modelCatalog/controlledExecution.ts");
 const {
   isProfileId,
   listProtocolDescriptors,
   protocolDescriptors,
   resolveAdapter,
-} = await import("../toonflow/packages/modelCatalog/protocolRegistryA1.ts");
+} = await import("../product/packages/modelCatalog/protocolRegistryA1.ts");
 const {
   createExecutionSnapshot,
   inspectCapabilityCompatibility,
   validateCatalogV2,
-} = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
+} = await import("../product/packages/modelCatalog/catalogV2.ts");
 const {
   applyCatalogChange,
   happywanCatalogModelInput,
   profileForCapability,
-} = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { projectChatV2 } = await import("../toonflow/packages/modelCatalog/chat.ts");
+} = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { projectChatV2 } = await import("../product/packages/modelCatalog/chat.ts");
 const {
   createLegacyCatalogV1,
   migrateCatalogV1ToV2,
   readCatalogV2,
-} = await import("../toonflow/packages/modelCatalog/migrationA1.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { resolveLocalChatModel } = await import("../toonflow/apps/server/src/utils/ai/chatV2.ts");
-const { getConfiguredModel } = await import("../toonflow/apps/server/src/utils/ai/index.ts");
-const { createAgentModel } = await import("../toonflow/apps/server/src/agent/runtime/model.ts");
+} = await import("../product/packages/modelCatalog/migrationA1.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { resolveLocalChatModel } = await import("../product/apps/server/src/utils/ai/chatV2.ts");
+const { getConfiguredModel } = await import("../product/apps/server/src/utils/ai/index.ts");
+const { createAgentModel } = await import("../product/apps/server/src/agent/runtime/model.ts");
 const {
   discoverLocalChatModels,
   testLocalChatProvider,
-} = await import("../toonflow/apps/server/src/utils/ai/modelCatalogInspect.ts");
-const mediaTasks = await import("../toonflow/apps/server/src/utils/media/tasks.ts");
-const { listLocalMediaModels, resolveLocalMediaProvider } = await import("../toonflow/apps/server/src/utils/media/localProviders.ts");
+} = await import("../product/apps/server/src/utils/ai/modelCatalogInspect.ts");
+const mediaTasks = await import("../product/apps/server/src/utils/media/tasks.ts");
+const { listLocalMediaModels, resolveLocalMediaProvider } = await import("../product/apps/server/src/utils/media/localProviders.ts");
 
-type CatalogSnapshotV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
-type ModelCatalogV2 = import("../toonflow/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
-type CatalogChange = import("../toonflow/packages/modelCatalog/catalogOperations.ts").CatalogChange;
+type CatalogSnapshotV2 = import("../product/packages/modelCatalog/catalogV2.ts").CatalogSnapshotV2;
+type ModelCatalogV2 = import("../product/packages/modelCatalog/catalogV2.ts").ModelCatalogV2;
+type CatalogChange = import("../product/packages/modelCatalog/catalogOperations.ts").CatalogChange;
 
 const now = 1_800_005_000_000;
 const servers: ReturnType<typeof Bun.serve>[] = [];
@@ -461,7 +461,7 @@ test("默认模型候选：受控内测下真实媒体模型可被选为默认�
     credentialAction: "replace", secret: "sk-test",
   });
   save({ kind: "default", revision, capabilityId: "video", model: { connectionId: "eVideoHappywanDefault", modelId: "happywan" } });
-  const { defaultCandidates } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
+  const { defaultCandidates } = await import("../product/packages/modelCatalog/catalogOperations.ts");
   const options = defaultCandidates(catalog, "video", "production");
   assert.equal(options.length, 2);
   assert.ok(options.every(option => option.executionKind === "real"));

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { localAlphaRouteDisposition } from "../toonflow/apps/desktop/src/localGatewayPolicy.ts";
+import { localAlphaRouteDisposition } from "../product/apps/desktop/src/localGatewayPolicy.ts";
 
 test("creative plan metadata routes are allowed through the local desktop gateway", () => {
   const routes: [string, string][] = [

@@ -21,9 +21,9 @@ await mkdir(webRoot, { recursive: true });
 await mkdir(dataDirectory, { recursive: true });
 await mkdir(workspaces, { recursive: true });
 
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
-const { serverLicenseOperationClass, serverLicenseReadOnlyRoutes } = await import("../toonflow/apps/server/src/utils/license/index.ts");
+const { createApp } = await import("../product/apps/server/src/app.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
+const { serverLicenseOperationClass, serverLicenseReadOnlyRoutes } = await import("../product/apps/server/src/utils/license/index.ts");
 
 const stub = createStubLicenseAuthority({ allowed: false, state: "UNAUTHENTICATED", reason: "NOT_AUTHENTICATED" });
 const app = await createApp({

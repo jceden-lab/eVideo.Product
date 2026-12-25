@@ -191,11 +191,11 @@ function Resolve-VerifiedBun {
     if (-not [System.IO.Path]::IsPathRooted($RequestedPath)) { throw "BunPath must be an absolute path." }
     if (-not (Test-Path -LiteralPath $RequestedPath -PathType Leaf)) { throw "BunPath does not exist." }
     # U5-L2: Windows PowerShell 5.1 reads BOM-less UTF-8 with the ANSI code page, so the non-ASCII
-    # description in toonflow/package.json broke ConvertFrom-Json and blocked Start/Restart. Read as UTF-8 explicitly.
+    # description in product/package.json broke ConvertFrom-Json and blocked Start/Restart. Read as UTF-8 explicitly.
     # Keep this file ASCII-only: 5.1 decodes a BOM-less script with the ANSI code page too.
     $package = Get-Content -LiteralPath (Join-Path $projectRoot "package.json") -Raw -Encoding UTF8 | ConvertFrom-Json
     $match = [regex]::Match([string]$package.packageManager, "^bun@(.+)$")
-    if (-not $match.Success) { throw "Cannot read the pinned bun version from toonflow/package.json." }
+    if (-not $match.Success) { throw "Cannot read the pinned bun version from product/package.json." }
     $actual = (& $RequestedPath --version 2>$null | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or $actual -ne $match.Groups[1].Value) {
         throw "Bun version mismatch: expected $($match.Groups[1].Value), got $actual."

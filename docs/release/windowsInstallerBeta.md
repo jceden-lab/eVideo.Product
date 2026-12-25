@@ -11,7 +11,7 @@
 
 ## 一键打包
 
-在 `toonflow/` 目录执行：
+在 `product/` 目录执行：
 
 ```powershell
 bun run package:windows:beta -- 0.1.11

@@ -2,7 +2,7 @@
 
 2026-11-26（上海）｜**交付状态：15 张可点击 UI 画板已设计，待产品评审；下表的真实业务能力均未因此上线。** 这一版不是创作首页改色，也不是新的商业发行授权。
 
-**打开方式：** [打开未来创作室设计稿](../toonflow/apps/web/src/components/studio/featureDesign.html)。这是可直接用浏览器打开的独立页面，无需账号、安装、服务或联网。此 HTML 只用于设计对照。0.1.2 候选改为从设置显式进入原生组件评审，现有已安装的 0.1.1 不会自动更新。宽窗左栏、窄窗顶部选择器均可直达每张画板。原型采用原创图形和三套合成案例；更改只保存在当前页面内，刷新即重置。不读取私人项目、不挑选真实文件、不采集凭据。
+**打开方式：** [打开未来创作室设计稿](../product/apps/web/src/components/studio/featureDesign.html)。这是可直接用浏览器打开的独立页面，无需账号、安装、服务或联网。此 HTML 只用于设计对照。0.1.2 候选改为从设置显式进入原生组件评审，现有已安装的 0.1.1 不会自动更新。宽窗左栏、窄窗顶部选择器均可直达每张画板。原型采用原创图形和三套合成案例；更改只保存在当前页面内，刷新即重置。不读取私人项目、不挑选真实文件、不采集凭据。
 
 > 实施更新：[0.1.2 候选签收表与运行证据](studioCandidate.md)。下表描述前期画板的设计意图，真实接入、仅评审及未验证项以候选签收表为准。
 
@@ -24,21 +24,21 @@ P1 建议先排入桌面迭代；P2 在 P1 与素材准备就绪后细化；G �
 
 | ID / 阶段 | 值得保留的优势 → eVideo 能力 | UI 已设计，可实际点验 | 真实开发依赖 / 放行条件 |
 | --- | --- | --- | --- |
-| [01 · P1 精品与模板](../toonflow/apps/web/src/components/studio/featureDesign.html#library) | W1、Y1：按创作用途找素材，不只看海报 | 叙事／商品筛选、标题／用途搜索、无结果清空、选择后更换主推与复用入口；3 个模板而非空卡 | 经审的本地模板目录、来源及权利；暂不接社区和云搜索 |
-| [02 · P1 从模板建项目](../toonflow/apps/web/src/components/studio/featureDesign.html#fork) | W1：看模板与使用模板分两步 | 看保留项、选择首帧、编辑副本名；空名称／非空目录阻断；演示成功进入分集制作台，取消不建副本 | 真实目录选择、重名校验、原子复制和失败回退；源模板不变 |
-| [03 · P2 剧集流水线](../toonflow/apps/web/src/components/studio/featureDesign.html#pipeline) | W2、Y2：让制作人员知道每集卡在哪个环节 | 切两集及剧本／主体／分镜／预演四环；有准备的第一集进入对应工作页，第二集显示未开始 | 先统一集、镜头与状态的归属；不做虚构完成率 |
-| [04 · P1 剧本与故事板](../toonflow/apps/web/src/components/studio/featureDesign.html#board) | W2、Y2：以剧本和镜头而非模型为中心 | “剧本拆解草案”对照原文与三条分段，能人工确认／撤回；切镜号、记批注、定位到画布。拆分为预置示意，不是自动解析 | 复用现有文本节点、稳定镜头标识；自动拆分另估，不需模型才能手编 |
-| [05 · P1 镜头画布](../toonflow/apps/web/src/components/studio/featureDesign.html#canvas) | W2、Y1：从镜头进创作画布而非找文件 | 同一镜号切脚本、画面、主体三个节点；分别回故事板、对照版本、查看素材引用 | 基于现有画布定位节点，定义失效引用；不重造画布 |
-| [06 · P1 主体与素材](../toonflow/apps/web/src/components/studio/featureDesign.html#subjects) | W2、Y2：普通文件与反复出场的主体是两类对象 | 在素材／主体间切换，选角色、场景、道具查看镜头引用，点编号回对应分镜 | 项目内引用 ID、权限与原文件失效提示；跨项目复用另审 |
-| [07 · P1 版本对照](../toonflow/apps/web/src/components/studio/featureDesign.html#versions) | W1、Y2 → eVideo：参考图不仅能展示，还应能追溯到版本 | 并排两版、标明差异与来源；按镜头选择预演参考，打开时间线核对 V1/V2。不是旧版只读《纸船》样单 | 明确版本快照、同源身份、恢复规则；选版本不覆盖原件 |
-| [08 · P2 机位与白模](../toonflow/apps/web/src/components/studio/featureDesign.html#stage) | Y3、W3：先排机位和动作，再投入成片 | 俯视摆位与监视画面并排；切换三种机位改变位置、构图及模拟焦段 | 对接现有白模预演的摄像机，不下载 3D 插件；本稿只有二维示意 |
-| [09 · P2 剪辑与预演](../toonflow/apps/web/src/components/studio/featureDesign.html#timeline) | W2、Y1/Y3：把镜头按节奏连起来判断 | 点片段、改时长、前后调序、播放／暂停、变速、回片头；监视器显示选定版本，重新编排保留镜号 | 本地剪辑数据、预览时钟和素材缺失策略；音轨、编码与导出不在本次实现 |
-| [10 · P2 创作助手与技能](../toonflow/apps/web/src/components/studio/featureDesign.html#skills) | W2、Y3：把技能、专家和知识来源放进创作上下文 | 切固定技能／专家方案／知识引用；选镜头、查看建议、把建议附到演示批注并跳回核对 | 固定手册可先落地；动态技能市场、多 Agent 执行和真实知识库检索不随 UI 开通 |
-| [11 · G 多模态生成](../toonflow/apps/web/src/components/studio/featureDesign.html#compose) | W1、Y3：图像、视频、音乐需要不同输入，而非一个万能发送框 | 模式切换改变意图与参考选项；执行方、费用、外发权利未定，提交始终禁用 | 授权到素材、供应商、模型、单次/总预算；不在 UI 收密钥 |
-| [12 · G 批量制作与任务](../toonflow/apps/web/src/components/studio/featureDesign.html#queue) | W2：批量操作必须看得到范围与每种结果 | 勾选/清空镜头、查看批次范围；切排队、制作中、完成、失败、结果未知五种状态，未知只核原任务 | 幂等、逐镜状态、原任务回执与账单核对；不重发、不扣费 |
-| [13 · G 账号与离线入口](../toonflow/apps/web/src/components/studio/featureDesign.html#identity) | 两站登录工作区 → eVideo：身份不能阻挡本机创作 | 未登录、等待授权、取消、过期、退出；始终保留离线入口。没有可采集账号密码的表单 | 确认企业身份源、安全存储、过期/退出与本地数据边界 |
-| [14 · G 团队与云资产](../toonflow/apps/web/src/components/studio/featureDesign.html#team) | W2、Y2 + eVideo 团队设想：审阅样单与发布权限必须可区分 | 分角色看审阅单和云资产范围；默认仅自己，发布与送审都无执行入口 | 用户、租户、素材权利、撤回及审计；不能把云共享用于当前内测 |
-| [15 · G 媒体处理工具箱](../toonflow/apps/web/src/components/studio/featureDesign.html#tools) | W3、Y3：围绕源片段组织画质、动作与声音工具 | 三种处理分别显示输入和需确认参数；明确“暂无处理结果”，不伪造前后效果 | 本地组件审计、输入授权、原件保护；动作捕捉、超分、配音等引擎不在原型里 |
+| [01 · P1 精品与模板](../product/apps/web/src/components/studio/featureDesign.html#library) | W1、Y1：按创作用途找素材，不只看海报 | 叙事／商品筛选、标题／用途搜索、无结果清空、选择后更换主推与复用入口；3 个模板而非空卡 | 经审的本地模板目录、来源及权利；暂不接社区和云搜索 |
+| [02 · P1 从模板建项目](../product/apps/web/src/components/studio/featureDesign.html#fork) | W1：看模板与使用模板分两步 | 看保留项、选择首帧、编辑副本名；空名称／非空目录阻断；演示成功进入分集制作台，取消不建副本 | 真实目录选择、重名校验、原子复制和失败回退；源模板不变 |
+| [03 · P2 剧集流水线](../product/apps/web/src/components/studio/featureDesign.html#pipeline) | W2、Y2：让制作人员知道每集卡在哪个环节 | 切两集及剧本／主体／分镜／预演四环；有准备的第一集进入对应工作页，第二集显示未开始 | 先统一集、镜头与状态的归属；不做虚构完成率 |
+| [04 · P1 剧本与故事板](../product/apps/web/src/components/studio/featureDesign.html#board) | W2、Y2：以剧本和镜头而非模型为中心 | “剧本拆解草案”对照原文与三条分段，能人工确认／撤回；切镜号、记批注、定位到画布。拆分为预置示意，不是自动解析 | 复用现有文本节点、稳定镜头标识；自动拆分另估，不需模型才能手编 |
+| [05 · P1 镜头画布](../product/apps/web/src/components/studio/featureDesign.html#canvas) | W2、Y1：从镜头进创作画布而非找文件 | 同一镜号切脚本、画面、主体三个节点；分别回故事板、对照版本、查看素材引用 | 基于现有画布定位节点，定义失效引用；不重造画布 |
+| [06 · P1 主体与素材](../product/apps/web/src/components/studio/featureDesign.html#subjects) | W2、Y2：普通文件与反复出场的主体是两类对象 | 在素材／主体间切换，选角色、场景、道具查看镜头引用，点编号回对应分镜 | 项目内引用 ID、权限与原文件失效提示；跨项目复用另审 |
+| [07 · P1 版本对照](../product/apps/web/src/components/studio/featureDesign.html#versions) | W1、Y2 → eVideo：参考图不仅能展示，还应能追溯到版本 | 并排两版、标明差异与来源；按镜头选择预演参考，打开时间线核对 V1/V2。不是旧版只读《纸船》样单 | 明确版本快照、同源身份、恢复规则；选版本不覆盖原件 |
+| [08 · P2 机位与白模](../product/apps/web/src/components/studio/featureDesign.html#stage) | Y3、W3：先排机位和动作，再投入成片 | 俯视摆位与监视画面并排；切换三种机位改变位置、构图及模拟焦段 | 对接现有白模预演的摄像机，不下载 3D 插件；本稿只有二维示意 |
+| [09 · P2 剪辑与预演](../product/apps/web/src/components/studio/featureDesign.html#timeline) | W2、Y1/Y3：把镜头按节奏连起来判断 | 点片段、改时长、前后调序、播放／暂停、变速、回片头；监视器显示选定版本，重新编排保留镜号 | 本地剪辑数据、预览时钟和素材缺失策略；音轨、编码与导出不在本次实现 |
+| [10 · P2 创作助手与技能](../product/apps/web/src/components/studio/featureDesign.html#skills) | W2、Y3：把技能、专家和知识来源放进创作上下文 | 切固定技能／专家方案／知识引用；选镜头、查看建议、把建议附到演示批注并跳回核对 | 固定手册可先落地；动态技能市场、多 Agent 执行和真实知识库检索不随 UI 开通 |
+| [11 · G 多模态生成](../product/apps/web/src/components/studio/featureDesign.html#compose) | W1、Y3：图像、视频、音乐需要不同输入，而非一个万能发送框 | 模式切换改变意图与参考选项；执行方、费用、外发权利未定，提交始终禁用 | 授权到素材、供应商、模型、单次/总预算；不在 UI 收密钥 |
+| [12 · G 批量制作与任务](../product/apps/web/src/components/studio/featureDesign.html#queue) | W2：批量操作必须看得到范围与每种结果 | 勾选/清空镜头、查看批次范围；切排队、制作中、完成、失败、结果未知五种状态，未知只核原任务 | 幂等、逐镜状态、原任务回执与账单核对；不重发、不扣费 |
+| [13 · G 账号与离线入口](../product/apps/web/src/components/studio/featureDesign.html#identity) | 两站登录工作区 → eVideo：身份不能阻挡本机创作 | 未登录、等待授权、取消、过期、退出；始终保留离线入口。没有可采集账号密码的表单 | 确认企业身份源、安全存储、过期/退出与本地数据边界 |
+| [14 · G 团队与云资产](../product/apps/web/src/components/studio/featureDesign.html#team) | W2、Y2 + eVideo 团队设想：审阅样单与发布权限必须可区分 | 分角色看审阅单和云资产范围；默认仅自己，发布与送审都无执行入口 | 用户、租户、素材权利、撤回及审计；不能把云共享用于当前内测 |
+| [15 · G 媒体处理工具箱](../product/apps/web/src/components/studio/featureDesign.html#tools) | W3、Y3：围绕源片段组织画质、动作与声音工具 | 三种处理分别显示输入和需确认参数；明确“暂无处理结果”，不伪造前后效果 | 本地组件审计、输入授权、原件保护；动作捕捉、超分、配音等引擎不在原型里 |
 
 **本期没有采用：** 竞品运营横幅、积分促销、活动比赛与公开作品发布不解决当前内测创作问题；不为它们预占主导航。模块名可借鉴，竞品媒体、提示词、界面素材均未引入。专业图像编辑、音频混音等既未深查，也不因存在工具箱设计稿就视为已设计完整编辑器。
 

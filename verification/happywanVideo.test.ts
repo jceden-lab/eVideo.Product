@@ -4,22 +4,22 @@ import type { IncomingMessage } from "node:http";
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import type { ProviderTaskData } from "@toonflow/providers";
-import type { CatalogSnapshotV2 } from "../toonflow/packages/modelCatalog/catalogV2.ts";
-import { setLocalModelCatalogHost } from "../toonflow/packages/modelCatalog/host.ts";
-import { happywanCatalogModels, happywanVideoConstraints } from "../toonflow/packages/modelCatalog/happywanCatalog.ts";
+import type { CatalogSnapshotV2 } from "../product/packages/modelCatalog/catalogV2.ts";
+import { setLocalModelCatalogHost } from "../product/packages/modelCatalog/host.ts";
+import { happywanCatalogModels, happywanVideoConstraints } from "../product/packages/modelCatalog/happywanCatalog.ts";
 import {
   downloadHappywanAsset,
   isHappywanResultUrl,
-} from "../toonflow/apps/server/src/utils/media/generation.ts";
+} from "../product/apps/server/src/utils/media/generation.ts";
 import {
   listLocalMediaModels,
   resolveLocalMediaProvider,
   testLocalMediaProvider,
-} from "../toonflow/apps/server/src/utils/media/localProviders.ts";
+} from "../product/apps/server/src/utils/media/localProviders.ts";
 import {
   buildHappywanRequest,
   setHappywanPollIntervalMsForTests,
-} from "../toonflow/apps/server/src/utils/media/happywanProvider.ts";
+} from "../product/apps/server/src/utils/media/happywanProvider.ts";
 
 /**
  * HappyWan / HappyWan Prime（OpenAI Videos 协议：POST /v1/videos、GET /v1/videos/{id}、/content）。

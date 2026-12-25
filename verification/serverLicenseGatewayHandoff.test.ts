@@ -25,12 +25,12 @@ await mkdir(webRoot, { recursive: true });
 await mkdir(workspace, { recursive: true });
 await writeFile(join(workspace, "画布1.json"), '{"toonflowCanvas":true,"nodes":[],"edges":[],"viewport":{"x":0,"y":0,"zoom":1}}\n');
 
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
-const { licenseGateRejection } = await import("../toonflow/apps/desktop/src/license/licenseGate.ts");
-const { licenseOperationClass } = await import("../toonflow/apps/desktop/src/license/licenseOperationPolicy.ts");
-const { markLicenseConfirmedForRequest } = await import("../toonflow/apps/server/src/utils/license/index.ts");
-const { default: express } = await import("../toonflow/apps/server/node_modules/express/index.js");
+const { createApp } = await import("../product/apps/server/src/app.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
+const { licenseGateRejection } = await import("../product/apps/desktop/src/license/licenseGate.ts");
+const { licenseOperationClass } = await import("../product/apps/desktop/src/license/licenseOperationPolicy.ts");
+const { markLicenseConfirmedForRequest } = await import("../product/apps/server/src/utils/license/index.ts");
+const { default: express } = await import("../product/apps/server/node_modules/express/index.js");
 
 const stub = createStubLicenseAuthority({ allowed: true, state: "AUTHORIZED", reason: "NONE" });
 const app = await createApp({

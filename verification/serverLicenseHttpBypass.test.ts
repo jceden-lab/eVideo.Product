@@ -23,8 +23,8 @@ await mkdir(webRoot, { recursive: true });
 await mkdir(dataDirectory, { recursive: true });
 await mkdir(workspaces, { recursive: true });
 
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+const { createApp } = await import("../product/apps/server/src/app.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
 
 const stub = createStubLicenseAuthority({ allowed: false, state: "UNAUTHENTICATED", reason: "NOT_AUTHENTICATED" });
 const app = await createApp({
@@ -288,7 +288,7 @@ test("无法确认授权状态（授权来源异常）时按受限拒绝", async
 });
 
 test("Local Server 重启（授权来源丢失）后重新回到默认未授权", async () => {
-  const { configureServerLicense } = await import("../toonflow/apps/server/src/utils/license/index.ts");
+  const { configureServerLicense } = await import("../product/apps/server/src/utils/license/index.ts");
   configureServerLicense({ enforcement: "enforce", authority: null });
   const directory = await newWorkspace("restart");
   const denied = await call("POST", "/api/project/initialize", { body: { directory }, headers: { "x-toonflow-workspace": "1" } });

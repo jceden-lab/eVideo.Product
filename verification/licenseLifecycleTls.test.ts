@@ -15,9 +15,9 @@ import { allocateLoopbackPort, generateTestCertificates } from "./licenseTlsTest
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-l3a-lifecycle-"));
-const deployDirectory = join(projectRoot, "toonflow", "apps", "licenseServer", "deploy", "internal-test");
+const deployDirectory = join(projectRoot, "product", "apps", "licenseServer", "deploy", "internal-test");
 const manageScript = join(deployDirectory, "Manage-InternalTestLicenseServer.ps1");
-const indexScript = join(projectRoot, "toonflow", "apps", "licenseServer", "src", "index.ts");
+const indexScript = join(projectRoot, "product", "apps", "licenseServer", "src", "index.ts");
 const tlsKit = await generateTestCertificates(join(root, "tls"));
 const adminToken = randomBytes(32).toString("hex");
 const harnessPath = join(root, "manage-harness.ps1");
@@ -185,7 +185,7 @@ test("U5-L3A 生命周期脚本：新增监听地址/端口/证书/私钥参数�
 
 test("U5-L3A 生命周期：TLS 模式 Start/Status/Health/Stop 行为正确，Stop 不影响受保护 PID 9544", async () => {
   const bunVersion = Bun.spawnSync([process.execPath, "--version"], { windowsHide: true, stdout: "pipe" }).stdout;
-  const packageJson = JSON.parse(await readFile(join(projectRoot, "toonflow", "package.json"), "utf8")) as { packageManager: string };
+  const packageJson = JSON.parse(await readFile(join(projectRoot, "product", "package.json"), "utf8")) as { packageManager: string };
   assert.equal(`bun@${new TextDecoder().decode(bunVersion).trim()}`, packageJson.packageManager, "测试运行时必须是锁定的 bun 版本");
 
   const protectedBefore = await describeProtectedInstance();
@@ -309,7 +309,7 @@ test("U5-L3A 生命周期：参数缺失、不匹配与不安全路径明确失�
     ["ipv6-wildcard", tlsArgs({ address: "::" }), /ListenAddress must be 127\.0\.0\.1 or an RFC1918 private IPv4 literal/u],
     ["port-8092", tlsArgs({ port: "8092" }), /ListenPort must not be 8092/u],
     ["port-low", tlsArgs({ port: "1023" }), /ListenPort must be between 1024 and 65535 in TLS mode/u],
-    ["cert-in-repo", tlsArgs({ cert: join(projectRoot, "toonflow", "apps", "licenseServer", "package.json") }), /CertificatePath must be outside the repository/u],
+    ["cert-in-repo", tlsArgs({ cert: join(projectRoot, "product", "apps", "licenseServer", "package.json") }), /CertificatePath must be outside the repository/u],
     ["cert-directory", tlsArgs({ cert: tlsKit.directory }), /CertificatePath does not exist or is not a regular file/u],
     ["cert-symlink", tlsArgs({ cert: symlinkPath }), /CertificatePath must not be a symbolic link or junction/u],
     ["cert-missing", tlsArgs({ cert: join(root, "missing-cert.pem") }), /CertificatePath does not exist or is not a regular file/u],

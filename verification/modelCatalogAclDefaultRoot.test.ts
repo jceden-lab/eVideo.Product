@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
  * 不再按名称枚举兄弟条目；模型目录自身仍严格专用。
  */
 
-const toonflowRoot = resolve(import.meta.dir, "..", "toonflow");
+const productRoot = resolve(import.meta.dir, "..", "product");
 const temporaryRoot = await mkdtemp(join(tmpdir(), "evideo-acl-default-root-"));
 const junctions: string[] = [];
 
@@ -29,8 +29,8 @@ function helperPath() {
   const configured = process.env.EV_MODEL_CATALOG_ACL_HELPER?.trim();
   const candidates = [
     configured,
-    join(toonflowRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
-    join(toonflowRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
   ].filter((value): value is string => !!value);
   const found = candidates.find(existsSync);
   if (!found) throw new Error("缺少已构建的 modelCatalogAcl.exe，请先运行桌面构建或设置 EV_MODEL_CATALOG_ACL_HELPER");

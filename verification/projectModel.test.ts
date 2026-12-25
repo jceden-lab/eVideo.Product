@@ -12,10 +12,10 @@ const workspaces = join(dataDirectory, "workspaces");
 await mkdir(workspaces, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const schema = await import("../toonflow/apps/server/src/utils/project/schema.ts");
-const workspaceFiles = await import("../toonflow/apps/server/src/utils/workspace/files.ts");
-const { localAlphaRouteDisposition } = await import("../toonflow/apps/desktop/src/localGatewayPolicy.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const schema = await import("../product/apps/server/src/utils/project/schema.ts");
+const workspaceFiles = await import("../product/apps/server/src/utils/workspace/files.ts");
+const { localAlphaRouteDisposition } = await import("../product/apps/desktop/src/localGatewayPolicy.ts");
 
 afterAll(async () => {
   cleanupServerLicenseEnforcement();
@@ -312,12 +312,12 @@ test("ZIP 工程文件校验素材存在性、哈希和旧项目兼容", async (
 });
 
 test("真实 HTTP 路由完成初始化、保存、原始素材保护和 ZIP 导出回读", async () => {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-  const { unzipSync } = await import("../toonflow/apps/server/node_modules/fflate/esm/index.mjs");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
+  const { unzipSync } = await import("../product/apps/server/node_modules/fflate/esm/index.mjs");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，继续验证既有业务行为。
-  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../toonflow/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
+  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../product/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
   const server = app.listen(0, "127.0.0.1") as any;
   await new Promise<void>((resolve, reject) => {
     server.once("listening", resolve);

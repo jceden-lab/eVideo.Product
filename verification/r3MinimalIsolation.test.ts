@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const projectRoot = resolve(import.meta.dirname, "..");
-const toonflowRoot = join(projectRoot, "toonflow");
+const productRoot = join(projectRoot, "product");
 const temporaryRoot = await mkdtemp(join(tmpdir(), "evideo-r3-isolation-"));
 const junctions: string[] = [];
 afterAll(async () => {
@@ -16,9 +16,9 @@ afterAll(async () => {
   await rm(temporaryRoot, { recursive: true, force: true });
 });
 
-const profileModule = await import("../toonflow/packages/assets/productProfile.ts");
-const productPaths = await import("../toonflow/apps/desktop/src/productPaths.ts");
-const releaseIdentityModule = await import("../toonflow/apps/desktop/scripts/releaseIdentity.ts");
+const profileModule = await import("../product/packages/assets/productProfile.ts");
+const productPaths = await import("../product/apps/desktop/src/productPaths.ts");
+const releaseIdentityModule = await import("../product/apps/desktop/scripts/releaseIdentity.ts");
 const { productProfiles } = profileModule;
 const { resolveWindowsProductPaths } = productPaths;
 const { resolveReleaseIdentity, writeReleaseIdentitySnapshot } = releaseIdentityModule;
@@ -80,8 +80,8 @@ test("V1/V2 Windows 路径按 Profile 隔离，V1 保持原路径", () => {
 });
 
 test("Desktop 入口相关模块预加载不会提前初始化 conf 或回写 TOONFLOW_DATA_DIR", async () => {
-  const modelCatalogBridgeUrl = pathToFileURL(join(toonflowRoot, "apps/desktop/src/modelCatalogBridge.ts")).href;
-  const confUrl = pathToFileURL(join(toonflowRoot, "apps/server/src/utils/conf/index.ts")).href;
+  const modelCatalogBridgeUrl = pathToFileURL(join(productRoot, "apps/desktop/src/modelCatalogBridge.ts")).href;
+  const confUrl = pathToFileURL(join(productRoot, "apps/server/src/utils/conf/index.ts")).href;
   const result = await runChildJson(`(async () => {
     const { mock } = await import("bun:test");
     mock.module(${JSON.stringify(confUrl)}, () => { throw new Error("CONF_LOADED_EARLY"); });
@@ -98,8 +98,8 @@ test("Desktop 入口相关模块预加载不会提前初始化 conf 或回写 TO
 });
 
 test("数据目录确定后再加载 FFmpeg/conf，V1/V2 Server 均绑定各自目录", async () => {
-  const syntheticMediaUrl = pathToFileURL(join(toonflowRoot, "apps/server/src/utils/media/syntheticMedia.ts")).href;
-  const confUrl = pathToFileURL(join(toonflowRoot, "apps/server/src/utils/conf/index.ts")).href;
+  const syntheticMediaUrl = pathToFileURL(join(productRoot, "apps/server/src/utils/media/syntheticMedia.ts")).href;
+  const confUrl = pathToFileURL(join(productRoot, "apps/server/src/utils/conf/index.ts")).href;
   await Promise.all((["v1", "v2"] as const).map(async (profileId) => {
     const expectedDirectory = join(temporaryRoot, `${profileId}-server-data`);
     await mkdir(expectedDirectory, { recursive: true });
@@ -160,8 +160,8 @@ test("V1 的 TOONFLOW_DATA_DIR 隔离行为保持兼容；V2 受保护根不可�
 
 test("ACL helper：V1/V2 默认数据根按 userDataDirectoryName 隔离并拒绝错配与重解析点", async () => {
   const helperCandidates = [
-    join(toonflowRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
-    join(toonflowRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/protocol/modelCatalogAcl.exe"),
+    join(productRoot, "build/desktop/products/v2/protocol/modelCatalogAcl.exe"),
   ];
   const helperPath = helperCandidates.find(existsSync);
   if (!helperPath) throw new Error("缺少已构建的 modelCatalogAcl.exe，请先运行桌面构建");
@@ -223,7 +223,7 @@ test("ACL helper：V1/V2 默认数据根按 userDataDirectoryName 隔离并拒�
 });
 
 test("Profile 单实例保护：同一 Profile 第二进程被拒绝，V1 与 V2 互不阻塞", async () => {
-  const moduleUrl = pathToFileURL(join(toonflowRoot, "apps/desktop/src/singleInstance.ts")).href;
+  const moduleUrl = pathToFileURL(join(productRoot, "apps/desktop/src/singleInstance.ts")).href;
   const child = (profileId: string, readyFile: string, holdMs: number) => runChild(`(async () => {
     const { acquireSingleInstance } = await import(${JSON.stringify(moduleUrl)});
     const { writeFileSync } = await import("node:fs");
@@ -250,7 +250,7 @@ test("Profile 单实例保护：同一 Profile 第二进程被拒绝，V1 与 V2
 });
 
 test("同一项目目录跨版本并发保护：不同进程互斥，释放后重试成功", async () => {
-  const moduleUrl = pathToFileURL(join(toonflowRoot, "apps/server/src/utils/project/processLock.ts")).href;
+  const moduleUrl = pathToFileURL(join(productRoot, "apps/server/src/utils/project/processLock.ts")).href;
   const projectDirectory = join(temporaryRoot, "cross-version-project");
   await mkdir(projectDirectory, { recursive: true });
   const child = (directory: string, readyFile: string, holdMs: number, waitMs: number) => runChild(`(async () => {
@@ -282,7 +282,7 @@ test("同一项目目录跨版本并发保护：不同进程互斥，释放后�
 test("checkInstallPath 拒绝重解析点、非目录目标、缺失目录并接受普通路径", async () => {
   const csc = join(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
   const exe = join(temporaryRoot, "checkInstallPath.exe");
-  const compiled = spawnSync(csc, ["/nologo", "/target:exe", `/out:${exe}`, resolve(toonflowRoot, "apps/desktop/installer/checkInstallPath.cs")], { encoding: "utf8", windowsHide: true });
+  const compiled = spawnSync(csc, ["/nologo", "/target:exe", `/out:${exe}`, resolve(productRoot, "apps/desktop/installer/checkInstallPath.cs")], { encoding: "utf8", windowsHide: true });
   assert.equal(compiled.status, 0, compiled.stdout + compiled.stderr);
   const root = join(temporaryRoot, "install-path");
   const plain = join(root, "plain");
@@ -311,8 +311,8 @@ test("checkInstallPath 拒绝重解析点、非目录目标、缺失目录并接
 });
 
 test("NSIS 安装身份、卸载身份与 V2 删除边界只使用 Profile 宏与自有目录", async () => {
-  const nsis = await readFile(join(toonflowRoot, "apps/desktop/installer/installer.nsi"), "utf8");
-  const packageSource = await readFile(join(toonflowRoot, "apps/desktop/scripts/packageWindows.ts"), "utf8");
+  const nsis = await readFile(join(productRoot, "apps/desktop/installer/installer.nsi"), "utf8");
+  const packageSource = await readFile(join(productRoot, "apps/desktop/scripts/packageWindows.ts"), "utf8");
   for (const macro of ["appName", "appIdentifier", "appChannel", "appManifestFileName", "appCacheNamespace", "installPathChecker"]) {
     assert.ok(nsis.includes(`!ifndef ${macro}`), `缺少宏必需检查：${macro}`);
   }
@@ -335,7 +335,7 @@ test("NSIS 安装身份、卸载身份与 V2 删除边界只使用 Profile 宏�
   for (const path of removed) assert.ok(path.startsWith("$INSTDIR"), `卸载删除超出安装目录：${path}`);
   assert.ok(uninstallSection.includes("DeleteRegKey HKCU \"${uninstallKey}\""));
   assert.equal(/DeleteRegKey[^\r\n]*local\.eVideo/i.test(uninstallSection), false);
-  const initializeInstall = await readFile(join(toonflowRoot, "apps/desktop/installer/initializeInstall.ts"), "utf8");
+  const initializeInstall = await readFile(join(productRoot, "apps/desktop/installer/initializeInstall.ts"), "utf8");
   assert.ok(initializeInstall.includes("displayName"));
   assert.ok(initializeInstall.includes("shortcutName"));
   assert.ok(initializeInstall.includes("desktop_shortcut: join(desktopDirectory, `${shortcutName}.lnk`)"));
@@ -345,7 +345,7 @@ test("V2 安装包名、独立构建输出目录与构建后身份校验路径",
   assert.equal(productProfiles.v2.installerPrefix, "eVideo-V2-Setup");
   assert.equal(`${productProfiles.v2.installerPrefix}-${productProfiles.v2.minimumVersion}-Offline.exe`, "eVideo-V2-Setup-2.0.0-Offline.exe");
   const v2Snapshot = writeReleaseIdentitySnapshot(resolveReleaseIdentity({ args: ["--profile", "v2"], env: {} }), join(temporaryRoot, "v2-snapshot"));
-  const configUrl = pathToFileURL(join(toonflowRoot, "electrobun.config.ts")).href;
+  const configUrl = pathToFileURL(join(productRoot, "electrobun.config.ts")).href;
   const code = `const c=await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({buildFolder:c.default.build.buildFolder,artifactFolder:c.default.build.artifactFolder,identity:c.desktopProductIdentity,copy:c.default.build.copy}));`;
   const readConfig = async (env: Record<string, string | undefined>) => {
     const child = runChild(code, env);
@@ -365,20 +365,20 @@ test("V2 安装包名、独立构建输出目录与构建后身份校验路径",
 });
 
 test("runtimeDownloader 缓存命名空间来自快照/安装信息，不硬编码 V1 命名空间", async () => {
-  const source = await readFile(join(toonflowRoot, "apps/desktop/native/runtimeDownloader.cs"), "utf8");
+  const source = await readFile(join(productRoot, "apps/desktop/native/runtimeDownloader.cs"), "utf8");
   assert.equal(source.includes('"local.evideo.desktop"'), false);
   assert.ok(source.includes("--cache-namespace"));
   assert.ok(source.includes("readInstalledCacheNamespace"));
   assert.ok(source.includes('cacheNamespace, "runtime", "bun"'));
   assert.ok(source.includes('cacheNamespace, "runtime", "ffmpeg"'));
-  const prepare = await readFile(join(toonflowRoot, "apps/desktop/installer/prepareWindowsEnvironment.ps1"), "utf8");
+  const prepare = await readFile(join(productRoot, "apps/desktop/installer/prepareWindowsEnvironment.ps1"), "utf8");
   assert.ok(prepare.includes("$identity.runtimeCacheNamespace"));
   assert.ok(prepare.includes("$identity.installManifestFileName"));
   assert.ok(prepare.includes("$identity.installIdentifier"));
 });
 
 test("packageWindows 记录最小构建信息：commit、dirty 状态、工具版本与安装包 SHA-256", async () => {
-  const source = await readFile(join(toonflowRoot, "apps/desktop/scripts/packageWindows.ts"), "utf8");
+  const source = await readFile(join(productRoot, "apps/desktop/scripts/packageWindows.ts"), "utf8");
   assert.ok(source.includes("git rev-parse HEAD"));
   assert.ok(source.includes("git status --porcelain=v1"));
   assert.ok(source.includes("dirty: dirtyLines.length > 0"));

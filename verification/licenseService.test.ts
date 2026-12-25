@@ -14,10 +14,10 @@ import { Database } from "bun:sqlite";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u2-license-service-test-"));
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
-const { loadConfig } = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
-const { appliedLicenseMigrationVersions, licenseMigrations, runLicenseMigrations } = await import("../toonflow/apps/licenseServer/src/db/migrate.ts");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
+const { loadConfig } = await import("../product/apps/licenseServer/src/config.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
+const { appliedLicenseMigrationVersions, licenseMigrations, runLicenseMigrations } = await import("../product/apps/licenseServer/src/db/migrate.ts");
 
 const defaultPassword = "Synthetic-Passw0rd!2026";
 const dayMs = 24 * 60 * 60 * 1000;
@@ -625,15 +625,15 @@ test("隔离：测试数据只写入系统临时目录，数据库文件被 Git 
     const resolvedData = resolve(service.dataDirectory);
     assert.ok(resolvedData.startsWith(`${resolve(tmpdir())}${sep}`), "数据目录必须位于系统临时目录");
     assert.equal(resolvedData.startsWith(resolve(projectRoot)), false);
-    assert.equal(existsSync(join(projectRoot, "toonflow", "apps", "licenseServer", "data")), false, "验证过程不应在产品目录生成运行数据");
+    assert.equal(existsSync(join(projectRoot, "product", "apps", "licenseServer", "data")), false, "验证过程不应在产品目录生成运行数据");
   });
-  const ignoreFile = await readFile(join(projectRoot, "toonflow", "apps", "licenseServer", ".gitignore"), "utf8");
+  const ignoreFile = await readFile(join(projectRoot, "product", "apps", "licenseServer", ".gitignore"), "utf8");
   const rules = ignoreFile.split(/\r?\n/);
   for (const rule of ["node_modules/", "build/", "data/"]) assert.ok(rules.includes(rule), `缺少忽略规则 ${rule}`);
   for (const target of [
-    "toonflow/apps/licenseServer/data/license.sqlite",
-    "toonflow/apps/licenseServer/data/license.sqlite-wal",
-    "toonflow/apps/licenseServer/build/index.js",
+    "product/apps/licenseServer/data/license.sqlite",
+    "product/apps/licenseServer/data/license.sqlite-wal",
+    "product/apps/licenseServer/build/index.js",
   ]) {
     const result = Bun.spawnSync(["git", "check-ignore", "-q", target], { cwd: projectRoot });
     assert.equal(result.exitCode, 0, `${target} 应被 Git 忽略`);
@@ -693,7 +693,7 @@ test("部署：默认只监听回环地址，响应不带框架指纹且禁用�
 });
 
 test("边界：授权服务源码不引用模型网关、multiTenant 或现有 Server，保持与 R2 闸门独立", async () => {
-  const sourceRoot = join(projectRoot, "toonflow", "apps", "licenseServer", "src");
+  const sourceRoot = join(projectRoot, "product", "apps", "licenseServer", "src");
   const files: string[] = [];
   async function walk(directory: string) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -710,6 +710,6 @@ test("边界：授权服务源码不引用模型网关、multiTenant 或现有 S
       assert.equal(content.includes(forbidden), false, `${file} 不应引用 ${forbidden}`);
     }
   }
-  const packageJson = JSON.parse(await readFile(join(projectRoot, "toonflow", "apps", "licenseServer", "package.json"), "utf8"));
+  const packageJson = JSON.parse(await readFile(join(projectRoot, "product", "apps", "licenseServer", "package.json"), "utf8"));
   assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ["@toonflow/file", "drizzle-orm", "express", "zod"]);
 });

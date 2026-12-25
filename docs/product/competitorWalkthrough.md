@@ -2,7 +2,7 @@
 
 2026-11-26（上海）。证据 A＝两站直接走查（分游客与登录态），B＝厂商产品说明，C＝eVideo 设计推论。用户已在内置浏览器打开并登录两站；第二轮复核模板详情、故事板、画布列表与资产分类。未打开私人作品，记录中不保存账号身份、令牌、余额、私人项目内容；没有上传素材或执行生成。本文不扩大 Windows 内测授权。
 
-> **未来功能设计已单列：** [15 项竞品优势与未来功能清单](futureFeatureBacklog.md) · [直接打开可点击画板](../toonflow/apps/web/src/components/studio/featureDesign.html)。已设计不等于已开发；不再只以现有首页优化作为功能设计交付。
+> **未来功能设计已单列：** [15 项竞品优势与未来功能清单](futureFeatureBacklog.md) · [直接打开可点击画板](../product/apps/web/src/components/studio/featureDesign.html)。已设计不等于已开发；不再只以现有首页优化作为功能设计交付。
 
 ## 游客路径与首屏（A）
 

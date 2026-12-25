@@ -10,7 +10,7 @@ import { join, resolve } from "node:path";
  */
 
 const projectRoot = resolve(import.meta.dir, "..");
-const toonflowRoot = join(projectRoot, "toonflow");
+const productRoot = join(projectRoot, "product");
 const read = (path: string) => readFile(resolve(projectRoot, path), "utf8");
 const temporaryRoot = await mkdtemp(join(tmpdir(), "evideo-rr30-product-closure-"));
 
@@ -20,8 +20,8 @@ afterAll(async () => {
 });
 
 test("正式桌面路径默认不启动、不种入本机合成回环；测试开关只接受显式测试环境值", async () => {
-  const config = await read("toonflow/electrobun.config.ts");
-  const bridge = await read("toonflow/apps/desktop/src/modelCatalogBridge.ts");
+  const config = await read("product/electrobun.config.ts");
+  const bridge = await read("product/apps/desktop/src/modelCatalogBridge.ts");
   assert.match(config, /__EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS__/);
   assert.match(config, /EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS === "1"/);
   assert.match(bridge, /typeof __EVIDEO_ENABLE_SYNTHETIC_TEST_MODELS__ !== "undefined"/);
@@ -35,8 +35,8 @@ test("合成模型与回环发现仅存在于测试夹具路径，产品运行�
   const loopbackInspectCallers: string[] = [];
   for (const pattern of ["apps/*/src/**/*.{ts,vue}", "packages/*/*.{ts,vue}", "packages/*/src/**/*.{ts,vue}"]) {
     const glob = new Bun.Glob(pattern);
-    for await (const file of glob.scan({ cwd: toonflowRoot })) {
-      const source = await readFile(join(toonflowRoot, file), "utf8");
+    for await (const file of glob.scan({ cwd: productRoot })) {
+      const source = await readFile(join(productRoot, file), "utf8");
       if (source.includes("simulatedModels")) simulatedModelCallers.push(file.replaceAll("\\", "/"));
       if (source.includes("inspectLoopbackModels")) loopbackInspectCallers.push(file.replaceAll("\\", "/"));
     }
@@ -46,20 +46,20 @@ test("合成模型与回环发现仅存在于测试夹具路径，产品运行�
     "packages/modelCatalog/catalog.ts",
   ]);
   assert.deepEqual(loopbackInspectCallers.sort(), ["apps/desktop/src/modelCatalogLoopback.ts"]);
-  const loopback = await read("toonflow/apps/desktop/src/modelCatalogLoopback.ts");
+  const loopback = await read("product/apps/desktop/src/modelCatalogLoopback.ts");
   assert.match(loopback, /inspectLoopbackModels/);
   assert.doesNotMatch(loopback, /from\s+["'][^"']*verification/);
 });
 
 test("verification 显式种子化仍可运行，保留内部自动化测试所需的合成能力", async () => {
-  const { openModelCatalog } = await import("../toonflow/apps/desktop/src/modelCatalogStore.ts");
-  const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../toonflow/apps/desktop/src/syntheticLoopback.ts");
+  const { openModelCatalog } = await import("../product/apps/desktop/src/modelCatalogStore.ts");
+  const { seedSyntheticLoopbackCatalog, startSyntheticLoopbackServer } = await import("../product/apps/desktop/src/syntheticLoopback.ts");
   const {
     syntheticLoopbackChatModelId,
     syntheticLoopbackConnectionId,
     syntheticLoopbackImageModelId,
     syntheticLoopbackVideoModelId,
-  } = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
+  } = await import("../product/packages/modelCatalog/controlledExecution.ts");
   const directory = join(temporaryRoot, "seeded-catalog");
   const store = openModelCatalog(directory, {
     protect: secret => `cipher:${secret}`,
@@ -89,10 +89,10 @@ test("verification 显式种子化仍可运行，保留内部自动化测试所�
 });
 
 test("模型配置页没有假预览发现、demo 模型或测试域名占位，连接测试与模型发现保持真实入口", async () => {
-  const preview = await read("toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts");
-  const drawer = await read("toonflow/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue");
-  const panel = await read("toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue");
-  const registry = await read("toonflow/packages/modelCatalog/protocolRegistryA1.ts");
+  const preview = await read("product/apps/web/src/components/settings/panels/modelCatalog/catalogPreview.ts");
+  const drawer = await read("product/apps/web/src/components/settings/panels/modelCatalog/providerDrawer.vue");
+  const panel = await read("product/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue");
+  const registry = await read("product/packages/modelCatalog/protocolRegistryA1.ts");
   assert.doesNotMatch(preview, /demo-/);
   assert.doesNotMatch(preview, /source:\s*["']synthetic["']/);
   assert.match(preview, /连接测试与模型发现只能在 Windows 桌面版中执行。/);
@@ -108,9 +108,9 @@ test("能力入口与真实能力矩阵一致：Transcription 不在可选入口
   const {
     getProtocolDescriptor,
     resolveAdapter,
-  } = await import("../toonflow/packages/modelCatalog/protocolRegistryA1.ts");
-  const { controlledBetaRealCapabilities } = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-  const { happywanCatalogModels } = await import("../toonflow/packages/modelCatalog/happywanCatalog.ts");
+  } = await import("../product/packages/modelCatalog/protocolRegistryA1.ts");
+  const { controlledBetaRealCapabilities } = await import("../product/packages/modelCatalog/controlledExecution.ts");
+  const { happywanCatalogModels } = await import("../product/packages/modelCatalog/happywanCatalog.ts");
   assert.deepEqual(controlledBetaRealCapabilities, ["chat", "vision", "image", "video"]);
   assert.deepEqual(getProtocolDescriptor("openai-completions").selectableCapabilities, ["chat", "vision"]);
   assert.deepEqual(getProtocolDescriptor("openai-responses").selectableCapabilities, ["chat", "vision"]);
@@ -134,11 +134,11 @@ test("能力入口与真实能力矩阵一致：Transcription 不在可选入口
 });
 
 test("用户可见品牌清理与版权保护同时成立", async () => {
-  const about = await read("toonflow/apps/web/src/components/settings/panels/about/index.vue");
-  const license = await read("toonflow/LICENSE");
-  const installer = await read("toonflow/apps/desktop/installer/webview2.nsh");
-  const helper = await read("toonflow/apps/desktop/installer/checkWebView2.cs");
-  const panel = await read("toonflow/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue");
+  const about = await read("product/apps/web/src/components/settings/panels/about/index.vue");
+  const license = await read("product/LICENSE");
+  const installer = await read("product/apps/desktop/installer/webview2.nsh");
+  const helper = await read("product/apps/desktop/installer/checkWebView2.cs");
+  const panel = await read("product/apps/web/src/components/settings/panels/modelCatalog/catalogPanel.vue");
   assert.match(about, /基于 Toonflow-app v2\.0\.11；原著作权属于 HBAI-Ltd/);
   assert.match(about, /Toonflow MIT 许可证/);
   assert.match(about, /启动动画组件声明/);

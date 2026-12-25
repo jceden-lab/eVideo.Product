@@ -26,15 +26,15 @@ const webRoot = join(root, "web");
 await mkdir(workspace, { recursive: true });
 await mkdir(webRoot, { recursive: true });
 
-const { createLicenseApp } = await import("../toonflow/apps/licenseServer/src/app.ts");
-const { loadConfig } = await import("../toonflow/apps/licenseServer/src/config.ts");
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
-const { createLicenseApiClient } = await import("../toonflow/apps/desktop/src/license/licenseClient.ts");
-const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../toonflow/apps/desktop/src/license/licenseCredentialStore.ts");
-const { createLicenseController } = await import("../toonflow/apps/desktop/src/license/licenseController.ts");
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
-const license = await import("../toonflow/apps/server/src/utils/license/index.ts");
+const { createLicenseApp } = await import("../product/apps/licenseServer/src/app.ts");
+const { loadConfig } = await import("../product/apps/licenseServer/src/config.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
+const { createLicenseApiClient } = await import("../product/apps/desktop/src/license/licenseClient.ts");
+const { createLicenseCredentialStore, createWindowsDpapiProtector } = await import("../product/apps/desktop/src/license/licenseCredentialStore.ts");
+const { createLicenseController } = await import("../product/apps/desktop/src/license/licenseController.ts");
+const { createApp } = await import("../product/apps/server/src/app.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
+const license = await import("../product/apps/server/src/utils/license/index.ts");
 
 const defaultPassword = "Synthetic-Passw0rd!2026";
 const dayMs = 24 * 60 * 60 * 1000;

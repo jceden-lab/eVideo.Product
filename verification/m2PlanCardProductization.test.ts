@@ -17,13 +17,13 @@ const dataDirectory = join(root, "data");
 await mkdir(dataDirectory, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const { isolatedMediaCatalog } = await import("../toonflow/apps/server/src/utils/isolatedMediaCatalog.ts");
-const { assertModelExecutionAllowed, setModelExecutionMode } = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { defaultCandidates } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { isDefaultReferenceEligible } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const { isolatedMediaCatalog } = await import("../product/apps/server/src/utils/isolatedMediaCatalog.ts");
+const { assertModelExecutionAllowed, setModelExecutionMode } = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { defaultCandidates } = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { isDefaultReferenceEligible } = await import("../product/packages/modelCatalog/catalogV2.ts");
 
 afterEach(() => {
   setModelExecutionMode("standard");

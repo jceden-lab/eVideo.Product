@@ -13,10 +13,10 @@ import { cleanupServerLicenseEnforcement, createStubLicenseAuthority } from "./s
  * 回答一个问题：未授权调用者能否通过 pluginServer 网关绕过 U4 Local Server 授权保护？
  *
  * 被测对象（全部为真实产品代码）：
- *   - `toonflow/apps/server/src/utils/pluginServer/index.ts`（控制面：连接、事件流、消息）
- *   - `toonflow/apps/server/src/utils/pluginServer/gateway.ts`（`Bun.serve` 网关）
- *   - `toonflow/apps/server/src/routes/pluginServer/*`（`/api/pluginServer/{connect,events,message}`）
- *   - `toonflow/apps/server/src/utils/license/*`（U4 授权策略与进程内边界）
+ *   - `product/apps/server/src/utils/pluginServer/index.ts`（控制面：连接、事件流、消息）
+ *   - `product/apps/server/src/utils/pluginServer/gateway.ts`（`Bun.serve` 网关）
+ *   - `product/apps/server/src/routes/pluginServer/*`（`/api/pluginServer/{connect,events,message}`）
+ *   - `product/apps/server/src/utils/license/*`（U4 授权策略与进程内边界）
  *
  * 隔离约定：
  *   - 系统临时目录数据目录 + 回环 `127.0.0.1:0` 上的真实 Local Server（真实 `createApp`）；
@@ -36,9 +36,9 @@ await mkdir(webRoot, { recursive: true });
 await mkdir(dataDirectory, { recursive: true });
 await mkdir(workspaces, { recursive: true });
 
-const { createApp } = await import("../toonflow/apps/server/src/app.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
-const policy = await import("../toonflow/apps/server/src/utils/license/index.ts");
+const { createApp } = await import("../product/apps/server/src/app.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
+const policy = await import("../product/apps/server/src/utils/license/index.ts");
 
 const stub = createStubLicenseAuthority({ allowed: false, state: "UNAUTHENTICATED", reason: "NOT_AUTHENTICATED" });
 const app = await createApp({
@@ -63,13 +63,13 @@ let gateway: { options: any; server: any; fetch: (request: Request, server: unkn
 };
 
 // 内部执行边界（与真实业务模块同一份代码；用于验证“插件处理器若在进程内直接调业务模块”也不放行）。
-const { generateMedia } = await import("../toonflow/apps/server/src/utils/media/generation.ts");
-const { executeWorkspaceFfmpeg } = await import("../toonflow/apps/server/src/utils/ffmpeg/index.ts");
-const mediaTasks = await import("../toonflow/apps/server/src/utils/media/tasks.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const renderJobs = await import("../toonflow/apps/server/src/utils/editing/renderJobs.ts");
-const agentRuntime = await import("../toonflow/apps/server/src/agent/runtime/index.ts");
-const agentTools = await import("../toonflow/apps/server/src/agent/tools/index.ts");
+const { generateMedia } = await import("../product/apps/server/src/utils/media/generation.ts");
+const { executeWorkspaceFfmpeg } = await import("../product/apps/server/src/utils/ffmpeg/index.ts");
+const mediaTasks = await import("../product/apps/server/src/utils/media/tasks.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const renderJobs = await import("../product/apps/server/src/utils/editing/renderJobs.ts");
+const agentRuntime = await import("../product/apps/server/src/agent/runtime/index.ts");
+const agentTools = await import("../product/apps/server/src/agent/tools/index.ts");
 
 const observations: Record<string, unknown> = {};
 
@@ -518,13 +518,13 @@ test("pluginServer 侧不存在绕过统一授权策略的直接调用路径（�
 
   // U3 Desktop 网关把任何 GET 视为只读放行；`GET /api/pluginServer/events` 由 U4 独立判定为受保护，
   // 因此单靠 U3 会放行的入口仍被 Local Server 拒绝（见用例 1 的 403 实测）。
-  const u3Policy = await import("../toonflow/apps/desktop/src/license/licenseOperationPolicy.ts");
+  const u3Policy = await import("../product/apps/desktop/src/license/licenseOperationPolicy.ts");
   assert.equal(u3Policy.licenseOperationClass("GET", "/api/pluginServer/events"), "read");
   assert.equal(u3Policy.licenseOperationClass("POST", "/api/pluginServer/connect"), "protected");
   assert.equal(policy.serverLicenseOperationClass("GET", "/api/pluginServer/events"), "protected");
 
-  const gatewaySource = await readFile(join(import.meta.dir, "../toonflow/apps/server/src/utils/pluginServer/gateway.ts"), "utf8");
-  const indexSource = await readFile(join(import.meta.dir, "../toonflow/apps/server/src/utils/pluginServer/index.ts"), "utf8");
+  const gatewaySource = await readFile(join(import.meta.dir, "../product/apps/server/src/utils/pluginServer/gateway.ts"), "utf8");
+  const indexSource = await readFile(join(import.meta.dir, "../product/apps/server/src/utils/pluginServer/index.ts"), "utf8");
 
   // 网关只依赖协议与系统模块，不 import 任何业务模块或授权模块（因此它没有可绕过的授权判断）。
   const gatewayImports = [...new Set([...gatewaySource.matchAll(/from\s+"([^"]+)"/g)].map(match => match[1]!))].sort();

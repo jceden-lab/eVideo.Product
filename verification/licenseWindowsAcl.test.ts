@@ -14,7 +14,7 @@ import { join, resolve, sep } from "node:path";
 if (process.platform !== "win32") throw new Error("本验证仅适用于 Windows ACL");
 const projectRoot = resolve(import.meta.dirname, "..");
 const root = await mkdtemp(join(tmpdir(), "evideo-verify-u5-2-acl-"));
-const { openLicenseDatabase } = await import("../toonflow/apps/licenseServer/src/db/client.ts");
+const { openLicenseDatabase } = await import("../product/apps/licenseServer/src/db/client.ts");
 const {
   aclProblem,
   currentUserSid,

@@ -15,20 +15,20 @@ const {
   validateLicenseServiceConfig,
   parseLicenseServiceConfigText,
   LicenseServiceConfigValidationError,
-} = await import("../toonflow/packages/assets/licenseServiceConfig.ts");
+} = await import("../product/packages/assets/licenseServiceConfig.ts");
 const {
   resolveLicenseServiceConfig,
   developmentLicenseServiceConfigPolicy,
   releaseLicenseServiceConfigPolicy,
-} = await import("../toonflow/apps/desktop/src/license/licenseConfig.ts");
-const { createLicenseController } = await import("../toonflow/apps/desktop/src/license/licenseController.ts");
+} = await import("../product/apps/desktop/src/license/licenseConfig.ts");
+const { createLicenseController } = await import("../product/apps/desktop/src/license/licenseController.ts");
 const {
   resolveLicenseServiceBuildSelection,
   writeLicenseServiceConfig,
   readLicenseServiceConfigForPackaging,
-} = await import("../toonflow/apps/desktop/scripts/licenseServiceBuild.ts");
-const { verifyBuiltLicenseServiceConfig } = await import("../toonflow/apps/desktop/scripts/licenseServicePackageAssertion.ts");
-const { buildReleaseIdentity } = await import("../toonflow/apps/desktop/scripts/releaseIdentity.ts");
+} = await import("../product/apps/desktop/scripts/licenseServiceBuild.ts");
+const { verifyBuiltLicenseServiceConfig } = await import("../product/apps/desktop/scripts/licenseServicePackageAssertion.ts");
+const { buildReleaseIdentity } = await import("../product/apps/desktop/scripts/releaseIdentity.ts");
 
 const productionUrl = "https://license.prod-boundary-check.org/base/";
 const isolatedUrl = "https://license.u5-2.invalid";
@@ -52,7 +52,7 @@ function expectConfigError(run: () => unknown, code: string) {
 }
 
 test("D-12 模板不含地址或秘密，且不能作为有效正式配置直接打包", async () => {
-  const templatePath = join(projectRoot, "toonflow", "apps", "desktop", "resources", "licenseService.template.json");
+  const templatePath = join(projectRoot, "product", "apps", "desktop", "resources", "licenseService.template.json");
   const template = await readFile(templatePath, "utf8");
   assert.equal(template.includes("http"), false);
   assert.equal(template.includes("evat_"), false);
@@ -250,14 +250,14 @@ test("D-12 构建资源断言：仅接受与本次构建目标完全一致的实
 });
 
 test("D-12 Electrobun 白名单仅在发布构建注入 licenseService.json，目标环境由编译期冻结", async () => {
-  const configUrl = new URL("../toonflow/electrobun.config.ts", import.meta.url).href;
+  const configUrl = new URL("../product/electrobun.config.ts", import.meta.url).href;
   const run = async (mode: "dev" | "package") => {
     const child = Bun.spawn([
       process.execPath,
       "-e",
       `const c=(await import(${JSON.stringify(configUrl)})).default; console.log(JSON.stringify({copy:c.build.copy,define:c.build.bun.define}));`,
     ], {
-      cwd: join(projectRoot, "toonflow"),
+      cwd: join(projectRoot, "product"),
       env: {
         ...process.env,
         EVIDEO_DESKTOP_BUILD_MODE: mode,

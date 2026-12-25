@@ -39,10 +39,10 @@ for (const name of ["ffmpeg.exe", "ffprobe.exe"]) {
 }
 await writeFile(join(dataDirectory, "settings.json"), JSON.stringify({ settings: { ffmpeg: { mode: "download" } } }, null, 2));
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const compiler = await import("../toonflow/apps/server/src/utils/editing/compiler.ts");
-const service = await import("../toonflow/apps/server/src/utils/editing/service.ts");
-const renderJobs = await import("../toonflow/apps/server/src/utils/editing/renderJobs.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const compiler = await import("../product/apps/server/src/utils/editing/compiler.ts");
+const service = await import("../product/apps/server/src/utils/editing/service.ts");
+const renderJobs = await import("../product/apps/server/src/utils/editing/renderJobs.ts");
 
 afterAll(async () => {
   cleanupServerLicenseEnforcement();
@@ -218,11 +218,11 @@ test("C3 排队不误判中断：并发额度占满时 queued 任务保持 queue
 }, 180000);
 
 test("C3 项目导出 ZIP 排除 .evideo-render 内部暂存并保留已登记成片 Asset", async () => {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   // U4：Local Server 授权边界默认启用；本回归显式注入已授权的桩授权来源，继续验证既有业务行为。
-  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../toonflow/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
+  const app = await createApp({ webRoot, dataDirectory, productIdentity: (await import("../product/packages/assets/productProfile.ts")).createProductIdentity("v1", "1.0.0"), licenseAuthority: authorizedLicenseAuthority() });
   const server = app.listen(0, "127.0.0.1") as any;
   await new Promise<void>((resolvePromise, reject) => {
     server.once("listening", resolvePromise);
@@ -250,7 +250,7 @@ test("C3 项目导出 ZIP 排除 .evideo-render 内部暂存并保留已登记�
     });
     assert.equal(response.status, 200);
     const bytes = new Uint8Array(await response.arrayBuffer());
-    const fflatePath = Bun.resolveSync("fflate", resolve(import.meta.dir, "../toonflow/apps/server"));
+    const fflatePath = Bun.resolveSync("fflate", resolve(import.meta.dir, "../product/apps/server"));
     const { unzipSync } = await import(fflatePath);
     const entries = unzipSync(bytes);
     const names = Object.keys(entries).sort();

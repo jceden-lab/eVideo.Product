@@ -1,5 +1,7 @@
 # eVideo V2.0 受控内测发布准备总盘点
 
+> **目录更名说明（2026-12-25）**：本文的盘点与回写记录发生在更名前，正文中的 `toonflow/...` 是当时的产品实现目录名。该目录已于 2026-12-25 更名为 `product/`（见[迁移记录](eVideoProductDirectoryRenameRecord.md)）。按"历史记录不改写"原则保留原文，未逐条替换路径。
+
 任务编号：`EVIDEO-V2-RELEASE-READINESS-BASELINE-UPDATE`（负责人决策基线修订；修订自 `EVIDEO-V2-RELEASE-READINESS-INVENTORY`）
 
 日期：2026-12-24（Asia/Shanghai）

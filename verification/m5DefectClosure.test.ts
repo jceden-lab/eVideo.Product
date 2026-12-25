@@ -30,19 +30,19 @@ await mkdir(workspacesRoot, { recursive: true });
 const repo = resolve(import.meta.dir, "..");
 const read = (path: string) => readFile(resolve(repo, path), "utf8");
 
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const devicePref = await import("../toonflow/apps/web/src/lib/devicePreferenceStorage.ts");
-const tourState = await import("../toonflow/apps/web/src/lib/tour/state.ts");
-const tourCampaigns = await import("../toonflow/apps/web/src/lib/tour/campaigns.ts");
-const tourResume = await import("../toonflow/apps/web/src/lib/tour/resume.ts");
-const homePref = await import("../toonflow/apps/web/src/lib/homeDirectoryPreference.ts");
-const planSync = await import("../toonflow/apps/web/src/lib/creativePlanSync.ts");
-const videoReg = await import("../toonflow/apps/web/src/lib/localVideoRegistration.ts");
-const { setModelExecutionMode } = await import("../toonflow/packages/modelCatalog/controlledExecution.ts");
-const { setLocalModelCatalogHost } = await import("../toonflow/packages/modelCatalog/host.ts");
-const { applyCatalogChange } = await import("../toonflow/packages/modelCatalog/catalogOperations.ts");
-const { validateCatalogV2 } = await import("../toonflow/packages/modelCatalog/catalogV2.ts");
-const { createProductIdentity } = await import("../toonflow/packages/assets/productProfile.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const devicePref = await import("../product/apps/web/src/lib/devicePreferenceStorage.ts");
+const tourState = await import("../product/apps/web/src/lib/tour/state.ts");
+const tourCampaigns = await import("../product/apps/web/src/lib/tour/campaigns.ts");
+const tourResume = await import("../product/apps/web/src/lib/tour/resume.ts");
+const homePref = await import("../product/apps/web/src/lib/homeDirectoryPreference.ts");
+const planSync = await import("../product/apps/web/src/lib/creativePlanSync.ts");
+const videoReg = await import("../product/apps/web/src/lib/localVideoRegistration.ts");
+const { setModelExecutionMode } = await import("../product/packages/modelCatalog/controlledExecution.ts");
+const { setLocalModelCatalogHost } = await import("../product/packages/modelCatalog/host.ts");
+const { applyCatalogChange } = await import("../product/packages/modelCatalog/catalogOperations.ts");
+const { validateCatalogV2 } = await import("../product/packages/modelCatalog/catalogV2.ts");
+const { createProductIdentity } = await import("../product/packages/assets/productProfile.ts");
 const { authorizedLicenseAuthority, cleanupServerLicenseEnforcement } = await import("./serverLicenseTestKit.ts");
 
 const servers: ReturnType<typeof Bun.serve>[] = [];
@@ -76,7 +76,7 @@ async function exists(path: string) {
 }
 
 async function bootApp() {
-  const { createApp } = await import("../toonflow/apps/server/src/app.ts");
+  const { createApp } = await import("../product/apps/server/src/app.ts");
   const webRoot = join(root, "web");
   await mkdir(webRoot, { recursive: true });
   const app = await createApp({ webRoot, dataDirectory, productIdentity: createProductIdentity("v2", "2.0.0"), licenseAuthority: authorizedLicenseAuthority() });
@@ -181,7 +181,7 @@ test("D-01 全新工程第一次登记本机视频：服务端写入边界初始
     }
     // 100 MB 上限与独占写入语义不变。
     assert.equal(videoReg.localVideoMaxBytes, 100 * 1024 * 1024);
-    const writeRoute = await read("toonflow/apps/server/src/routes/workspaces/files/write.ts");
+    const writeRoute = await read("product/apps/server/src/routes/workspaces/files/write.ts");
     assert.match(writeRoute, /if \(exclusive\) await u\.workspaceFile\.ensureWorkspaceDirectory\(directory, path\)/);
     assert.match(writeRoute, /await u\.workspaceFile\.writeWorkspaceFile\(path, bytes, exclusive\)/);
   } finally { await app.close(); }
@@ -355,15 +355,15 @@ function memoryStorageView(source: MemoryStorage): MemoryStorage {
 }
 
 test("D-02 持久化位置：导览与文件夹记忆不再默认 localStorage，改走设备级 settings.stores 且不外发", async () => {
-  const state = await read("toonflow/apps/web/src/lib/tour/state.ts");
+  const state = await read("product/apps/web/src/lib/tour/state.ts");
   assert.match(state, /import \{ defaultPreferenceStorage \} from "\.\.\/devicePreferenceStorage"/);
   assert.match(state, /export function defaultTourStorage\(\): TourStorage \| null \{\s*return defaultPreferenceStorage\(\);/);
   assert.doesNotMatch(state, /localStorage\.|typeof localStorage/);
-  const home = await read("toonflow/apps/web/src/lib/homeDirectoryPreference.ts");
+  const home = await read("product/apps/web/src/lib/homeDirectoryPreference.ts");
   assert.match(home, /function defaultStorage\(\): PreferenceStorage \| null \{\s*return defaultPreferenceStorage\(\);/);
   assert.doesNotMatch(home, /localStorage\.|typeof localStorage/);
 
-  const settings = await read("toonflow/apps/web/src/stores/settings.ts");
+  const settings = await read("product/apps/web/src/stores/settings.ts");
   assert.match(settings, /export const devicePreferenceStorage = createStoreBucketStorage\(/);
   assert.match(settings, /\(\) => settingsStores\(\),\s*next => \{ settings\.value\.stores = next; \},/);
 
@@ -383,11 +383,11 @@ test("D-02 持久化位置：导览与文件夹记忆不再默认 localStorage�
   assert.equal(bucketStorage.getItem("evideo.home.directory.v1"), null);
   assert.equal(bucketStorage.getItem(tourState.tourStateStorageKey), tourText);
   assert.equal(bucketStorage.getItem("toonflow.projectList"), JSON.stringify({ projects: [] }), "非字符串旧值按 JSON 文本读出，不被改写");
-  const creation = await read("toonflow/apps/web/src/bootstrap/creation.ts");
+  const creation = await read("product/apps/web/src/bootstrap/creation.ts");
   assert.match(creation, /registerDevicePreferenceStorage\(session\.publicWeb \? null : createDevicePreferenceStorage\(devicePreferenceStorage, browserLocalStorage\(\)\)\)/);
 
   // 设备级存储只读写本机设置桶：不发网络请求、不写项目文件、不带账号信息。
-  const adapter = await read("toonflow/apps/web/src/lib/devicePreferenceStorage.ts");
+  const adapter = await read("product/apps/web/src/lib/devicePreferenceStorage.ts");
   assert.doesNotMatch(adapter, /axios\.|\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
   assert.doesNotMatch(adapter, /project\.json|workspace/i);
   // campaign ID、revision 与状态语义保持原样。
@@ -400,7 +400,7 @@ test("D-02 持久化位置：导览与文件夹记忆不再默认 localStorage�
 });
 
 test("D-03 首页同时缺文件夹与模型：两条原因与各自入口同时显示", async () => {
-  const composer = await read("toonflow/apps/web/src/components/studio/homeComposer.vue");
+  const composer = await read("product/apps/web/src/components/studio/homeComposer.vue");
   assert.doesNotMatch(composer, /v-else-if="noChatModel"/, "模型原因不能再被文件夹原因的分支隐藏");
   const precheck = composer.slice(composer.indexOf('<div class="precheck"'), composer.indexOf("</div>", composer.indexOf('<div class="precheck"')));
   assert.match(precheck, /<p v-if="!homeDirectory">/);
@@ -424,7 +424,7 @@ test("D-04 重新提交新计划后旧计划卡立即重新读取并显示已取
   assert.equal(planSync.planReplacedIncludes(detail, undefined), false);
   assert.deepEqual(planSync.notifyCreativePlansReplaced([]).planIds, []);
 
-  const card = await read("toonflow/apps/web/src/components/agent/creativePlanCard.vue");
+  const card = await read("product/apps/web/src/components/agent/creativePlanCard.vue");
   assert.match(card, /import \{ creativePlanReplacedEvent, notifyCreativePlansReplaced, planReplacedIncludes/);
   assert.match(card, /if \(plan\.value\.supersedes\?\.length\) notifyCreativePlansReplaced\(plan\.value\.supersedes\)/);
   assert.match(card, /function onPlanReplaced\(event: Event\) \{\s*if \(planReplacedIncludes\(\(event as CustomEvent<CreativePlanReplacedDetail>\)\.detail, planId\.value\)\) void load\(\);/);
@@ -437,7 +437,7 @@ test("D-04 重新提交新计划后旧计划卡立即重新读取并显示已取
   assert.match(card, /"\/api\/creative\/plans\/save"/);
   assert.match(card, /v-if="plan\.status === 'proposed'" class="planActions"/);
   // 服务端计划生命周期 / 确认链路未改：确认仍走既有 confirmPlan。
-  const confirmRoute = await read("toonflow/apps/server/src/routes/creative/plans/confirm.ts");
+  const confirmRoute = await read("product/apps/server/src/routes/creative/plans/confirm.ts");
   assert.match(confirmRoute, /u\.creative\.confirmPlan\(cwd, planId, input\)/);
 });
 
@@ -455,10 +455,10 @@ test("D-07 首页需求送达：导览在待送达需求存在时暂缓自动开
   const done = tourState.recordCompleted(state, workspace);
   assert.equal(tourResume.decideAutoStart(done, workspace, { ...context, pendingDelivery: false }).action, "defer");
 
-  const host = await read("toonflow/apps/web/src/components/tour/TourHost.vue");
+  const host = await read("product/apps/web/src/components/tour/TourHost.vue");
   assert.match(host, /pendingDelivery: !!pending && pending\.directory === workspaceStore\.project\?\.directory/);
   assert.match(host, /watch\(\(\) => workspaceStore\.pendingAgentMessage\?\.state \?\? "", \(\) => \{ scheduleAutoStart\(6\); \}\);/);
-  const conversation = await read("toonflow/apps/web/src/components/agent/conversation.vue");
+  const conversation = await read("product/apps/web/src/components/agent/conversation.vue");
   assert.match(conversation, /if \(!props\.active\) \{\s*\/\/ M5 D-07/);
   assert.match(conversation, /pendingConsuming = false;\s*return;\s*\}\s*if \(!filled \|\| input\.value !== instance/);
   // 待发送需求的判定不能要求画布上下文：默认的「项目内容」视图下画布未激活，getCanvasContext() 为 undefined，
@@ -466,9 +466,9 @@ test("D-07 首页需求送达：导览在待送达需求存在时暂缓自动开
   assert.doesNotMatch(conversation, /&& !!createCanvasContext\?\.\(\) && \(!\(busy\.value/);
   assert.match(conversation, /return message\?\.state === "queued" && !props\.initialSession\?\.parentFile && props\.active && !locked\.value && !!input\.value\s*&& \(!\(busy\.value \|\| remoteRunning\.value\) \|\| !message\.attachments\?\.length\) \? message : null;/);
   // 首页需求仍然走既有 pendingAgentMessage → 会话提交链路（未新增旁路）。
-  const home = await read("toonflow/apps/web/src/pages/home/index.vue");
+  const home = await read("product/apps/web/src/pages/home/index.vue");
   assert.match(home, /workspaceStore\.setPendingAgentMessage\(\{ \.\.\.request, directory: workspaceStore\.project!\.directory \}\)/);
-  const workspacePage = await read("toonflow/apps/web/src/pages/workspace/index.vue");
+  const workspacePage = await read("product/apps/web/src/pages/workspace/index.vue");
   assert.match(workspacePage, /if \(!shouldOpenProjectChat\(\{ embedded: !!props\.embedded, directory, pending, drawerPage: drawerPage\.value \}\)\) return;/);
 });
 

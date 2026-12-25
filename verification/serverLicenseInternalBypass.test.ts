@@ -22,17 +22,17 @@ await mkdir(workspace, { recursive: true });
 process.env.TOONFLOW_DATA_DIR = dataDirectory;
 
 const stub = createStubLicenseAuthority({ allowed: false, state: "UNAUTHENTICATED", reason: "NOT_AUTHENTICATED" });
-const license = await import("../toonflow/apps/server/src/utils/license/index.ts");
+const license = await import("../product/apps/server/src/utils/license/index.ts");
 license.configureServerLicense({ enforcement: "enforce", authority: stub.authority });
 
-const { generateMedia } = await import("../toonflow/apps/server/src/utils/media/generation.ts");
-const { executeWorkspaceFfmpeg } = await import("../toonflow/apps/server/src/utils/ffmpeg/index.ts");
-const mediaTasks = await import("../toonflow/apps/server/src/utils/media/tasks.ts");
-const creative = await import("../toonflow/apps/server/src/utils/creativeRuns.ts");
-const renderJobs = await import("../toonflow/apps/server/src/utils/editing/renderJobs.ts");
-const agentRuntime = await import("../toonflow/apps/server/src/agent/runtime/index.ts");
-const agentTools = await import("../toonflow/apps/server/src/agent/tools/index.ts");
-const singleAgent = await import("../toonflow/apps/server/src/utils/singleAgent/index.ts");
+const { generateMedia } = await import("../product/apps/server/src/utils/media/generation.ts");
+const { executeWorkspaceFfmpeg } = await import("../product/apps/server/src/utils/ffmpeg/index.ts");
+const mediaTasks = await import("../product/apps/server/src/utils/media/tasks.ts");
+const creative = await import("../product/apps/server/src/utils/creativeRuns.ts");
+const renderJobs = await import("../product/apps/server/src/utils/editing/renderJobs.ts");
+const agentRuntime = await import("../product/apps/server/src/agent/runtime/index.ts");
+const agentTools = await import("../product/apps/server/src/agent/tools/index.ts");
+const singleAgent = await import("../product/apps/server/src/utils/singleAgent/index.ts");
 
 afterAll(async () => {
   cleanupServerLicenseEnforcement();

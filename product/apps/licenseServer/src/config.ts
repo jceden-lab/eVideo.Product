@@ -63,7 +63,7 @@ function normalizePathForCompare(value: string): string {
   return withoutDevicePrefix.replace(/[\\/]+$/u, "").toLowerCase();
 }
 
-// 仓库根目录：toonflow/apps/licenseServer/src -> ../../../..（toonflow 的上一级）。
+// 仓库根目录：product/apps/licenseServer/src -> ../../../..（product 的上一级）。
 function repositoryRootDirectory(): string {
   return resolve(import.meta.dirname, "../../../..");
 }
@@ -164,7 +164,7 @@ function assertInternalTestDataDirectory(dataDirectory: string, env: Record<stri
     throw new Error("内部测试授权数据目录必须是绝对路径");
   }
   const candidate = resolve(dataDirectory);
-  // toonflow/ 根目录：apps/licenseServer/src -> ../../..
+  // product/ 根目录：apps/licenseServer/src -> ../../..
   const repositoryRoot = resolve(import.meta.dirname, "../../..");
   if (isSameOrInside(candidate, repositoryRoot)) {
     throw new Error("内部测试授权数据目录不得位于仓库内");

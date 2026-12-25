@@ -23,16 +23,16 @@ process.env.TOONFLOW_DATA_DIR = dataDirectory;
 const repo = resolve(import.meta.dir, "..");
 const read = (path: string) => readFile(resolve(repo, path), "utf8");
 
-const tourState = await import("../toonflow/apps/web/src/lib/tour/state.ts");
-const tourCampaigns = await import("../toonflow/apps/web/src/lib/tour/campaigns.ts");
-const tourResume = await import("../toonflow/apps/web/src/lib/tour/resume.ts");
-const { TourController } = await import("../toonflow/apps/web/src/lib/tour/controller.ts");
-const videoReg = await import("../toonflow/apps/web/src/lib/localVideoRegistration.ts");
-const editOutputs = await import("../toonflow/apps/web/src/lib/projectEditOutputs.ts");
-const homePref = await import("../toonflow/apps/web/src/lib/homeDirectoryPreference.ts");
-const i18n = await import("../toonflow/packages/i18n/src/index.ts");
-const project = await import("../toonflow/apps/server/src/utils/project/index.ts");
-const workspaceFiles = await import("../toonflow/apps/server/src/utils/workspace/files.ts");
+const tourState = await import("../product/apps/web/src/lib/tour/state.ts");
+const tourCampaigns = await import("../product/apps/web/src/lib/tour/campaigns.ts");
+const tourResume = await import("../product/apps/web/src/lib/tour/resume.ts");
+const { TourController } = await import("../product/apps/web/src/lib/tour/controller.ts");
+const videoReg = await import("../product/apps/web/src/lib/localVideoRegistration.ts");
+const editOutputs = await import("../product/apps/web/src/lib/projectEditOutputs.ts");
+const homePref = await import("../product/apps/web/src/lib/homeDirectoryPreference.ts");
+const i18n = await import("../product/packages/i18n/src/index.ts");
+const project = await import("../product/apps/server/src/utils/project/index.ts");
+const workspaceFiles = await import("../product/apps/server/src/utils/workspace/files.ts");
 
 type Stored = Map<string, string>;
 function memoryStorage(): Stored & { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void } {
@@ -189,11 +189,11 @@ test("D4 功能更新导览有独立登记机制，本轮不自动发布任何�
 });
 
 test("D4 交互锁：遮罩与高亮层不透传点击，inert + focus trap + capture guard 组合，结束时全部清除", async () => {
-  const host = await read("toonflow/apps/web/src/components/tour/TourHost.vue");
-  const lock = await read("toonflow/apps/web/src/lib/tour/lock.ts");
-  const app = await read("toonflow/apps/web/src/App.vue");
-  const quit = await read("toonflow/apps/web/src/components/desktopQuit.vue");
-  const pkg = JSON.parse(await read("toonflow/apps/web/package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
+  const host = await read("product/apps/web/src/components/tour/TourHost.vue");
+  const lock = await read("product/apps/web/src/lib/tour/lock.ts");
+  const app = await read("product/apps/web/src/App.vue");
+  const quit = await read("product/apps/web/src/components/desktopQuit.vue");
+  const pkg = JSON.parse(await read("product/apps/web/package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
 
   // 宿主挂在 App 根级，跨路由存活；只有活动时才渲染遮罩与气泡。
   assert.match(app, /<tourHost v-if="windowsInternalAlpha" \/>/);
@@ -248,7 +248,7 @@ test("D4 交互锁：遮罩与高亮层不透传点击，inert + focus trap + ca
 });
 
 test("D1 计划卡明确区分“修改计划说明”与“修改项目内容”", async () => {
-  const card = await read("toonflow/apps/web/src/components/agent/creativePlanCard.vue");
+  const card = await read("product/apps/web/src/components/agent/creativePlanCard.vue");
   assert.match(card, /这里只调整计划的标题、目标和步骤说明/);
   assert.match(card, /不会修改故事正文、角色设定、场景或镜头内容/);
   assert.match(card, /请在对话里重新提交一份新计划/);
@@ -290,14 +290,14 @@ test("D2 本机视频登记：前端规则复用既有安全接口，覆盖取�
   assert.equal(videoReg.registrationFailureMessage(undefined, "登记视频失败，请重试。"), "登记视频失败，请重试。");
 
   // Web 侧只调用既有接口：独占写入项目内路径 + POST /api/project/registerAsset。
-  const dialog = await read("toonflow/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue");
+  const dialog = await read("product/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue");
   assert.match(dialog, /useWorkspaceFiles\(props\.directory\)\.write\(target, file, true\)/);
   assert.match(dialog, /registerProjectAsset\(props\.directory, props\.revision, path\)/);
   assert.match(dialog, /登记会把项目里的一个视频文件记录为「项目素材」/);
   assert.match(dialog, /emit\("update:modelValue", false\)/);
-  const projectModel = await read("toonflow/apps/web/src/lib/projectModel.ts");
+  const projectModel = await read("product/apps/web/src/lib/projectModel.ts");
   assert.match(projectModel, /client\.post<\{ data: ProjectState \}>\("\/registerAsset", \{ directory, baseRevision, path \}/);
-  const workspace = await read("toonflow/apps/web/src/pages/workspace/panels/content/projectContentWorkspace.vue");
+  const workspace = await read("product/apps/web/src/pages/workspace/panels/content/projectContentWorkspace.vue");
   assert.match(workspace, /登记本机视频/);
   assert.match(workspace, /<localVideoRegisterDialog/);
 });
@@ -349,7 +349,7 @@ test("D2 既有服务端登记 API 端到端：视频登记、重复、过期 re
   assert.equal(reread.initialized && reread.project.assets[0]!.id, asset.id);
 
   // 路由仍使用既有的严格入参与服务端校验（不新增字段、不放开来源）。
-  const route = await read("toonflow/apps/server/src/routes/project/registerAsset.ts");
+  const route = await read("product/apps/server/src/routes/project/registerAsset.ts");
   assert.match(route, /z\.strictObject\(\{/);
   assert.match(route, /u\.workspace\.resolveWorkspace\(req, input\.directory\)/);
   assert.match(route, /u\.project\.registerAsset\(directory, \{/);
@@ -398,16 +398,16 @@ test("D6/WP3 成片与作品状态：阶段映射、渲染中轮询、结束后�
   assert.equal(summary.output?.planId, "b");
 
   // 自动刷新：渲染结束后派发工程更新事件；轮询只在渲染中继续。
-  const composable = await read("toonflow/apps/web/src/lib/useProjectEditOutputs.ts");
+  const composable = await read("product/apps/web/src/lib/useProjectEditOutputs.ts");
   assert.match(composable, /const pollInterval = 2000;/);
   assert.match(composable, /if \(wasRendering && !needsRenderWatch\(detailed\)\) \{/);
   assert.match(composable, /window\.dispatchEvent\(new CustomEvent\(projectContentUpdatedEvent, \{ detail: \{ directory: target \} \}\)\)/);
   assert.match(composable, /listEditPlans\(target\)/);
   assert.doesNotMatch(composable, /retryEditRender|startEditRender|approveEditPlan|updateEditPlan/, "项目内容视图不得自动批准、重试或改动剪辑计划");
 
-  const workspace = await read("toonflow/apps/web/src/pages/workspace/panels/content/projectContentWorkspace.vue");
+  const workspace = await read("product/apps/web/src/pages/workspace/panels/content/projectContentWorkspace.vue");
   assert.match(workspace, /<projectOutputPanel :directory="directory" :assets="project\.assets" \/>/);
-  const panel = await read("toonflow/apps/web/src/pages/workspace/panels/content/projectOutputPanel.vue");
+  const panel = await read("product/apps/web/src/pages/workspace/panels/content/projectOutputPanel.vue");
   assert.match(panel, /另存成片…/);
   assert.match(panel, /在文件夹中定位/);
   assert.match(panel, /导出项目 ZIP/);
@@ -416,7 +416,7 @@ test("D6/WP3 成片与作品状态：阶段映射、渲染中轮询、结束后�
 });
 
 test("WP4 恢复与中断：刷新/重启后的明确提示、离开工作区前的确认，不重做服务端恢复", async () => {
-  const conversation = await read("toonflow/apps/web/src/components/agent/conversation.vue");
+  const conversation = await read("product/apps/web/src/components/agent/conversation.vue");
   assert.match(conversation, /if \(session\.running\) return "running";/);
   assert.match(conversation, /if \(tail\?\.role === "assistant" && tail\.streaming\) return "interrupted";/);
   assert.match(conversation, /上一次回复仍在进行中，界面刷新后无法显示实时进度/);
@@ -426,13 +426,13 @@ test("WP4 恢复与中断：刷新/重启后的明确提示、离开工作区前
   assert.match(conversation, /isRunning: \(\) => busy\.value \|\| submitting\.value \|\| remoteRunning\.value/);
   assert.match(conversation, /class="resumeNotice"/);
 
-  const agent = await read("toonflow/apps/web/src/components/agent/index.vue");
+  const agent = await read("product/apps/web/src/components/agent/index.vue");
   assert.match(agent, /function isGenerating\(\)/);
   assert.match(agent, /defineExpose\(\{ fillPrompt, isGenerating \}\)/);
-  const chat = await read("toonflow/apps/web/src/components/studio/projectChat.vue");
+  const chat = await read("product/apps/web/src/components/studio/projectChat.vue");
   assert.match(chat, /isGenerating: \(\) => agentView\.value\?\.isGenerating\?\.\(\) \?\? false/);
 
-  const workspace = await read("toonflow/apps/web/src/pages/workspace/index.vue");
+  const workspace = await read("product/apps/web/src/pages/workspace/index.vue");
   assert.match(workspace, /async function confirmStopGenerating\(toReview: boolean\)/);
   assert.match(workspace, /if \(!await confirmStopGenerating\(toReview\)\) return false;/);
   assert.match(workspace, /AI 正在生成内容。离开工作区会停止本次生成，已经写入项目的内容不会丢失。/);
@@ -443,9 +443,9 @@ test("WP4 恢复与中断：刷新/重启后的明确提示、离开工作区前
   assert.match(agent, /void stopAgent\(directory/);
   // Web 侧不重复实现 renderJob / Creative Plan 对账。
   for (const file of [
-    "toonflow/apps/web/src/lib/useProjectEditOutputs.ts",
-    "toonflow/apps/web/src/lib/projectEditOutputs.ts",
-    "toonflow/apps/web/src/components/agent/conversation.vue",
+    "product/apps/web/src/lib/useProjectEditOutputs.ts",
+    "product/apps/web/src/lib/projectEditOutputs.ts",
+    "product/apps/web/src/components/agent/conversation.vue",
   ]) {
     const source = await read(file);
     assert.doesNotMatch(source, /reconcileRenderJobs\(|reconcileCreativePlans\(|interruptedByRestart/);
@@ -465,7 +465,7 @@ test("WP1 首次进入：homeDirectory 本机记忆、模型预检、非空目�
   assert.equal(homePref.saveHomeDirectory("E:\\a", null), "E:\\a");
   assert.equal(homePref.loadHomeDirectory(null), "");
 
-  const composer = await read("toonflow/apps/web/src/components/studio/homeComposer.vue");
+  const composer = await read("product/apps/web/src/components/studio/homeComposer.vue");
   assert.match(composer, /data-tour="home-composer"/);
   assert.match(composer, /data-tour="home-project-picker"/);
   assert.match(composer, /data-tour="home-open-canvas"/);
@@ -476,18 +476,18 @@ test("WP1 首次进入：homeDirectory 本机记忆、模型预检、非空目�
   assert.match(composer, /saveHomeDirectory\(value\)/);
   assert.match(composer, /clearHomeDirectory\(\)/);
   assert.match(composer, /pickerButton\.value\?\.focus\(\)/);
-  const draft = await read("toonflow/apps/web/src/components/studio/draftComposer.vue");
+  const draft = await read("product/apps/web/src/components/studio/draftComposer.vue");
   assert.match(draft, /:data-tour="directory \? undefined : 'home-model'"/);
 
-  const home = await read("toonflow/apps/web/src/pages/home/index.vue");
+  const home = await read("product/apps/web/src/pages/home/index.vue");
   assert.match(home, /新建项目需要空文件夹。要直接打开这个文件夹里的现有项目吗？/);
   assert.match(home, /已创建新项目：/);
   assert.match(home, /confirmButtonText: "打开这个文件夹"/);
 });
 
 test("i18n：M5 新增的导览与界面文案有完整英文，其他语言回退英文，简体中文保持原文", async () => {
-  const en = JSON.parse(await read("toonflow/packages/i18n/src/locales/en.json")) as Record<string, string>;
-  const sources = JSON.parse(await read("toonflow/packages/i18n/src/messageSources.json")) as Record<string, string[]>;
+  const en = JSON.parse(await read("product/packages/i18n/src/locales/en.json")) as Record<string, string>;
+  const sources = JSON.parse(await read("product/packages/i18n/src/messageSources.json")) as Record<string, string[]>;
   const targets = [
     "lib/tour/campaigns.ts", "components/tour/TourHost.vue", "lib/localVideoRegistration.ts",
     "lib/projectEditOutputs.ts", "lib/useProjectEditOutputs.ts", "lib/homeDirectoryPreference.ts",
@@ -687,8 +687,8 @@ test("D3 收尾：控制器从上次中断的步骤恢复，原步骤不可用�
 });
 
 test("D3 收尾：宿主只在自动导览时记录进度，并在路由 / 项目 / 锚点变化时重新判定恢复", async () => {
-  const host = await read("toonflow/apps/web/src/components/tour/TourHost.vue");
-  const controller = await read("toonflow/apps/web/src/lib/tour/controller.ts");
+  const host = await read("product/apps/web/src/components/tour/TourHost.vue");
+  const controller = await read("product/apps/web/src/lib/tour/controller.ts");
 
   // 进度只在自动导览时写入：手动重播不写进度，因此不改变自动播放状态。
   assert.match(host, /if \(!campaign \|\| !stepValue \|\| controller\.isManual\) return;/);
@@ -744,7 +744,7 @@ test("D2 收尾：同名文件不覆盖、生成不重复文件名并保留扩�
   assert.equal(videoReg.isExclusiveWriteConflict(undefined), false);
 
   // 对话框把“项目里已有的文件”也算作已占用，并在独占写入撞名时换名重试（始终 exclusive = true）。
-  const dialog = await read("toonflow/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue");
+  const dialog = await read("product/apps/web/src/pages/workspace/panels/content/localVideoRegisterDialog.vue");
   assert.match(dialog, /existingPaths\.value = entries\.map\(entry => entry\.path\);/);
   assert.match(dialog, /const takenPaths = \(\) => \[\.\.\.props\.registeredPaths, \.\.\.existingPaths\.value\];/);
   assert.match(dialog, /let target = videoAssetTargetPath\(file\.name, takenPaths\(\)\);/);

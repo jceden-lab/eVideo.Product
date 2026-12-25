@@ -33,6 +33,16 @@
 | 5 | 三个内测账号的口令交接方式与到期日确认 | `D-RR-17` | 待决策 |
 | 6 | 决定是否接受 NotSigned、版本号策略（2.0.0 固定 → 2.0.x） | `D-RR-07` | 待决策 |
 
+### Task WIP-02｜目录更名（`toonflow/` → `product/`）后的收尾
+
+- **任务目标**：负责人择机用新路径重启两个内测授权服务实例，并删除磁盘残留的空目录 `toonflow\apps\licenseServer`（及空壳 `toonflow\apps`、`toonflow`）。
+- **来源及关联规划**：`EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY`（2026-12-25）；记录见 `docs/release/eVideoProductDirectoryRenameRecord.md`。
+- **当前状态**：**待负责人操作**（目录更名本身已完成：`EVIDEO_V2_PRODUCT_DIRECTORY_IDENTITY_COMPLETE_WITH_LIMITATIONS`）。
+- **影响范围**：仅本机两个运行中的内测授权服务实例的进程路径；不改数据目录 `C:\ProgramData\eVideo\LicenseInternalTest`、账号、设备槽位与授权。
+- **原因**：PID 9544（127.0.0.1:8092）与 PID 46032（192.168.2.90:8443）以 `toonflow\apps\licenseServer` 为工作目录，本轮未停止（无管理员令牌，且未经批准不得停内测授权服务），因此该目录无法整体改名，只能逐项迁出文件，留下空目录。
+- **现状**：两实例仍以已加载代码继续服务（`http://127.0.0.1:8092/api/license/health` → 200）；`Manage-InternalTestLicenseServer.ps1` 的 `Status/Stop` 因进程命令行仍含旧路径而不再匹配它们（fail-safe，不会误杀）。
+- **后续事项**：负责人停旧实例 → 用 `product\apps\licenseServer\deploy\internal-test\Manage-InternalTestLicenseServer.ps1` 按原参数重启 → `Remove-Item toonflow` 删除空壳目录。
+
 ## 2. 待验收 / 待接受
 
 | 事项 | 状态 | 说明 |

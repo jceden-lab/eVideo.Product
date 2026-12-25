@@ -4,7 +4,7 @@
 
 ## 1. 项目简介
 
-**eVideo** 是一款面向短剧／漫剧创作的**本地优先 AI 视频创作桌面应用**（Windows x64）。产品实现位于 `toonflow/`，在 Toonflow-app 上游的桌面壳、项目、画布与节点能力之上，叠加了 eVideo 自己的产品身份、创作 Agent、创作计划、项目内容视图、剪辑渲染与账号授权体系。
+**eVideo** 是一款面向短剧／漫剧创作的**本地优先 AI 视频创作桌面应用**（Windows x64）。产品实现位于 `product/`（2026-12-25 由 `toonflow/` 更名而来，见[目录更名迁移记录](docs/release/eVideoProductDirectoryRenameRecord.md)），在 Toonflow-app 上游的桌面壳、项目、画布与节点能力之上，叠加了 eVideo 自己的产品身份、创作 Agent、创作计划、项目内容视图、剪辑渲染与账号授权体系。
 
 | 维度 | 内容 |
 | --- | --- |
@@ -17,7 +17,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 当前产品版本 | **2.0.0**（`toonflow/electrobun.config.ts` + 冻结的 Windows 发布身份） |
+| 当前产品版本 | **2.0.0**（`product/electrobun.config.ts` + 冻结的 Windows 发布身份） |
 | 当前阶段 | 测试人员实际使用与问题收集（Bug 修复、稳定性、局部 UI/UX、版本维护） |
 | Git 分支 / 基线标签 | `V1.0.0.0_dev` / 本地 annotated tag **`v2.0.0-test-baseline`**（源码提交 `192379d`，治理文档 `b7463d3`，工程配置 `5af0984`，回填提交为 HEAD；详见 [PROJECT_STATUS.md §1](PROJECT_STATUS.md)） |
 | 当前交付安装包 | `out/finalTestBuild/run-20261225-105215/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe`（445,653,046 字节，未签名） |
@@ -31,21 +31,21 @@
 
 | 层 | 实现 | 位置 |
 | --- | --- | --- |
-| 桌面端 | Electrobun 2.0.5 桌面壳 + Bun 1.4.4 主进程 + WebView2 渲染；NSIS 3.13 安装器；原生助手（启动器、文件对话框、运行时下载、模型目录 ACL、WebView2 检查、安装路径检查） | `toonflow/apps/desktop`（`src/`、`native/`、`installer/`、`scripts/`） |
-| Web 前端 | Vue 3 + Vite + Pinia + Element Plus / TDesign + Vue Flow + TipTap + Three.js + ECharts | `toonflow/apps/web` |
-| 本地服务 | Express on Bun，仅监听 `127.0.0.1`（桌面内 `59595`）；Agent 运行时、项目与素材、媒体任务、渲染、授权网关 | `toonflow/apps/server` |
-| 授权服务 | Express + drizzle-orm（SQLite）独立服务，`internal-test` 环境内置 HTTPS；桌面端凭据走 Windows DPAPI，五状态机 + 只读浏览兜底 | `toonflow/apps/licenseServer`、`toonflow/apps/desktop/src/license` |
-| AI Provider 接入 | `modelCatalog`（目录模板、协议注册表、受控执行策略、能力声明）；真实协议适配器 `openai-completions` / `openai-responses` / `anthropic-messages`（chat、vision），媒体侧 `kling-video`（image、video）与 HappyWan 视频；`transcription` 仅能力 ID、无适配器 | `toonflow/packages/modelCatalog`、`toonflow/packages/providers`、`toonflow/apps/server/src/utils/ai`、`.../utils/media` |
-| 视频处理与渲染 | `@toonflow/ffmpeg` 固定编译器、EditPlan → renderJob 持久化与恢复、预览与导出 | `toonflow/packages/ffmpeg`、`toonflow/apps/server/src/utils/editing` |
-| 项目与素材存储 | 项目目录内 `project.json` + 素材文件；模型目录与授权数据各自 SQLite；桌面数据根 `%LOCALAPPDATA%\eVideoV2` | `toonflow/apps/server/src/utils/project`、`toonflow/apps/desktop/src/productPaths.ts` |
+| 桌面端 | Electrobun 2.0.5 桌面壳 + Bun 1.4.4 主进程 + WebView2 渲染；NSIS 3.13 安装器；原生助手（启动器、文件对话框、运行时下载、模型目录 ACL、WebView2 检查、安装路径检查） | `product/apps/desktop`（`src/`、`native/`、`installer/`、`scripts/`） |
+| Web 前端 | Vue 3 + Vite + Pinia + Element Plus / TDesign + Vue Flow + TipTap + Three.js + ECharts | `product/apps/web` |
+| 本地服务 | Express on Bun，仅监听 `127.0.0.1`（桌面内 `59595`）；Agent 运行时、项目与素材、媒体任务、渲染、授权网关 | `product/apps/server` |
+| 授权服务 | Express + drizzle-orm（SQLite）独立服务，`internal-test` 环境内置 HTTPS；桌面端凭据走 Windows DPAPI，五状态机 + 只读浏览兜底 | `product/apps/licenseServer`、`product/apps/desktop/src/license` |
+| AI Provider 接入 | `modelCatalog`（目录模板、协议注册表、受控执行策略、能力声明）；真实协议适配器 `openai-completions` / `openai-responses` / `anthropic-messages`（chat、vision），媒体侧 `kling-video`（image、video）与 HappyWan 视频；`transcription` 仅能力 ID、无适配器 | `product/packages/modelCatalog`、`product/packages/providers`、`product/apps/server/src/utils/ai`、`.../utils/media` |
+| 视频处理与渲染 | `@toonflow/ffmpeg` 固定编译器、EditPlan → renderJob 持久化与恢复、预览与导出 | `product/packages/ffmpeg`、`product/apps/server/src/utils/editing` |
+| 项目与素材存储 | 项目目录内 `project.json` + 素材文件；模型目录与授权数据各自 SQLite；桌面数据根 `%LOCALAPPDATA%\eVideoV2` | `product/apps/server/src/utils/project`、`product/apps/desktop/src/productPaths.ts` |
 
-工具链锁定：**Bun 1.4.4**（`toonflow/package.json` 的 `packageManager`）、`toonflow/bun.lock`、`toonflow/electrobun.config.ts`。不要在仓库根目录运行旧 Alpha 的 `scripts/build.ps1`。
+工具链锁定：**Bun 1.4.4**（`product/package.json` 的 `packageManager`）、`product/bun.lock`、`product/electrobun.config.ts`。不要在仓库根目录运行旧 Alpha 的 `scripts/build.ps1`。
 
 ## 4. 目录导航
 
 | 路径 | 用途 |
 | --- | --- |
-| `toonflow/` | **产品实现入口**：`apps/{desktop,web,server,licenseServer,mobile,updateServer}`、`packages/*`、`bun.lock`、`electrobun.config.ts` |
+| `product/` | **产品实现入口**（2026-12-25 由 `toonflow/` 更名）：`apps/{desktop,web,server,licenseServer,mobile,updateServer}`、`packages/*`、`bun.lock`、`electrobun.config.ts` |
 | `verification/` | 负责人显式调用的**独立验收区**：验证工具、测试、脱敏证据（见 [verification/README.md](verification/README.md)） |
 | `verification/evidence/` | 历次验收证据，逐目录 `evidence-manifest.json` 封存（见 [证据索引](verification/evidence/README.md)） |
 | `docs/` | 项目文档，按 product / architecture / development / user / release / roadmap / work-in-progress / archive 分区（见 [docs/README.md](docs/README.md)） |
@@ -59,6 +59,7 @@
 | --- | --- |
 | 项目状态（先读） | [PROJECT_STATUS.md](PROJECT_STATUS.md) |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) |
+| 目录更名迁移记录（`toonflow/` → `product/`） | [docs/release/eVideoProductDirectoryRenameRecord.md](docs/release/eVideoProductDirectoryRenameRecord.md) |
 | 贡献与协作约定 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 文档总索引 | [docs/README.md](docs/README.md) |
 | 产品战略、决策与路线图总纲 | [docs/product/eVideoV2ProductStrategyAndRoadmap.md](docs/product/eVideoV2ProductStrategyAndRoadmap.md) |

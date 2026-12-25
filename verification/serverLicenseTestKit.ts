@@ -11,7 +11,7 @@ import {
   serverLicenseStatus,
   type ServerLicenseAuthority,
   type ServerLicenseDecision,
-} from "../toonflow/apps/server/src/utils/license/index.ts";
+} from "../product/apps/server/src/utils/license/index.ts";
 
 export interface StubAuthorityState {
   allowed: boolean;

@@ -1,5 +1,7 @@
 # eVideo V2.0 第二阶段 C1：剪辑工程调查与最小架构设计
 
+> **目录更名说明（2026-12-25）**：本文是更名前完成的历史记录，正文中的 `toonflow/...` 是当时的产品实现目录名。该目录已于 2026-12-25 更名为 `product/`（见[迁移记录](../release/eVideoProductDirectoryRenameRecord.md)）。按"历史记录不改写"原则保留原文，未逐条替换路径。
+
 正式收口状态（2026-12-17）：`EVIDEO_V2_C3_ACCEPTED_WITH_KNOWN_LIMITATIONS`
 
 剪辑能力验收状态：`EVIDEO_V2_EDITING_CAPABILITY_ACCEPTED_WITH_KNOWN_LIMITATIONS`
