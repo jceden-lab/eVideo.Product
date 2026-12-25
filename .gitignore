@@ -31,3 +31,11 @@ media/
 
 *.keystore
 *.jks
+
+# --- eVideo 基线治理（2026-12-25，EVIDEO-V2-PROJECT-BASELINE）---
+# 构建输出与交付制品不入库。当前交付安装包保留在磁盘：
+#   out/finalTestBuild/run-20261225-105215/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe
+# 保留策略与清理记录见 PROJECT_STATUS.md 与 docs/release/eVideoBaselineArtifactCleanupLog.md。
+# 验收证据目录 verification/evidence/ 中的文本/JSON/脚本入库；
+# 截图（*.png/*.jpg）与 *.log 按本文件既有规则不入库，但仍留在磁盘并计入 evidence-manifest.json。
+/.playwright-cli/
