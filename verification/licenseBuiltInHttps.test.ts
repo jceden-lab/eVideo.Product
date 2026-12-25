@@ -184,7 +184,7 @@ test("U5-L3A 配置：证书/私钥必须是仓库外绝对路径普通文件，
     /必须指向仓库外的文件/u,
   );
   assert.throws(
-    () => attempt(join(projectRoot, "docs", "eVideoV2ReleaseReadinessInventory.md"), tlsKit.serverKeyPath),
+    () => attempt(join(projectRoot, "docs", "release", "eVideoV2ReleaseReadinessInventory.md"), tlsKit.serverKeyPath),
     /必须指向仓库外的文件/u,
   );
   assert.throws(() => attempt(tlsKit.directory, tlsKit.serverKeyPath), /必须指向普通文件/u);

@@ -444,10 +444,10 @@ test("U5-L1 负责人输入模板与部署模板不含真实 IP、秘密、私�
 });
 
 test("U5-L1 文档已收口 U5-L 与 U5-P 路线、状态和未执行边界", async () => {
-  const plan = await readFile(join(projectRoot, "docs", "eVideoV2ImplementationPlan.md"), "utf8");
-  const roadmap = await readFile(join(projectRoot, "docs", "eVideoV2ProductStrategyAndRoadmap.md"), "utf8");
-  const report = await readFile(join(projectRoot, "docs", "eVideoV2U5DeploymentReadinessReport.md"), "utf8");
-  const guide = await readFile(join(projectRoot, "docs", "eVideoV2U5L1InternalTestLicenseOperations.md"), "utf8");
+  const plan = await readFile(join(projectRoot, "docs", "roadmap", "eVideoV2ImplementationPlan.md"), "utf8");
+  const roadmap = await readFile(join(projectRoot, "docs", "product", "eVideoV2ProductStrategyAndRoadmap.md"), "utf8");
+  const report = await readFile(join(projectRoot, "docs", "archive", "v2", "eVideoV2U5DeploymentReadinessReport.md"), "utf8");
+  const guide = await readFile(join(projectRoot, "docs", "archive", "v2", "eVideoV2U5L1InternalTestLicenseOperations.md"), "utf8");
   const status = "EVIDEO_V2_U5_L1_INTERNAL_TEST_LICENSE_READINESS_COMPLETE_PENDING_OWNER_ACCEPTANCE";
   for (const document of [plan, roadmap, report, guide]) {
     assert.ok(document.includes(status), "缺少 U5-L1 最终状态");
