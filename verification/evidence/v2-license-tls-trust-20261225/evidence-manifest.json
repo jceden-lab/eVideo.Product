@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-25T05:58:39.521Z",
+  "files": [
+    {
+      "path": "data/diagnosis.json",
+      "bytes": 2646,
+      "sha256": "21c75530756de41045fd897845ccaeadb47cf8599c77b6e2885e2c9e5e99bb4b"
+    },
+    {
+      "path": "data/tls-trust-probe.json",
+      "bytes": 586,
+      "sha256": "a8c7136f21cfbcfeca20ac1705fa1763bc45718c348c8bed2b19019eba6189fd"
+    },
+    {
+      "path": "harness/diagnosisProbe.ts",
+      "bytes": 2867,
+      "sha256": "d027dba130f467a3537dba2219f2ac07999b77048ef5ca0d96ea5eaf1b69e1b2"
+    },
+    {
+      "path": "harness/tlsTrustProbe.ts",
+      "bytes": 1401,
+      "sha256": "dc89600f7372612bb6525b60253054cd242ddb32068429f32b0937c10ac5f37b"
+    },
+    {
+      "path": "report.md",
+      "bytes": 10802,
+      "sha256": "cdaf3fc3143dd749d1002508364c06c98c119d3b52956ca65d95a92da0969fdc"
+    },
+    {
+      "path": "test-results/desktopLicense.txt",
+      "bytes": 2993,
+      "sha256": "1b9bdf0141de7892cde847c267653f92fe61773e794c17f1a4d030d7f900d3d1"
+    },
+    {
+      "path": "test-results/desktopLicenseAcceptance.txt",
+      "bytes": 1595,
+      "sha256": "b822e7e26b47aee3e317669160e64fccabea9001d552963aae209d305e5761a8"
+    },
+    {
+      "path": "test-results/desktopLicenseGateway.txt",
+      "bytes": 418,
+      "sha256": "5bc68c399c633aaba61a5990cd7c9f8707d9f46f964fd485f72604583b30f21e"
+    },
+    {
+      "path": "test-results/desktopLicenseTlsTrust.txt",
+      "bytes": 560,
+      "sha256": "cb129f7704e0a929bbb578c8535564907db07d15b52919fe233ecb358c486005"
+    },
+    {
+      "path": "test-results/licenseServer-suite.txt",
+      "bytes": 527,
+      "sha256": "9d1ba6e4940c448f60aeec842a3f4d063b9a9a3d45fd73e0bacfd03610b0df50"
+    },
+    {
+      "path": "test-results/related-license-suite.txt",
+      "bytes": 553,
+      "sha256": "63952190ca34ffb002ba8ed355ed374222bca9853aeaecbe1cad53fb8fc97cdd"
+    },
+    {
+      "path": "test-results/typecheck-desktop.txt",
+      "bytes": 41,
+      "sha256": "0a8cc607fda4d7b140778b6a53066f785515ed51a12696bfd44be6482c7db140"
+    },
+    {
+      "path": "test-results/typecheck-web.txt",
+      "bytes": 18,
+      "sha256": "0072d43c51299f06430e8c7d92a050bab934661abab969814399ba33cc2c27e8"
+    }
+  ]
+}

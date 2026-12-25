@@ -3,8 +3,9 @@
 本目录保存 eVideo 各轮验收的**脱敏证据**。规则见 [../README.md](../README.md) 与 [../AGENTS.md](../AGENTS.md)：
 证据目录**只增不改**；每个带 `evidence-manifest.json` 的目录可用 `bun verification/evideoVerify.ts verify-manifest --dir <目录>` 复核缺失/篡改/多余文件。
 
-- 目录总数：46｜带 `evidence-manifest.json`：41｜无 manifest 的历史目录：5（`creative-agent-acceptance-20261216`、`v2-r2-controlled-model-safety-20261218`、`wp05-kling45-20261217`、`wp05-real-media-acceptance-20261217`、`wp06-prompt-skill-20261217`）。
-- 2026-12-25 复核：41 个带 manifest 的目录逐个 `verify-manifest`，40 个 `ok=true`；唯一例外是历史目录 `wp07-verifiable-tools-20261217`（manifest 报 `extra: ["01-prepared-desktop-home.png"]`，2026-12-24 盘点已记录，属历史异常）。
+- 目录总数：47｜带 `evidence-manifest.json`：42｜无 manifest 的历史目录：5（`creative-agent-acceptance-20261216`、`v2-r2-controlled-model-safety-20261218`、`wp05-kling45-20261217`、`wp05-real-media-acceptance-20261217`、`wp06-prompt-skill-20261217`）。
+- 2026-12-25 复核：既有 41 个带 manifest 的目录逐个 `verify-manifest`，40 个 `ok=true`；唯一例外是历史目录 `wp07-verifiable-tools-20261217`（manifest 报 `extra: ["01-prepared-desktop-home.png"]`，2026-12-24 盘点已记录，属历史异常）。
+- 2026-12-25 新增 `v2-license-tls-trust-20261225`（测试反馈 FB-01：授权 HTTPS 证书信任修复），`verify-manifest` → `ok=true`（13/13）。
 - 证据以文本/JSON/脚本入库；截图（`*.png`/`*.jpg`）与 `*.log` 按 `.gitignore` 不入 Git，但仍在本地磁盘并计入 manifest 摘要。
 - 当前交付报告：[v2-final-test-build-20261225/report.md](v2-final-test-build-20261225/report.md)。
 
@@ -17,6 +18,7 @@
 | `m0-migration-fix-20261218` | M0 项目迁移恢复最小修复 | 36 | 有 |
 | `phase2-e2e-20261217` | Phase 2 端到端验收 | 70 | 有 |
 | `v2-final-test-build-20261225` | **V2.0.0 最终测试安装包交付**（当前交付报告） | 149 | 有 |
+| `v2-license-tls-trust-20261225` | 测试反馈 FB-01：授权 HTTPS 证书信任修复（系统根证书存储并入 `tls.ca` + `CERTIFICATE_UNTRUSTED`） | 14 | 有 |
 | `v2-m1-real-llm-creative-agent-20261223` | M1 真实 LLM 创作 Agent | 15 | 有 |
 | `v2-m2-plan-card-productization-20261223` | M2 创作计划卡产品化 | 16 | 有 |
 | `v2-m3-project-content-workspace-20261223` | M3 项目内容视图与主画布 | 11 | 有 |

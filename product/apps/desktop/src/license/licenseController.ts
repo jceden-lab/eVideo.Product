@@ -54,6 +54,11 @@ export interface LicenseController extends LicenseGate {
 
 const reverifyThrottleMs = 3000;
 
+/** 失败日志只输出 kind/status/errorCode/tlsCode 这类脱敏字段，不含任何凭据或响应正文。 */
+function describeApiError(error: LicenseApiError): string {
+  return `${error.kind}${error.status !== undefined ? `/${error.status}` : ""}${error.errorCode ? `/${error.errorCode}` : ""}${error.tlsCode ? `/${error.tlsCode}` : ""}`;
+}
+
 export function createLicenseController(options: LicenseControllerOptions): LicenseController {
   const { config, store } = options;
   const now = options.now ?? (() => Date.now());
@@ -228,10 +233,14 @@ export function createLicenseController(options: LicenseControllerOptions): Lice
   }
 
   async function handleSessionFailure(error: LicenseApiError): Promise<void> {
-    const detail = `${error.kind}${error.status !== undefined ? `/${error.status}` : ""}${error.errorCode ? `/${error.errorCode}` : ""}`;
-    onLog(`授权验证失败：${detail}`);
+    onLog(`授权验证失败：${describeApiError(error)}`);
     if (error.kind === "network" || error.kind === "timeout") {
       markRestricted("NETWORK_UNAVAILABLE");
+      return;
+    }
+    if (error.kind === "certificate") {
+      // TLS 校验失败（例如测试机尚未导入内测根证书）：不是网络不可达，提示可执行的排查方向。
+      markRestricted("CERTIFICATE_UNTRUSTED");
       return;
     }
     if (error.kind === "malformed") {
@@ -267,8 +276,13 @@ export function createLicenseController(options: LicenseControllerOptions): Lice
   }
 
   function handleLoginFailure(error: LicenseApiError): void {
+    onLog(`授权登录失败：${describeApiError(error)}`);
     if (error.kind === "network" || error.kind === "timeout") {
       transition("UNAUTHENTICATED", "NETWORK_UNAVAILABLE");
+      return;
+    }
+    if (error.kind === "certificate") {
+      transition("UNAUTHENTICATED", "CERTIFICATE_UNTRUSTED");
       return;
     }
     if (error.kind === "malformed") {

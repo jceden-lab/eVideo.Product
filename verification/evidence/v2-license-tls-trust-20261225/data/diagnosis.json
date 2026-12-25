@@ -1,0 +1,103 @@
+{
+  "capturedAt": "2026-12-25T05:48:24.510Z",
+  "environment": "development machine (owner PC); tester machine not accessible",
+  "licenseService": {
+    "listen": "192.168.2.90:8443 (https, internal-test) + 127.0.0.1:8092 (loopback instance)",
+    "health": {
+      "status": 200,
+      "body": {
+        "code": 200,
+        "data": {
+          "status": "ok"
+        },
+        "message": "成功"
+      }
+    }
+  },
+  "certificate": {
+    "ca": {
+      "subject": "CN=eVideo U5-L3 T0 Temporary Root CA",
+      "validTo": "Jan 23 06:29:36 2027 GMT",
+      "thumbprintSha1": "63654FF4724475C91A783B2D64F110CB42090552"
+    },
+    "leaf": {
+      "subject": "CN=eVideo U5-L3 T2 Internal Test LAN Leaf",
+      "validTo": "Jan  7 08:12:04 2027 GMT",
+      "subjectAltName": "IP Address:192.168.2.90, IP Address:127.0.0.1"
+    }
+  },
+  "runtimeTrust": {
+    "bunDefaultRoots": 118,
+    "windowsSystemRoots": 140,
+    "systemStoreContainsOwnerCa": true,
+    "defaultSetContainsOwnerCa": false
+  },
+  "licenseDatabaseReadOnly": {
+    "users": [
+      {
+        "userName": "evideo-aurora",
+        "status": "active",
+        "failedAttempts": 0,
+        "lockedUntil": 0,
+        "lastLoginAt": 1798128629438
+      },
+      {
+        "userName": "evideo-harbor",
+        "status": "active",
+        "failedAttempts": 0,
+        "lockedUntil": 0,
+        "lastLoginAt": 0
+      },
+      {
+        "userName": "evideo-lumen",
+        "status": "active",
+        "failedAttempts": 0,
+        "lockedUntil": 0,
+        "lastLoginAt": 0
+      }
+    ],
+    "auditActions": [
+      {
+        "action": "tenant.create",
+        "actorType": "admin",
+        "createdAt": 1798102620416
+      },
+      {
+        "action": "user.create",
+        "actorType": "admin",
+        "createdAt": 1798102620563
+      },
+      {
+        "action": "user.create",
+        "actorType": "admin",
+        "createdAt": 1798102620669
+      },
+      {
+        "action": "user.create",
+        "actorType": "admin",
+        "createdAt": 1798102620773
+      },
+      {
+        "action": "auth.login",
+        "actorType": "user",
+        "createdAt": 1798128629442
+      },
+      {
+        "action": "device.activate",
+        "actorType": "user",
+        "createdAt": 1798128629443
+      }
+    ],
+    "devices": [
+      {
+        "name": "eVideo V2 adee8ce1-758c-4424-8bd9-8dcea5230fec",
+        "slot": 1,
+        "status": "active"
+      }
+    ],
+    "sessions": {
+      "c": 1
+    },
+    "interpretation": "evideo-harbor 没有任何登录尝试（failedAttempts=0、lastLoginAt=0、无 auth.login 审计）→ 测试人员的登录请求从未到达服务端应用层"
+  }
+}

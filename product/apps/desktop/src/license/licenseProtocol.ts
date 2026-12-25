@@ -22,6 +22,7 @@ export type LicenseReason =
   | "DEVICE_LIMIT_REACHED"
   | "ENTITLEMENT_EXPIRED"
   | "NETWORK_UNAVAILABLE"
+  | "CERTIFICATE_UNTRUSTED"
   | "SERVICE_UNAVAILABLE"
   | "UNEXPECTED_RESPONSE"
   | "SERVICE_NOT_CONFIGURED"
@@ -112,6 +113,7 @@ const reasonMessages: Record<LicenseReason, string> = {
   DEVICE_LIMIT_REACHED: "该账号已激活两台设备，请先在已激活设备上退出登录或联系管理员。",
   ENTITLEMENT_EXPIRED: "授权已到期，请联系管理员续期。",
   NETWORK_UNAVAILABLE: "无法连接授权服务，请检查网络后重试。",
+  CERTIFICATE_UNTRUSTED: "无法验证授权服务证书，请确认已在本机安装授权服务根证书后重试。",
   SERVICE_UNAVAILABLE: "授权服务暂时不可用，请稍后重试。",
   UNEXPECTED_RESPONSE: "授权服务返回了无法识别的结果，请稍后重试。",
   SERVICE_NOT_CONFIGURED: "尚未配置授权服务，请联系管理员。",

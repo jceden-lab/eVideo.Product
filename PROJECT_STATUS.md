@@ -56,6 +56,7 @@
 | RR-14 真实模型能力收口 + HappyWan 接入；RR14-B 模型配置页 UI 收口；RR-30/32/33 发布前产品收口 | `已完成` | `v2-rr14-*`、`v2-rr30-32-33-pre-release-closure-20261224` |
 | R4-05 断网恢复修复（硬截止、`connection: close`、`online` 恢复触发、单飞合并） | `已完成` | `verification/evidence/v2-r4-fix-20261225` |
 | R4-07 项目创建 / 保存 / 正常退出 / 重启重开（隔离开发构建 + 合成账号） | `已完成` | 同上 |
+| 测试反馈 FB-01：登录「无法连接授权服务」→ 授权 HTTPS 信任集并入 Windows 根证书存储 + 证书失败归类 `CERTIFICATE_UNTRUSTED` | `已实施待接受`（当前交付包未包含，待负责人批准隔离重建） | `verification/evidence/v2-license-tls-trust-20261225/`；`CHANGELOG.md` 2026-12-25 修复条目 |
 | 用户可见文案最终收口（去"内测版"口径、默认资料去测试身份） | `已完成` | `verification/evidence/v2-final-test-build-20261225/report.md` §3 |
 | V2.0.0 最终测试安装包构建 + 包内独立复核 + 一次性 Windows Sandbox 安装/启动/登录/模型页/授权连通/退出验证 | `已完成`（带限制） | `verification/evidence/v2-final-test-build-20261225` |
 
@@ -90,7 +91,7 @@
 | --- | --- |
 | 交付包审阅与发放决定（是否补验第 6 项、是否使用正式账号） | `待负责人决策` |
 | 反馈渠道与内测运营责任人（`D-RR-09`） | `待负责人决策` |
-| 测试人员反馈收集与 Bug 分级（本阶段主线） | `正在实施`（尚未有测试反馈记录） |
+| 测试人员反馈收集与 Bug 分级（本阶段主线） | `正在实施`（2026-12-25 首条反馈 FB-01：登录提示「无法连接授权服务」→ 已修复待负责人批准重建交付包，见 `docs/work-in-progress/eVideoV2PostDeliveryWork.md` §3） |
 
 ## 5. 后续已批准规划（已规划未实施）
 

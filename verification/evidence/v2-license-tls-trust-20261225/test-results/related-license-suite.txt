@@ -1,0 +1,8 @@
+bun 1.4.4; tsconfig product/apps/server/tsconfig.json (相关授权回归，未改代码，仅回归确认)
+licenseRestrictedWhitelist.test.ts => 3 pass | 0 fail | exit=0
+rr33CredentialSecurityRegression.test.ts => 4 pass | 0 fail | exit=0
+serverLicensePolicy.test.ts => 7 pass | 0 fail | exit=0
+serverLicenseHttpBypass.test.ts => 7 pass | 0 fail | exit=0
+serverLicenseInternalBypass.test.ts => 5 pass | 0 fail | exit=0
+serverLicenseGatewayHandoff.test.ts => 3 pass | 0 fail | exit=0
+serverLicensePluginServerGateway.test.ts => 5 pass | 0 fail | exit=0

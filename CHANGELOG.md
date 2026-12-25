@@ -5,6 +5,23 @@
 
 ---
 
+## 修复 — 2026-12-25（`EVIDEO-V2-LICENSE-TLS-TRUST`，测试反馈 FB-01：登录提示「无法连接授权服务」）
+
+**现象**：测试人员用 `evideo-harbor` 登录 2026-12-25 10:53 构建的 V2.0.0 测试包，界面提示「无法连接授权服务，请检查网络后重试。」。
+
+**根因**：授权服务健康（`https://192.168.2.90:8443/api/license/health` 200）、证书有效（叶证书至 2027-01-07）；授权库只读复核显示该账号 `failedAttempts=0`、`lastLoginAt=0`、无 `auth.login` 审计——**请求从未到达服务端应用层**。桌面运行时（Bun 1.4.4）默认只信任内置 Mozilla 根（118 条）、不读 Windows 根证书存储；内测私有 CA 只有在**进程启动时**带 `NODE_USE_SYSTEM_CA=1` 才被合并（用户级环境变量改完还需注销重登，进程内运行时设置无效）。测试机漏掉或未生效这一步时 TLS 握手失败（`UNABLE_TO_VERIFY_LEAF_SIGNATURE`），旧客户端把它归为 `network` 并显示误导性的「请检查网络」。
+
+**修复**（`product/apps/desktop/src/license/`，不改授权服务、证书、账号、槽位与版本号）：
+
+- 新增 `licenseSystemTrust.ts`：进程内用 `node:tls.getCACertificates("default" | "system")` 把「运行时内置根 + Windows 根证书存储（CurrentUser\Root / LocalMachine\Root）」并入授权请求的 `tls.ca`（`licenseClient.ts`）——不再依赖 `NODE_USE_SYSTEM_CA`，也不用注销重登。只追加受信任根，证书链、有效期与 IP SAN 校验仍强制；不读取、不打包任何证书文件。
+- `licenseClient.ts`：TLS 证书校验失败单独归类为 `error.kind="certificate"`（带脱敏 `tlsCode`），不再与「网络不可达」混在一起。
+- `licenseProtocol.ts` / `licenseController.ts`：新增受限原因 `CERTIFICATE_UNTRUSTED`（「无法验证授权服务证书，请确认已在本机安装授权服务根证书后重试。」）；登录失败也写一条脱敏日志 `授权登录失败：kind/status/errorCode/tlsCode`。
+- 回归：新增 `verification/desktopLicenseTlsTrust.test.ts`（3 pass，回环 HTTPS + 一次性测试 CA）；`desktopLicense.test.ts` 28 pass、`desktopLicenseAcceptance.test.ts` 11 pass、`desktopLicenseGateway.test.ts` 2 pass、授权服务 7 个测试文件 61 pass、`serverLicenseIntegration.test.ts` 1 pass；Desktop / Web typecheck exit 0。证据 `verification/evidence/v2-license-tls-trust-20261225/`。
+
+**未做 / 待负责人决定**：未重建、未替换当前交付安装包（SHA-256 `cd95b8e3…4d4c8` 未变）——已发出的 10:53 包仍要求测试机按用户指南 §1 导入根证书并设置 `NODE_USE_SYSTEM_CA=1` 后注销重登；本修复需负责人批准隔离重建后才会到达测试人员。测试机不可达，「未生效环境变量/未导入根证书」为结合服务端零登录尝试与本机复现的高置信推断。
+
+---
+
 ## 仓库治理 — 2026-12-25（`EVIDEO-V2-PRODUCT-DIRECTORY-IDENTITY`，非产品变更）
 
 - **目录更名**：产品工程目录 `toonflow/` → `product/`（2,670 个受跟踪文件全部识别为重命名，逐一内容哈希相同）。根 `.gitignore`（`/product/out/`、`/product/tests/`、`/product/.playwright-cli/`、`/product/apps/server/src/utils/media/**` 例外）与 `.gitattributes`（`/product/** -text`）同步改名。

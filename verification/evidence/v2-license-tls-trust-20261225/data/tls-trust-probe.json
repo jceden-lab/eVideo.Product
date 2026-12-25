@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-25T05:48:15.910Z",
+  "environment": "development machine (owner PC), child process without NODE_USE_SYSTEM_CA",
+  "target": "https://192.168.2.90:8443/api/license/auth/verify",
+  "processEnvNodeUseSystemCa": null,
+  "trustedCaCertificatesLoaded": 197,
+  "beforeFixEquivalent": {
+    "ok": false,
+    "error": {
+      "kind": "certificate",
+      "tlsCode": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    }
+  },
+  "afterFixDefaultTrust": {
+    "ok": false,
+    "error": {
+      "kind": "http",
+      "status": 401,
+      "errorCode": "ACCESS_TOKEN_INVALID"
+    }
+  }
+}

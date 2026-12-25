@@ -1,0 +1,11 @@
+bun test v1.4.4 (38afee6c8)
+
+verification\desktopLicenseTlsTrust.test.ts:
+(pass) U3-TLS 修订：授权请求默认把 Windows 系统根证书存储并入 tls.ca，不需要 NODE_USE_SYSTEM_CA [18.80ms]
+(pass) U3-TLS 修订：显式受信任根可完成真实回环 HTTPS 登录；未受信任的证书归类为 certificate 而非 network [370.83ms]
+(pass) U3-TLS 修订：已登录后验证遇到证书失败进入 RESTRICTED / CERTIFICATE_UNTRUSTED，服务端恢复后重新验证可恢复 [11.83ms]
+
+ 3 pass
+ 0 fail
+Ran 3 tests across 1 file. [1143.00ms]
+

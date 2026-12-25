@@ -3,7 +3,7 @@
 更新：2026-12-25（`EVIDEO-V2-PROJECT-BASELINE`）｜当前阶段：**测试人员实际使用与问题收集**
 
 > 本文件只记录**进行中 / 待验收 / 待决策**的事项。已完成的事项看 `PROJECT_STATUS.md` §2 与 `CHANGELOG.md`；未实施的规划看 `docs/roadmap/eVideoRoadmapIndex.md`。
-> 当前没有测试人员反馈记录（尚未发放）；出现反馈后按 §3 的格式逐条登记。
+> 2026-12-25 收到首条测试人员反馈 **FB-01**（登录提示「无法连接授权服务」），已登记在 §3，修复见 Task WIP-03。
 
 ---
 
@@ -53,16 +53,29 @@
 | U5-2 工程缺口关闭 | `已实施待接受` | `D-RR-05` |
 | R4 整体功能黄金流程（干净 Windows x64，≥3 次） | `未通过 / 未执行完` | R4-05、R4-07 已修复，但 R4 整体仍未按 `OD-02`/`OD-03` 扩围后的口径执行 |
 
-## 3. 测试反馈登记（模板，当前为空）
+## 3. 测试反馈登记
 
 测试人员开始使用后，每条反馈一行；影响交付包的缺陷另建证据目录。
 
 | 编号 | 日期 | 报告人 | 现象 | 复现条件 | 分级 | 归属（模块） | 状态 | 关联证据/提交 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| —（暂无） | | | | | | | | |
+| FB-01 | 2026-12-25 | 测试人员（账号 `evideo-harbor`，截图） | 登录对话框点「登录」后提示「无法连接授权服务，请检查网络后重试。」 | 测试机未使 `NODE_USE_SYSTEM_CA=1` 生效（或未把内测根证书导入 Windows 受信任根存储）：运行时只信内置根，TLS 握手失败被归为 `network`；授权库无该账号任何登录尝试 | P0（阻断登录） | Desktop 授权客户端 / 证书信任 | 代码已修复 + 回归通过；**当前 10:53 交付包未包含，待负责人批准隔离重建**；对已发包装机仍须按用户指南 §1 做两项准备 | `verification/evidence/v2-license-tls-trust-20261225/`；`CHANGELOG.md` 2026-12-25 修复条目 |
 
 分级建议：`P0` 阻断使用/数据或授权安全 ｜ `P1` 主要功能不可用 ｜ `P2` 体验缺陷 ｜ `P3` 文案/外观。
 修 Bug 的最小闭环：复现条件 → 根因 → 修复 → 回归测试 → `CHANGELOG.md` 一行 → 若影响交付包则走负责人批准的隔离重建流程。
+
+### Task WIP-03｜FB-01 修复：授权 HTTPS 证书信任（`EVIDEO-V2-LICENSE-TLS-TRUST`）
+
+- **任务目标**：测试人员登录不再因 Windows 根证书信任配置差异而失败；证书校验失败时给出可执行提示而不是「请检查网络」。
+- **来源及关联规划**：测试反馈 FB-01（§3）；`docs/release/eVideoV2ReleaseReadinessInventory.md` §19–§22（`D-RR-24` 证书信任方式）。
+- **当前状态**：**代码已修复 + 回归通过，待负责人决定是否批准隔离重建交付包**（`EVIDEO_V2_LICENSE_TLS_TRUST_FIXED_PENDING_PACKAGE_REBUILD`）。
+- **负责人**：项目负责人（决定是否重建 2.0.0 测试包并重新发放；确认 `D-RR-24` 信任方式由「环境变量 + 用户根存储」收敛为「应用进程内读系统根存储」）。
+- **Agent 分工**：主 Agent 完成只读取证（授权库只读、服务端健康、证书、运行时信任集）→ 最小修复 → 新增回归 → 证据封存 → 文档回写。
+- **影响范围**：`product/apps/desktop/src/license/`（`licenseClient.ts`、`licenseController.ts`、`licenseProtocol.ts`、新增 `licenseSystemTrust.ts`）、`verification/desktopLicenseTlsTrust.test.ts`、`docs/user/eVideoV2UserGuide.md` §1/§6。**未改**授权服务、证书、账号、槽位、版本号、当前交付包。
+- **验收标准**：`verification/desktopLicenseTlsTrust.test.ts` 3 pass 且既有授权回归全绿；在未设 `NODE_USE_SYSTEM_CA` 的进程里，授权客户端能用 Windows 根存储完成 HTTPS 握手（`data/tls-trust-probe.json`）。
+- **实施结果**：授权请求的 `tls.ca` 缺省并入「运行时内置根 + Windows 根证书存储」；TLS 失败归类 `certificate` → `CERTIFICATE_UNTRUSTED`（「无法验证授权服务证书，请确认已在本机安装授权服务根证书后重试。」）；登录失败写脱敏日志。
+- **测试证据**：`verification/evidence/v2-license-tls-trust-20261225/`（`report.md`、`data/`、`test-results/`，manifest 已封存）。
+- **后续事项**：① 负责人决定是否按 `docs/release/windowsInstallerBeta.md` 隔离重建交付包（重建前须确认 `D-RR-24` 的表述）；② 重建前，已发出的 10:53 包仍须按用户指南 §1 导入根证书 + 设置 `NODE_USE_SYSTEM_CA=1` 并注销重登；③ 若测试机仍未导入根证书，新包会显示 `CERTIFICATE_UNTRUSTED` 提示。
 
 ## 4. 已知但**不在本轮处理**的事项
 

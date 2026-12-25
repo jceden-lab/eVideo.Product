@@ -1,0 +1,9 @@
+bun 1.4.4; tsconfig product/apps/licenseServer/tsconfig.json
+licenseService.test.ts => 23 pass | 0 fail | exit=0
+licenseBuiltInHttps.test.ts => 9 pass | 0 fail | exit=0
+licenseInternalTestReadiness.test.ts => 8 pass | 0 fail | exit=0
+licenseBuildConfig.test.ts => 9 pass | 0 fail | exit=0
+licenseReverseProxyBoundary.test.ts => 3 pass | 0 fail | exit=0
+licenseMigrationSafety.test.ts => 6 pass | 0 fail | exit=0
+licenseWindowsAcl.test.ts => 3 pass | 0 fail | exit=0
+serverLicenseIntegration.test.ts => 1 pass | 0 fail | exit=0

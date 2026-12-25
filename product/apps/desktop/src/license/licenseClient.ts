@@ -7,6 +7,7 @@ import {
   type LicenseStatusPayload,
   type LicenseVerifyPayload,
 } from "./licenseProtocol";
+import { loadLicenseTrustedCaCertificates } from "./licenseSystemTrust";
 
 /**
  * U2 中央授权服务的客户端适配层。
@@ -16,10 +17,12 @@ import {
  */
 
 export interface LicenseApiError {
-  kind: "network" | "timeout" | "http" | "malformed";
+  kind: "network" | "timeout" | "http" | "malformed" | "certificate";
   status?: number;
   errorCode?: string;
   retryAfterSeconds?: number;
+  /** 证书校验失败时的运行时错误码（如 UNABLE_TO_VERIFY_LEAF_SIGNATURE），只用于诊断。 */
+  tlsCode?: string;
 }
 
 export type LicenseApiResult<T> = { ok: true; value: T } | { ok: false; error: LicenseApiError };
@@ -106,16 +109,57 @@ interface RequestOptions<T> {
   parse: (data: unknown) => T | null;
 }
 
+/** Bun 的 fetch 额外支持 `tls`（不在 RequestInit 里）；只用于追加受信任根。 */
+type LicenseRequestInit = RequestInit & { tls?: { ca?: string[] } };
+type LicenseFetch = (input: string, init: LicenseRequestInit) => Promise<Response>;
+
+/**
+ * 证书校验失败的运行时错误码（Bun/Node TLS）。只做归类，不放宽任何校验：
+ * 归类后界面提示「无法验证授权服务证书」，而不是误导性的「请检查网络」。
+ */
+const certificateVerificationErrorCodes = new Set([
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "UNABLE_TO_GET_ISSUER_CERT",
+  "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "CERT_HAS_EXPIRED",
+  "CERT_NOT_YET_VALID",
+  "CERT_UNTRUSTED",
+  "CERT_REJECTED",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+]);
+
+function certificateVerificationErrorCode(error: unknown): string | null {
+  if (typeof error !== "object" || error === null) return null;
+  const record = error as { code?: unknown; cause?: { code?: unknown } | null };
+  for (const candidate of [record.code, record.cause?.code]) {
+    if (typeof candidate === "string" && certificateVerificationErrorCodes.has(candidate)) return candidate;
+  }
+  return null;
+}
+
 export interface LicenseApiClientOptions {
   baseUrl: string;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  /**
+   * 显式指定的受信任根证书（PEM）。缺省时使用「运行时内置根 + Windows 系统根证书存储」；
+   * 仅用于验证与测试，不从任何文件读取证书。
+   */
+  trustedCaCertificates?: readonly string[];
 }
 
 export function createLicenseApiClient(options: LicenseApiClientOptions): LicenseApiClient {
   const baseUrl = options.baseUrl.replace(/\/+$/u, "");
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = (options.fetchImpl ?? fetch) as unknown as LicenseFetch;
   const timeoutMs = options.timeoutMs ?? 15_000;
+  // 内测授权服务使用私有内测 CA：把 Windows 根证书存储里的受信任根并入本次请求的信任集，
+  // 不再依赖进程启动时的 NODE_USE_SYSTEM_CA=1（用户级环境变量改动需注销重登才生效）。
+  // 只追加受信任根，证书链、有效期与主机名（IP SAN）校验仍由运行时强制。
+  const trustedCaCertificates = options.trustedCaCertificates !== undefined
+    ? [...options.trustedCaCertificates]
+    : loadLicenseTrustedCaCertificates();
 
   async function request<T>(requestOptions: RequestOptions<T>): Promise<LicenseApiResult<T>> {
     const controller = new AbortController();
@@ -136,15 +180,20 @@ export function createLicenseApiClient(options: LicenseApiClientOptions): Licens
         if (requestOptions.token) headers.authorization = `Bearer ${requestOptions.token}`;
         let response: Response;
         try {
-          response = await fetchImpl(`${baseUrl}${requestOptions.path}`, {
+          const init: LicenseRequestInit = {
             method: requestOptions.method,
             headers,
             body: requestOptions.body === undefined ? undefined : JSON.stringify(requestOptions.body),
             signal: controller.signal,
-          });
+          };
+          if (trustedCaCertificates && trustedCaCertificates.length > 0) init.tls = { ca: trustedCaCertificates };
+          response = await fetchImpl(`${baseUrl}${requestOptions.path}`, init);
         } catch (error) {
           const aborted = controller.signal.aborted || (error instanceof Error && (error.name === "AbortError" || error.name === "TimeoutError"));
-          return { ok: false, error: { kind: aborted ? "timeout" : "network" } };
+          if (aborted) return { ok: false, error: { kind: "timeout" } };
+          const tlsCode = certificateVerificationErrorCode(error);
+          if (tlsCode) return { ok: false, error: { kind: "certificate", tlsCode } };
+          return { ok: false, error: { kind: "network" } };
         }
         let text: string;
         try {

@@ -80,6 +80,14 @@ bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/deskto
 
 `desktopLicenseAcceptance.test.ts` 用隔离 U2 服务、真实 Express 网关、真实 DPAPI 与可切换断网/挂起 fetch 验证：断网、中央授权服务不可达（连接被拒 / 503）、定期验证超时、Refresh Token 刷新失败时受保护操作被拒绝且无副作用；只读浏览仍可用；网络恢复但未重新验证时仍受限，重新验证成功后才恢复授权；只读入口不触发在线确认，受保护入口每次放行前都在线确认（并发确认合并）。
 
+U3 修订（2026-12-25，测试反馈 FB-01 授权 HTTPS 证书信任）：授权请求默认把「运行时内置根 + Windows 根证书存储」并入 `tls.ca`，TLS 校验失败归类为 `certificate` → `CERTIFICATE_UNTRUSTED`：
+
+```powershell
+bun test --tsconfig product/apps/licenseServer/tsconfig.json verification/desktopLicenseTlsTrust.test.ts
+```
+
+`desktopLicenseTlsTrust.test.ts` 只用系统临时目录、一次性自建测试 CA（SAN 仅 127.0.0.1，不安装进任何信任存储）与回环 HTTPS 授权服务：验证默认信任集包含 Windows 根存储并随请求携带 `tls.ca`；显式受信任根可完成真实登录；未受信任时归类 `certificate` 且界面提示根证书；已登录后验证遇到证书失败进入可恢复的 `RESTRICTED/CERTIFICATE_UNTRUSTED`。证据 `verification/evidence/v2-license-tls-trust-20261225/`。
+
 `verification/syntheticAgentServer.ts` 是回环合成 Chat 夹具（`EV_SYNTHETIC_PORT`、`EV_SYNTHETIC_LOG`），用于真实桌面验收。
 
 ## Local Server 独立授权保护（U4）验证
