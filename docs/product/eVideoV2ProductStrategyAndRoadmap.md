@@ -10,6 +10,21 @@
 
 > 负责人已于 2026-12-18 正式批准将 V2.0 收缩为「eVideo V2.0 Windows x64 受控内测版」，当前 V2.0 范围基线以 `docs/eVideoV2ImplementationPlan.md` 第四部分 D01–D08 为准。本文第 1–26 章的原战略目标、原 P0/P1 条目、修订说明与历史状态全部按历史保留，不改写为“一开始就是现在的范围”；其中与 D01–D08 不一致的 V2.0 范围或门禁表述（如全局任务中心、共享 contracts、Web/Server/B/C 边界、完整首次启动/模型配置向导与帮助中心等）已由该决策延期到 V2.1 或更后，不再作为 V2.0 门禁。工程数据边界（D04）、迁移承诺（D05）与安装升级策略（D07）同见该部分。
 
+负责人用户体系决策（2026-12-22，`EVIDEO-V2-U1-DECISION-CLOSEOUT-AND-ROADMAP-ALIGNMENT`）：`EVIDEO_V2_U1_DECISION_CLOSEOUT_AND_ROADMAP_ALIGNMENT_COMPLETE_PENDING_OWNER_APPROVAL`；V2.0 用户体系（U1–U5）纳入 V2.0 主线，见第 27 章与 `docs/eVideoV2ImplementationPlan.md` 第七部分。
+
+用户体系 U5-2 工程缺口关闭（2026-12-23，`EVIDEO-V2-U5-2-ENGINEERING-GAP-CLOSURE`）：`EVIDEO_V2_U5_2_ENGINEERING_GAP_CLOSURE_COMPLETE_PENDING_OWNER_ACCEPTANCE`；见第 31 章。该状态不表示 U5 验收或正式部署完成。
+
+用户体系 U5-L1 内部测试授权准备（2026-12-23，`EVIDEO-V2-U5-L1-INTERNAL-LICENSE-TEST-READINESS`）：`EVIDEO_V2_U5_L1_INTERNAL_TEST_LICENSE_READINESS_COMPLETE_PENDING_OWNER_ACCEPTANCE`；见第 32 章。该状态不表示已部署局域网测试服务、已完成人工验收或已构建最终测试包。
+
+V2.0 受控内测发布准备总盘点（2026-12-24，`EVIDEO-V2-RELEASE-READINESS-INVENTORY`）：`EVIDEO_V2_RELEASE_READINESS_INVENTORY_COMPLETE_PENDING_OWNER_APPROVAL`；见第 39 章与 `docs/eVideoV2ReleaseReadinessInventory.md`。该文件是当前发布准备的唯一执行依据，不表示 V2.0 发布就绪。
+V2.0 受控内测发布准备基线修订（2026-12-24，`EVIDEO-V2-RELEASE-READINESS-BASELINE-UPDATE`）：`EVIDEO_V2_RELEASE_READINESS_BASELINE_UPDATED_PENDING_OWNER_REVIEW`；见第 40 章与 `docs/eVideoV2ReleaseReadinessInventory.md`。负责人已明确 `OD-01`–`OD-05`（负责人本地授权服务与三个内测账号；测试人员自填模型 Provider/API Key、模型配置页面属正式测试范围、费用线下且不做费用功能；允许真实 LLM/图片/视频/Vision/Transcription 实际接入能力且不得虚构；V1/V2 独立并存、V2 自身版本间支持升级与回退、不承诺 V1 原位升级；内测前清理测试占位内容与用户可见开源品牌遗留）。该文件仍是当前发布准备唯一执行依据，不表示 V2.0 发布就绪。
+
+U5-L3 内部测试授权服务部署准备（2026-12-24，`EVIDEO-V2-U5-L3-DEPLOYMENT-READINESS`）：`EVIDEO_V2_U5_L3_DEPLOYMENT_READINESS_COMPLETE_PENDING_OWNER_DECISION`；见第 41 章与 `docs/eVideoV2ReleaseReadinessInventory.md` §18。只完成只读调查、最小 LAN HTTPS 部署方案与文档更新，**未部署**；新增负责人待决 `D-RR-18`–`D-RR-22`。不表示 V2.0 可发放内测。
+
+内测授权服务最小部署方案（2026-12-24，`EVIDEO-V2-INTERNAL-TEST-LICENSE-MINIMAL-DEPLOYMENT`）：`EVIDEO_V2_INTERNAL_TEST_LICENSE_MINIMAL_DEPLOYMENT_PLAN_COMPLETE_PENDING_OWNER_DECISION`；见第 42 章与 `docs/eVideoV2ReleaseReadinessInventory.md` §19。范围收敛为“授权服务内置 HTTPS、取消 nginx、手动启停与手动备份”；§18 的 nginx 反代、服务化、正式 CA 等推迟至正式发布准备阶段，不再是内测阻断。未改源码、未部署。
+
+> 负责人已于 2026-12-22 确认：V2.0 在对外发放安装包体验前必须具备完整的用户体系（一个用户只属于一个租户、每账号最多两台设备、必须联网登录并定期向中央授权服务验证、验证失败进入受限状态、第一版由管理员创建账号、授权固定到期日由管理员手动延期、V2.0 不实现账号级本地数据隔离）。本文第 11.4、14.5、18.1、18.3、18.5、21.4、25.1 等章节中把“认证/租户 ID/组织与成员权限”放在 V2.2+ 的表述，仅指完整 Web/团队服务端/企业组织身份能力，不再表示 V2.0 不做认证与授权；V2.0 用户体系的范围、阶段与门禁以第 27 章为准。第 1–26 章其余历史结论保留。
+
 修订日期：2026-12-16（Asia/Shanghai）
 
 Git 基线：分支 `V1.0.0.0_dev`，HEAD `2549730aa5704a565e5834943efbfcd301287cc7`，`v1.0.0` 标签仍指向 `ecc03f79ae6715834adbd551f82f19179a8c7762`；修订时工作区仅有 `docs/eVideoV2ProductStrategyAndRoadmap.md`、`docs/eVideoDocumentationGovernanceAudit.md`、`docs/eVideoRepositoryArchitectureAudit.md` 三份未跟踪文档，无已跟踪文件修改。
@@ -1238,8 +1253,10 @@ V2.0 必须同时形成“基础设施能支撑”和“用户能真实完成一
 | Desktop 与 Web 定位 | Desktop 本地优先、本地目录、本地 Model Catalog、离线/原生能力；Web 规划为工作区/共享/协作/云端入口 | 独立 Web 产品发布与团队商业化 | 信息架构、能力差异和禁用态明确，不把桌面能力伪装成 Web 能力 |
 | B/C 端场景 | 共用对象与核心创作路径；C 端强调低门槛/BYOK，B 端预留 owner/usage/audit 等归属语义 | B 端组织、RBAC、团队资产、配额/审计/SSO/私有化按设计伙伴需求实施 | 对象字段与权限边界不把“用户隔离”冒充企业租户 |
 | API 与服务端边界 | 明确本地单进程、独立 server 与未来 Worker 的接口边界；同一领域 API/DTO；Model Catalog 宿主接口可替换 | 独立认证、共享存储、MySQL 多实例、Worker、对象存储和团队服务 | API 契约与本地实现可独立演进；不新增微服务 |
-| Web 独立部署基础条件 | 浏览器安全 contracts、capability adapter 方向、Project/Asset/Run 存储边界、认证/租户 ID、服务端模型凭据适配规划 | 生产 Web 部署、计费/组织/协作、备份/监控 | 设计评审通过；不要求 V2.0 全量迁移现有 66 处导入 |
+| Web 独立部署基础条件 | 浏览器安全 contracts、capability adapter 方向、Project/Asset/Run 存储边界、认证/租户 ID（指完整 Web 账号体系与租户 ID；Windows 客户端的软件使用授权由 V2.0 的 U2–U5 交付，见第 27 章）、服务端模型凭据适配规划 | 生产 Web 部署、计费/组织/协作、备份/监控 | 设计评审通过；不要求 V2.0 全量迁移现有 66 处导入 |
 | 存储适配与迁移战略 | 明确本地目录、manifest/projectId、V1 兼容和未来对象存储边界 | 正式迁移工具、云同步、多租户对象存储 | 不破坏 V1 文件；迁移策略可备份/回退 |
+
+> 2026-12-22 用户体系决策补充（见第 27 章）：上表“后续交付（V2.2+）”中的“认证/租户 ID”“独立认证”指完整 Web/团队服务端的账号、组织与租户体系；V2.0 必须先交付的是面向 Windows 客户端的**软件使用授权**（账号、租户、授权、设备上限、联网验证、受限状态），由 U2–U5 实施。二者术语相近但范围不同，不得用“V2.2 才做认证”否定 V2.0 用户体系。
 
 ### 11.5 P0（V2.0）：新手引导和产品内文档体系
 
@@ -1584,6 +1601,8 @@ Client (Desktop / Web)
 - SSO/SAML/OIDC、SCIM、域名/邀请、审计导出（企业阶段）；
 - 私有化部署配置与许可/升级机制。
 
+> 2026-12-22 用户体系决策补充（见第 27 章）：以上“需要补齐”清单是 V2.2+ Web/团队服务端的组织身份与多租户目标，不在 V2.0 实施。V2.0 的用户体系是**软件使用授权**：一个用户只属于一个租户，一个租户允许拥有多个用户账号，第一版不开放自主注册、由管理员创建账号，不引入多级 RBAC；每个账号最多激活两台设备（按账号独立计算，不按租户）；必须联网登录并定期向中央授权服务验证，验证失败进入受限状态（允许只读浏览本地作品，不允许修改、生成、渲染或 Agent 执行），不提供未经批准的离线授权宽限期；授权采用固定到期日、由管理员手动延期；V2.0 不实现账号级本地项目和素材隔离。中央授权服务是独立于用户客户端的轻量服务进程，可与其他 eVideo 后端服务共用 eVideo 控制的服务器资源（第一版单实例，Express/Zod/Drizzle/SQLite，opaque Token，Refresh Token 服务端哈希存储，客户端凭据用 DPAPI 或等效安全存储），不与 `packages/multiTenant/*` 的钱包结算、模型网关和创作主机混用；软件使用授权与 R2 真实模型付费调用授权完全独立。
+
 ### 14.6 任务调度与恢复
 
 - Run/Step 先写数据库意图，再执行外部调用；
@@ -1754,7 +1773,7 @@ changelog / support / rollback
 ### 18.1 版本策略
 
 - `V1.0.x`：稳定维护，只修阻断、安全、数据兼容和发布对账问题；
-- `V2.0.x`：**Foundation + Creative Agent 核心体验 + 必要 UI/UX 与首次引导 + 真实验证闭环**；同步冻结 Web/Server/B/C 战略与最小跨端契约；
+- `V2.0.x`：**Foundation + Creative Agent 核心体验 + 必要 UI/UX 与首次引导 + 真实验证闭环 + 用户体系（U1–U5）**；同步冻结 Web/Server/B/C 战略与最小跨端契约；
 - `V2.1.x`：**Professional Skill Workbench、垂直领域模板与创作工作流深化**；
 - `V2.2.x`：**Web/Server 商业化、企业组织和协作能力，按真实需求实施**；
 - `V2.3+`：**移动端、多实例、Worker、规模化部署**，按真实使用数据与商业需求决定。
@@ -1779,13 +1798,13 @@ changelog / support / rollback
 | 项目 | 内容 |
 | --- | --- |
 | 阶段目标 | 在保持 V1 兼容和现有技术资产的前提下，把最小 Foundation 直接转化为用户可用的 Creative Agent 创作体验，完成一次真实桌面端创作闭环 |
-| 核心交付 | **Foundation**：最小共享 contracts（Project/Asset/Artifact/Run/Step/Approval/ModelRef/Usage）、Model Catalog 正式包与宿主接口、Agent Run/Step/Approval 最小持久化；**Creative Agent**：意图澄清、结构计划、工具选择/执行、权限/审批、进度/中间产物、失败/取消/重启恢复、未知状态；**产品体验**：核心首页/工作区/Agent/任务中心 UI、首次使用与模型配置引导；**验证**：`verification/evideo-verify`、Feature Map、至少一个真实桌面黄金场景；**战略**：Desktop/Web 定位、B/C 场景、API/服务端/Web 部署边界同步冻结 |
-| 依赖条件 | 修订方案获批；V1.0.0 基线与回退确认；`verification/` 授权边界写入 DOC-03；最小领域契约评审；Windows 隔离验证环境；不依赖完整 Web、企业 RBAC 或 Worker |
+| 核心交付 | **Foundation**：最小共享 contracts（Project/Asset/Artifact/Run/Step/Approval/ModelRef/Usage）、Model Catalog 正式包与宿主接口、Agent Run/Step/Approval 最小持久化；**Creative Agent**：意图澄清、结构计划、工具选择/执行、权限/审批、进度/中间产物、失败/取消/重启恢复、未知状态；**产品体验**：核心首页/工作区/Agent/任务中心 UI、首次使用与模型配置引导；**验证**：`verification/evideo-verify`、Feature Map、至少一个真实桌面黄金场景；**战略**：Desktop/Web 定位、B/C 场景、API/服务端/Web 部署边界同步冻结；**用户体系（2026-12-22 追加，V2.0 主线）**：U1 架构调查（已完成）、U2 中央授权服务、U3 Desktop 登录与授权接入、U4 Local Server 全面授权保护、U5 端到端验收（见第 27 章） |
+| 依赖条件 | 修订方案获批；V1.0.0 基线与回退确认；`verification/` 授权边界写入 DOC-03；最小领域契约评审；Windows 隔离验证环境；不依赖完整 Web、企业 RBAC 或 Worker；用户体系（U2–U5）依赖负责人批准进入 U2，并以 U2→U3→U4→U5 为顺序 |
 | 技术风险 | 契约范围膨胀挤占 Agent 核心开发；持久化状态机设计不当导致返工；V1 项目兼容受损；审批绑定不完整；重启恢复与外部 `UNKNOWN` 边界遗漏；验证工具与上游测试规则冲突 |
 | 业务风险 | Foundation 工作挤占核心产品体验导致 V2.0 变成纯基础设施；首次引导与模型配置仍门槛过高；审批/预算过重；品牌清理误删许可证；Web/B 端规划过度拖慢桌面首交 |
-| 验收标准 | 至少一个完整真实桌面黄金场景在隔离数据目录走通：启动 -> 首次引导/打开项目 -> 输入创作意图 -> 计划审阅/修改/批准 -> Agent 调工具 -> 查看中间产物 -> 完成任务 -> 重启恢复/未知只读查询 -> 查看产物与证据；审批绕过被系统拒绝；V1 项目可打开；完整证据包含截图、脱敏日志、状态、文件产物与清理报告 |
+| 验收标准 | 至少一个完整真实桌面黄金场景在隔离数据目录走通：启动 -> 首次引导/打开项目 -> 输入创作意图 -> 计划审阅/修改/批准 -> Agent 调工具 -> 查看中间产物 -> 完成任务 -> 重启恢复/未知只读查询 -> 查看产物与证据；审批绕过被系统拒绝；V1 项目可打开；完整证据包含截图、脱敏日志、状态、文件产物与清理报告；用户体系以 U5 通过为完整交付条件（正常登录、两台设备上限、第三台设备拒绝、设备撤销、用户禁用、租户禁用、授权到期、手动延期、断网受限状态、只读浏览、API 绕过与 R2 授权独立性） |
 | 可否独立发布 | 可以，作为 Windows 桌面 V2.0 内测/预览版独立发布；不把完整 Web、组织/RBAC、协作平台作为发布门禁 |
-| 与其他阶段关系 | 为 V2.1 专业 Skill/垂直模板和 V2.2 Web/Server 商业化提供冻结后的共享契约与任务能力；**Creative Agent 核心体验在 V2.0 交付，不得整体后移到 V2.1** |
+| 与其他阶段关系 | 为 V2.1 专业 Skill/垂直模板和 V2.2 Web/Server 商业化提供冻结后的共享契约与任务能力；**Creative Agent 核心体验在 V2.0 交付，不得整体后移到 V2.1**；**用户体系（U1–U5）属于 V2.0 主线，不得作为可选项或延期事项**；用户体系完成后再继续合成 Agent 创作闭环完善和真实作品质量验收 |
 
 ### 18.4 阶段 2：V2.1 Professional Skill Workbench & Vertical Workflows
 
@@ -1805,13 +1824,13 @@ changelog / support / rollback
 | 项目 | 内容 |
 | --- | --- |
 | 阶段目标 | 将 V2.0 已冻结的 Web/Server/B 端战略与共享对象转化为可商业化部署的 Web、团队服务端和组织协作能力，按真实客户需求决定交付深度 |
-| 核心交付 | 独立 Web；认证与组织/成员/权限；团队项目与共享资产；服务端 Model Catalog/凭据/预算/用量；任务 API/Worker（仅在有真实需求时）；组织审计、企业部署/私有化按设计伙伴需求实施 |
+| 核心交付 | 独立 Web；企业组织身份与组织/成员/权限（V2.2 范围，区别于 V2.0 已交付的软件使用授权 U2–U5，见第 27 章）；团队项目与共享资产；服务端 Model Catalog/凭据/预算/用量；任务 API/Worker（仅在有真实需求时）；组织审计、企业部署/私有化按设计伙伴需求实施 |
 | 依赖条件 | V2.0/V2.1 领域与 API 契约；真实设计伙伴或付费反馈；MySQL 8、对象存储、密钥管理和部署/备份方案验证；租户隔离与权限测试 |
 | 技术风险 | 多实例任务幂等/租约；文件与数据库一致性；租户越权；桌面/Web 数据模型漂移；Worker 与队列复杂度 |
 | 业务风险 | 团队/企业需求不清晰；运维支持成本；云端费用不可控；销售周期导致过度定制 |
 | 验收标准 | 单实例服务端可部署；项目/资产/任务/租户隔离可验证；Web 与桌面按共享契约打开同一项目格式；权限/审计/用量可追溯；实际启用的协作能力通过目标环境验收 |
 | 可否独立发布 | 可以，作为团队内测/设计伙伴/商业化版本独立发布 |
-| 与其他阶段关系 | 依赖 V2.0/V2.1；可按需把 B 端组织/RBAC、团队协作、SSO/私有化分阶段纳入 V2.2，不反向强制 V2.0 提前建设 |
+| 与其他阶段关系 | 依赖 V2.0/V2.1；可按需把 B 端组织/RBAC、团队协作、SSO/私有化分阶段纳入 V2.2，不反向强制 V2.0 提前建设；V2.0 的软件使用授权（账号、租户、设备上限、联网验证）已在 U2–U5 交付，V2.2 的认证指完整 Web/团队服务端的企业组织身份，不重复实现同一范围 |
 
 ### 18.6 阶段 4：V2.3+ 移动端、多实例、Worker 与规模化部署
 
@@ -2044,6 +2063,7 @@ V2.0 不能只以“编译通过/Foundation 完成”验收，必须同时满足
 6. `verification/` 保存完整证据：动作、截图、脱敏日志、状态/只读数据检查、产物、哈希、重启与清理结果；
 7. Desktop/Web 定位、B/C 场景、共享对象、API/服务端边界和 Web 独立部署基础条件通过负责人评审；
 8. 默认只用合成数据和模拟模型；任何真实模型调用另有批准、额度、次数、超时和停止条件。
+9. 用户体系（U2–U5）通过端到端验收（U5）：正常登录、每账号两台设备上限与第三台设备拒绝、设备撤销、用户禁用、租户禁用、授权到期、手动延期、断网受限状态、只读浏览、API 绕过和 R2 授权独立性全部验证通过；只有 U5 通过，才能将用户体系标记为完整交付（2026-12-22 负责人确认，见第 27 章）。
 
 ### 21.5 通过后进入 V2.1
 
@@ -2225,6 +2245,7 @@ V2.0 只批准最小化执行 ARC-02（共享 contracts）、ARC-03（Model Cata
 | 核心产品体验 | 首页/项目、Agent 对话/计划/审批/步骤、任务状态与中间产物、任务中心、失败/恢复提示、首次使用与模型配置引导 | 完整时间线/成片、全站视觉重做、全部设置页面重构 |
 | 真实应用验证 | 根 `verification/` 的 `evideo-verify`、Feature Map、隔离真实桌面启动、UI 驱动、状态/产物/重启证据 | 另建治理仓、默认真实模型调用、无边界 CI 自动执行 |
 | Web/Server/B/C 战略 | Desktop/Web 定位差异、B/C 场景、共享对象、API/服务端边界和 Web 独立部署基础条件 | 完整 Web 发布、企业组织/RBAC、团队协作、SSO、商业计费 |
+| 用户体系（V2.0 必须，2026-12-22 追加） | U2 中央授权服务：账号、租户、授权、设备数据模型，登录与验证 API，Token 生命周期、设备上限、管理员操作、服务端测试；U3 Desktop 登录与授权接入：登录流程、授权状态管理、凭据保护、设备激活、定期验证、受限状态及 UI；U4 Local Server 全面授权保护：HTTP API、Agent Tool、异步任务、媒体任务恢复、剪辑、插件入口、直接 HTTP 绕过，含 `pluginServer` 监听地址与访问保护检查；U5 端到端验收。口径：一个用户只属于一个租户、一个租户可有多个用户账号、第一版由管理员创建账号、每账号最多两台设备（按账号独立计算）、必须联网登录并定期验证、受限状态只读浏览本地作品、授权固定到期日由管理员手动延期、软件使用授权与 R2 模型付费授权独立 | 完整 SaaS 管理平台、企业 IAM/多级 RBAC/SSO、云端项目存储、多人协作、支付与自动续费、经销商授权、账号级本地数据隔离、未经批准的离线授权宽限期；不要求独立云服务器、独立数据库服务器、微服务集群或 Kubernetes |
 
 ### 25.2 首个 V2.0 黄金场景与验收标准
 
@@ -2460,4 +2481,341 @@ EVIDEO_V2_PHASE2_INTEGRATION_REVIEW_COMPLETE
 
 本回写只追加第二阶段整合评估结论、范围差异与下一步建议；未改写原战略各章和两份审计报告、未修改任何产品源码、配置、数据库、模型凭据、DPAPI、ACL、安装包或历史验收证据。是否进入整体验收后的下一步实施，由负责人另行决定。
 
+---
 
+## 27. 用户体系决策关闭与路线图对齐回写（2026-12-22）
+
+> 本章是 `EVIDEO-V2-U1-DECISION-CLOSEOUT-AND-ROADMAP-ALIGNMENT` 的追加记录，不覆盖第 1–26 章的历史范围、审计与验收结论。负责人决策原文、U1 调查结论采纳情况、U2–U5 目标/依赖/验收标准与冲突修订清单见 `docs/eVideoV2ImplementationPlan.md` 第七部分。若前文章节与本章冲突，以本章为准（尤其是 11.4、14.5、18.1、18.3、18.5、21.4、25.1 中把认证、租户 ID、组织/成员权限放在 V2.2+ 的表述）。
+
+### 27.1 触发决策
+
+负责人已于 2026-12-22 确认：V2.0 在对外发放安装包体验前必须具备完整的用户体系。以下为已确认决策摘要（原文见实施计划 7.4），不再作为待讨论事项。
+
+| 主题 | 负责人已确认的决策 |
+| --- | --- |
+| 用户和租户 | 一个用户只属于一个租户；一个租户允许拥有多个用户账号；第一版不开放自主注册，由管理员创建账号；不引入多级 RBAC 或复杂企业身份管理 |
+| 设备限制 | 每个账号最多激活两台设备；设备数量按账号独立计算，不按租户计算；支持设备撤销和重新激活；不得通过数据库约束或业务逻辑意外把限制变成每租户两台 |
+| 联网和授权状态 | 必须联网登录并定期向中央授权服务验证；验证失败进入受限状态，不额外提供未经批准的离线授权宽限期；区分物理网络断开与客户端实际检测到验证失败的时间，不得把检测周期解释为已批准的离线使用许可；受限状态允许只读浏览本地作品，不允许修改、生成、渲染或 Agent 执行；授权采用固定到期日、由管理员手动延期；用户禁用、租户禁用、设备撤销和授权到期必须阻止后续受保护操作 |
+| 本地数据 | V2.0 不实现账号级本地项目和素材隔离；不迁移、不删除、不默认上传本地项目和素材；不得向用户承诺不同 eVideo 账号在同一个 Windows 用户环境下拥有自动隔离的本地作品空间 |
+| 中央授权服务 | **独立于用户客户端的轻量中央授权服务，可与其他 eVideo 后端服务共用服务器资源**：独立服务进程，与 Desktop、Local Server 在逻辑和安全边界上分离；可与其他 eVideo 后端服务部署在同一台由 eVideo 控制的云服务器上，第一版单实例轻量部署；复用现有技术栈中合理的 Express、Zod、Drizzle、SQLite；opaque Token 方向，Refresh Token 服务端哈希存储，客户端凭据用 Windows DPAPI 或等效安全存储；中央授权服务负责账号、租户、授权和设备状态的权威判断；不要求独立云服务器、独立数据库服务器、微服务集群或 Kubernetes；不建设完整 SaaS 管理平台或复杂企业管理后台，管理员第一版用简单管理接口或轻量管理方式创建、禁用、延期账号和管理设备；不把 `packages/multiTenant/*` 的钱包结算、模型网关和创作主机直接改造成软件授权系统 |
+| 授权安全边界 | 软件使用授权与 R2 真实模型付费调用授权完全独立，不得因用户登录成功而放宽 R2 模型调用限制；Desktop 主进程负责维护客户端授权状态，Local Server 必须在服务端执行授权检查，不能只依赖 UI 隐藏功能；HTTP API、Agent Tool、后台任务、任务恢复、媒体生成、FFmpeg、剪辑和插件入口必须纳入 U4 的授权保护范围；默认拒绝，显式分类允许访问的入口；本机管理员能够修改客户端程序是现实限制，必须如实记录，不得声称绝对防破解 |
+
+### 27.2 阶段规划（V2.0 主线）
+
+| 阶段 | 目标 | 依赖 | 验收标准（摘要） |
+| --- | --- | --- | --- |
+| U1 架构调查 | 只读调查并给出最小实施方案 | — | 已完成：`EVIDEO_V2_U1_RESEARCH_COMPLETE_PENDING_OWNER_DECISIONS`；4 项待决策事项已由负责人全部关闭 |
+| U2 中央授权服务 | 账号、租户、授权、设备数据模型；登录与验证 API；Token 生命周期、设备上限、管理员操作、服务端测试 | 负责人批准进入 U2 | 隔离数据目录可启动；API 可用；每账号两台设备并发下严格成立、第三台被拒；设备撤销与重新激活；用户禁用/租户禁用/设备撤销/授权到期在下一次验证即生效；管理员操作可用；服务端测试通过 |
+| U3 Desktop 登录与授权接入 | 登录流程、授权状态管理、凭据保护、设备激活、定期验证、受限状态及 UI | U2 | 未登录或受限时不能进入创作；必须联网登录并定期验证；DPAPI 或等效安全存储保护凭据；设备激活占位、撤销后立即受限；受限状态只读浏览本地作品；退出/切换账号不删除本地数据 |
+| U4 Local Server 全面授权保护 | HTTP API、Agent Tool、异步任务、媒体任务恢复、剪辑、插件入口、直接 HTTP 绕过；含 `pluginServer` 监听地址与访问保护检查 | U3；U1 入口矩阵 | 默认拒绝 + 显式分类、未归类入口 fail-closed；受限状态下受保护入口由服务端拒绝且无副作用；回环端口直接调用不能绕过；R2 闸门仍生效 |
+| U5 端到端验收 | 端到端验收用户体系完整链路 | U2–U4 | 正常登录、两台设备上限、第三台设备拒绝、设备撤销、用户禁用、租户禁用、授权到期、手动延期、断网受限状态、只读浏览、API 绕过和 R2 授权独立性 |
+
+只有 U5 通过，才能将用户体系标记为完整交付。
+
+### 27.3 路线图顺序与范围边界
+
+当前主线顺序：
+
+```text
+R1–R3（已完成负责人验收并冻结，不重开）
+  -> U1 用户体系架构调查（已完成）
+  -> U2 中央授权服务 -> U3 Desktop 登录与授权接入 -> U4 Local Server 全面授权保护 -> U5 端到端验收
+  -> 合成 Agent 创作闭环完善
+  -> 真实作品质量验收
+```
+
+- U1–U5 纳入 V2.0 主线，不是可选项或延期事项；不改变已冻结的 R1–R3 范围，不重开已验收的 C1/C2/C3 剪辑能力与 M0 结论。
+- R3 已知产物保留事件（2026-12-21 构建器清理导致两个旧安装包不可恢复）如实保留为永久已知记录，不恢复旧包、不追加治理任务、不重开 R3（详见实施计划 7.3）。
+- 不扩大 V2.0 用户体系范围为完整 SaaS、企业 IAM、云端项目存储或多人协作平台；第 26.5 节的 V2.0 明确不做清单（企业组织/RBAC、云同步、计费与移动端等）继续有效。
+- 第 18.4、18.5 的 V2.1、V2.2 规划不变；V2.2 的“认证与组织/成员/权限”指企业组织身份与服务端多租户隔离，与 V2.0 已交付的软件使用授权不是同一范围。
+- 第 26.4 节的建议推进顺序已被 R1–R3 验收与本次用户体系决策取代，以本章为准。
+
+### 27.4 仍需负责人决策或批准的事项
+
+1. 是否批准进入 U2（本章回写后停止，不自动启动 U2）。
+2. 中央授权服务的具体部署资源与运维安排（主机、域名、证书、备份、管理员入口保护方式、测试实例提供时点）。
+3. U5 通过后 R4（功能黄金流程）、R5（V1 兼容及升级回退）、R6（发行说明）的重新排期，以及是否与 U5 合并为同一次对外发放门禁。
+4. 真实模型付费调用仍按 D03/D08 独立审批，不在本轮授权范围。
+
+### 27.5 回写后的状态
+
+```text
+EVIDEO_V2_U1_DECISION_CLOSEOUT_AND_ROADMAP_ALIGNMENT_COMPLETE_PENDING_OWNER_APPROVAL
+```
+
+本章只追加用户体系决策与路线图对齐结论；未改写第 1–26 章历史结论，未修改产品源码、配置、数据库、测试或安装包，未构建、未打包、未安装，未提交或推送。是否进入 U2 由负责人另行批准。
+
+---
+
+## 28. 用户体系 U3 Desktop 授权接入状态回写（2026-12-22）
+
+本章只追加状态，不改写第 1–27 章历史结论。
+
+- U2 中央授权服务：已完成实施并经负责人接受（`EVIDEO_V2_U2_ACCEPTED_WITH_KNOWN_LIMITATIONS`）。
+- U3 Desktop 登录与授权接入：`EVIDEO_V2_U3_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE_WITH_LIMITATIONS`（实施报告 `docs/eVideoV2U3DesktopLicenseIntegrationReport.md`，证据 `verification/evidence/v2-u3-desktop-license-20261222/`）。
+- 授权状态唯一权威仍是中央授权服务；Desktop 只负责发起请求、Windows DPAPI 凭据保护、维护客户端会话与展示状态，并在本机 HTTP 网关按 403 `LICENSE_RESTRICTED` 拒绝受限状态下的受保护操作。
+- 本轮未修改 U2 业务规则、R2 真实模型安全闸门、Local Server 源码、安装器/打包脚本、安装包或既有验收证据；未 commit、未 push、未打包、未安装。
+- U4 Local Server 全面授权保护未开始；U5 端到端验收未开始；主线顺序不变：U3 验收后进入 U4。
+- 仍需负责人决策/安排：中央授权服务正式部署地址与配置（Desktop 未配置时按设计 fail-closed 进入受限只读状态，建议在 U5 前提供）；Bun 1.4.4 环境补跑既有回归（含 R2 闸门）的安排。
+
+---
+
+## 29. 用户体系 U4 Local Server 独立授权保护状态回写（2026-12-22）
+
+本章只追加状态，不改写第 1–28 章历史结论。
+
+- U2 中央授权服务：`EVIDEO_V2_U2_ACCEPTED_WITH_KNOWN_LIMITATIONS`；U4 未修改 U2 任何代码。
+- U3 Desktop 登录与授权接入：`EVIDEO_V2_U3_ACCEPTED_WITH_KNOWN_LIMITATIONS`；U4 未修改其凭据保护与状态机。
+- U4 Local Server 独立授权保护：`EVIDEO_V2_U4_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`（实施报告 `docs/eVideoV2U4LocalServerLicenseEnforcementReport.md`，证据 `verification/evidence/v2-u4-local-server-license-20261222/`）。
+- Local Server 在服务端独立执行授权检查：唯一可信授权来源是 Desktop 主进程持有的 U3 授权控制器（进程内对象注入），不读取任何 HTTP 输入或本地配置；启动默认未授权；每次受保护操作向 U2 在线确认，不提供离线宽限期。
+- 覆盖：242 个 `/api` 路由（64 只读 / 178 受保护）与 `/mcp`、`/a2a`、插件桥；Agent 运行与工具、MCP 工具、A2A、Single Agent、媒体生成、媒体任务、FFmpeg、预览、渲染执行/收尾/惰性对账、Creative Plan 执行等内部入口；排队任务、任务恢复与重试在执行前重新检查。
+- 受限状态只允许约定的只读操作（浏览项目/素材、查看历史任务与结果、查看账号与授权状态、重新验证/登录）；受限时渲染惰性对账保持只读，不写回、不自动续跑。
+- 本轮未修改 U2 业务规则、U3 凭据保护、R1–R3 冻结成果、R2 真实模型安全闸门、Web UI、安装器/打包脚本或既有证据；未 commit、未 push、未打包、未安装；未启动 U5。
+- 交接 U5：正式授权服务地址配置、真实桌面 UI 人工验收、受保护请求 `verify` 请求量评估（只能以服务端签发的短期确认凭据优化）、只读白名单口径复核、运行中任务是否需要实时取消、独立服务入口的授权来源。
+
+---
+
+## 30. 用户体系 U5 部署准备与验收方案状态回写（2026-12-22）
+
+本章只追加状态，不改写第 1–29 章历史结论。完整报告：`docs/eVideoV2U5DeploymentReadinessReport.md`。
+
+- U2 中央授权服务：`EVIDEO_V2_U2_ACCEPTED_WITH_KNOWN_LIMITATIONS`；U3 Desktop 授权接入：`EVIDEO_V2_U3_ACCEPTED_WITH_KNOWN_LIMITATIONS`；U4 Local Server 独立授权保护：负责人已接受 `EVIDEO_V2_U4_ACCEPTED_WITH_KNOWN_LIMITATIONS`（本轮只读核实，未修改三者代码、报告与证据）。
+- U5 部署准备与验收方案（`EVIDEO-V2-U5-DEPLOYMENT-READINESS-AND-ACCEPTANCE-PLAN`）：`EVIDEO_V2_U5_DEPLOYMENT_READINESS_COMPLETE_PENDING_OWNER_DECISIONS`。本轮只做只读调查与方案设计，不部署、不构建、不打包、不安装、不生成凭据或证书。
+- 已具备：U1–U4 交付与证据闭合；授权服务可隔离启动、可构建、配置全环境变量化、默认只监听回环、管理接口鉴权、日志无凭据；Desktop 配置链 fail-closed（`EV_LICENSE_SERVICE_URL` → `licenseService.json` → 未配置即受限只读）+ DPAPI；Local Server 服务端授权边界；R2 闸门与软件授权 0 耦合；Bun 1.4.4 / Electrobun 2.0.5 / NSIS 3.13 工具链；R3 产物与证据保护基线。
+- 阻断缺口：`licenseService.json` 无打包注入通道（`electrobun.config.ts` 的 `build.copy` 白名单缺该项）；现有 V2 产物与 R3 交付安装包均早于 U2–U4（不含任何 U 系列代码），且不得在主工作区重打（Electrobun 会清 `artifactFolder`）；正式部署资源（主机、域名、HTTPS 证书、进程守护、管理凭据、备份）为零；真实桌面 UI 人工验收、服务重启/崩溃恢复、备份恢复、数据库迁移升级、异机验收均未实测。
+- U5 正式验收矩阵、风险清单、18 项负责人决策（D-01…D-18）、U5-0…U5-6 分阶段实施顺序与停止条件，见 `docs/eVideoV2U5DeploymentReadinessReport.md` §6–§12；本文件第 27.4 节“中央授权服务的具体部署资源与运维安排”在本轮被细化为 D-01…D-09、D-12，仍待负责人确认。
+- 本轮未修改产品源码、配置、构建脚本、安装器、测试、数据库或既有证据；未构建、未打包、未安装、未部署、未生成凭据、未连接真实数据、未调用真实模型；未 commit、未 push。
+- 下一步：等待负责人答复部署资源与产品口径决策后，按 U5-1 → U5-2 → U5-3 → U5-4 → U5-5 → U5-6 实施；U5 通过前不得把用户体系统计为完整交付（第 27.2 节口径不变），也不得对外发放 V2.0 安装包。
+
+---
+
+## 31. 用户体系 U5-2 工程缺口关闭状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–30 章历史结论。完整记录见 `docs/eVideoV2ImplementationPlan.md` 第十一部分与 `docs/eVideoV2U5DeploymentReadinessReport.md` 第 15 章。
+
+- 最终状态：`EVIDEO_V2_U5_2_ENGINEERING_GAP_CLOSURE_COMPLETE_PENDING_OWNER_ACCEPTANCE`。
+- 负责人决策基线已落实或记录：D-01 `need_resource`（不部署）、D-08 `vm`、D-09 `2.0.0_unsigned`、D-10 `approve`、D-11 `retain`、D-12 `approve`、D-13 `conditional`、D-16A `reject`（不改 `trust proxy`）、D-16B `approve`、D-17 `combined`、D-18 `approve`（真实模型付费调用独立审批）。
+- D-10：发布构建冻结为只认严格校验的包内 `licenseService.json`，忽略运行时授权地址/周期环境变量；开发构建保留回环注入；缺配置保持 `SERVICE_NOT_CONFIGURED` 受限语义。
+- D-12：发布构建必须显式提供目标环境和 HTTPS URL；Electrobun 白名单注入配置，构建后对实际压缩资源归档及最终 NSIS 安装包内嵌归档做断言，失败即构建失败。
+- D-16A：未修改 Express `trust proxy`、未关闭或改默认登录限流；只补反代按真实 TCP 对端限流的模板与隔离行为测试，未做真实反代验收。
+- D-16B：数据库 migration 最高版本高于代码支持版本时，在任何迁移/写入前拒绝启动；字节与关键表不变。
+- Windows ACL：授权数据目录只允许服务进程账号、SYSTEM、Administrators 完全控制；隔离测试确认普通账号不在允许 ACE 中，服务账号可初始化、迁移与读写 SQLite。
+- D-13：不扩大 U3 既有受限状态白名单；回归确认只读作品、禁止项目/素材写入、生成、FFmpeg、渲染、Creative Plan、Agent/MCP/A2A 副作用，设置偏好等非创作动作按既有策略工作。
+- 本轮未正式部署、未生成正式凭据/证书、未构建或安装正式 V2 包、未连接真实数据、未调用真实模型；未修改 R1–R3 冻结成果、R3 安装包/证据、U2 Token 生命周期、U3 状态机、U4 白名单或 R2 闸门；未 commit、未 push。
+- D-01 正式部署资源仍阻断；D-02 至 D-07（域名、TLS、运行守护、管理凭据、备份恢复、正式/测试隔离）仍未落实。U5-2 完成不等于 U5 或正式部署完成；进入 U5-3 前仍需负责人确认资源，不自动启动。
+- D-17 后续将 R4/R5/R6 验收与 U5 总体验收门禁合并组织；R4/R5/R6 当前仍未实施、未验收，本状态不改变其完成度。
+
+---
+
+## 32. 用户体系 U5-L1 内部测试授权准备状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–31 章历史结论。完整操作与验收清单见 `docs/eVideoV2U5L1InternalTestLicenseOperations.md`，实施记录见 `docs/eVideoV2ImplementationPlan.md` 第十二部分与 `docs/eVideoV2U5DeploymentReadinessReport.md` 第 16 章。
+
+- 最终状态：`EVIDEO_V2_U5_L1_INTERNAL_TEST_LICENSE_READINESS_COMPLETE_PENDING_OWNER_ACCEPTANCE`。
+- 负责人已确认：内部测试授权使用统一受控测试 License Server，运行在负责人自己的 Windows 开发电脑；测试人员与负责人位于同一公司局域网，通过负责人电脑 LAN IP + HTTPS 端口连接；测试服务与正式授权服务完全隔离；管理员创建账号、每账号最多 2 台设备、不开放自主注册、固定到期日手动延期、无离线宽限期、服务不可用时客户端受限。
+- 路线正式拆分为内部测试 U5-L1（本轮准备）、U5-L2（负责人本机 Desktop 人工验收）、U5-L3（公司局域网测试服务部署及连接验收）、U5-L4（内部测试包构建、安装及交付）、U5-L5（反馈收口）；正式部署 U5-P1（资源准备）、U5-P2（正式预发部署及服务验收）、U5-P3（正式安装包及异机验收）独立延后。U5-L 不依赖正式服务器/域名/凭据，U5-P 不阻塞 U5-L。
+- 内部测试环境不能升级或伪装成正式生产环境；内部测试通过不代表正式生产部署通过；U5-2 证据与已接受成果保持不变。
+- 工程准备：License Server 新增 `internal-test` 显式环境并强制回环 `127.0.0.1:8092`、独立仓库外数据目录；新增生命周期脚本。局域网反代模板只允许六个客户端路径+方法，默认 404，不暴露管理 API/health，不信任转发头，保持 U2 应用层限流与 `trust proxy` 未设置。证书与防火墙脚本仅静态准备，未执行。Desktop 配置新增 `internal-test` 环境，只接受 RFC1918 LAN IPv4 + 显式 HTTPS 测试端口；构建记录标识 `V2.0.0 Internal Test Build`，版本保持 `2.0.0`。
+- 本轮未实际执行主机部署、证书安装、防火墙修改、LAN 端口开放、长期服务启动、真实管理员凭据创建、最终测试安装包构建或真实异机连接；未修改 U2 Token 生命周期、U3 状态机、U4 白名单、R2 安全边界或正式发布策略；未 commit、未 push。
+- U5-L2 可在负责人接受 U5-L1 后启动；U5-L3 仍需负责人提供 LAN IP、CIDR、Profile、端口、证书/私钥、nginx 与数据目录，并单独批准防火墙执行。U5-P1/U5-P2/U5-P3 仍为独立延后，不自动启动。
+
+```text
+EVIDEO_V2_U5_L1_INTERNAL_TEST_LICENSE_READINESS_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+
+
+---
+
+## 33. 产品成熟度 M0 修订决策与 M1 真实 LLM 创作 Agent 状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–32 章历史结论。完整记录见 `docs/eVideoV2ProductMaturityBaseline.md` 第 14 节、`docs/eVideoV2ImplementationPlan.md` 第十四部分与 `docs/eVideoV2M1RealLlmCreativeAgentReport.md`。
+
+- 负责人批准 M0 修订决策：`EVIDEO_V2_PRODUCT_MATURITY_M0_DECISIONS_ACCEPTED`。第 2516 行「合成 Agent 创作闭环完善」及第 1800 行「用户体系完成后再继续合成 Agent 创作闭环完善」的原口径，按本决策修订为：**V2.0 正式创作入口采用真实 LLM 驱动的对话式 Agent**，复用现有 Model Catalog / Provider / 凭据；合成模式保留为自动化测试与工程验证能力，不再作为正式创作入口的主要实现。
+- R2 受控模型安全策略修订：`R2_CONTROLLED_MODEL_SAFETY_POLICY_REVISED`。受控内测真实调用边界由「一律拒绝真实 Provider」改为「按模型能力只开放 `chat`」；真实图片、真实视频、识图、转写与其他真实 Provider 能力继续禁止；原 R2 验收历史与证据保留不改写。
+- M1 状态：`EVIDEO_V2_PRODUCT_MATURITY_M1_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`。真实 Chat LLM 经现有 Model Catalog 接入，真实 LLM 选择受控工具（`listMediaModels`、`submitCreativePlanV2`、`executeCreativePlan` 等），用户确认后写入真实项目与镜头数据；媒体生成仍不在真实能力开放范围。
+- 不改变 V2.0 专业剪辑范围，不重开 R1–R3 / U2–U4 / U5-L1–L2，不构建安装包，不提交、不推送。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M0_DECISIONS_ACCEPTED
+R2_CONTROLLED_MODEL_SAFETY_POLICY_REVISED
+EVIDEO_V2_PRODUCT_MATURITY_M1_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+---
+
+## 34. 产品成熟度 M1 负责人验收与 M2 创作计划卡产品化状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–33 章历史结论。完整记录见 `docs/eVideoV2ProductMaturityBaseline.md` 第 15 节、`docs/eVideoV2ImplementationPlan.md` 第十五部分与 `docs/eVideoV2M2PlanCardProductizationReport.md`。
+
+- M1 负责人验收：`EVIDEO_V2_PRODUCT_MATURITY_M1_ACCEPTED_WITH_KNOWN_LIMITATIONS`。M1 的已知限制与验收历史保留；本轮不重开 M1 能力边界，不开放新的模型能力。
+- M2 状态：`EVIDEO_V2_PRODUCT_MATURITY_M2_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`。完成 M2-01 计划卡产品化、M2-02 确认流程产品化、M2-03 计划修改的新旧替代关系、M2-04 用户可见版本与内部 revision 分离、M2-05 受限步骤与执行结果反馈，以及 Image/Video 默认模型展示与模型按钮截断两个附带 UI 修复。
+- 未改计划生命周期、`revision` 语义、审批摘要、执行链路、`project.json` 格式与 U2–U4；未开放真实图片/视频模型；未构建安装包；未提交、未推送。
+- 第 11 节表格中 M2 的 PMB-06（剪辑卡以秒/缩略图/预览呈现）本轮未实施，仍属后续工作；M3、M4、R4 仍为后续阶段，未启动。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M1_ACCEPTED_WITH_KNOWN_LIMITATIONS
+EVIDEO_V2_PRODUCT_MATURITY_M2_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+---
+
+## 35. 产品成熟度 M2 负责人验收与 M3 项目内容视图状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–34 章历史结论。完整记录见 `docs/eVideoV2ProductMaturityBaseline.md` 第 16 节、`docs/eVideoV2ImplementationPlan.md` 第十六部分与 `docs/eVideoV2M3ProjectContentWorkspaceReport.md`。
+
+- M2 负责人验收：`EVIDEO_V2_PRODUCT_MATURITY_M2_ACCEPTED_WITH_KNOWN_LIMITATIONS`。M2 的已知限制、报告与证据保留，不重开。
+- M3 状态：`EVIDEO_V2_PRODUCT_MATURITY_M3_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`。完成 M3-01 项目内容导航（故事/角色/场景/镜头/素材，数量随真实工程动态变化）、M3-02 主画布内容展示（默认由「当前画布暂无内容」改为项目内容视图，顶部可切回原节点画布）、M3-03 动态空状态与下一步引导（含真实媒体能力限制说明，引导只填对话草稿）、M3-04 对话创作与工程视图联动（受控写入工具完成/计划完成/采用产物后重新读取工程，无本地缓存、无乐观 UI、按目录与 revision 丢弃过期响应）、M3-05 基础 UI 体验（加载/空/错误/选中/滚动/窄窗口/素材预览）。
+- 数据只来自现有 `project.json` 与 `GET /api/project/get`：未修改 Project Model 与持久化契约，未改 M1/M2 已验收能力、计划生命周期、工具白名单与 U2–U4；未开放真实图片/视频模型；未构建安装包；未提交、未推送。
+- 第 10 节问题清单中 PMB-02（工程内容没有产品内查看入口）本轮只交付**只读查看**，不含编辑；PMB-03（主画布对 V2 工程恒为空、空态没有下一步动作）由本轮交付。第 11 节 M3 行内的 PMB-07（入口统一）与 PMB-24 未在本轮范围，PMB-06（剪辑卡产品化）、M4（全局品牌清理、完整 i18n 等）与 R4（隔离构建、工程安全验证、正式安装包与干净机验收）仍为后续阶段，未启动；U5-L3/L4/L5 仍暂缓。
+- 已知限制：角色/场景仅单个设定描述字段；镜头不记录单独生成状态；素材无尺寸/时长元信息；后台异步渲染依赖计划卡轮询、焦点回归或手动重读；真实桌面 UI（含窄窗口）需负责人验收。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M2_ACCEPTED_WITH_KNOWN_LIMITATIONS
+EVIDEO_V2_PRODUCT_MATURITY_M3_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+---
+
+## 36. 产品成熟度 M4 品牌、文案与国际化产品化状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–35 章历史结论。完整记录见 `docs/eVideoV2ProductMaturityM4Report.md` 与 `docs/eVideoV2ImplementationPlan.md` 第十七部分。
+
+- M4 状态：`EVIDEO_V2_PRODUCT_MATURITY_M4_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`。完成 M4-01 品牌统一、M4-02 应用身份统一、M4-03 主要 V2 界面 i18n、M4-04 文案产品化、M4-05 操作反馈、M4-06 PMB-06 剪辑计划卡产品化、M4-07 版权与许可保护。
+- 通知标题与 Windows 通知来源名统一为产品身份；页面标题、欢迎页、工作台侧栏、对话欢迎语、授权面、关于页与退出弹窗使用 `productDisplayName()`；默认系统提示词改为 eVideo 并移除不适用计费话术。
+- 复用现有 `@toonflow/i18n`，不引入第二套框架；英文目录补至 4802 键，非英文/英文缺译回退英文，简体中文保持原文；主要 V2 界面定向无英文缺译。其余 20 语未逐条补齐，PMB-16 隐藏字典清理仍未关闭。
+- 移除无效审批方式控件；模型面板明确真实媒体未开放并禁用受控内测 Kling 测试入口；文档树/搜索隐藏内部工程文件；统一 API/网络错误与用户停止反馈；剪辑计划卡改为秒级编辑、时长、缩略图、片段预览、技术信息折叠。
+- 未开放真实图片/视频/识图/转写；未改真实 LLM `chat` 白名单、M1/M2 生命周期/确认/替代、M3 Project Model/持久化/刷新、U2–U4；未启动 M5/R4/U5-L3/L4/L5；未构建安装包、未安装、未提交、未推送。
+- M3 仍为实施完成待负责人验收，不因本轮跳过桌面验收而记为正式通过。PMB-06 代码层产品化完成，最终关闭需负责人真实桌面验收。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M4_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+---
+
+## 37. 产品成熟度 M5 交互式新手导览与成片状态状态回写（2026-12-23）
+
+本章只追加状态，不改写第 1–36 章历史结论。完整记录见 `docs/eVideoV2ProductMaturityM5Plan.md` 与 `docs/eVideoV2ImplementationPlan.md` 第十八部分。
+
+- M5 状态：`EVIDEO_V2_PRODUCT_MATURITY_M5_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`。按负责人已批准的 D1–D7 完成 WP1 首次进入、WP2 计划与素材表达、WP3 成片与作品状态、WP4 恢复与中断 UX、WP5 Interactive Onboarding、WP6 验证与文档。
+- D1：计划卡明确区分「修改计划说明」与「修改项目内容」；M2 的 approval / revision / 并发 / 幂等 / 执行链路未重开。
+- D2：本机视频登记接入 Web（项目内容导航入口 → 独占写入 `assets/videos/` → 既有 `POST /api/project/registerAsset`），覆盖取消 / 无效 / 重复 / 并发 / 失败 / 成功；未改素材数据契约，未建完整素材管理器，未开放真实媒体 Provider。
+- D3：新手导览状态为本机设备级（`localStorage`，`evideo.tour.state.v1`），每个 campaign 独立 ID / revision / 完成 / 跳过，手动重播不重置自动播放；**当前不支持跨设备同步，也不代表账号级状态**；未扩展 U2–U4。
+- D4：自建 TourController + campaign registry + 组合式交互锁（遮罩与高亮层不透传点击、`inert`、focus trap、capture guard），`TourHost` 在 App 根级跨路由存活；首批 home / workspace / plan / edit 四个 campaign；功能更新导览只提供登记机制，本轮不发布具体功能更新 campaign；不引入第三方 Tour 框架；文案接入现有 i18n。
+- D5：允许最小化与正常关闭，退出确认弹窗在导览期间保持可操作；未新增窗口控制逻辑。D6：项目卡片进度暂缓为 P2，项目内容视图补齐成片是否存在、剪辑计划状态、渲染中 / 成功 / 失败 / 中断、预览与另存 / 定位 / ZIP 交付，渲染结束自动刷新，未新增项目状态模型。
+- 未改 Project Model / `project.json`、服务端恢复机制、工具白名单、真实媒体边界与 U2–U4；未启动 R4 与 U5-L3/L4/L5；未构建安装包、未安装、未提交、未推送。
+- 真实桌面走查（M5 功能验收）与 R4 由负责人单独安排；本轮只做定向测试、四工作区类型检查、隔离 Web 构建冒烟与证据封存。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M5_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```
+
+---
+
+## 38. 产品成熟度 M5 负责人正式验收状态回写（2026-12-24）
+
+本章只追加最终验收状态，不改写第 1–37 章历史结论。完整记录见 `docs/eVideoV2M5OwnerAcceptanceRecord.md`、`docs/eVideoV2ProductMaturityM5Plan.md` 第 13 节与 `docs/eVideoV2ImplementationPlan.md` 第二十二部分。
+
+- 任务：`EVIDEO-V2-M5-OWNER-ACCEPTANCE`；负责人正式接受 M5，附已知限制。
+- 最终状态：`EVIDEO_V2_PRODUCT_MATURITY_M5_ACCEPTED_WITH_KNOWN_LIMITATIONS`。
+- 已知限制保持：模型连接对话框复选框可能关闭设置对话框；导览 campaign 锚点占用冲突时可能未自动补播；导览期间页面内关闭窗口按钮被交互锁拦截；剪辑、渲染、成片预览和导出路径尚未完成真实桌面验收；部分非中文界面文案依赖英文回退；首页文件夹记忆和导览状态暂不支持跨设备同步。
+- 不因上述 P3 重新打开 M5，不自动启动 M6；后续优先进入 V2.0 剩余工作盘点、R4 安装发布工程验收和 U5 用户体系剩余工作规划。
+- 本次接受不代表 V2.0 已达到正式发布条件。
+
+```text
+EVIDEO_V2_PRODUCT_MATURITY_M5_ACCEPTED_WITH_KNOWN_LIMITATIONS
+```
+
+---
+
+## 39. V2.0 受控内测发布准备总盘点状态回写（2026-12-24）
+
+任务 `EVIDEO-V2-RELEASE-READINESS-INVENTORY`。完整清单见 `docs/eVideoV2ReleaseReadinessInventory.md`；本章只追加状态指针，不改写第 1–38 章历史结论。
+
+- 最终状态：`EVIDEO_V2_RELEASE_READINESS_INVENTORY_COMPLETE_PENDING_OWNER_APPROVAL`。
+- 当前结论：M5 已接受但不代表发布就绪；R4/R5/R6 未完成，U5-L2 人工项待负责人，U5-L3/L4/L5 未实施，M3/M4 仍为已实施待接受；当前工作树没有可交付的当前树 `internal-test` 安装包。
+- 发布准备以该清单为唯一执行依据；不新增平行规划，不自动启动 R4、U5 或 M6。
+
+```text
+EVIDEO_V2_RELEASE_READINESS_INVENTORY_COMPLETE_PENDING_OWNER_APPROVAL
+```
+
+---
+
+## 40. V2.0 受控内测发布准备基线修订状态回写（2026-12-24）
+
+任务 `EVIDEO-V2-RELEASE-READINESS-BASELINE-UPDATE`。本章只追加状态指针与旧口径作废清单，不改写第 1–39 章历史结论。完整清单见 `docs/eVideoV2ReleaseReadinessInventory.md`（已按本轮决策重写，仍是当前发布准备唯一执行依据）与 `docs/eVideoV2ImplementationPlan.md` 第二十四部分。
+
+- 最终状态：`EVIDEO_V2_RELEASE_READINESS_BASELINE_UPDATED_PENDING_OWNER_REVIEW`。
+- 负责人决策（`OD-01`–`OD-05`，不再讨论）：
+
+| 决策 | 已确认内容 | 本文章节落点 |
+| --- | --- | --- |
+| `OD-01` | 负责人本地部署授权服务；负责人创建并管理三个内测测试账号；测试人员用分配账号登录；一用户一租户；每账号最多两台设备；必须联网登录与定期验证，断网受限；延续 U2–U4 | 第 27 章用户体系范围不变；部署与账号见清单 §5.4 |
+| `OD-02` | 测试人员自填 Provider/API Key；模型配置页面属正式测试范围；费用线下沟通；不做费用统计/预算/额度/限制；不削弱凭据安全 | 第 11、14 章相关“用户自配模型”表述方向一致；费用类要求不再作为门禁 |
+| `OD-03` | 允许真实 LLM/图片/视频/Vision/Transcription 实际接入能力；能力声明、模型配置、调用边界、实际执行与 UI 展示须一致；不得虚构能力；保留授权/Schema/工具白名单/用户确认/项目范围/副作用保护 | 第 33 章 R2 策略口径被修订；第 36–38 章“未开放真实媒体”为历史事实 |
+| `OD-04` | V1/V2 独立并存；V2 自身版本间支持升级与回退；不承诺 V1 原位升级；V1 项目兼容/导入与安装包升级分开 | 第 27 章 U1 决策与 R3 独立身份不变；R5 口径重定义 |
+| `OD-05` | 内测前清理用户可见与交付配置中的测试占位内容、测试模型/模拟 Provider/虚假能力、测试账号/租户/地址、开发测试文案、内部开发标识、安装包与默认配置测试遗留、开源品牌遗留；保留内部自动化测试、夹具与诊断设施 | 第 6 章品牌与知识产权清理方案按此细化（保留 MIT 归属） |
+
+- 旧口径作废（历史原文保留，不再作为交付依据）：
+  - 第 33 章“受控内测真实调用边界按模型能力修订为只开放 `chat`；真实图片、真实视频、识图、转写与其他真实 Provider 能力继续禁止”→ 由 `OD-03` 修订；该章记录的历史验收保留，策略修订工作见清单 `RR-05`。
+  - 第 34、36、37 章“未开放真实图片/视频（/识图/转写）”为当时实施事实，不再是交付目标。
+  - 任何“V1→V2 同身份升级/覆盖升级”表述 → 按 `OD-04` 作废；V1/V2 独立并存，只做 V2 自身版本间升级与回退。
+  - 费用上限、额度、账单/用量台账类要求 → 按 `OD-02` 不作为 V2.0 受控内测门禁。
+  - “内部包名、`TOONFLOW_*` 等一律保留”的整体口径 → 按 `OD-05` 细化：用户可见的开源品牌遗留要清理，MIT 许可证与版权归属必须保留。
+- 状态：M5 已正式接受（附已知限制）；M3、M4 仍为已实施待接受；M0–M5 不重开，不启动 M6。R1–R3 已接受冻结，R4/R5/R6 未完成；U2–U4 已接受，U5-2/U5-L1 待接受，U5-L2 人工项待负责人，U5-L3/U5-L4/U5-L5 未实施。
+- 本轮只做只读调查与规划文档修订：未实施产品代码、未部署授权服务、未构建或修改安装包、未启动 U5-L3/U5-L4/R4/R5、未调用真实模型、未 commit/push。
+
+```text
+EVIDEO_V2_RELEASE_READINESS_BASELINE_UPDATED_PENDING_OWNER_REVIEW
+```
+
+---
+
+## 41. U5-L3 内部测试授权服务部署准备状态回写（2026-12-24）
+
+任务 `EVIDEO-V2-U5-L3-DEPLOYMENT-READINESS`。本章只追加状态指针，不改写第 1–40 章历史结论；完整结论见 `docs/eVideoV2ReleaseReadinessInventory.md` §18 与 `docs/eVideoV2ImplementationPlan.md` 第二十五部分。
+
+- 最终状态：`EVIDEO_V2_U5_L3_DEPLOYMENT_READINESS_COMPLETE_PENDING_OWNER_DECISION`（部署准备完成，等待负责人决策；**未部署**）。
+- 推荐拓扑：负责人 PC 上 nginx 终止 LAN HTTPS（`<LAN-IP>:8443`）→ 回环 `127.0.0.1:8092` 的 `internal-test` License Server；不暴露公网；证书须由测试机信任的 CA 签发（IP SAN），自签名不满足默认信任。
+- 约束：`internal-test` 强制回环 8092，与仍在运行的 U5-L2 隔离实例互斥；当前机器未安装 nginx、无证书、无防火墙规则、无 Windows 服务、无备份/恢复实现；`serviceUrl` 在 U5-L4 编译期冻结，LAN IP 变化需重出安装包；Desktop 是否信任系统根存储中的测试 CA 尚未验证。
+- 负责人待决：`D-RR-18`（是否引入 nginx）、`D-RR-19`（证书模式与测试机信任分发）、`D-RR-20`（运行方式与账户）、`D-RR-21`（备份/恢复与责任人）、`D-RR-22`（主机与网络参数冻结、停止 U5-L2 实例释放 8092 的批准与时机）。
+- 本轮未部署授权服务、未修改或停止 PID 9544 实例、未创建账号/租户/设备、未生成证书、未改防火墙、未构建 U5-L4 包、未执行 R4、未调用真实模型、未 commit/push。
+
+```text
+EVIDEO_V2_U5_L3_DEPLOYMENT_READINESS_COMPLETE_PENDING_OWNER_DECISION
+```
+
+---
+
+## 42. 内测授权服务最小部署方案状态回写（2026-12-24）
+
+任务 `EVIDEO-V2-INTERNAL-TEST-LICENSE-MINIMAL-DEPLOYMENT`。本章只追加状态指针，不改写第 1–41 章历史结论；完整方案见 `docs/eVideoV2ReleaseReadinessInventory.md` §19 与 `docs/eVideoV2ImplementationPlan.md` 第二十六部分。
+
+- 最终状态：`EVIDEO_V2_INTERNAL_TEST_LICENSE_MINIMAL_DEPLOYMENT_PLAN_COMPLETE_PENDING_OWNER_DECISION`（方案完成、等待负责人决策；未改源码、未部署）。
+- 负责人已确认：测试人员与负责人同处一个局域网；负责人电脑为唯一内测授权主机；只部署一套独立内测实例；使用全新独立内测数据库（不复用 U5-L2 合成数据）；不要求公网/正式域名/隧道；不建设正式生产运维体系；测试人员用分配账号登录；模型配置与费用沿用 `OD-02`。
+- 方案结论：**取消 nginx**，改由授权服务内置 HTTPS（`node:https` + 现有 Express 应用；`internal-test` 仅在同时提供证书与私钥时允许 RFC1918 LAN 地址 + 非 8092 端口，独立端口 `8443`，与受保护实例 `8092` 并存不冲突）；私有内测 CA + 测试机显式信任（系统根存储或 `NODE_EXTRA_CA_CERTS`，绝不关闭校验）；手动启停、手动三文件冷备、三个真实账号。
+- 推迟至正式发布准备阶段（不再是内测阻断）：nginx 反代与六路由白名单、Windows 服务化/自动恢复、正式 CA 与域名、公网/跨网段接入、自动备份与灾备、多管理员与审计体系、访问日志与告警、日志轮转、监控。
+- 负责人待决：`D-RR-23`（批准 U5-L3A 内置 HTTPS 小工作包）、`D-RR-24`（证书来源与测试机信任方式）、`D-RR-19`/`D-RR-22`/`D-RR-04`/`D-RR-17`；建议关闭 `D-RR-18`/`D-RR-20`/`D-RR-21`。
+- 本轮未改源码、未部署、未生成正式证书、未创建账号/租户/设备、未改数据库、未构建安装包、未执行 R4、未 commit/push。
+
+```text
+EVIDEO_V2_INTERNAL_TEST_LICENSE_MINIMAL_DEPLOYMENT_PLAN_COMPLETE_PENDING_OWNER_DECISION
+```
+
+
+---
+
+## 43. U5-L3A 授权服务内置 HTTPS 实施状态回写（2026-12-24）
+
+任务 `EVIDEO-V2-U5-L3A-MINIMAL-BUILT-IN-HTTPS-IMPLEMENTATION`（负责人已批准 `D-RR-23`）。本章只追加状态指针，不改写第 1–42 章历史结论；完整记录见 `docs/eVideoV2ReleaseReadinessInventory.md` §20 与 `docs/eVideoV2ImplementationPlan.md` 第二十七部分。
+
+- 最终状态：`EVIDEO_V2_U5_L3A_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE`（实施完成、等待负责人验收；未部署）。
+- 实现：授权服务可选内置 HTTPS（证书/私钥成对、仓库外绝对路径普通文件、最低 TLS 1.2；`internal-test` 仅在有完整 TLS 配置时允许 RFC1918 LAN IPv4 + 非 8092 的高位端口；未配置 TLS 行为不变）；管理路由 `/api/license/admin/*` 增加服务端本机来源限制（非本机 404，Bearer 仍在）；生命周期脚本支持监听地址/端口/证书/私钥与 TLS 状态校验。
+- 验证（开发机，bun 1.4.4）：61 + 4 + 39 + 4 + 3 项自动化通过，`licenseServiceSmoke.ts` ok，typecheck/build 冒烟 exit 0；证据 `verification/evidence/v2-u5-l3a-builtin-https-20261224/`（已 seal）。
+- 未做：未部署、未监听 LAN、未生成或安装证书、未创建账号、未改数据库/防火墙、未构建安装包、未真实模型调用、未 commit/push；`D-RR-24` 仍未定案（T1/T1b 待负责人验证）；受保护实例 PID 9544 / `127.0.0.1:8092` 未受影响。
+
+```text
+EVIDEO_V2_U5_L3A_IMPLEMENTATION_COMPLETE_PENDING_OWNER_ACCEPTANCE
+```

@@ -1175,3 +1175,13 @@ P0 实施完成后必须同时满足：
 - 未执行安装、升级、卸载或发布。
 
 等待负责人批准后，才能进入 P0 实施。
+
+---
+
+## 24. 修订记录（2026-12-23，P0-10 口径）
+
+`EVIDEO_V2_MODEL_CATALOG_ACL_DEFAULT_ROOT_FIX_COMPLETE_PENDING_OWNER_ACCEPTANCE`
+
+- 复发事实：U3 授权凭据目录 `%LOCALAPPDATA%\eVideoV2\data\license\` 不在 `eVideoV2` / `data` 的兄弟条目白名单里，导致已登录用户 100% 报「模型配置目录安全检查失败，模型配置中心暂不可用」（根因、证据与复现见 `docs/modelCatalogAclDefaultRootFixReport.md`）。
+- 负责人已同意修订 **P0-10 口径**：`eVideoV2` 与 `data` 只校验自身安全属性（owner、受保护 DACL、允许主体、访问权、非重解析点），**不再按名称枚举兄弟条目**；未知兄弟条目不阻塞，也不会被递归改 ACL。模型目录自身的专用性（`checkCatalogContent` 白名单、逐文件 ACL、`verifyPath`/`AccessCheck`）保持不变。
+- 本文件第 7.2 节、P0-10 等「data 既有内容只能是 localModelCatalog」的原始表述按此修订执行；历史记录保留不改写。
