@@ -3,8 +3,8 @@
 本目录保存 eVideo 各轮验收的**脱敏证据**。规则见 [../README.md](../README.md) 与 [../AGENTS.md](../AGENTS.md)：
 证据目录**只增不改**；每个带 `evidence-manifest.json` 的目录可用 `bun verification/evideoVerify.ts verify-manifest --dir <目录>` 复核缺失/篡改/多余文件。
 
-- 目录总数：43｜带 `evidence-manifest.json`：38｜无 manifest 的历史目录：5（`creative-agent-acceptance-20261216`、`v2-r2-controlled-model-safety-20261218`、`wp05-kling45-20261217`、`wp05-real-media-acceptance-20261217`、`wp06-prompt-skill-20261217`）。
-- 已知历史异常（2026-12-24 只读核对）：`wp07-verifiable-tools-20261217` 的 manifest 报 `extra: ["01-prepared-desktop-home.png"]`。
+- 目录总数：46｜带 `evidence-manifest.json`：41｜无 manifest 的历史目录：5（`creative-agent-acceptance-20261216`、`v2-r2-controlled-model-safety-20261218`、`wp05-kling45-20261217`、`wp05-real-media-acceptance-20261217`、`wp06-prompt-skill-20261217`）。
+- 2026-12-25 复核：41 个带 manifest 的目录逐个 `verify-manifest`，40 个 `ok=true`；唯一例外是历史目录 `wp07-verifiable-tools-20261217`（manifest 报 `extra: ["01-prepared-desktop-home.png"]`，2026-12-24 盘点已记录，属历史异常）。
 - 证据以文本/JSON/脚本入库；截图（`*.png`/`*.jpg`）与 `*.log` 按 `.gitignore` 不入 Git，但仍在本地磁盘并计入 manifest 摘要。
 - 当前交付报告：[v2-final-test-build-20261225/report.md](v2-final-test-build-20261225/report.md)。
 

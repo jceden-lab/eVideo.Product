@@ -19,7 +19,7 @@
 | --- | --- |
 | 当前产品版本 | **2.0.0**（`toonflow/electrobun.config.ts` + 冻结的 Windows 发布身份） |
 | 当前阶段 | 测试人员实际使用与问题收集（Bug 修复、稳定性、局部 UI/UX、版本维护） |
-| Git 分支 / 基线标签 | `V1.0.0.0_dev` / 本地 annotated tag **`v2.0.0-test-baseline`** |
+| Git 分支 / 基线标签 | `V1.0.0.0_dev` / 本地 annotated tag **`v2.0.0-test-baseline`**（源码提交 `192379d`，治理文档 `b7463d3`，工程配置 `5af0984`，回填提交为 HEAD；详见 [PROJECT_STATUS.md §1](PROJECT_STATUS.md)） |
 | 当前交付安装包 | `out/finalTestBuild/run-20261225-105215/artifacts/v2/eVideo-V2-Setup-2.0.0-Offline.exe`（445,653,046 字节，未签名） |
 | 当前交付包 SHA-256 | `cd95b8e3b14fa25031012ccd79f46bedad3a4e98e36101dbc85b9ebed8c4d4c8` |
 | 当前交付报告 | [verification/evidence/v2-final-test-build-20261225/report.md](verification/evidence/v2-final-test-build-20261225/report.md) |

@@ -16,8 +16,11 @@
 | 安装标识 / 数据根 | `local.evideo.desktop.v2` / `%LOCALAPPDATA%\eVideoV2`（冻结，不随版本变更） |
 | 授权环境 | `licenseEnvironment = internal-test`；授权服务 `https://192.168.2.90:8443`；三个内测账号，一账号一租户、每账号最多 2 台设备 |
 | Git 分支 | `V1.0.0.0_dev`（不改名、不 push；远端 `origin` 为 GitHub，本轮未推送） |
-| Git 基线标签 | 本地 annotated tag **`v2.0.0-test-baseline`**（指向本轮最后一个提交，即含全部交付源码与治理文档的提交） |
-| 交付源码提交 | 本轮 Commit 1（`toonflow/` 源码、`verification/` 测试与证据）；`toonflow/` 在该提交后未再改动 |
+| Git 基线标签 | 本地 annotated tag **`v2.0.0-test-baseline`**（指向本轮最后一个提交，即含全部交付源码与治理文档的提交；只创建本地 tag，未 push） |
+| 交付源码提交 | **`192379d`** `feat(v2): 固化 V2.0.0 测试交付基线…`（Commit 1：`toonflow/` 源码、`verification/` 测试与证据）；`toonflow/` 在该提交后未再改动 |
+| 文档治理提交 | **`b7463d3`** `docs(baseline): 建立项目文档体系与统一入口…`（Commit 2：docs 分区 + 根入口文档） |
+| 工程配置提交 | **`5af0984`** `chore(repo): 明确 .gitignore 的基线保留策略…`（Commit 3） |
+| 基线回填提交 | Commit 4（本文件所在提交，回填上述哈希与 tag 说明）；`git log --oneline -5` 可见全部 |
 | 上游基线 | Toonflow-app（MIT），`toonflow/package.json` 包名与 `bun.lock` 保持上游；工具链锁定 Bun 1.4.4 |
 
 ### 1.1 当前交付安装包
@@ -80,7 +83,7 @@
 
 ## 4. 正在处理的事项
 
-见 [docs/work-in-progress/eVideoV2PostDeliveryWork.md](work-in-progress/eVideoV2PostDeliveryWork.md)。
+见 [docs/work-in-progress/eVideoV2PostDeliveryWork.md](docs/work-in-progress/eVideoV2PostDeliveryWork.md)。
 
 | 事项 | 状态 |
 | --- | --- |
@@ -102,7 +105,7 @@
 | 授权服务 `pluginServer` 网关 `0.0.0.0` 观察项（`D-RR-12`） | `暂缓`（本版不扩项，需在安全/发行说明披露） | 同上 |
 | 未完成的发布准备缺口（`RR-*` 清单中未关闭项） | `待负责人决策` | 同上 §8、§12.2 |
 
-完整计划索引（含历史计划的实施/验收状态）：[docs/roadmap/eVideoRoadmapIndex.md](roadmap/eVideoRoadmapIndex.md)。
+完整计划索引（含历史计划的实施/验收状态）：[docs/roadmap/eVideoRoadmapIndex.md](docs/roadmap/eVideoRoadmapIndex.md)。
 
 ## 6. 暂缓 / 待负责人决策
 

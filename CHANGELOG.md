@@ -65,7 +65,7 @@
 
 ## 仓库基线治理 — 2026-12-25（`EVIDEO-V2-PROJECT-BASELINE`，非产品变更）
 
-- **Git 固化**：把 V2.0.0 交付源码、测试、文档与验收证据提交入库（本轮 4 个提交），建立本地 annotated tag `v2.0.0-test-baseline`。此前这些成果长期停留在未提交工作区。
+- **Git 固化**：把 V2.0.0 交付源码、测试、文档与验收证据提交入库（本轮 4 个提交：`192379d` 源码基线、`b7463d3` 文档体系、`5af0984` 工程配置、HEAD 哈希回填），建立本地 annotated tag `v2.0.0-test-baseline`。此前这些成果长期停留在未提交工作区。
 - **目录治理**：`docs/` 按 product / architecture / development / user / release / roadmap / work-in-progress / archive 分区；新增根 `README.md`、`PROJECT_STATUS.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`docs/README.md`、`docs/roadmap/eVideoRoadmapIndex.md`、`docs/work-in-progress/eVideoV2PostDeliveryWork.md`、`docs/development/eVideoAIEngineeringWorkflow.md`、`verification/evidence/README.md`。
 - **历史产物清理**：删除 `out/` 下可重新生成的隔离构建工作区副本、工具缓存与旧 Alpha 运行目录（清单见 `docs/release/eVideoBaselineArtifactCleanupLog.md`）；保留当前交付包、上一版 R4 包、全部验收证据与历史安装包。
 - **工程配置**：补充 `.gitignore` 的基线保留策略注释与 `.playwright-cli/` 规则；未改动任何构建脚本与产品配置。
